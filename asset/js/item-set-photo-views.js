@@ -721,13 +721,10 @@
             var pointFill   = ns.cssColor('--accent', '#ca7210');
             var moat        = ns.cssColor('--surface', '#fdfcf9');
 
-            var map = ns.createMap({
-                container: mapEl,
-                style: ns.getBasemapStyle(),
-                attributionControl: ns.getMapAttributionOptions()
-            });
+            // ns.initMap, like every embedded map: cooperative gestures, so
+            // scrolling the page over the map does not zoom it.
+            var map = ns.initMap(mapEl, { globe: false });
             if (!map) return;
-            map.addControl(ns.navControl(), 'top-right');
 
             map.on('load', function () {
                 map.addSource('photos', {
