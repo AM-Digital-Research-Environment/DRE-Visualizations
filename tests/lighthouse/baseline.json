@@ -1,78 +1,78 @@
 {
   "_": "Written by `npm run check:lighthouse -- --update` (scripts/check-lighthouse.mjs), never by hand.",
   "lighthouse": "13.6.0",
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
-  "runs": 1,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "runs": 3,
   "pages": {
     "collection-overview": {
-      "performance": 0.66,
+      "performance": 0.74,
       "accessibility": 0.96,
       "best-practices": 1,
-      "script": 746745,
-      "stylesheet": 23815,
-      "image": 0,
-      "font": 0,
-      "requests": 17
-    },
-    "publications": {
-      "performance": 0.59,
-      "accessibility": 1,
-      "best-practices": 1,
-      "script": 754330,
-      "stylesheet": 23815,
+      "script": 731599,
+      "stylesheet": 26360,
       "image": 0,
       "font": 0,
       "requests": 18
     },
-    "network-explorer": {
-      "performance": 0.61,
+    "publications": {
+      "performance": 0.95,
       "accessibility": 1,
       "best-practices": 1,
-      "script": 453701,
-      "stylesheet": 13400,
+      "script": 739184,
+      "stylesheet": 26360,
       "image": 0,
       "font": 0,
-      "requests": 16
+      "requests": 19
+    },
+    "network-explorer": {
+      "performance": 0.9,
+      "accessibility": 1,
+      "best-practices": 1,
+      "script": 441813,
+      "stylesheet": 15945,
+      "image": 0,
+      "font": 0,
+      "requests": 17
     },
     "whats-new": {
+      "performance": 0.96,
+      "accessibility": 1,
+      "best-practices": 1,
+      "script": 440931,
+      "stylesheet": 15945,
+      "image": 0,
+      "font": 0,
+      "requests": 17
+    },
+    "project-explorer": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "script": 60069,
+      "stylesheet": 15945,
+      "image": 0,
+      "font": 0,
+      "requests": 12
+    },
+    "discursive-communities": {
+      "performance": 0.68,
+      "accessibility": 1,
+      "best-practices": 1,
+      "script": 323756,
+      "stylesheet": 26360,
+      "image": 0,
+      "font": 0,
+      "requests": 12
+    },
+    "spatial-exploration": {
       "performance": 0.65,
       "accessibility": 1,
       "best-practices": 1,
-      "script": 452335,
-      "stylesheet": 13400,
+      "script": 319012,
+      "stylesheet": 26360,
       "image": 0,
       "font": 0,
-      "requests": 16
-    },
-    "project-explorer": {
-      "performance": 0.81,
-      "accessibility": 1,
-      "best-practices": 1,
-      "script": 76631,
-      "stylesheet": 13400,
-      "image": 0,
-      "font": 0,
-      "requests": 11
-    },
-    "discursive-communities": {
-      "performance": 0.63,
-      "accessibility": 1,
-      "best-practices": 1,
-      "script": 334048,
-      "stylesheet": 23815,
-      "image": 0,
-      "font": 0,
-      "requests": 11
-    },
-    "spatial-exploration": {
-      "performance": 0.59,
-      "accessibility": 1,
-      "best-practices": 1,
-      "script": 321993,
-      "stylesheet": 23815,
-      "image": 0,
-      "font": 0,
-      "requests": 11
+      "requests": 12
     }
   }
 }
