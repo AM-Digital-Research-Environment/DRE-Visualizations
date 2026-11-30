@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.57.3] - 2026-11-30
+
 ### Fixed
 
 - **Release packaging.** 2.57.2 was tagged with a stale translation template, so its release was not built. This release carries all of 2.57.1's and 2.57.2's changes.
@@ -1283,7 +1285,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...HEAD
+[2.57.3]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...v2.57.3
 [2.57.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...v2.57.2
 [2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.0...v2.57.1
 [2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.56.0...v2.57.0
