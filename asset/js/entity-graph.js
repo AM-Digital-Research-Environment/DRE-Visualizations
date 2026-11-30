@@ -559,6 +559,9 @@
             hoverPopup.setLngLat([node.lng, node.lat]).setHTML(hoverHtml(node)).addTo(map);
         }
         function hideHover() {
+            // The keyboard walk and the search call this too, and they still
+            // run when WebGL is unavailable and no map was created.
+            if (!map) return;
             map.getCanvas().style.cursor = '';
             hoverId = ns.moveHover(map, SRC_NODES, hoverId, null);
             if (hoverPopup) hoverPopup.remove();
