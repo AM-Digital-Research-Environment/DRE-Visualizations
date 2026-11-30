@@ -8,6 +8,7 @@ use Omeka\Api\Representation\SitePageBlockRepresentation;
 use Omeka\Api\Representation\SitePageRepresentation;
 use Omeka\Api\Representation\SiteRepresentation;
 use DreVisualizations\Site\BlockRegistry;
+use DreVisualizations\Site\PublishedData;
 use DreVisualizations\FeaturedCollections\Registry;
 use DreVisualizations\Precompute\PublishedSnapshot;
 

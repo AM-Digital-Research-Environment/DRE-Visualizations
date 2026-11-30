@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **The Featured Collections block renders again.** 2.57.1 called `PublishedData` from the block without importing it, a fatal error on any page carrying the block; that build was tagged but never released. This release carries all of 2.57.1's changes.
+
 ## [2.57.1] - 2026-11-30
 
 ### Fixed
