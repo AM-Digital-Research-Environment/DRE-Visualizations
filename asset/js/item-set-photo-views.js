@@ -829,6 +829,9 @@
 
         var img = box.querySelector('.photo-lightbox-figure img');
         var titleEl = box.querySelector('.photo-lightbox-title');
+        // Named by the photo's title, like the table-of-contents dialog by its
+        // heading; render() falls back to a plain name for an untitled photo.
+        titleEl.id = 'photo-lightbox-title-' + (++dialogIds);
         var fieldsEl = box.querySelector('.photo-lightbox-fields');
         var linkEl = box.querySelector('.photo-lightbox-link');
         var closeBtn = box.querySelector('.photo-lightbox-close');
@@ -851,6 +854,13 @@
             img.src = p.full || p.thumb;
             img.alt = p.title || '';
             titleEl.textContent = p.title || '';
+            if (p.title) {
+                box.setAttribute('aria-labelledby', titleEl.id);
+                box.removeAttribute('aria-label');
+            } else {
+                box.removeAttribute('aria-labelledby');
+                box.setAttribute('aria-label', ns.t('photoPosition', 'Photo'));
+            }
             fieldsEl.textContent = '';
             field(ns.t('date', 'Date'), p.date || (p.year ? String(p.year) : ''));
             field(ns.t('place', 'Place'), p.place || '');
