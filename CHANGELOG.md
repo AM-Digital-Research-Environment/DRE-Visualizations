@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.59.0] - 2026-11-30
+
 ### Changed
 
 - **Dark mode outside the DRE theme comes from the theme's own token table.** Where DRE-theme is not loaded, the module's colours fell back to values written into its stylesheet twice, once for each way of choosing dark mode, which had to be kept identical by hand. The module now serves DRE-theme's token table (`css/dre-tokens-fallback.min.css`) before its stylesheet, in a cascade layer the theme's own tokens always beat, and the two copies are gone. Under the DRE theme nothing changes: a probe on the live site found no token the table overrides, in either mode. Needs the DRE-theme change that layers that file, vendored here.
@@ -1296,7 +1298,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.58.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.59.0...HEAD
+[2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...v2.58.0
 [2.57.3]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...v2.57.3
 [2.57.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...v2.57.2
