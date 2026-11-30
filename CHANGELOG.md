@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.60.0] - 2026-11-30
+
 ### Fixed
 
 - **Stat cards and radar axes read in the page's language** (#41). Their labels, the subtitles that carry a number ("in 13 countries", "39 minutes per episode on average") and the radar's axis names were written into the snapshot in English, so a German or French page showed them in English. The snapshot now carries keys and counts, and the browser words them through the translation catalogue, with the number formatted and pluralised for the page's locale. A list of language names under a card stays as it is: it is data, not interface text. **Regenerate now** after updating; until then the cards show the old snapshot's English, as before. The schema is not bumped: the browser still reads the old shape, so nothing goes offline in between.
@@ -1302,7 +1304,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.59.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.60.0...HEAD
+[2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...v2.58.0
 [2.57.3]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...v2.57.3
