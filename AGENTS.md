@@ -79,10 +79,13 @@ commands are in `.github/workflows/ci.yml`. Omeka S 4.2.1:
   `ns.escapeHtml`.
 - **Colours come from tokens.** `ns.cssColor('--token', fallback)` in JS,
   the `--rv-*` aliases in CSS, never a raw hex (`npm run lint:tokens`).
-  `scripts/lib/token-rules.mjs`, `scripts/lib/dre-tokens-fallback.json` and
-  `VENDORED.sha256` are vendored from DRE-theme (`npm run vendor:lint` there):
-  never hand-edit them. Palette stops 1–6 must equal the `--brand-*` tokens
-  (`tests/js/palette.test.mjs`).
+  `scripts/lib/token-rules.mjs`, `scripts/lib/dre-tokens-fallback.json`,
+  `scripts/lib/dre-tokens-fallback.css` and `VENDORED.sha256` are vendored from
+  DRE-theme (`npm run vendor:lint` there): never hand-edit them. The CSS, in
+  the `dre-token-fallback` cascade layer, is served minified before the
+  stylesheet and stands in for the theme's tokens where it is absent, dark
+  mode included, so the stylesheet has no dark alias block. Palette stops 1–6
+  must equal the `--brand-*` tokens (`tests/js/palette.test.mjs`).
 - **Vendored libraries** under `asset/vendor/` are recorded in
   `asset/vendor/versions.json` and `THIRD_PARTY_NOTICES`
   (`npm run check:vendor`).

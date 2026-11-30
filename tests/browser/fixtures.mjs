@@ -202,7 +202,9 @@ export function fixturePage(name, { theme = 'light', i18n = {} } = {}) {
   if (!page) return null;
   const { scripts, libs, stylesheet } = assetsFor(page.plan);
   const tags = scripts.map((path) => `<script defer src="/asset/${path}"></script>`).join('');
-  const css = stylesheet ? `<link rel="stylesheet" href="/asset/${MANIFEST.stylesheet}">` : '';
+  const css = stylesheet
+    ? `<link rel="stylesheet" href="/asset/${MANIFEST.tokenFallback}"><link rel="stylesheet" href="/asset/${MANIFEST.stylesheet}">`
+    : '';
   return `<!doctype html>
 <html lang="en" data-theme="${theme}">
 <head>

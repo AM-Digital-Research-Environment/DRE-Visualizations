@@ -280,6 +280,29 @@ test.describe('lifecycle', () => {
   });
 });
 
+test.describe('token fallbacks', () => {
+  // The fixtures carry no DRE-theme: the module's colours come from
+  // css/dre-tokens-fallback.min.css, DRE-theme's table in a cascade layer.
+  const surface = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+  test('without the theme, the layer supplies light and dark', async ({ page }) => {
+    await page.goto('/fixture/compare?theme=light');
+    expect(await surface(page)).toBe('rgb(253, 252, 249)');
+    await page.goto('/fixture/compare?theme=dark');
+    expect(await surface(page)).toBe('rgb(14, 22, 18)');
+  });
+
+  test('the theme\'s own tokens beat the layer, on :root and on body', async ({ page }) => {
+    await page.goto('/fixture/compare?theme=dark');
+    // As DRE-theme declares them: unlayered, on :root and per mode on body.
+    await page.addStyleTag({ content: ':root { --surface: rgb(1, 2, 3); } body[data-theme="dark"] { --surface: rgb(4, 5, 6); }' });
+    expect(await surface(page)).toBe('rgb(4, 5, 6)');
+    await page.addStyleTag({ content: 'body[data-theme="dark"] { --surface: initial; } :root[data-theme="dark"] { --ring-focus: 0 0 0 9px red; }' });
+    // A token the theme sets on :root alone reaches body: the layer never declares on body.
+    expect(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--ring-focus').trim())).toBe('0 0 0 9px red');
+  });
+});
+
 test.describe('item-page blocks', () => {
   // Both read the item's small context only, and only once a reader nears them.
   const wholeDatasets = (requests) => requests.filter((path) => /embeddings\/similar\.json|item-dashboards\//.test(path));

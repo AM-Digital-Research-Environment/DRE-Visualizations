@@ -817,92 +817,14 @@ button.photo-content-words__suggestion:disabled {
 }
 
 /*
- * Dark fallbacks for NON-DRE host themes only. When the DRE theme is active it
- * already supplies dark values for --surface / --border / --ink-* / --primary,
- * so `var(--token, …)` resolves to the theme token and these fallbacks are
- * never used. They simply keep the module usable (and dark-aware) if dropped
- * into a theme that lacks the DRE token set but honours prefers-color-scheme.
- *
- * ►► GENERATED VALUES — do not hand-edit; run the theme's generator. ◄◄
- * Every literal below is the theme's own dark resolution, taken from
- * DRE-theme's `asset/css/dre-tokens-fallback.json` and checked on every lint
- * run by the shared `fallback literal matches the token` rule.
- *
- * This block used to say the opposite — that the literals were a deliberately
- * frozen snapshot and that syncing them to the theme was "pointless churn on
- * inert values", on the grounds that the token always wins under the DRE theme.
- * The premise was true and the conclusion was the mechanism of the drift: being
- * unobservable is exactly why every one of these numbers came loose from the
- * palette (the 2026-08 design review found --border here two full steps off,
- * and --muted rendered as four different greys in the sibling repo). A fallback
- * is what a maintainer reads and what an isolated render paints, so it is part
- * of the design system whether or not a browser ever composites it.
- *
- * Keeping them right now costs nothing, because nobody types them: they are
- * derived from the same OKLCH source as the live tokens. This is the
- * fallback-on-brand contract of DESIGN.md §9 rule 3, doubled for dark — and
- * enforced rather than asserted.
+ * Dark mode needs no block of its own. The aliases above name the theme's
+ * tokens, and the theme flips those tokens for dark. Where the DRE theme is
+ * absent, its token table stands in: css/dre-tokens-fallback.min.css, linked
+ * before this file (DashboardAssets), holds the light and dark values in the
+ * dre-token-fallback cascade layer, which the live theme's unlayered tokens
+ * always beat. That replaced two hand-kept copies of the dark aliases, one per
+ * selector, which had to stay identical.
  */
-/* The selector pair is DRE-theme's own (asset/css/dre-tokens-fallback.css): an
- * explicit [data-theme="dark"] always wins, and the OS preference applies only
- * where nothing resolved the mode to light. The two blocks must stay identical. */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) body:not([data-theme="light"]) {
-        /* Forest-dark (mirrors the DRE dark theme), lifted green accent. */
-        --rv-bg:            var(--surface, #0e1612);
-        --rv-bg-raised:     var(--surface-raised, #151d19);
-        --rv-bg-sunken:     var(--surface-sunken, #070d0a);
-        --rv-overlay:       var(--surface-overlay, rgba(14, 22, 18, 0.92));
-
-        --rv-border:        var(--border, #2c3531);
-        --rv-border-light:  var(--border-light, #1e2622);
-        --rv-border-strong: var(--border-strong, #49534e);
-
-        --rv-heading-color: var(--ink-strong, #f6f5f1);
-        --rv-text-strong:   var(--ink, #e3e1db);
-        --rv-text-color:    var(--ink-light, #b0aea7);
-
-        --rv-accent:          var(--primary, #4da67b);
-        --rv-accent-hover:    var(--primary-hover, #6ab38e);
-        --rv-accent-contrast: var(--primary-contrast, #05100b);
-
-        --rv-shadow:    var(--shadow-lg, 0 12px 28px -8px rgba(0, 0, 0, 0.4), 0 8px 16px -8px rgba(0, 0, 0, 0.24));
-        --rv-shadow-sm: var(--shadow-sm, 0 2px 6px -1px rgba(0, 0, 0, 0.22), 0 2px 4px -2px rgba(0, 0, 0, 0.14));
-        --rv-focus-ring:    var(--ring-focus, 0 0 0 3px rgba(77, 166, 123, 0.38));
-        --rv-focus-color:   var(--focus-color, #4da67b);
-        --rv-field-border:  var(--field-border, #66726c);
-        --rv-primary-text:  var(--primary-text, #74b794);
-        --rv-primary-muted: var(--primary-muted, #153023);
-    }
-}
-
-[data-theme="dark"] body,
-body[data-theme="dark"] {
-    --rv-bg:            var(--surface, #0e1612);
-    --rv-bg-raised:     var(--surface-raised, #151d19);
-    --rv-bg-sunken:     var(--surface-sunken, #070d0a);
-    --rv-overlay:       var(--surface-overlay, rgba(14, 22, 18, 0.92));
-
-    --rv-border:        var(--border, #2c3531);
-    --rv-border-light:  var(--border-light, #1e2622);
-    --rv-border-strong: var(--border-strong, #49534e);
-
-    --rv-heading-color: var(--ink-strong, #f6f5f1);
-    --rv-text-strong:   var(--ink, #e3e1db);
-    --rv-text-color:    var(--ink-light, #b0aea7);
-
-    --rv-accent:          var(--primary, #4da67b);
-    --rv-accent-hover:    var(--primary-hover, #6ab38e);
-    --rv-accent-contrast: var(--primary-contrast, #05100b);
-
-    --rv-shadow:    var(--shadow-lg, 0 12px 28px -8px rgba(0, 0, 0, 0.4), 0 8px 16px -8px rgba(0, 0, 0, 0.24));
-    --rv-shadow-sm: var(--shadow-sm, 0 2px 6px -1px rgba(0, 0, 0, 0.22), 0 2px 4px -2px rgba(0, 0, 0, 0.14));
-    --rv-focus-ring:    var(--ring-focus, 0 0 0 3px rgba(77, 166, 123, 0.38));
-    --rv-focus-color:   var(--focus-color, #4da67b);
-    --rv-field-border:  var(--field-border, #66726c);
-    --rv-primary-text:  var(--primary-text, #74b794);
-    --rv-primary-muted: var(--primary-muted, #153023);
-}
 
 /* ------------------------------------------------------------------ */
 /*  Block wrapper                                                      */

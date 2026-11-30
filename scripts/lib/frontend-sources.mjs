@@ -54,9 +54,10 @@ export function planScripts(manifest, name) {
   });
 }
 
-/** Every file a page can load: the stylesheet, the vendored libraries and every plan's scripts. */
+/** Every file a page can load: the stylesheets, the vendored libraries and every plan's scripts. */
 export function runtimeAssets(manifest = assetPlans()) {
   return [...new Set([
+    manifest.tokenFallback,
     manifest.stylesheet,
     ...Object.values(manifest.libs).flat(),
     ...Object.keys(manifest.plans).flatMap((name) => planScripts(manifest, name)),
@@ -65,6 +66,14 @@ export function runtimeAssets(manifest = assetPlans()) {
 
 /** The hand-written stylesheet. */
 export const STYLESHEET = 'css/dre-visualizations.css';
+
+/**
+ * DRE-theme's token table as a stylesheet, vendored by its `npm run
+ * vendor:lint` (scripts/lib/VENDORED.sha256) and served minified as the
+ * manifest's `tokenFallback`. Every rule sits in the `dre-token-fallback`
+ * cascade layer, so the live theme's own tokens always win over it.
+ */
+export const TOKEN_FALLBACK_SOURCE = 'scripts/lib/dre-tokens-fallback.css';
 
 /** The served copy of a readable file: `x.js` → `x.min.js`, `x.css` → `x.min.css`. */
 export function minifiedPath(path) {

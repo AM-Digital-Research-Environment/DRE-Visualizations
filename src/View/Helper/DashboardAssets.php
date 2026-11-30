@@ -64,6 +64,9 @@ class DashboardAssets extends AbstractHelper
         $asset = fn (string $path): string => $view->assetUrl($path, 'DreVisualizations');
 
         if (!empty($plan['stylesheet'])) {
+            // DRE-theme's tokens in a cascade layer first: they stand in only
+            // where the theme is absent, since its unlayered tokens always win.
+            $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['tokenFallback']));
             $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['stylesheet']));
         }
         if (!empty($plan['publish'])) {

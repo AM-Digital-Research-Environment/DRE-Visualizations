@@ -66,7 +66,8 @@ check($core !== false && $first !== false && $core < $first,
 check($controller !== false && $core < $controller, 'the core precedes the dashboard controller');
 check(count(array_keys($view->head->files, 'js/dashboard-core.min.js', true)) === 1, 'the core is emitted once');
 check(count($view->head->payloads) === 1, 'a plan emitted twice publishes its library URLs once');
-check($view->head->stylesheets === ['css/dre-visualizations.min.css'], 'the minified stylesheet is linked once');
+check($view->head->stylesheets === ['css/dre-tokens-fallback.min.css', 'css/dre-visualizations.min.css'],
+    'the token fallbacks, then the minified stylesheet, are each linked once');
 
 // The usual order (prelude by the listener, then the block) is unchanged.
 $view = new AssetsTestView();
@@ -104,6 +105,7 @@ foreach ([['plan' => 'no-such-plan'], ['cdn' => true], ['plan' => 'dashboard', '
 $manifest = AssetPlans::manifest();
 $root = dirname(__DIR__) . '/asset/';
 check(is_file($root . $manifest['stylesheet']), 'the stylesheet exists');
+check(is_file($root . $manifest['tokenFallback']), 'the token-fallback stylesheet exists');
 foreach ($manifest['plans'] as $name => $plan) {
     $missing = array_filter(AssetPlans::scripts($name), static fn (string $path): bool => !is_file($root . $path));
     check($missing === [], "plan $name: every script exists" . ($missing ? ' (missing ' . implode(', ', $missing) . ')' : ''));

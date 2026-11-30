@@ -78,6 +78,9 @@ const BASE_RULES = {
       // Omeka's ADMIN theme styles these, not the DRE theme, so the DRE tokens
       // are not defined on the page at all.
       'view/dre-visualizations/admin/',
+      // DRE-theme's own token table, resolved to sRGB and served in a cascade
+      // layer (npm run build, from the vendored scripts/lib copy).
+      'asset/css/dre-tokens-fallback.min.css',
     ],
   },
   // A 0.6rem square with two 2px borders is a CSS chevron caret — construction,

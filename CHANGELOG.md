@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Dark mode outside the DRE theme comes from the theme's own token table.** Where DRE-theme is not loaded, the module's colours fell back to values written into its stylesheet twice, once for each way of choosing dark mode, which had to be kept identical by hand. The module now serves DRE-theme's token table (`css/dre-tokens-fallback.min.css`) before its stylesheet, in a cascade layer the theme's own tokens always beat, and the two copies are gone. Under the DRE theme nothing changes: a probe on the live site found no token the table overrides, in either mode. Needs the DRE-theme change that layers that file, vendored here.
+
 ## [2.58.0] - 2026-11-30
 
 ### Changed

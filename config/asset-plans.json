@@ -1,5 +1,6 @@
 {
-  "$comment": "What each surface loads. Read by src/View/Helper/DashboardAssets.php (PHP) and scripts/build-frontend-bundles.mjs / the contract checks (Node), so the order lives in one place. Paths are relative to asset/. A plan names a stylesheet flag, the library URLs it hands the core for lazy loading (`publish`, keys of `libs`), and its scripts in load order: a path, `@group` (a list in `groups`) or `lib:key` (a vendored library loaded eagerly). `after` emits another plan first. Every plan is emitted at most once per request; scripts are de-duplicated by URL. See docs/ARCHITECTURE.md.",
+  "$comment": "What each surface loads. Read by src/View/Helper/DashboardAssets.php (PHP) and scripts/build-frontend-bundles.mjs / the contract checks (Node), so the order lives in one place. Paths are relative to asset/. `tokenFallback` is DRE-theme's token table as a layered stylesheet, linked before `stylesheet` wherever a plan sets its stylesheet flag. A plan names a stylesheet flag, the library URLs it hands the core for lazy loading (`publish`, keys of `libs`), and its scripts in load order: a path, `@group` (a list in `groups`) or `lib:key` (a vendored library loaded eagerly). `after` emits another plan first. Every plan is emitted at most once per request; scripts are de-duplicated by URL. See docs/ARCHITECTURE.md.",
+  "tokenFallback": "css/dre-tokens-fallback.min.css",
   "stylesheet": "css/dre-visualizations.min.css",
   "libs": {
     "echarts": "vendor/echarts.min.js",
