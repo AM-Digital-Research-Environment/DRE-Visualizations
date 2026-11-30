@@ -59,8 +59,8 @@ $helper = assetsHelper($view);
 $helper(['plan' => 'dashboard']);
 $helper(['plan' => 'prelude']); // Module::addAssets, later
 $core = array_search('js/dashboard-core.min.js', $view->head->files, true);
-$first = array_search('js/graph-canvas.js', $view->head->files, true);
-$controller = array_search('js/dashboard.js', $view->head->files, true);
+$first = array_search('js/graph-canvas.min.js', $view->head->files, true);
+$controller = array_search('js/dashboard.min.js', $view->head->files, true);
 check($core !== false && $first !== false && $core < $first,
     'the core precedes the graph renderers when a block asks first');
 check($controller !== false && $core < $controller, 'the core precedes the dashboard controller');
@@ -91,7 +91,7 @@ $files = $view->head->files;
 check(array_search('vendor/echarts.min.js', $files, true) < array_search('js/dashboard-core.min.js', $files, true)
     && array_search('vendor/d3-force.min.js', $files, true) < array_search('js/dashboard-core.min.js', $files, true),
     'an eager library loads before the core');
-check(end($files) === 'js/dashboard-network-explorer.js', 'the controller loads last');
+check(end($files) === 'js/dashboard-network-explorer.min.js', 'the controller loads last');
 
 // A wrong name fails loudly instead of loading nothing.
 foreach ([['plan' => 'no-such-plan'], ['cdn' => true], ['plan' => 'dashboard', 'controller' => 'x']] as $options) {

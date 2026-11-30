@@ -48,9 +48,9 @@
   "groups": {
     "core": ["js/dashboard-core.min.js"],
     "chartBundle": ["js/dashboard-charts.bundle.min.js"],
-    "graphRenderer": ["js/graph-canvas.js", "js/graph-force.js", "js/graph-chrome.js"],
-    "knowledgeGraph": ["js/knowledge-graph-data.js", "js/knowledge-graph-ui.js", "js/item-location-map.js", "js/knowledge-graph.js"],
-    "entityGraph": ["js/entity-graph-ui.js", "js/entity-graph.js"]
+    "graphRenderer": ["js/graph-canvas.min.js", "js/graph-force.min.js", "js/graph-chrome.min.js"],
+    "knowledgeGraph": ["js/knowledge-graph-data.min.js", "js/knowledge-graph-ui.min.js", "js/item-location-map.min.js", "js/knowledge-graph.min.js"],
+    "entityGraph": ["js/entity-graph-ui.min.js", "js/entity-graph.min.js"]
   },
   "plans": {
     "prelude": {
@@ -60,25 +60,25 @@
     },
     "dashboard": {
       "after": "prelude",
-      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard.js"]
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard.min.js"]
     },
     "explorer": {
       "after": "prelude",
-      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard.js", "js/dashboard-explorer.js"]
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard.min.js", "js/dashboard-explorer.min.js"]
     },
     "compare": {
       "after": "prelude",
-      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-compare-unify.js", "js/dashboard-compare.js"]
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-compare-unify.min.js", "js/dashboard-compare.min.js"]
     },
     "network": {
       "stylesheet": true,
       "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-network-explorer.js"]
+      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-network-explorer.min.js"]
     },
     "whatsNew": {
       "stylesheet": true,
       "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-whats-new.js"]
+      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-whats-new.min.js"]
     },
     "entityGraph": {
       "stylesheet": true,
@@ -88,12 +88,12 @@
     "spatial": {
       "stylesheet": true,
       "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["@core", "js/spatial-exploration.js"]
+      "scripts": ["@core", "js/spatial-exploration.min.js"]
     },
     "semanticMap": {
       "stylesheet": true,
       "publish": ["echarts"],
-      "scripts": ["@core", "js/semantic-map.js"]
+      "scripts": ["@core", "js/semantic-map.min.js"]
     },
     "knowledgeGraph": {
       "after": "prelude",
@@ -101,11 +101,11 @@
     },
     "siblingSparkline": {
       "after": "prelude",
-      "scripts": ["js/sibling-sparkline.js"]
+      "scripts": ["js/sibling-sparkline.min.js"]
     },
     "similarItems": {
       "after": "prelude",
-      "scripts": ["js/semantic-similar.js"]
+      "scripts": ["js/semantic-similar.min.js"]
     },
     "featuredCollections": {
       "stylesheet": true,
@@ -114,14 +114,14 @@
     "photoBrowse": {
       "stylesheet": true,
       "publish": ["echarts", "maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["@core", "js/item-set-content-map.js", "js/item-set-content-extras.js", "js/item-set-photo-views.js"]
+      "scripts": ["@core", "js/item-set-content-map.min.js", "js/item-set-content-extras.min.js", "js/item-set-photo-views.min.js"]
     },
     "embedFrame": {
-      "scripts": ["js/embed-height.js"]
+      "scripts": ["js/embed-height.min.js"]
     },
     "embedGallery": {
       "after": "dashboard",
-      "scripts": ["js/embed-gallery.js"]
+      "scripts": ["js/embed-gallery.min.js"]
     }
   }
 }

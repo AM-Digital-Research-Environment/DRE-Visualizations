@@ -5,7 +5,8 @@
  *     concatenated in order;
  *   - asset/js/dashboard-charts.bundle.js — `chartSources` (config/asset-plans.json)
  *     concatenated in order;
- *   - a minified `.min.js` / `.min.css` copy of both bundles and of
+ *   - a minified `.min.js` / `.min.css` copy of both bundles, of every
+ *     controller script the asset plans load and of
  *     asset/css/dre-visualizations.css, each with a `.map` — what Omeka serves;
  *   - config/dashboard-layouts.json — each layout's chart keys, read by PHP
  *     (EmbedController answers 404 for a chart a layout does not render);
@@ -24,7 +25,7 @@ import { basename, join } from 'node:path';
 import vm from 'node:vm';
 import { transformSync } from 'esbuild';
 import { collectClientStrings } from './lib/client-strings.mjs';
-import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, STYLESHEET, assetPlans, minifiedPath } from './lib/frontend-sources.mjs';
+import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, STYLESHEET, assetPlans, controllerSources, minifiedPath } from './lib/frontend-sources.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const paths = assetPlans().chartSources;
@@ -108,6 +109,8 @@ const outputs = [
   ...minified(CORE_BUNDLE, expectedCore, 'js'),
   ...minified(CHART_BUNDLE, expectedCharts, 'js'),
   ...minified(STYLESHEET, stylesheet, 'css'),
+  ...controllerSources().flatMap((path) => minified(path,
+    readFileSync(join(ROOT, 'asset', path), 'utf8').replace(/\r\n/g, '\n'), 'js')),
   [layoutsPath, expectedLayouts],
   [stringsPath, expectedStrings],
 ];
@@ -119,7 +122,7 @@ if (process.argv.includes('--check')) {
     console.error(`Generated front-end files are stale (${stale.map(([path]) => path.slice(ROOT.length + 1)).join(', ')}); run npm run build.`);
     process.exit(1);
   }
-  console.log(`Front-end bundles: clean (${CORE_SOURCES.length} core sources, ${paths.length} chart sources, ${Object.keys(layouts).length} layouts, ${Object.keys(strings).length} interface strings).`);
+  console.log(`Front-end bundles: clean (${CORE_SOURCES.length} core sources, ${paths.length} chart sources, ${controllerSources().length} controllers, ${Object.keys(layouts).length} layouts, ${Object.keys(strings).length} interface strings).`);
 } else {
   for (const [path, contents] of outputs) writeFileSync(path, contents, 'utf8');
   console.log(`Built the core (${CORE_SOURCES.length} sources) and chart (${paths.length} sources) bundles, dashboard layouts and ${Object.keys(strings).length} interface strings.`);

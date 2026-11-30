@@ -44,10 +44,12 @@ commands are in `.github/workflows/ci.yml`. Omeka S 4.2.1:
 
 - **Generated files are committed.** `asset/js/dashboard-core.js` (from
   `asset/js/core/`), `asset/js/dashboard-charts.bundle.js` (from the
-  `dashboard-charts-*.js` sources), their `.min.js` and `.map`,
-  `asset/css/dre-visualizations.min.css`, `config/dashboard-layouts.json` and
-  `config/client-strings.json` come from `npm run build`. Edit the sources,
-  rebuild, commit both; `npm run check` fails a stale output.
+  `dashboard-charts-*.js` sources), their `.min.js` and `.map`, the
+  `asset/js/<controller>.min.js` (and `.map`) of every script an asset plan
+  names as `js/<controller>.min.js`, `asset/css/dre-visualizations.min.css`,
+  `config/dashboard-layouts.json` and `config/client-strings.json` come from
+  `npm run build`. Edit the sources, rebuild, commit both; `npm run check`
+  fails a stale output. A new controller goes into its plan as `.min.js`.
 - **The README tree is generated** from `git ls-files` (`npm run build:tree`,
   annotations in `scripts/build-tree.mjs`). Stage a new file before rebuilding
   it, or the tree will not list it.

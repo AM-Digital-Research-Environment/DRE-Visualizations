@@ -72,15 +72,32 @@ export function minifiedPath(path) {
 }
 
 /**
- * What Omeka serves: the two bundles and the stylesheet, minified by the build
- * with a source map beside each that points back at the readable file.
+ * The controller scripts, as their readable asset/-relative paths: every plan
+ * or group entry served minified (`js/x.min.js`) other than the two bundles.
  */
-export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, STYLESHEET];
+export function controllerSources(manifest = assetPlans()) {
+  const entries = [
+    ...Object.values(manifest.groups).flat(),
+    ...Object.values(manifest.plans).flatMap((plan) => (plan.scripts || [])
+      .filter((entry) => !entry.startsWith('@') && !entry.startsWith('lib:'))),
+  ];
+  return [...new Set(entries.filter((entry) => entry.endsWith('.min.js'))
+    .map((entry) => entry.replace(/\.min\.js$/, '.js')))]
+    .filter((path) => path !== CORE_BUNDLE && path !== CHART_BUNDLE)
+    .sort();
+}
+
+/**
+ * What Omeka serves: the two bundles, the controllers and the stylesheet,
+ * minified by the build with a source map beside each that points back at the
+ * readable file.
+ */
+export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, STYLESHEET, ...controllerSources()];
 
 /** Every generated JavaScript file. Scanners read the sources instead. */
 export const GENERATED_JS = [CORE_BUNDLE, CHART_BUNDLE, minifiedPath(CORE_BUNDLE), minifiedPath(CHART_BUNDLE)];
 
 /** Whether an asset/-relative path (forward slashes) is a generated file. */
 export function isGeneratedJs(assetPath) {
-  return GENERATED_JS.includes(assetPath) || assetPath.endsWith('.bundle.js');
+  return GENERATED_JS.includes(assetPath) || assetPath.endsWith('.bundle.js') || assetPath.endsWith('.min.js');
 }

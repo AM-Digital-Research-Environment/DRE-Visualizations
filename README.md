@@ -389,35 +389,83 @@ DreVisualizations/
 │   │   ├── dashboard-charts.bundle.min.js.map
 │   │   ├── dashboard-collab-network.js              # Institution collaboration network
 │   │   ├── dashboard-compare-unify.js               # Compare: shared category → colour mapping
+│   │   ├── dashboard-compare-unify.min.js
+│   │   ├── dashboard-compare-unify.min.js.map
 │   │   ├── dashboard-compare.js                     # Compare controller (any entity type)
+│   │   ├── dashboard-compare.min.js
+│   │   ├── dashboard-compare.min.js.map
 │   │   ├── dashboard-core.js                        # GENERATED from core/: THEME, COLORS, helpers (window.RV)
 │   │   ├── dashboard-core.min.js                    # GENERATED: its minified copy, what Omeka serves (+ .map)
 │   │   ├── dashboard-core.min.js.map
 │   │   ├── dashboard-explorer.js                    # Project Explorer controller
+│   │   ├── dashboard-explorer.min.js
+│   │   ├── dashboard-explorer.min.js.map
 │   │   ├── dashboard-layouts.js                     # Per-resource-type layout configs
 │   │   ├── dashboard-network-explorer.js            # Network Explorer controller (tabbed graphs)
+│   │   ├── dashboard-network-explorer.min.js
+│   │   ├── dashboard-network-explorer.min.js.map
 │   │   ├── dashboard-registry.js                    # CHART_MAP, labels, descriptions
 │   │   ├── dashboard-stat-cards.js                  # Summary stat cards; renders any dashboard's `stats`
 │   │   ├── dashboard-whats-new.js                   # What's New controller (window selector)
+│   │   ├── dashboard-whats-new.min.js
+│   │   ├── dashboard-whats-new.min.js.map
 │   │   ├── dashboard.js                             # Orchestrator: render + async/inline init
+│   │   ├── dashboard.min.js
+│   │   ├── dashboard.min.js.map
 │   │   ├── embed-gallery.js
+│   │   ├── embed-gallery.min.js
+│   │   ├── embed-gallery.min.js.map
 │   │   ├── embed-height.js
+│   │   ├── embed-height.min.js
+│   │   ├── embed-height.min.js.map
 │   │   ├── entity-graph-ui.js                       # Entity Network chrome: keyboard walker, text alternative, filters
+│   │   ├── entity-graph-ui.min.js
+│   │   ├── entity-graph-ui.min.js.map
 │   │   ├── entity-graph.js                          # Entity Network: MapLibre renderer + controller
+│   │   ├── entity-graph.min.js
+│   │   ├── entity-graph.min.js.map
 │   │   ├── graph-canvas.js                          # Reusable: view transform, canvas painter, hit tests
+│   │   ├── graph-canvas.min.js
+│   │   ├── graph-canvas.min.js.map
 │   │   ├── graph-chrome.js                          # Reusable: graph toolbar, legend, fullscreen
+│   │   ├── graph-chrome.min.js
+│   │   ├── graph-chrome.min.js.map
 │   │   ├── graph-force.js                           # Reusable: d3-force simulation (a worker from 120 nodes) + pointer/keyboard interaction
+│   │   ├── graph-force.min.js
+│   │   ├── graph-force.min.js.map
 │   │   ├── item-location-map.js                     # MapLibre origin / current-location panel
+│   │   ├── item-location-map.min.js
+│   │   ├── item-location-map.min.js.map
 │   │   ├── item-set-content-extras.js               # Photo Browsing: the Words and Places views of a full-text export
+│   │   ├── item-set-content-extras.min.js
+│   │   ├── item-set-content-extras.min.js.map
 │   │   ├── item-set-content-map.js                  # Photo Browsing: the "By content" full-text map
+│   │   ├── item-set-content-map.min.js
+│   │   ├── item-set-content-map.min.js.map
 │   │   ├── item-set-photo-views.js                  # Photo Browsing: masonry / map / timeline + lightbox
+│   │   ├── item-set-photo-views.min.js
+│   │   ├── item-set-photo-views.min.js.map
 │   │   ├── knowledge-graph-data.js                  # Protected payload load + IDF filters (pure data)
+│   │   ├── knowledge-graph-data.min.js
+│   │   ├── knowledge-graph-data.min.js.map
 │   │   ├── knowledge-graph-ui.js                    # Toolbar, filter panel, legend, text alternative
+│   │   ├── knowledge-graph-ui.min.js
+│   │   ├── knowledge-graph-ui.min.js.map
 │   │   ├── knowledge-graph.js                       # Knowledge Graph controller
+│   │   ├── knowledge-graph.min.js
+│   │   ├── knowledge-graph.min.js.map
 │   │   ├── semantic-map.js                          # Semantic Map controller
+│   │   ├── semantic-map.min.js
+│   │   ├── semantic-map.min.js.map
 │   │   ├── semantic-similar.js                      # Similar Items block
+│   │   ├── semantic-similar.min.js
+│   │   ├── semantic-similar.min.js.map
 │   │   ├── sibling-sparkline.js                     # Sibling-items sparkline
-│   │   └── spatial-exploration.js                   # Spatial Exploration: places map controller
+│   │   ├── sibling-sparkline.min.js
+│   │   ├── sibling-sparkline.min.js.map
+│   │   ├── spatial-exploration.js                   # Spatial Exploration: places map controller
+│   │   ├── spatial-exploration.min.js
+│   │   └── spatial-exploration.min.js.map
 │   └── vendor/                                      # 11 files — committed third-party builds; versions.json pins them (THIRD_PARTY_NOTICES)
 ├── config/
 │   ├── fulltext-maps/                               # 1 file — Full-text maps by collection slug, exported by tools/fulltext (ids and coordinates only)
