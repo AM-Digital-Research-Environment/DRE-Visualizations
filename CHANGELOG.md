@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.57.1] - 2026-11-30
+
 ### Fixed
 
 - **Blocks show nothing, not an error, when there is no data to show** (#52). The thirteen site-page blocks that load their data in the browser mounted a spinner whatever the snapshot held, so on a non-canonical site, before the first regeneration, or while publication was withdrawn (including the automatic withdrawal after a privatising edit), the home page's Collection Overview and every widget ended in the error state. Each block now renders only when its artifact is published for the canonical site, and its embed answers 404 otherwise.
@@ -1271,7 +1273,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...HEAD
+[2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.0...v2.57.1
 [2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.55.4...v2.56.0
 [2.55.4]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.55.3...v2.55.4
