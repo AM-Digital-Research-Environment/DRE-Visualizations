@@ -25,6 +25,13 @@ test('left/right step through the reading order, wrapping, and set the hub', () 
     assert.equal(walk.cursor, -1);
 });
 
+test('left with no focus yet lands on the last node, not the second-to-last', () => {
+    const walk = fresh();
+    assert.equal(step('ArrowLeft', order, null, walk, neighbours), 3);
+    assert.equal(walk.hub, 3);
+    assert.equal(step('ArrowLeft', order, 99, fresh(), neighbours), 3, 'nor from a node no longer visible');
+});
+
 test('up/down walk the hub’s neighbours without re-rooting on each step', () => {
     const walk = fresh();
     step('ArrowRight', order, null, walk, neighbours);               // focus + hub: 0

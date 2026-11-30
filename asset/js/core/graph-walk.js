@@ -32,9 +32,15 @@
     ns.graphStep = function (key, order, focus, walk, neighbours) {
         var at = focus == null ? -1 : order.indexOf(focus);
         var dir;
+        // From no focus (or a node no longer visible), forward starts at the
+        // first node and backward at the last; plain modular arithmetic from -1
+        // would land backward on the second-to-last.
+        function step(d) {
+            return at === -1 ? order[d > 0 ? 0 : order.length - 1] : order[(at + d + order.length) % order.length];
+        }
         if (key === 'ArrowRight' || key === 'ArrowLeft') {
             dir = key === 'ArrowRight' ? 1 : -1;
-            walk.hub = order[(at + dir + order.length) % order.length];
+            walk.hub = step(dir);
             walk.cursor = -1;
             return walk.hub;
         }
@@ -43,7 +49,7 @@
             if (walk.hub == null) walk.hub = focus == null ? order[0] : focus;
             var nb = neighbours(walk.hub);
             if (!nb.length) {
-                walk.hub = order[(at + dir + order.length) % order.length];
+                walk.hub = step(dir);
                 return walk.hub;
             }
             walk.cursor = (walk.cursor + dir + nb.length) % nb.length;
