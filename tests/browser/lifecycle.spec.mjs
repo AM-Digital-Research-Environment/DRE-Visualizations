@@ -363,6 +363,11 @@ test.describe('content map', () => {
     await expect(page.locator('.photo-content-places .semantic-map-status')).toContainText('3 articles');
     expect(await shaded()).toEqual([['Brazil', 1], ['Ghana', 1], ['Uganda', 1]]);
     await page.locator('.photo-content-places details.semantic-map-list > summary').click();
+    await expect(page.getByRole('button', { name: /^Ghana/ })).toHaveText('Ghana (1)');
+    // The open list follows the decade buttons, as the map does.
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    await expect(page.getByRole('button', { name: /^Ghana/ })).toHaveText('Ghana (10)');
+    await page.getByRole('button', { name: '1950s' }).click();
     await page.getByRole('button', { name: /^Ghana/ }).click();
     await expect(page.locator('.photo-content-places .photo-content-detail ol > li')).toHaveCount(1);
   });

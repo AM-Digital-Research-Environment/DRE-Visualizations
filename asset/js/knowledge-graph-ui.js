@@ -185,7 +185,9 @@
      * The canvas's text alternative: every visible relationship as real links,
      * grouped by entity type. A canvas is opaque to a screen reader, and this also
      * gives everyone a Ctrl+F-able list — including the co-occurring "shared items"
-     * that the item's own metadata block never shows. Built on demand, on open.
+     * that the item's own metadata block never shows. Built on demand, on open,
+     * and again through refresh() whenever the filters or the legend change what
+     * is drawn. Returns {el, refresh}.
      */
     function buildListPanel(graph, categories) {
         var details = document.createElement('details');
@@ -226,8 +228,9 @@
             });
         }
 
-        details.addEventListener('toggle', function () { if (details.open) rebuild(); });
-        return details;
+        function refresh() { if (details.open) rebuild(); }
+        details.addEventListener('toggle', refresh);
+        return { el: details, refresh: refresh };
     }
 
     /* ------------------------------------------------------------------ */

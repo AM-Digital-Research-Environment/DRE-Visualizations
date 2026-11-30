@@ -669,16 +669,19 @@
                 button.setAttribute('aria-pressed', 'true');
                 decade = value;
                 draw();
+                fillList();
             });
             group.appendChild(button);
         });
 
         // The text alternative: every country with its count, each a button
-        // that lists its articles as the map does.
+        // that lists its articles as the map does. Filled on open, and again
+        // when a decade button changes what the map shows.
         var details = node('details', 'rv-data-table semantic-map-list');
         var summary = node('summary', 'rv-data-table-toggle', ns.t('contentPlacesList', 'Countries and their number of articles'));
         details.appendChild(summary);
-        details.addEventListener('toggle', function () {
+        details.addEventListener('toggle', fillList);
+        function fillList() {
             if (!details.open) return;
             var counts = counted(decade);
             var list = node('ul', 'semantic-map-list__items');
@@ -698,7 +701,7 @@
             wrap.setAttribute('aria-label', summary.textContent);
             wrap.appendChild(list);
             ns.setChildren(details, [summary, wrap]);
-        });
+        }
         panel.appendChild(details);
         // Shown again after being hidden, the map refits its canvas.
         slot._charts = [{ resize: function () { if (map) map.resize(); } }];

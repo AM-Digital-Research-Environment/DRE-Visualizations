@@ -90,12 +90,18 @@
         // never over the canvas — the same rule the module's map legends follow.
         var panel = container.parentElement;
         var legend = ns.graphChrome.buildLegend(graph, categories, colorOf);
+        var list = kgUI.buildListPanel(graph, categories);
         if (panel) {
             panel.appendChild(legend.el);
             panel.appendChild(kgUI.buildHint());
-            panel.appendChild(kgUI.buildListPanel(graph, categories));
+            panel.appendChild(list.el);
         }
         graph.onTheme(legend.recolour);
+        // An open list follows what is drawn: a chip's own handler has hidden or
+        // shown its category by the time the click reaches the legend.
+        legend.el.addEventListener('click', function (e) {
+            if (e.target.closest && e.target.closest('.rv-kg-legend-chip')) list.refresh();
+        });
 
         var block = container.closest('.knowledge-graph-block');
         if (block) {
@@ -107,6 +113,7 @@
                     nodes: filtered.nodes,
                     links: kgData.toLinkSpecs(filtered.edges, maxStrength)
                 }, true);
+                list.refresh();
             });
         }
 
