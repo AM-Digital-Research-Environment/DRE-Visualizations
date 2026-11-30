@@ -62,11 +62,10 @@
   },
   "speakerNetwork": {
     "communities": [
+      {"anchor":"Traoré, Aïssata","id":0,"size":5},
       {"anchor":"Achieng, Grace","id":1,"size":4},
-      {"anchor":"Item 424","id":0,"size":3},
       {"anchor":"Schmidt, Jonas","id":2,"size":3},
-      {"anchor":"Santos, Ana Clara","id":4,"size":3},
-      {"anchor":"Traoré, Aïssata","id":3,"size":2}
+      {"anchor":"Santos, Ana Clara","id":3,"size":3}
     ],
     "links": [
       {"source":"Ferreira, Luíza","target":"Item 424","value":1},
@@ -90,15 +89,15 @@
       {"source":"Santos, Ana Clara","target":"Hoffmann, Felix","value":1}
     ],
     "nodes": [
-      {"community":3,"itemId":412,"matched":true,"name":"Traoré, Aïssata","rank":0.103341,"role":"contributor","value":3},
+      {"community":0,"itemId":412,"matched":true,"name":"Traoré, Aïssata","rank":0.103341,"role":"contributor","value":3},
       {"community":1,"itemId":416,"matched":true,"name":"Achieng, Grace","rank":0.09489,"role":"contributor","value":3},
       {"community":2,"itemId":409,"matched":true,"name":"Schmidt, Jonas","rank":0.088199,"role":"contributor","value":2},
       {"community":0,"itemId":424,"matched":true,"name":"Item 424","rank":0.088129,"role":"contributor","value":2},
       {"community":1,"itemId":415,"matched":true,"name":"Balogun, Tunde","rank":0.080601,"role":"contributor","value":2},
-      {"community":4,"itemId":403,"matched":true,"name":"Santos, Ana Clara","rank":0.066667,"role":"contributor","value":1},
-      {"community":4,"itemId":413,"matched":true,"name":"Nkosi, Sipho","rank":0.066667,"role":"contributor","value":1},
-      {"community":4,"itemId":419,"matched":true,"name":"Hoffmann, Felix","rank":0.066667,"role":"contributor","value":1},
-      {"community":3,"itemId":410,"matched":true,"name":"Oliveira, Rafael","rank":0.063863,"role":"contributor","value":2},
+      {"community":3,"itemId":403,"matched":true,"name":"Santos, Ana Clara","rank":0.066667,"role":"contributor","value":1},
+      {"community":3,"itemId":413,"matched":true,"name":"Nkosi, Sipho","rank":0.066667,"role":"contributor","value":1},
+      {"community":3,"itemId":419,"matched":true,"name":"Hoffmann, Felix","rank":0.066667,"role":"contributor","value":1},
+      {"community":0,"itemId":410,"matched":true,"name":"Oliveira, Rafael","rank":0.063863,"role":"contributor","value":2},
       {"community":1,"itemId":402,"matched":true,"name":"Ouédraogo, Issa","rank":0.053001,"role":"contributor","value":1},
       {"community":0,"itemId":400,"matched":true,"name":"Adeyemi, Folake","rank":0.049961,"role":"contributor","value":1},
       {"community":0,"itemId":418,"matched":true,"name":"Ferreira, Luíza","rank":0.049961,"role":"contributor","value":2},

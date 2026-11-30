@@ -20,7 +20,6 @@ trait NetworkChartsTrait
     // this trait states what it relies on and PHP checks the signatures.
     abstract public function findItemsLinkingTo(int $entityId, array $reverseLinks, array $terms): array;
     abstract private function connectedTopNodes(array $adj, array $rankNodes, int $maxNodes): array;
-    abstract private function louvain(array $adj, array $deg, float $m): array;
     abstract private function louvainMultiLevel(array $adj, array $deg, float $m): array;
     abstract private function personTemplateId(): int;
     abstract private function projectTemplateId(): int;
@@ -266,9 +265,9 @@ trait NetworkChartsTrait
      * Collection-wide person-person collaboration network from research items.
      *
      * This is a projection of the contributor graph: two persons are linked when
-     * they appear together on the same research item. Louvain communities and
-     * weighted PageRank are computed so the existing community graph builder can
-     * render the result.
+     * they appear together on the same research item. The shown people and their
+     * communities come from shownCommunities(), as in the co-author network, so
+     * the community graph builder can render the result.
      */
     public function buildPersonCollaborationNetwork(array $itemIds, array $items, array $links, int $minCooccurrence = 2, int $maxNodes = 120): ?array
     {
@@ -320,24 +319,8 @@ trait NetworkChartsTrait
             return null;
         }
 
-        $m = array_sum($deg) / 2.0;
-        $rawComm = $this->louvain($adj, $deg, $m);
-        $relabel = [];
-        $next = 0;
-        $commOf = [];
-        foreach ($rawComm as $node => $c) {
-            if (!isset($relabel[$c])) {
-                $relabel[$c] = $next++;
-            }
-            $commOf[$node] = $relabel[$c];
-        }
-
         $pr = $this->weightedPagerank($adj, $deg);
-        $rankNodes = array_keys($adj);
-        usort($rankNodes, fn ($x, $y) => (($pr[$y] ?? 0) <=> ($pr[$x] ?? 0))
-            ?: strnatcasecmp((string) $x, (string) $y));
-        $ranked = array_slice($rankNodes, 0, $maxNodes);
-        $topSet = array_flip($ranked);
+        [$ranked, $topSet, $commOf, $mergedId] = $this->shownCommunities($adj, $pr, $maxNodes);
         $names = $this->uniqueNames($this->titlesFor($ranked, $items, 'Person'));
 
         $nodes = [];
@@ -376,14 +359,7 @@ trait NetworkChartsTrait
                 $summary[$ci]['anchor'] = $names[$nd];
             }
         }
-        $communitiesList = [];
-        foreach ($summary as $s) {
-            $communitiesList[] = ['id' => $s['id'], 'size' => $s['size'], 'anchor' => $s['anchor']];
-        }
-        usort($communitiesList, fn ($a, $b) => ($b['size'] <=> $a['size'])
-            ?: ((int) $a['id'] <=> (int) $b['id']));
-
-        return ['nodes' => $nodes, 'links' => $outLinks, 'communities' => $communitiesList];
+        return ['nodes' => $nodes, 'links' => $outLinks, 'communities' => $this->communityList($summary, $mergedId)];
     }
 
     /** Build a collection-wide person -> institution affiliation network. */
@@ -851,50 +827,7 @@ trait NetworkChartsTrait
         }
 
         $pr = $this->weightedPagerank($adj, $deg);
-        $rankNodes = array_keys($adj);
-        usort($rankNodes, fn ($x, $y) => (($pr[$y] ?? 0) <=> ($pr[$x] ?? 0))
-            ?: strnatcasecmp((string) $x, (string) $y));
-        $topSet = array_flip($this->connectedTopNodes($adj, $rankNodes, $maxNodes));
-        $ranked = array_values(array_filter($rankNodes, fn ($u) => isset($topSet[$u])));
-
-        // Louvain visits nodes in key order; keeping $adj's order makes the
-        // grouping independent of the order the selection added them in.
-        $shownAdj = [];
-        $shownDeg = [];
-        foreach ($adj as $a => $neighbours) {
-            if (!isset($topSet[$a])) {
-                continue;
-            }
-            foreach ($neighbours as $b => $w) {
-                if (isset($topSet[$b])) {
-                    $shownAdj[$a][$b] = $w;
-                    $shownDeg[$a] = ($shownDeg[$a] ?? 0) + $w;
-                }
-            }
-        }
-        $rawComm = $this->louvainMultiLevel($shownAdj, $shownDeg, array_sum($shownDeg) / 2.0);
-        $relabel = [];
-        $nextC = 0;
-        $commOf = [];
-        foreach ($rawComm as $node => $c) {
-            if (!isset($relabel[$c])) {
-                $relabel[$c] = $nextC++;
-            }
-            $commOf[$node] = $relabel[$c];
-        }
-        // Keep the largest groups their own colour; fold the rest into one. The
-        // kept groups are renumbered 0… by size, since the front-end picks a
-        // group's colour by its id and two ids twelve apart would share one.
-        $commSize = array_count_values($commOf);
-        $mergedId = null;
-        if (count($commSize) > self::COMMUNITY_COLOURS) {
-            uksort($commSize, fn ($a, $b) => ($commSize[$b] <=> $commSize[$a]) ?: ($a <=> $b));
-            $kept = array_flip(array_slice(array_keys($commSize), 0, self::COMMUNITY_COLOURS - 1));
-            $mergedId = self::COMMUNITY_COLOURS - 1;
-            foreach ($commOf as $node => $c) {
-                $commOf[$node] = $kept[$c] ?? $mergedId;
-            }
-        }
+        [$ranked, $topSet, $commOf, $mergedId] = $this->shownCommunities($adj, $pr, $maxNodes);
 
         $roleName = function (int $mask): string {
             if ($mask === 3) {
@@ -946,17 +879,91 @@ trait NetworkChartsTrait
                 $summary[$ci]['anchor'] = $idName[$nd] ?? null;
             }
         }
-        $communitiesList = [];
-        foreach ($summary as $s) {
-            $communitiesList[] = $s['id'] === $mergedId
-                ? ['id' => $s['id'], 'size' => $s['size'], 'anchor' => null, 'merged' => true]
-                : ['id' => $s['id'], 'size' => $s['size'], 'anchor' => $s['anchor']];
+        return ['nodes' => $nodes, 'links' => $outLinks, 'communities' => $this->communityList($summary, $mergedId)];
+    }
+
+    /**
+     * The people a person network shows and the colour groups among them,
+     * shared by the co-author and collaboration builders.
+     *
+     * Up to $maxNodes nodes, by weighted PageRank ($pr) but chosen through
+     * connectedTopNodes(), so a top-ranked person is not drawn as an isolated
+     * dot cut off from the people who link them. Communities come from
+     * multi-level Louvain over the chosen nodes only, so the legend describes
+     * the groups the reader sees. They are numbered 0… by size, largest first,
+     * since the front end picks a group's colour by its id; past
+     * COMMUNITY_COLOURS groups the palette would repeat, so the rest — always
+     * the smallest — fold into one id the legend calls smaller groups.
+     *
+     * @param array<int, array<int, int|float>> $adj
+     * @param array<int, float> $pr
+     * @return array{0: list<int>, 1: array<int, int>, 2: array<int, int>, 3: ?int}
+     *         the shown nodes by rank, the same as a set, each one's community,
+     *         and the folded community's id (null when nothing was folded)
+     */
+    private function shownCommunities(array $adj, array $pr, int $maxNodes): array
+    {
+        $rankNodes = array_keys($adj);
+        usort($rankNodes, fn ($x, $y) => (($pr[$y] ?? 0) <=> ($pr[$x] ?? 0))
+            ?: strnatcasecmp((string) $x, (string) $y));
+        $topSet = array_flip($this->connectedTopNodes($adj, $rankNodes, $maxNodes));
+        $ranked = array_values(array_filter($rankNodes, fn ($u) => isset($topSet[$u])));
+
+        // Louvain visits nodes in key order; keeping $adj's order makes the
+        // grouping independent of the order the selection added them in.
+        $shownAdj = [];
+        $shownDeg = [];
+        foreach ($adj as $a => $neighbours) {
+            if (!isset($topSet[$a])) {
+                continue;
+            }
+            foreach ($neighbours as $b => $w) {
+                if (isset($topSet[$b])) {
+                    $shownAdj[$a][$b] = $w;
+                    $shownDeg[$a] = ($shownDeg[$a] ?? 0) + $w;
+                }
+            }
         }
-        // Largest first, the merged remainder last whatever its size.
-        usort($communitiesList, fn ($a, $b) => (!empty($a['merged']) <=> !empty($b['merged']))
+        $rawComm = $this->louvainMultiLevel($shownAdj, $shownDeg, array_sum($shownDeg) / 2.0);
+
+        // Size order, ties in the order the groups first appear.
+        $size = [];
+        foreach ($rawComm as $c) {
+            $size[$c] = ($size[$c] ?? 0) + 1;
+        }
+        $order = array_keys($size);
+        $first = array_flip($order);
+        usort($order, fn ($a, $b) => ($size[$b] <=> $size[$a]) ?: ($first[$a] <=> $first[$b]));
+        $mergedId = count($order) > self::COMMUNITY_COLOURS ? self::COMMUNITY_COLOURS - 1 : null;
+        $relabel = [];
+        foreach ($order as $i => $c) {
+            $relabel[$c] = $mergedId === null ? $i : min($i, $mergedId);
+        }
+        $commOf = [];
+        foreach ($rawComm as $node => $c) {
+            $commOf[$node] = $relabel[$c];
+        }
+        return [$ranked, $topSet, $commOf, $mergedId];
+    }
+
+    /**
+     * The legend rows from a per-community summary (id, size, anchor): largest
+     * first, the folded remainder last whatever its size, with no anchor.
+     *
+     * @param array<int, array{id: int, size: int, anchor: ?string}> $summary
+     * @return list<array>
+     */
+    private function communityList(array $summary, ?int $mergedId): array
+    {
+        $list = [];
+        foreach ($summary as $row) {
+            $list[] = $row['id'] === $mergedId
+                ? ['id' => $row['id'], 'size' => $row['size'], 'anchor' => null, 'merged' => true]
+                : ['id' => $row['id'], 'size' => $row['size'], 'anchor' => $row['anchor']];
+        }
+        usort($list, fn ($a, $b) => (!empty($a['merged']) <=> !empty($b['merged']))
             ?: ($b['size'] <=> $a['size'])
             ?: ((int) $a['id'] <=> (int) $b['id']));
-
-        return ['nodes' => $nodes, 'links' => $outLinks, 'communities' => $communitiesList];
+        return $list;
     }
 }

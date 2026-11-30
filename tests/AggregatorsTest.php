@@ -604,6 +604,55 @@ check(count($mgComms) === A::COMMUNITY_COLOURS, 'coAuthorNetwork: no more commun
 $mgLast = end($mgComms);
 check(!empty($mgLast['merged']) && $mgLast['size'] === 6 && $mgLast['anchor'] === null, 'coAuthorNetwork: the smallest groups share the merged community, listed last');
 
+// --- buildPersonCollaborationNetwork shares the co-author network's selection ---
+// The same shapes as above, as people credited together on research items:
+// two hubs joined by one person outrank a tighter separate pair, and fourteen
+// separate pairs are more communities than the palette has colours.
+$pcItems = [];
+$pcLinks = [];
+$pcItem = 5000;
+$pcPerson = 6000;
+$pcIds = [];
+$person = function (string $name) use (&$pcItems, &$pcIds, &$pcPerson): int {
+    if (!isset($pcIds[$name])) {
+        $pcIds[$name] = $pcPerson;
+        $pcItems[$pcPerson++] = ['title' => $name, 'template_id' => 4];
+    }
+    return $pcIds[$name];
+};
+$together = function (array $names) use (&$pcLinks, &$pcItem, $person): void {
+    $pcLinks[$pcItem++] = array_map(fn ($n) => ['dcterms:creator', 'Creator', $person($n)], $names);
+};
+for ($k = 0; $k < 6; $k++) { $together(['A', 'A' . $k]); $together(['B', 'B' . $k]); }
+$together(['A', 'X']);
+$together(['X', 'B']);
+for ($k = 0; $k < 5; $k++) { $together(['C', 'D']); }
+$pcNet = $aggregators->buildPersonCollaborationNetwork(array_keys($pcLinks), $pcItems, $pcLinks, 1, 4);
+$pcNames = array_column($pcNet['nodes'] ?? [], 'name');
+$pcTied = [];
+foreach (($pcNet['links'] ?? []) as $l) { $pcTied[$l['source']] = true; $pcTied[$l['target']] = true; }
+check(count($pcNames) === 4 && !array_diff(['A', 'X', 'B'], $pcNames), 'collaborationNetwork: the cap keeps both hubs and the person who links them');
+check(count($pcTied) === count($pcNames), 'collaborationNetwork: no top person is drawn without a tie');
+$pcComm = array_values(array_unique(array_column($pcNet['nodes'] ?? [], 'community')));
+sort($pcComm);
+check($pcComm === range(0, count($pcNet['communities'] ?? []) - 1), 'collaborationNetwork: communities are numbered over the nodes shown');
+$pcSizes = array_column($pcNet['communities'] ?? [], 'size', 'id');
+ksort($pcSizes);
+$pcSorted = $pcSizes;
+rsort($pcSorted);
+check(array_values($pcSizes) === $pcSorted, 'collaborationNetwork: community ids follow size, largest first');
+
+$pcItems = [];
+$pcLinks = [];
+$pcIds = [];
+for ($k = 0; $k < 14; $k++) {
+    for ($r = 0; $r <= ($k < 11 ? 1 : 0); $r++) { $together(['P' . $k, 'Q' . $k]); }
+}
+$pmComms = $aggregators->buildPersonCollaborationNetwork(array_keys($pcLinks), $pcItems, $pcLinks, 1, PHP_INT_MAX)['communities'] ?? [];
+check(count($pmComms) === A::COMMUNITY_COLOURS, 'collaborationNetwork: no more communities than the palette has colours');
+$pmLast = end($pmComms);
+check(!empty($pmLast['merged']) && $pmLast['size'] === 6 && $pmLast['anchor'] === null, 'collaborationNetwork: the smallest groups share the merged community, listed last');
+
 // --- personAffiliations: research centres and memberships are the cluster ---
 $afItems = [
     1 => ['title' => 'Africa Multiple Research Centres', 'template_id' => 6],
