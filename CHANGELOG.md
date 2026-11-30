@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.61.0] - 2026-11-30
+
 ### Added
 
 - **The semantic map names its groups of similar records** (#18). Coloured by group, the map's legend said "Group 1" to "Group 30". The embeddings build now names each group after the public subjects that set it apart (common on its records, rarer on the rest of the map), such as "COVID-19 Pandemic · French" or "Southern Cameroons · British Colonisation"; the legend shows two and a point's tooltip all three. A group with no subject common enough to name it, mostly publications and videos with few subjects, stays "Group n", as does every group until the next embeddings build, which adds `clusterLabels` to the map input. The schema is not bumped: an older build simply has no names.
@@ -1312,7 +1314,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.60.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.61.0...HEAD
+[2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.60.0...v2.61.0
 [2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...v2.58.0
