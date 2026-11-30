@@ -129,3 +129,21 @@ test('a failed library is forgotten, so "Try again" fetches it afresh', async ()
   appended[0].onload();
   await second;
 });
+
+test('a rebuilt chart is named again, not left to ECharts’ generic summary', () => {
+  const window = { RV: {} };
+  vm.runInNewContext(read('charts.js'), { window, document: {}, requestAnimationFrame: () => {} },
+    { filename: 'asset/js/core/charts.js' });
+  const ns = window.RV;
+  const attrs = { 'aria-label': 'Items by year: one bar per year' };
+  const el = { removeAttribute: (name) => { delete attrs[name]; } };
+  const seen = [];
+  const build = () => {
+    seen.push(attrs['aria-label']);
+    let disposed = false;
+    return { setOption() {}, getDom: () => el, isDisposed: () => disposed, dispose() { disposed = true; } };
+  };
+  ns.buildChart(build)._rvRebuild();
+  assert.deepEqual(seen, ['Items by year: one bar per year', undefined],
+    'the rebuild meets an unnamed container, so ns.labelChart names it and sets the description');
+});

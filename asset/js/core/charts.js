@@ -108,6 +108,12 @@
         var chart = build();
         if (chart && typeof chart.setOption === 'function' && typeof chart._rvRebuild !== 'function') {
             chart._rvRebuild = function () {
+                // The rebuild re-inits the same container, which still carries
+                // the name ns.labelChart gave it; labelChart would then skip it,
+                // set no description, and ECharts would write its own generic
+                // summary. Drop the name so the rebuilt chart is named again.
+                var dom = chart.getDom();
+                if (dom && dom.removeAttribute) dom.removeAttribute('aria-label');
                 if (!chart.isDisposed()) chart.dispose();
                 ns.buildChart(build);
             };
