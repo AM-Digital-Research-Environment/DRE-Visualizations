@@ -151,15 +151,32 @@
      * viewport, or at once where IntersectionObserver is missing. Every block
      * that sits below the fold defers its fetch, its libraries and its render
      * through here, so a page pays for a visualisation only when a reader nears it.
+     *
+     * An element that is not rendered (a block kept `hidden` until it knows it
+     * has something to show) never intersects, so a zero-size marker placed
+     * just before it is watched instead, and removed once it fires.
      */
     ns.mountWhenVisible = function (el, run, rootMargin) {
         if (!('IntersectionObserver' in window)) { run(); return; }
+        var target = el;
+        if (el.hidden && el.parentNode) {
+            target = document.createElement('span');
+            target.className = 'rv-visibility-marker';
+            target.setAttribute('aria-hidden', 'true');
+            target.style.display = 'block'; // a box at the block's place, zero tall
+            el.parentNode.insertBefore(target, el);
+        }
         var io = new IntersectionObserver(function (entries) {
             for (var i = 0; i < entries.length; i++) {
-                if (entries[i].isIntersecting) { io.disconnect(); run(); break; }
+                if (entries[i].isIntersecting) {
+                    io.disconnect();
+                    if (target !== el && target.parentNode) target.parentNode.removeChild(target);
+                    run();
+                    break;
+                }
             }
         }, { rootMargin: rootMargin || '600px 0px' });
-        io.observe(el);
+        io.observe(target);
     };
 
     /* ------------------------------------------------------------------ */

@@ -366,6 +366,20 @@ function writeScopedInputs(string $dir): array
                 'podcasts' => [[2200, -1.0, 0.0], [2201, 0.0, 1.0], [2207, 1.0, 0.0]],
             ],
         ],
+        // Research item 1000's neighbours, as similar.json holds them: its item
+        // context lists the catalogued, well-described ones (2100, 2300) only.
+        'embeddings/similar.php' => [
+            'generated_utc' => '2026-10-01T00:00:00Z', 'scope' => $scope, 'schemaVersion' => 1, 'topK' => 4,
+            'catalog' => [
+                '2100' => ['title' => 'Map title 2100', 'type' => 'publications', 'typeLabel' => 'Publication', 'lowSignal' => false],
+                '2102' => ['title' => 'Map title 2102', 'type' => 'publications', 'typeLabel' => 'Publication', 'lowSignal' => true],
+                '2300' => ['title' => 'Video', 'type' => 'youtube', 'typeLabel' => 'YouTube video', 'lowSignal' => false],
+            ],
+            'items' => ['1000' => [
+                ['id' => 2100, 'score' => 0.91], ['id' => 2102, 'score' => 0.9],
+                ['id' => 9999, 'score' => 0.8], ['id' => 2300, 'score' => 0.75],
+            ]],
+        ],
     ];
     foreach ($inputs as $path => $payload) {
         @mkdir(dirname($dir . '/' . $path), 0775, true);

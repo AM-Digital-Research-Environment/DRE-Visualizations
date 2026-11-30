@@ -69,7 +69,12 @@ const GOLDEN = join(import.meta.dirname, '..', 'golden');
 async function goldenData(path) {
   const relative = path.replace(/^.*\/generations\/[^/]+\//, '');
   if (relative === path || relative.includes('..')) return undefined;
-  try { return JSON.parse(await readFile(join(GOLDEN, relative), 'utf8')); } catch { return undefined; }
+  // Item contexts are kept as one object keyed by file name (GoldenTest's AGGREGATED_GROUPS).
+  const grouped = /^item-contexts\/(\d+\.json)$/.exec(relative);
+  try {
+    if (grouped) return JSON.parse(await readFile(join(GOLDEN, 'item-contexts.json'), 'utf8'))[grouped[1]];
+    return JSON.parse(await readFile(join(GOLDEN, relative), 'utf8'));
+  } catch { return undefined; }
 }
 
 /** The data a fixture is served in the shared contract tests. */
@@ -275,6 +280,40 @@ test.describe('lifecycle', () => {
   });
 });
 
+test.describe('item-page blocks', () => {
+  // Both read the item's small context only, and only once a reader nears them.
+  const wholeDatasets = (requests) => requests.filter((path) => /embeddings\/similar\.json|item-dashboards\//.test(path));
+
+  test('Similar Items lists the item context\'s neighbours once scrolled near', async ({ page }) => {
+    const requests = await stubData(page, goldenData);
+    await page.goto('/fixture/similar-items');
+    await page.waitForLoadState('load');
+    expect(requests.filter((path) => path.includes('item-contexts/'))).toEqual([]);
+    await page.locator('.semantic-similar-block').evaluate((block) => block.previousElementSibling.scrollIntoView());
+    const links = page.locator('.semantic-similar-link');
+    await expect(links).toHaveCount(2);
+    await expect(page.locator('.semantic-similar-block')).toBeVisible();
+    await expect(links.first()).toHaveAttribute('href', '/s/test/item/2100');
+    await expect(links.first()).toContainText('Map title 2100');
+    await expect(links.first().locator('.semantic-similar-score')).toHaveText('91%');
+    expect(wholeDatasets(requests)).toEqual([]);
+  });
+
+  test('the sibling sparkline draws the parent timeline from the item context', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const requests = await stubData(page, goldenData);
+    await page.goto('/fixture/sibling-sparkline');
+    await page.waitForLoadState('load');
+    expect(requests.filter((path) => path.includes('item-contexts/'))).toEqual([]);
+    await page.locator('.sibling-sparkline-block').evaluate((block) => block.previousElementSibling.scrollIntoView());
+    await expect(page.locator('.sibling-sparkline-block')).toBeVisible();
+    await page.waitForFunction(() => window.RV._allCharts.length === 1);
+    expect(wholeDatasets(requests)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('content map', () => {
   test('a title search selects an article, rings its closest articles and lists them as links', async ({ page }) => {
     const errors = [];
@@ -451,7 +490,7 @@ function chartHeadingFindings(page) {
 }
 
 test.describe('interaction contract', () => {
-  for (const name of FIXTURES) {
+  for (const name of FIXTURES.filter((fixture) => FIXTURE_DATA[fixture] !== 'item')) {
     for (const theme of ['light', 'dark']) {
       test(`${name} (${theme}): no serious or critical axe violations`, async ({ page }) => {
         await stubData(page, dataFor(name));

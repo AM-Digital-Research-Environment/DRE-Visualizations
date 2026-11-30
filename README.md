@@ -505,6 +505,7 @@ DreVisualizations/
 │   │   ├── ForceLayout.php                          # Pure-PHP ForceAtlas2: bakes entity-network positions
 │   │   ├── GenerationCancelled.php
 │   │   ├── GeneratorPaths.php
+│   │   ├── ItemContexts.php
 │   │   ├── ItemSetDashboardGenerator.php
 │   │   ├── JsonArtifactWriter.php                   # Consistent, temp-file-backed JSON artifact writes
 │   │   ├── KnowledgeGraphGenerator.php
@@ -545,7 +546,7 @@ DreVisualizations/
 │           ├── FileUrlFactory.php
 │           ├── ProjectExplorerUrl.php
 │           └── ProjectExplorerUrlFactory.php
-├── tests/                                           # 270 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 272 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 8 files — full-text map of the ILAM journal: offline build and public export (not shipped)

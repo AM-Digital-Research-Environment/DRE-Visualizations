@@ -106,10 +106,29 @@ function contentMapBlock() {
 
 /**
  * name → { plan, body, data }. `data` says which generated data the suite
- * serves: 'synthetic' (small hand-made answers in lifecycle.spec.mjs) or
- * 'golden' (tests/golden/, the precompute's output on the synthetic corpus).
+ * serves: 'synthetic' (small hand-made answers in lifecycle.spec.mjs),
+ * 'golden' (tests/golden/, the precompute's output on the synthetic corpus) or
+ * 'item' (golden too, for an item-page block that has no async surface: it
+ * stays hidden until it has something to show).
  */
+/** An item-page block for research item 1000, a screen and more below the fold. */
+function itemBlock(blockClass, containerClass) {
+  return '<div style="height: 2400px">Above the fold</div>'
+    + `<section class="resource-vis-block ${blockClass}" hidden><h2>Item block</h2>`
+    + `<div class="${containerClass}" data-item-id="1000" data-base-path="" data-site-base="/s/test"></div></section>`;
+}
+
 const PAGES = {
+  'similar-items': {
+    plan: 'similarItems',
+    data: 'item',
+    body: itemBlock('semantic-similar-block', 'semantic-similar-container'),
+  },
+  'sibling-sparkline': {
+    plan: 'siblingSparkline',
+    data: 'item',
+    body: itemBlock('sibling-sparkline-block', 'sibling-sparkline-container'),
+  },
   compare: {
     plan: 'compare',
     data: 'synthetic',

@@ -57,25 +57,15 @@ final class Runner
         $paths = $this->paths
             ->withLayoutCacheDir($this->paths->layoutCacheDir ?? dirname($this->paths->outputDir, 3) . '/layout-cache')
             ->withEmbeddingsDir($semantic['dir']);
+        $similar = null;
         foreach (['map', 'similar', 'report'] as $name) {
             $input = ScopedInput::read($paths->embeddingsInputDir() . '/' . $name . '.php', $this->sourceScope);
-            if ($input !== null) $this->artifacts->write($paths->generationDir() . '/embeddings/' . $name . '.json', $input);
+            if ($input === null) continue;
+            $this->artifacts->write($paths->generationDir() . '/embeddings/' . $name . '.json', $input);
+            if ($name === 'similar') $similar = $input;
         }
         $aggregators = new Aggregators();
         $countries = $aggregators->buildCountryIndex($data->geo, $aggregators->loadCountryFeatures($paths->countriesGeojson));
-        foreach ($data->items as $id => $item) {
-            ($this->checkpoint)();
-            $parents = [];
-            foreach ($data->links[$id] ?? [] as [$term, , $target]) {
-                if ($term === Terms::IS_PART_OF && ($data->items[$target]['template_id'] ?? null) === $this->profile->template('projects'))
-                    $parents[] = ['id' => $target, 'name' => $data->items[$target]['title']];
-            }
-            $this->artifacts->write($paths->generationDir() . '/item-contexts/' . $id . '.json', [
-                'itemId' => $id, 'year' => $data->itemYear[$id] ?? null, 'parents' => $parents,
-                // Publications keep their abstract in bibo:abstract; everything else in dcterms:abstract.
-                'abstract' => $data->literals[$id]['dcterms:abstract'][0] ?? $data->literals[$id]['bibo:abstract'][0] ?? '',
-            ]);
-        }
         $count = 0;
         // Order matters: each generator receives the stat counts gathered so far
         // (OverviewDashboardGenerator reads EntityDashboardGenerator's).
@@ -85,6 +75,29 @@ final class Runner
             $generator = new $class($data, $this->profile, $paths, $this->logFn, $this->corpusStats, $this->checkpoint, $this->sourceScope, $stats, $countries);
             $count += $generator->generate();
             $stats = $generator->counts();
+        }
+        // After the generators: a parent's timeline is read from the project
+        // dashboard they just wrote, once per project.
+        $timelines = [];
+        foreach ($data->items as $id => $item) {
+            ($this->checkpoint)();
+            $parents = [];
+            foreach ($data->links[$id] ?? [] as [$term, , $target]) {
+                if ($term !== Terms::IS_PART_OF || ($data->items[$target]['template_id'] ?? null) !== $this->profile->template('projects')) continue;
+                if (!array_key_exists($target, $timelines)) {
+                    $file = $paths->outputDir . '/' . $target . '.json';
+                    $dashboard = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+                    $timelines[$target] = ItemContexts::timeline(is_array($dashboard) ? $dashboard : null);
+                }
+                $parents[] = ['id' => $target, 'name' => $data->items[$target]['title'], 'timeline' => $timelines[$target]];
+            }
+            $context = [
+                'itemId' => $id, 'year' => $data->itemYear[$id] ?? null, 'parents' => $parents,
+                // Publications keep their abstract in bibo:abstract; everything else in dcterms:abstract.
+                'abstract' => $data->literals[$id]['dcterms:abstract'][0] ?? $data->literals[$id]['bibo:abstract'][0] ?? '',
+            ];
+            if ($similar !== null) $context['similar'] = ItemContexts::similar($similar, $id);
+            $this->artifacts->write($paths->generationDir() . '/item-contexts/' . $id . '.json', $context);
         }
         $log = function (string $message): void {
             ($this->checkpoint)();

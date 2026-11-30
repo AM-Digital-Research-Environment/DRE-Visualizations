@@ -85,10 +85,18 @@
             var parents = item.parents || [];
             if (!parents.length) return;
 
+            // A parent's timeline comes with the item's context (null when it
+            // spans a single year); only a snapshot from before 2.58 lacks the
+            // key and sends us to the project's whole dashboard for it.
+            function timelineOf(p) {
+                if ('timeline' in p) return Promise.resolve({ timeline: p.timeline });
+                return ns.fetchDataJson('item-dashboards/' + encodeURIComponent(p.id) + '.json');
+            }
+
             (function tryNext(i) {
                 if (i >= parents.length) return;
                 var p = parents[i];
-                ns.fetchDataJson('item-dashboards/' + encodeURIComponent(p.id) + '.json').then(function (dash) {
+                timelineOf(p).then(function (dash) {
                     var tl = dash && dash.timeline;
                     if (tl && Object.keys(tl).length > 1) {
                         // Applicable: pull ECharts on demand, then render. Items
@@ -107,8 +115,12 @@
     function init() {
         // ECharts is loaded on demand inside the render path (ns.ensureLibs), so
         // the applicability fetch below runs without pulling the heavy library.
+        // The block stays hidden until it applies; mountWhenVisible watches its
+        // place on the page instead.
         var cs = document.querySelectorAll('.sibling-sparkline-container');
-        for (var i = 0; i < cs.length; i++) initSparkline(cs[i]);
+        for (var i = 0; i < cs.length; i++) {
+            ns.mountWhenVisible(cs[i].closest('.sibling-sparkline-block') || cs[i], initSparkline.bind(null, cs[i]));
+        }
     }
 
     if (document.readyState === 'loading') {

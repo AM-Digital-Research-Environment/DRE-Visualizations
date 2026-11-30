@@ -1,0 +1,19 @@
+{
+  "catalog": {
+    "2100": {"lowSignal":false,"title":"Map title 2100","type":"publications","typeLabel":"Publication"},
+    "2102": {"lowSignal":true,"title":"Map title 2102","type":"publications","typeLabel":"Publication"},
+    "2300": {"lowSignal":false,"title":"Video","type":"youtube","typeLabel":"YouTube video"}
+  },
+  "generated_utc": "2026-10-01T00:00:00Z",
+  "items": {
+    "1000": [
+      {"id":2100,"score":0.91},
+      {"id":2102,"score":0.9},
+      {"id":9999,"score":0.8},
+      {"id":2300,"score":0.75}
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": {"profile":"golden-profile","revision":"golden-revision-0001","siteId":1},
+  "topK": 4
+}
