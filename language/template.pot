@@ -909,7 +909,7 @@ msgstr ""
 msgid "Groups with the most items"
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:43
+#: src/Site/BlockLayout/FeaturedCollections.php:44
 msgid "Heading"
 msgstr ""
 
@@ -1599,7 +1599,7 @@ msgstr ""
 msgid "Optional gallery title"
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:45
+#: src/Site/BlockLayout/FeaturedCollections.php:46
 msgid "Optional heading shown above the collection grid. The collections themselves come from the module registry."
 msgstr ""
 
@@ -1619,7 +1619,7 @@ msgstr ""
 msgid "Optional HTTPS or same-origin MapLibre style JSON. The light style is used as a fallback when blank."
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:39
+#: src/Site/BlockLayout/FeaturedCollections.php:40
 msgid "Optional section heading"
 msgstr ""
 

@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Release packaging.** 2.57.2 was tagged with a stale translation template, so its release was not built. This release carries all of 2.57.1's and 2.57.2's changes.
+
 ## [2.57.2] - 2026-11-30
 
 ### Fixed
