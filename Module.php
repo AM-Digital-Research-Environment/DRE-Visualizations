@@ -77,11 +77,12 @@ class Module extends AbstractModule
     {
         self::registerAutoloader();
         SnapshotInvalidation::withdraw();
-        // Reclaim the generated data. The store directory itself stays: it may
+        // Reclaim the generated data, the downloaded semantic inputs (and their
+        // carried copies) included. The store directory itself stays: it may
         // be a mounted volume, and the tombstone keeps it fail-closed.
         $store = Precompute\SnapshotStore::tryDefault();
         $store?->locked(static function () use ($store): void {
-            foreach (['generations', 'layout-cache'] as $dir) {
+            foreach (['generations', 'layout-cache', 'embedding-inputs'] as $dir) {
                 if (is_dir($store->directory . '/' . $dir)) {
                     Precompute\SafeFilesystem::removeTree($store->directory . '/' . $dir, $store->directory);
                 }

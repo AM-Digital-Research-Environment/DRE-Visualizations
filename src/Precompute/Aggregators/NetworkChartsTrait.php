@@ -178,8 +178,8 @@ trait NetworkChartsTrait
         return $dedupedLinks ? ['nodes' => $nodes, 'links' => $dedupedLinks] : null;
     }
 
-    /** Build person -> project force graph from research items. */
-    public function buildContributorNetwork(int $entityId, string $entityTitle, array $itemIds, array $items, array $links, array $childrenOf, int $maxNodes = 30): ?array
+    /** Build person -> project force graph from an entity's research items. */
+    public function buildContributorNetwork(array $itemIds, array $items, array $links, int $maxNodes = 30): ?array
     {
         return $this->personProjectGraph($itemIds, $items, $links, $maxNodes, 15);
     }

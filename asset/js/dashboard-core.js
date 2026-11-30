@@ -974,17 +974,12 @@
      * defined and that part resolves immediately.
      *
      * Recognised keys: `echarts`, `wordcloud` (implies echarts), `maplibre`, and
-     * `d3` (the d3-force stack the graph renderer simulates with).
-     *
-     * The default set — what a dashboard asks for — includes `d3` because a
-     * dashboard cannot know which charts it holds until its JSON has arrived, and
-     * this runs before that fetch. At ~17 KiB beside the 1.1 MiB of ECharts already
-     * in the same set, requesting it unconditionally costs less than the round trip
-     * a chart-driven decision would need. Callers that know exactly what they need
-     * (the knowledge graph, the maps) still pass an explicit set and get only that.
+     * `d3` (the d3-force stack the graph renderer simulates with). Every caller
+     * names what it needs; a dashboard asks once its JSON says which charts it
+     * holds (ns.chartLibraries).
      */
     ns.ensureLibs = function (required) {
-        required = required || { echarts: true, wordcloud: true, maplibre: true, d3: true };
+        required = required || {};
         if (required.wordcloud) required.echarts = true;
 
         ns._libPromises = ns._libPromises || {};

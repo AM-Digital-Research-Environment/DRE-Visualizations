@@ -112,8 +112,8 @@ current documentation). The earlier review is recorded in
 ### Phase 5 — ECharts 6
 
 - [x] E1 Drop deprecated `grid.containLabel`.
-- [ ] E2 Replace hand-tuned grid margins with v6 `outerBoundsMode` where it gives the same result.
-- [ ] E3 Beeswarm uses native axis jitter.
+- [~] E2 Replace hand-tuned grid margins with v6 `outerBoundsMode` where it gives the same result. — the bar chart sizes its grid to the real label width; other builders keep their margins
+- [x] E3 Beeswarm uses native axis jitter.
 - [-] E4 Native `series-chord` — not adopted: the graph-based chord keeps the shared click/roam behaviour; revisit if the chord needs ribbons.
 - [-] E5 Custom ECharts build with only the registered series/components, guarded by a contract check. — not adopted: the vendored `echarts.min.js` stays byte-identical to upstream (its SHA is auditable against npm), and since F4 the library loads only on pages that draw an ECharts chart; ~90 KB gzip did not justify a build step, two devDependencies and a component list that fails at runtime when it drifts
 
@@ -140,7 +140,7 @@ current documentation). The earlier review is recorded in
 - [x] T3 Every tooltip formatter executed against hostile labels.
 - [x] T4 HTML-sink ceilings become an exact ratchet; detection covers `||` formatters, `insertAdjacentHTML`, `outerHTML`.
 - [x] T5 PHPStan in CI against Omeka S core, with a baseline.
-- [ ] T6 ESLint flat config with `no-unsanitized`.
+- [x] T6 ESLint flat config with `no-unsanitized`.
 - [x] T7 Graph hit-testing geometry extracted and unit-tested. — `ns.graphGeometry` in graph-canvas.js, tests/js/graph-geometry.test.mjs; also tests for the shared keyboard step
 - [x] T8 JS unit test loads `dashboard-core.js` whole instead of slicing it.
 - [x] T9 Property tests: community partitions, aggregate totals, artifact path rejection, stat cards.

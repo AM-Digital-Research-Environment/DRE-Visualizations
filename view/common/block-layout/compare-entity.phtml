@@ -14,8 +14,8 @@
  * @var string $plan  its DashboardAssets plan (config/asset-plans.json)
  */
 
-// Site-page block (Module.php does not run on page controllers), so request the
-// CDN + core prelude and the compare controller chain.
+// Site-page block (Module.php does not run on page controllers), so request its
+// asset plan: the vendored libraries it needs, the core and the compare controller chain.
 $this->dashboardAssets(['plan' => $plan]);
 
 ?>

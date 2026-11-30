@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Run the PHP gates in a throwaway `php:<version>-cli` container, for machines
- * without a local PHP. Mirrors the CI `php` and `module-contract` jobs:
+ * without a local PHP. Mirrors the CI `php` job (module contract included):
  *
  *   npm run test:php                          # PHP 8.5: lint + pure harnesses
  *   npm run test:php -- --php 8.4             # another supported version

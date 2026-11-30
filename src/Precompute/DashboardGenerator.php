@@ -212,7 +212,7 @@ abstract class DashboardGenerator
             'sankey' => fn () => $a->buildSankey($itemIds, $this->links, $this->items),
             'sunburst' => fn () => $a->buildSunburst($itemIds, $this->links, $this->items),
             'roles' => fn () => $a->buildRoles($itemIds, $this->links, $this->items),
-            'contributorNetwork' => fn () => $a->buildContributorNetwork($entityId, $entityTitle, $itemIds, $this->items, $this->links, $this->childrenOf),
+            'contributorNetwork' => fn () => $a->buildContributorNetwork($itemIds, $this->items, $this->links),
             'subjectTrends' => fn () => $a->buildSubjectTrends($itemIds, $this->links, $this->items, $this->itemYear),
             'languageTimeline' => fn () => $a->buildLanguageTimeline($itemIds, $this->links, $this->items, $this->itemYear),
             'treemap' => fn () => $a->buildTreemap($itemIds, $this->links, $this->items, $this->childrenOf, $entityTitle),

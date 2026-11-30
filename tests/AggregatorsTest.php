@@ -1118,7 +1118,7 @@ check(count($hNet['nodes'] ?? []) === 3 && $hNames[900] !== $hNames[901],
 check(($hNames[900] ?? '') === 'Smith, John (#900)', 'contributor network: a homonym is suffixed with its id');
 check(count(array_unique(array_merge(array_column($hNet['links'], 'source'), array_column($hNet['links'], 'target'))))
     === 3, 'contributor network: every link endpoint names exactly one node');
-$hPerson = $aggregators->buildContributorNetwork(910, 'Project X', [920, 921], $hItems, $hLinks, []);
+$hPerson = $aggregators->buildContributorNetwork([920, 921], $hItems, $hLinks);
 $hValues = array_column($hPerson['nodes'] ?? [], 'value', 'itemId');
 check(($hValues[900] ?? null) === 1, 'contributor network: two roles on one item count once');
 

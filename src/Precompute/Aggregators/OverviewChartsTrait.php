@@ -102,7 +102,7 @@ trait OverviewChartsTrait
 
     public function profileFromItems(array $itemIds, array $links, array $itemYear): array
     {
-        $langs = $subs = $contribs = $types = $locs = [];
+        $langs = $subs = $contribs = $types = [];
         $years = [];
         foreach ($itemIds as $iid) {
             $y = $itemYear[$iid] ?? null;
@@ -116,8 +116,6 @@ trait OverviewChartsTrait
                     $subs[$vrid] = true;
                 } elseif ($term === Terms::TYPE) {
                     $types[$vrid] = true;
-                } elseif ($term === Terms::SPATIAL) {
-                    $locs[$vrid] = true;
                 } elseif (Roles::isCredit($term)) {
                     $contribs[$vrid] = true;
                 }

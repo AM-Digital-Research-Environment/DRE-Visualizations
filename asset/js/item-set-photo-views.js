@@ -54,17 +54,6 @@
     /*  Lazy MapLibre loader (shared across every gallery on the page)     */
     /* ------------------------------------------------------------------ */
 
-    // The photoBrowse plan publishes the vendored MapLibre URLs in
-    // window.RV_LIBS (the Places view loads through it directly); the container
-    // carries them too. Merge those in BELOW any RV_LIBS already set, then load
-    // through the shared ns.ensureLibs, so a page carrying this gallery and a
-    // map block imports MapLibre (an ES module, published as window.maplibregl) once.
-    function loadMapLibre(cssUrl, jsUrl, workerUrl) {
-        window.RV_LIBS = Object.assign({ maplibre: jsUrl, maplibreWorker: workerUrl, maplibreCss: cssUrl },
-            window.RV_LIBS || {});
-        return ns.ensureLibs({ maplibre: true });
-    }
-
     /* ------------------------------------------------------------------ */
     /*  Per-container setup                                                 */
     /* ------------------------------------------------------------------ */
@@ -91,9 +80,6 @@
         var buttons = Array.prototype.slice.call(container.querySelectorAll('.photo-view-btn'));
         var defaultView = container.dataset.defaultView || 'masonry';
         var grouping = container.dataset.grouping || 'photo';
-        var mlCss = container.dataset.maplibreCss || '';
-        var mlJs = container.dataset.maplibreJs || '';
-        var mlWorker = container.dataset.maplibreWorker || '';
 
         var lightbox = makeLightbox(container, photos);
         var toc = grouping === 'issue' ? makeTocModal(container) : null;
@@ -131,7 +117,7 @@
             // Build on first use.
             if (!views[name].built) {
                 if (name === 'map') {
-                    buildMap(views[name], photos, lightbox, mlCss, mlJs, mlWorker, stage);
+                    buildMap(views[name], photos, lightbox, stage);
                 } else if (name === 'similarity' || name === 'places') {
                     buildContent(name, views[name], photos, content(), stage, selectId);
                 } else if (name === 'words') {
@@ -671,7 +657,7 @@
     /*  Map view (clustered MapLibre, lazy-loaded)                         */
     /* ------------------------------------------------------------------ */
 
-    function buildMap(slot, photos, lightbox, mlCss, mlJs, mlWorker, stage) {
+    function buildMap(slot, photos, lightbox, stage) {
         var view = document.createElement('div');
         view.className = 'photo-view photo-map-view';
         var mapEl = document.createElement('div');
@@ -694,7 +680,9 @@
         var fc = { type: 'FeatureCollection', features: geo };
 
         function load() {
-            loadMapLibre(mlCss, mlJs, mlWorker).then(function () {
+            // The photoBrowse plan publishes the vendored MapLibre URLs in
+            // window.RV_LIBS; the shared loader imports MapLibre once a page.
+            ns.ensureLibs({ maplibre: true }).then(function () {
                 ns.setChildren(mapEl);
                 createMap();
             }).catch(function (error) {

@@ -43,6 +43,8 @@ asset/fonts/**/*.pbf -text -diff linguist-vendored
 /.nvmrc export-ignore
 /phpstan.neon.dist export-ignore
 /eslint.config.mjs export-ignore
+/.editorconfig export-ignore
+/.stylelintrc.json export-ignore
 /phpstan-baseline.neon export-ignore
 
 # Never ship installation-derived legacy JSON. Runtime generations are created

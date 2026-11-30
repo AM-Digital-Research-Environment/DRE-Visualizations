@@ -209,10 +209,7 @@ $this->dashboardAssets(['plan' => $plan]);
     <div class="photo-browse-container"
          data-default-view="<?= $this->escapeHtmlAttr($defaultView) ?>"
          data-grouping="<?= $this->escapeHtmlAttr($issueMode ? 'issue' : 'photo') ?>"
-         <?php if (in_array('words', $views, true)): ?>data-content-words="<?= $this->escapeHtmlAttr($this->assetUrl($contentWords, 'DreVisualizations')) ?>"<?php endif; ?>
-         data-maplibre-css="<?= $this->escapeHtmlAttr($this->assetUrl(\DreVisualizations\Site\AssetPlans::lib('maplibreCss'), 'DreVisualizations')) ?>"
-         data-maplibre-js="<?= $this->escapeHtmlAttr($this->assetUrl(\DreVisualizations\Site\AssetPlans::lib('maplibre'), 'DreVisualizations')) ?>"
-         data-maplibre-worker="<?= $this->escapeHtmlAttr($this->assetUrl(\DreVisualizations\Site\AssetPlans::lib('maplibreWorker'), 'DreVisualizations')) ?>">
+         <?php if (in_array('words', $views, true)): ?>data-content-words="<?= $this->escapeHtmlAttr($this->assetUrl($contentWords, 'DreVisualizations')) ?>"<?php endif; ?>>
 
         <div class="photo-browse-toolbar">
             <?php if (count($views) > 1): ?>

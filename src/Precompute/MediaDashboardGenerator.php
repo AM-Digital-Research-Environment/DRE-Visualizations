@@ -83,7 +83,7 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $dashboard['stackedTimeline'] = $v;
         }
         // Abstract word cloud — lemmatised frequencies from the wordclouds Action
-        // (asset/data/wordclouds/publications.json), or an in-PHP fallback over the
+        // (data/wordclouds/publications.php), or an in-PHP fallback over the
         // raw bibo:abstract text when that committed input is absent, split by
         // the language each abstract is written in, the words of scholarly prose
         // ("article", "study") flagged for the viewer to hide.
@@ -222,7 +222,7 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $dashboard['languageTimeline'] = $v;
         }
         // Transcript word cloud — lemmatised frequencies from the wordclouds
-        // Action (asset/data/wordclouds/youtube.json) when present, else the
+        // Action (data/wordclouds/youtube.php) when present, else the
         // in-PHP tokeniser over the raw bibo:content captions. Mirrors the
         // Podcasts headline chart.
         $wc = $this->wordCloudInput('youtube')
@@ -305,7 +305,7 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $dashboard['duration'] = $v;
         }
         // Prefer the lemmatised frequencies from the wordclouds Action
-        // (asset/data/wordclouds/podcasts.json); fall back to the in-PHP tokeniser
+        // (data/wordclouds/podcasts.php); fall back to the in-PHP tokeniser
         // over the raw transcripts when that committed input is absent.
         if ($v = ($this->wordCloudInput('podcasts') ?? $this->aggregators->buildTranscriptWordCloud($transcripts))) {
             $dashboard['transcriptWordcloud'] = $v;

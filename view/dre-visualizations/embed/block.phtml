@@ -23,7 +23,7 @@ if ($viz === '') {
 }
 
 // Single chart from a dashboard block. Module.php does not run on this route, so
-// request the CDN + core prelude and the dashboard controller ourselves.
+// request the dashboard asset plan (libraries, core, controller) ourselves.
 $this->dashboardAssets(['plan' => 'dashboard']);
 ?>
 <div class="resource-vis-block dashboard-block dre-embed-single">

@@ -3,8 +3,9 @@
  * Featured Collections landing grid.
  *
  * Renders the curated registry as a responsive 2-column grid of collection
- * cards, each linking to its detail page. Counts + cover images are resolved by
- * the block (precompute index, with a live API fallback). Mirrors the amira
+ * cards, each linking to its detail page. Counts and cover images come from the
+ * snapshot's featured-collections index, read by the block (zero and no covers
+ * before the first regeneration). Mirrors the amira
  * dashboard's /collections index (CollectionIndexCard).
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
@@ -64,7 +65,7 @@ $footer = function (array $entry, array $d) {
     <div class="featured-collections">
         <?php foreach (array_values($entries) as $i => $entry):
             $d = $cardData[$entry['slug']] ?? ['itemCount' => 0, 'photoCount' => null, 'covers' => []];
-            $covers = array_slice($d['covers'] ?? [], 0, 4);
+            $covers = $d['covers'] ?? []; // at most FeaturedCollections::COVER_LIMIT
             // Link-out cards (e.g. the audio producer subsets) point at an
             // external/site-relative listing; everything else opens its in-module
             // detail page. A site-relative externalUrl resolves against the site root.

@@ -51,8 +51,7 @@ class FeaturedCollections extends AbstractDreBlockLayout
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
-        $site = $view->currentSite();
-        if (!$site || !$site->isPublic() || $site->id() !== (int) $view->setting(\DreVisualizations\Module::SETTING_SITE_ID, 0)) return '';
+        if (!PublishedData::onCanonicalSite($view)) return '';
         return $view->partial($templateViewScript ?? BlockRegistry::template(self::SLUG), [
             'block'    => $block,
             'heading'  => (string) $block->dataValue('heading', ''),
@@ -79,7 +78,7 @@ class FeaturedCollections extends AbstractDreBlockLayout
             if (isset($index[$slug]) && is_array($index[$slug])) {
                 $row = $index[$slug];
                 $covers = [];
-                foreach (($row['covers'] ?? []) as $storage) {
+                foreach (array_slice((array) ($row['covers'] ?? []), 0, self::COVER_LIMIT) as $storage) {
                     $storage = (string) $storage;
                     if ($storage !== '') {
                         $covers[] = $view->dreFileUrl('large', $storage);

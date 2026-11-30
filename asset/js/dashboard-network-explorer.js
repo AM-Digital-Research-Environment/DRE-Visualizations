@@ -164,7 +164,6 @@
         var panelId = container._rvNetworkId + '-panel';
         // Disposes the chart, its observers and any canvas renderer it owns.
         if (ns.disposeWithin) ns.disposeWithin(container);
-        container._rvNetworkChart = null;
 
         ns.setChildren(container);
 
@@ -224,7 +223,6 @@
             }
             var chart = ns.buildChart(function () { return builder(el, graph, siteBase); });
             if (chart) {
-                container._rvNetworkChart = chart;
                 // No panel fullscreen: the block expands whole, network tabs included.
                 ns.attachToolbar(panel, chart, { fullscreen: false });
             }

@@ -208,7 +208,7 @@ final class EntityDashboardGenerator extends DashboardGenerator
             if ($radar = $this->aggregators->buildRadar($radarProfiles[$pid] ?? null, $radarMax)) {
                 $dashboard['radar'] = $radar;
             }
-            if ($net = $this->aggregators->buildContributorNetwork($pid, $pinfo['title'], $itemIds, $this->items, $this->links, $this->childrenOf)) {
+            if ($net = $this->aggregators->buildContributorNetwork($itemIds, $this->items, $this->links)) {
                 $dashboard['contributorNetwork'] = $net;
             }
             $dashboard['resourceType'] = $this->profile->templateResourceType($this->items[$pid]['template_id'] ?? null) ?? 'person';
