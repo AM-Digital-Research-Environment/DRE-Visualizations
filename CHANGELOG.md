@@ -13,6 +13,11 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Item pages load a few hundred bytes instead of whole datasets** (#49). *Records on similar topics* downloaded the whole similar-items file (about 2 MB, 363 KB compressed) to show six links, and the project sparkline a project's whole dashboard (up to 319 KB) for its timeline, on every item page and before the reader scrolled anywhere near them. Both now read the item's own context file, which the precompute fills with the item's neighbours and its projects' timelines, and only once the reader nears the block. **Regenerate now** after updating; until then the blocks read the old files as before.
+- **Every script is served minified** (#41). The two bundles were, but the 24 scripts that drive the explorers, graphs, maps and photo views (up to 60 KB each) shipped as written; they now ship minified with a source map, about a third of their size.
+
 ## [2.57.3] - 2026-11-30
 
 ### Fixed
