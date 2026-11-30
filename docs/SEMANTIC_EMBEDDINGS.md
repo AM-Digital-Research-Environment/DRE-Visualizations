@@ -124,8 +124,18 @@ Choose `missing` for the normal incremental refresh or `all` to force every
 card through the model. The model runs on the GitHub runner: no API key or
 secret is needed. The workflow caches the pinned model download, runs the
 contract suite, fetches only public records, publishes a new vector release
-(optional for a manual run), publishes the `semantic-inputs-<n>` release
+(optional for a manual run, and skipped when the vectors and their row order
+equal the previous release's), publishes the `semantic-inputs-<n>` release
 (keeping the ten newest), and pings `POST <site>/dre-data/embeddings-refresh`.
+It keeps the ten newest vector releases and any tag listed, space-separated, in
+the `SEMANTIC_VECTORS_PINNED` repository variable: add the tag a downstream
+index pins there (amira-mcp-server's `AMIRA_SEMANTIC_RELEASE`) before it can be
+pruned. "Newest" is always the publication date: a release's creation date is
+its target commit's, which nightly builds on one commit share.
+
+The model is installed and run in a build job whose token can only read; a
+separate publish job, which installs nothing, holds the write permission the
+releases need. The word-cloud workflow is split the same way.
 The site then looks at GitHub (at most once a minute, whoever asks), installs
 the build if it matches the current revision, and refreshes its snapshot once
 edits have been quiet for five minutes. A missed ping costs nothing: every

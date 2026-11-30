@@ -243,7 +243,9 @@ final class EmbeddingInputs
                     $assets[substr($name, 0, -4)] = $url;
                 }
             }
-            $at = (string) ($release['created_at'] ?? '');
+            // published_at, not created_at: a release's created_at is its target
+            // commit's date, so every nightly build on one commit ties.
+            $at = (string) ($release['published_at'] ?? '');
             if (count($assets) === count(self::FILES) && ($best === null || strcmp($at, $bestAt) > 0)) {
                 $best = [$tag, $assets];
                 $bestAt = $at;

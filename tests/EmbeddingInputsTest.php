@@ -14,7 +14,7 @@ function inputsEnvelope(string $revision, string $name): string
 }
 
 /** A release listing entry plus the downloads it points to. */
-function inputsRelease(array &$web, string $tag, string $createdAt, string $revision, ?string $base = null): array
+function inputsRelease(array &$web, string $tag, string $publishedAt, string $revision, ?string $base = null, ?string $createdAt = null): array
 {
     $assets = [];
     foreach (['map', 'similar', 'report', 'source-state'] as $name) {
@@ -22,7 +22,10 @@ function inputsRelease(array &$web, string $tag, string $createdAt, string $revi
         $web[$url] = $name === 'source-state' ? '{}' : inputsEnvelope($revision, $name . '@' . $tag);
         $assets[] = ['name' => basename($url), 'browser_download_url' => $url];
     }
-    return ['tag_name' => $tag, 'draft' => false, 'created_at' => $createdAt, 'assets' => $assets];
+    // created_at is the target commit's date, so it defaults to one shared by
+    // every build: only published_at may order them.
+    return ['tag_name' => $tag, 'draft' => false, 'created_at' => $createdAt ?? '2026-10-01T00:00:00Z',
+        'published_at' => $publishedAt, 'assets' => $assets];
 }
 
 $root = sys_get_temp_dir() . '/dre-embedding-inputs-' . bin2hex(random_bytes(4));
@@ -36,11 +39,12 @@ $inputs = new EmbeddingInputs($root . '/embedding-inputs', $fetch, static functi
 });
 $scope = ['siteId' => 1, 'revision' => 'r1', 'profile' => 'p'];
 
-// Listed newest-last on purpose: the newest is chosen by created_at.
+// Listed newest-last on purpose, and both built on one commit (one created_at,
+// and a later one on the older build): the newest is chosen by published_at.
 $web[INPUTS_API] = json_encode([
-    inputsRelease($web, 'semantic-inputs-7', '2026-10-15T00:00:00Z', 'r1'),
+    inputsRelease($web, 'semantic-inputs-7', '2026-10-15T00:00:00Z', 'r1', null, '2026-10-02T00:00:00Z'),
     inputsRelease($web, 'semantic-inputs-8', '2026-10-16T00:00:00Z', 'r1'),
-    ['tag_name' => 'v2.39.0', 'draft' => false, 'created_at' => '2026-10-17T00:00:00Z', 'assets' => []],
+    ['tag_name' => 'v2.39.0', 'draft' => false, 'created_at' => '2026-10-17T00:00:00Z', 'published_at' => '2026-10-17T00:00:00Z', 'assets' => []],
 ]);
 check($inputs->currentDirectory() === null, 'nothing is installed before the first look');
 check($inputs->refresh($scope) === 'installed', 'the newest build for this revision is installed');
