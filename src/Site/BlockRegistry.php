@@ -33,6 +33,11 @@ final class BlockRegistry
      *   description the admin form's text for a block with nothing to configure,
      *               or null for a block whose class builds its own form
      *   plan        the DashboardAssets plan in config/asset-plans.json
+     *   data        the snapshot artifact the block's loader requests first: the
+     *               block renders nothing (and its embed is a 404) off the
+     *               canonical site or while the snapshot lacks it, instead of a
+     *               spinner that ends in an error; null for a block whose class
+     *               renders server-side with its own guard
      *   embed       null, or how /dre-embed serves it: its gallery label and
      *               kind ('dashboard': built by dashboard.js from a layout of chart
      *               keys, so single charts embed too, with the artifact itemId and
@@ -47,6 +52,7 @@ final class BlockRegistry
             'label'       => 'Collection Dashboard', // @translate
             'description' => 'The full set of aggregate visualisations across the entire collection. For a curated, home-page-friendly subset use the "Collection Overview" block instead. No configuration needed.', // @translate
             'plan'        => 'dashboard',
+            'data'        => 'item-dashboards/collection-overview.json',
             'embed'       => [
                 'label' => 'Collection dashboard', // @translate
                 'kind' => 'dashboard', 'itemId' => 'collection-overview', 'layout' => 'section',
@@ -58,6 +64,7 @@ final class BlockRegistry
             'label'       => 'Collection Overview', // @translate
             'description' => 'A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the "Collection Dashboard" block instead. No configuration needed.', // @translate
             'plan'        => 'dashboard',
+            'data'        => 'item-dashboards/collection-overview.json',
             'embed'       => [
                 'label' => 'Collection overview', // @translate
                 'kind' => 'dashboard', 'itemId' => 'collection-overview', 'layout' => 'collectionOverview',
@@ -69,6 +76,7 @@ final class BlockRegistry
             'label'       => 'Compare (any entity)', // @translate
             'description' => 'Side-by-side comparison of any two entities of the same type (projects, people, institutions, subjects, languages, genres), with an in-page type switcher. No configuration needed.', // @translate
             'plan'        => 'compare',
+            'data'        => 'item-dashboards/projects-index.json',
             'embed'       => [
                 'label' => 'Compare two of anything', // @translate
                 'kind' => 'widget',
@@ -80,6 +88,7 @@ final class BlockRegistry
             'label'       => 'Compare Genres', // @translate
             'description' => 'Side-by-side comparison of two genres. No configuration needed.', // @translate
             'plan'        => 'compare',
+            'data'        => 'item-dashboards/genres-index.json',
             'embed'       => [
                 'label' => 'Compare two genres', // @translate
                 'kind' => 'widget',
@@ -91,6 +100,7 @@ final class BlockRegistry
             'label'       => 'Discursive Communities', // @translate
             'description' => 'Collection-wide entity network: people, organisations, places, subjects and tags that co-occur across the research items, rendered as an explorable force-directed graph (MapLibre GL, positions precomputed) and coloured by entity type. No configuration needed.', // @translate
             'plan'        => 'entityGraph',
+            'data'        => 'communities/entity-graph.json',
             'embed'       => [
                 'label' => 'Discursive communities (entity network)', // @translate
                 'kind' => 'widget',
@@ -102,6 +112,7 @@ final class BlockRegistry
             'label'       => 'Featured Collections', // @translate
             'description' => null,
             'plan'        => 'featuredCollections',
+            'data'        => null,
             'embed'       => null,
         ],
         'network-explorer' => [
@@ -110,6 +121,7 @@ final class BlockRegistry
             'label'       => 'Network Explorer', // @translate
             'description' => 'Collection-wide network explorer for contributors, co-authorship, people-institution affiliations, and institution collaborations. No configuration needed.', // @translate
             'plan'        => 'network',
+            'data'        => 'network-explorer.json',
             'embed'       => [
                 'label' => 'Network explorer', // @translate
                 'kind' => 'widget',
@@ -121,6 +133,7 @@ final class BlockRegistry
             'label'       => 'Photo Browsing', // @translate
             'description' => null,
             'plan'        => 'photoBrowse',
+            'data'        => null,
             'embed'       => null,
         ],
         'podcasts' => [
@@ -129,6 +142,7 @@ final class BlockRegistry
             'label'       => 'Podcasts', // @translate
             'description' => 'Analytics for the cluster podcast episodes: a word cloud built from the episode transcripts, the most frequent speakers, episode length, the publication timeline, and the series breakdown. No configuration needed.', // @translate
             'plan'        => 'dashboard',
+            'data'        => 'item-dashboards/podcasts.json',
             'embed'       => [
                 'label' => 'Podcasts', // @translate
                 'kind' => 'dashboard', 'itemId' => 'podcasts', 'layout' => 'podcasts',
@@ -140,6 +154,7 @@ final class BlockRegistry
             'label'       => 'Project Explorer', // @translate
             'description' => 'A project selector that retunes a full dashboard beneath it. No configuration needed.', // @translate
             'plan'        => 'explorer',
+            'data'        => 'item-dashboards/projects-index.json',
             'embed'       => [
                 'label' => 'Project explorer', // @translate
                 'kind' => 'widget',
@@ -151,6 +166,7 @@ final class BlockRegistry
             'label'       => 'Publications', // @translate
             'description' => 'Bibliographic analytics across all publications (articles, books, chapters, …): by-template breakdown, top venues and authors, co-author network and keyword co-occurrence. No configuration needed.', // @translate
             'plan'        => 'dashboard',
+            'data'        => 'item-dashboards/publications.json',
             'embed'       => [
                 'label' => 'Publications', // @translate
                 'kind' => 'dashboard', 'itemId' => 'publications', 'layout' => 'publications',
@@ -162,6 +178,7 @@ final class BlockRegistry
             'label'       => 'Semantic Map', // @translate
             'description' => 'Explore podcasts, videos, publications, projects, research sections, and research items in one multilingual semantic space. No configuration needed.', // @translate
             'plan'        => 'semanticMap',
+            'data'        => 'embeddings/map.json',
             'embed'       => [
                 'label' => 'Records by similarity', // @translate
                 'kind' => 'widget',
@@ -173,6 +190,7 @@ final class BlockRegistry
             'label'       => 'Spatial Exploration', // @translate
             'description' => 'Collection-wide map of every geocoded place the research items reference (origins and current locations), as bubbles sized by how many items mention each place. A sidebar lets visitors filter the map to a single project, research section, person, organisation or subject, and a country dropdown zooms in. Positions are precomputed (MapLibre GL). No configuration needed.', // @translate
             'plan'        => 'spatial',
+            'data'        => 'item-dashboards/spatial-exploration.json',
             'embed'       => [
                 'label' => 'Spatial exploration (map of places)', // @translate
                 'kind' => 'widget',
@@ -184,6 +202,7 @@ final class BlockRegistry
             'label'       => "What's New", // @translate
             'description' => 'Recent additions and the most-active projects, in 3 / 6 / 12-month windows. No configuration needed.', // @translate
             'plan'        => 'whatsNew',
+            'data'        => 'item-dashboards/whats-new.json',
             'embed'       => [
                 'label' => "What's new", // @translate
                 'kind' => 'widget',
@@ -195,6 +214,7 @@ final class BlockRegistry
             'label'       => 'YouTube', // @translate
             'description' => 'Analytics for the cluster YouTube channel: videos by year, the language mix and how it shifts over time, the channel\'s playlists, and any credited speakers. No configuration needed.', // @translate
             'plan'        => 'dashboard',
+            'data'        => 'item-dashboards/youtube.json',
             'embed'       => [
                 'label' => 'YouTube', // @translate
                 'kind' => 'dashboard', 'itemId' => 'youtube', 'layout' => 'youtube',

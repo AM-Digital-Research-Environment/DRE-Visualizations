@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace DreVisualizations\Site\BlockLayout;
 
 use DreVisualizations\Site\BlockRegistry;
+use DreVisualizations\Site\PublishedData;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Api\Representation\SitePageBlockRepresentation;
 use Omeka\Api\Representation\SitePageRepresentation;
@@ -35,6 +36,8 @@ abstract class AbstractDreBlockLayout extends AbstractBlockLayout
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
+        $data = BlockRegistry::get(static::SLUG)['data'];
+        if ($data !== null && !PublishedData::available($view, $data)) return '';
         return $view->partial($templateViewScript ?? BlockRegistry::template(static::SLUG),
             ['block' => $block] + BlockRegistry::viewVars(static::SLUG));
     }

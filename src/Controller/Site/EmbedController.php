@@ -2,7 +2,9 @@
 declare(strict_types=1);
 namespace DreVisualizations\Controller\Site;
 
+use DreVisualizations\Module;
 use DreVisualizations\Site\BlockRegistry;
+use DreVisualizations\Site\PublishedData;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\View\Model\ViewModel;
 
@@ -95,6 +97,18 @@ class EmbedController extends AbstractActionController
             return $this->notFound();
         }
         $info = $blocks[$slug];
+
+        // The page blocks' guard (BlockRegistry 'data'): the data route answers
+        // only for the canonical public site, and only once the snapshot holds
+        // the block's artifact. Anything else would frame a spinner that ends in
+        // an error, so it is a 404 instead.
+        $site = $this->currentSite();
+        $data = BlockRegistry::get($slug)['data'];
+        if (!$site || !$site->isPublic()
+            || $site->id() !== (int) $this->settings()->get(Module::SETTING_SITE_ID, 0)
+            || ($data !== null && !PublishedData::has($data))) {
+            return $this->notFound();
+        }
 
         // A :viz segment requests a single chart; only the dashboard blocks
         // (rendered by dashboard.js from a chart-key layout) support it.

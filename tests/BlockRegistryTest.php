@@ -50,6 +50,14 @@ foreach ($tables as $key => [$rows, $dir, $abstract, $templates]) {
         check(isset($plans[$row['plan']]), "$slug: plan {$row['plan']} exists");
         check(is_string($row['label']) && $row['label'] !== '', "$slug: has a label");
         if ($dir === 'BlockLayout') {
+            // The loader guard: a block names the artifact its loader requests
+            // (one the precompute writes, as the golden corpus shows), or renders
+            // server-side with a render() of its own.
+            $ownsRender = str_contains($source, 'public function render(');
+            check(array_key_exists('data', $row) && ($row['data'] === null
+                ? $ownsRender
+                : is_string($row['data']) && !$ownsRender && is_file("$root/tests/golden/{$row['data']}")),
+                "$slug: guards its loader on a published artifact, or renders on its own");
             $ownsForm = str_contains($source, 'public function form(');
             check($row['description'] === null ? $ownsForm : (is_string($row['description']) && !$ownsForm),
                 "$slug: admin text from the registry, or a form of its own — not both, not neither");
