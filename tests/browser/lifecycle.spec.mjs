@@ -460,6 +460,25 @@ test.describe('every block boots', () => {
     expect(await chartHeadingFindings(page)).toEqual([]);
   });
 
+  test('the fill-pattern toggle keeps its name and reports its state', async ({ page }) => {
+    await stubData(page, goldenData);
+    await openSurface(page, 'collection-overview');
+    const name = 'Tell the colours apart with fill patterns';
+    const toggles = page.locator('.rv-chart-toolbar [data-action="decal"]');
+    const first = toggles.first();
+    await expect(first).toHaveAccessibleName(name);
+    await expect(first).toHaveAttribute('aria-pressed', 'false');
+    await first.click();
+    // One switch drives every chart, so every toggle on the page follows it.
+    for (const toggle of await toggles.all()) {
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+      await expect(toggle).toHaveAccessibleName(name);
+    }
+    await expect(first).toHaveAttribute('title', 'Hide the fill patterns');
+    await first.click();
+    await expect(first).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('journals, publishers and book series share one panel with a switch', async ({ page }) => {
     await stubData(page, goldenData);
     await openSurface(page, 'publications');

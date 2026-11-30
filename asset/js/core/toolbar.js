@@ -24,9 +24,12 @@
             if (c._noDecal) return;
             c.setOption({ aria: { enabled: true, decal: { show: ns._decalEnabled } } });
         });
-        // Update all toggle button states.
+        // Update all toggle button states. The accessible name stays fixed and
+        // aria-pressed carries the state: only the hover title swaps, so a
+        // screen reader hears "on" or "off", not the same name twice (#12).
         document.querySelectorAll('[data-action="decal"]').forEach(function (btn) {
             btn.classList.toggle('rv-toolbar-btn-active', ns._decalEnabled);
+            btn.setAttribute('aria-pressed', String(ns._decalEnabled));
             btn.title = ns._decalEnabled
                 ? ns.t('hidePatterns', 'Hide the fill patterns')
                 : ns.t('showPatterns', 'Tell the colours apart with fill patterns');
@@ -327,7 +330,7 @@
         var buttons = document.createElement('div');
         // eslint-disable-next-line no-unsanitized/property -- icon constants + escaped titles
         buttons.innerHTML = (showDecal
-            ? '<button type="button" class="rv-toolbar-btn' + (ns._decalEnabled ? ' rv-toolbar-btn-active' : '') + '" data-action="decal" title="' + ns.escapeHtml(decalTitle) + '" aria-label="' + ns.escapeHtml(decalTitle) + '">'
+            ? '<button type="button" class="rv-toolbar-btn' + (ns._decalEnabled ? ' rv-toolbar-btn-active' : '') + '" data-action="decal" title="' + ns.escapeHtml(decalTitle) + '" aria-label="' + ns.escapeHtml(ns.t('showPatterns', 'Tell the colours apart with fill patterns')) + '" aria-pressed="' + String(ns._decalEnabled) + '">'
             + icon(ns.ICONS.patterns)
             + '</button>'
             : '')

@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **The fill-pattern toggle tells a screen reader whether it is on** (#12). Switching patterns on changed the button's hover title to "Hide the fill patterns" but left its accessible name as "Tell the colours apart with fill patterns" and exposed no state, so a screen reader announced the same thing either way. The button now keeps one name and carries `aria-pressed`, updated on every chart's toggle when any one is pressed.
+
 ## [2.60.0] - 2026-11-30
 
 ### Fixed
