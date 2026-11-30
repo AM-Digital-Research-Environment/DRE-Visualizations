@@ -15,6 +15,10 @@ final class AsyncSurfaceView
 {
     public array $assets = [];
 
+    public function __construct(private string $base = '/omeka', private string $siteSlug = 'amira')
+    {
+    }
+
     public function translate(string $text): string
     {
         return $text;
@@ -32,15 +36,19 @@ final class AsyncSurfaceView
 
     public function basePath(): string
     {
-        return '/omeka';
+        return $this->base;
     }
 
     public function currentSite(): object
     {
-        return new class {
+        return new class ($this->siteSlug) {
+            public function __construct(private string $slug)
+            {
+            }
+
             public function slug(): string
             {
-                return 'amira';
+                return $this->slug;
             }
         };
     }
@@ -129,5 +137,23 @@ $resource = surfaceDocument($view->render(dirname(__DIR__) . '/view/common/block
 ]))->querySelector('.dashboard-async-container');
 check($resource !== null && !$resource->matches('.dashboard-async-container--page'),
     'a resource-page dashboard is not');
+
+// The browser suite builds its fixture pages (tests/browser/fixtures.mjs) from
+// this partial's own output for its test site (base path '', site 'test'),
+// kept in tests/browser/async-surface.json, rather than from a JavaScript
+// re-typing of it. UPDATE_FIXTURES=1 rewrites the file.
+$fixtureView = new AsyncSurfaceView('', 'test');
+$fixtures = [];
+foreach (['default' => false, 'statusInside' => true] as $form => $inside) {
+    $fixtures[$form] = trim($fixtureView->render($partial, ['class' => '{{class}}', 'statusInside' => $inside]));
+}
+$fixtureFile = dirname(__DIR__) . '/tests/browser/async-surface.json';
+$fixtureJson = json_encode($fixtures, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "
+";
+if (getenv('UPDATE_FIXTURES') === '1') file_put_contents($fixtureFile, $fixtureJson);
+check(is_file($fixtureFile) && str_replace("
+", "
+", (string) file_get_contents($fixtureFile)) === $fixtureJson,
+    'the browser fixtures carry the partial as it renders (UPDATE_FIXTURES=1 rewrites tests/browser/async-surface.json)');
 
 finish('Async surface passed.');

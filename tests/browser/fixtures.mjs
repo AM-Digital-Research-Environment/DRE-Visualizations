@@ -11,6 +11,7 @@
  * library URLs merged first-wins as core/base.js merges them), so a plan that
  * lists a script out of order fails here, not on the live site.
  */
+import { readFileSync } from 'node:fs';
 import { assetPlans, planScripts } from '../../scripts/lib/frontend-sources.mjs';
 
 const MANIFEST = assetPlans();
@@ -46,15 +47,16 @@ function assetsFor(planName) {
 const inertJson = (value) => JSON.stringify(value).replace(/[<>&]/g,
   (c) => String.fromCharCode(92) + 'u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 
-/** The partial's status node + container + spinner (async-surface.phtml). */
+/**
+ * async-surface.phtml as PHP renders it for the test site (base path '', site
+ * 'test'): written by tests/AsyncSurfaceTest.php, which fails when it is stale.
+ */
+const SURFACE = JSON.parse(readFileSync(new URL('./async-surface.json', import.meta.url), 'utf8'));
+
+/** The partial's status node + container + spinner, with the block's own data-* attributes. */
 function surface(className, data = {}, { statusInside = false } = {}) {
-  const attrs = Object.entries({ 'base-path': '', 'site-base': '/s/test', ...data })
-    .map(([name, value]) => ` data-${name}="${value}"`).join('');
-  const status = '<p class="rv-dashboard-status rv-async-status" role="status" aria-live="polite" aria-atomic="true">Loading…</p>';
-  const spinner = '<div class="rv-loading rv-async-loading" aria-hidden="true"><div class="rv-spinner"></div><span>Loading…</span></div>';
-  return statusInside
-    ? `<div class="${className}"${attrs}>${status}<div class="rv-dashboard-content">${spinner}</div></div>`
-    : `${status}<div class="${className}"${attrs}>${spinner}</div>`;
+  const attrs = Object.entries(data).map(([name, value]) => ` data-${name}="${value}"`).join('');
+  return SURFACE[statusInside ? 'statusInside' : 'default'].replace('class="{{class}}"', `class="${className}"${attrs}`);
 }
 
 /** partials/dashboard-async.phtml for one artifact. */
