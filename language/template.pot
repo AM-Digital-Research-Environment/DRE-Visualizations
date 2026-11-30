@@ -89,7 +89,7 @@ msgstr[1] ""
 msgid "+{count} more — keep typing to narrow"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:59
+#: src/Site/BlockRegistry.php:65
 msgid "A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
 msgstr ""
 
@@ -101,7 +101,7 @@ msgstr ""
 msgid "A profile across six measures: items, languages, subjects, people, resource types and year span. Each is scaled against the largest of its kind."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:141
+#: src/Site/BlockRegistry.php:155
 msgid "A project selector that retunes a full dashboard beneath it. No configuration needed."
 msgstr ""
 
@@ -201,11 +201,11 @@ msgstr ""
 msgid "An edit made something private, so the visualisations are hidden. They are regenerated automatically once edits have been quiet for a minute."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:130
+#: src/Site/BlockRegistry.php:143
 msgid "Analytics for the cluster podcast episodes: a word cloud built from the episode transcripts, the most frequent speakers, episode length, the publication timeline, and the series breakdown. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:196
+#: src/Site/BlockRegistry.php:215
 msgid "Analytics for the cluster YouTube channel: videos by year, the language mix and how it shifts over time, the channel's playlists, and any credited speakers. No configuration needed."
 msgstr ""
 
@@ -299,7 +299,7 @@ msgstr ""
 msgid "Basemap styles must use HTTPS or a same-origin absolute path beginning with “/”."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:152
+#: src/Site/BlockRegistry.php:167
 msgid "Bibliographic analytics across all publications (articles, books, chapters, …): by-template breakdown, top venues and authors, co-author network and keyword co-occurrence. No configuration needed."
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Book series"
 msgstr ""
 
-#: view/common/block-layout/featured-collections.phtml:112
+#: view/common/block-layout/featured-collections.phtml:113
 msgid "Browse"
 msgstr ""
 
@@ -421,32 +421,32 @@ msgstr ""
 msgid "Collaboration network"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:51
+#: src/Site/BlockRegistry.php:57
 msgid "Collection dashboard"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:47
+#: src/Site/BlockRegistry.php:52
 msgid "Collection Dashboard"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:62
+#: src/Site/BlockRegistry.php:69
 #: view/common/block-layout/collection-overview.phtml:28
 msgid "Collection overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:58
+#: src/Site/BlockRegistry.php:64
 msgid "Collection Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:92
+#: src/Site/BlockRegistry.php:101
 msgid "Collection-wide entity network: people, organisations, places, subjects and tags that co-occur across the research items, rendered as an explorable force-directed graph (MapLibre GL, positions precomputed) and coloured by entity type. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:174
+#: src/Site/BlockRegistry.php:191
 msgid "Collection-wide map of every geocoded place the research items reference (origins and current locations), as bubbles sized by how many items mention each place. A sidebar lets visitors filter the map to a single project, research section, person, organisation or subject, and a country dropdown zooms in. Positions are precomputed (MapLibre GL). No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:111
+#: src/Site/BlockRegistry.php:122
 msgid "Collection-wide network explorer for contributors, co-authorship, people-institution affiliations, and institution collaborations. No configuration needed."
 msgstr ""
 
@@ -484,7 +484,7 @@ msgstr ""
 msgid "Comes from here"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:69
+#: src/Site/BlockRegistry.php:76
 msgid "Compare (any entity)"
 msgstr ""
 
@@ -492,7 +492,7 @@ msgstr ""
 msgid "Compare {types}"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:80
+#: src/Site/BlockRegistry.php:88
 msgid "Compare Genres"
 msgstr ""
 
@@ -500,11 +500,11 @@ msgstr ""
 msgid "Compare it with other projects in the Project explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:84
+#: src/Site/BlockRegistry.php:93
 msgid "Compare two genres"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:73
+#: src/Site/BlockRegistry.php:81
 msgid "Compare two of anything"
 msgstr ""
 
@@ -635,11 +635,11 @@ msgstr ""
 msgid "Did not succeed (%1$s), started %2$s (%3$s)."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:91
+#: src/Site/BlockRegistry.php:100
 msgid "Discursive Communities"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:95
+#: src/Site/BlockRegistry.php:105
 msgid "Discursive communities (entity network)"
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "Exit fullscreen"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:163
+#: src/Site/BlockRegistry.php:179
 msgid "Explore podcasts, videos, publications, projects, research sections, and research items in one multilingual semantic space. No configuration needed."
 msgstr ""
 
@@ -759,7 +759,7 @@ msgstr ""
 msgid "Featured collection"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:102
+#: src/Site/BlockRegistry.php:112
 msgid "Featured Collections"
 msgstr ""
 
@@ -1062,7 +1062,7 @@ msgstr ""
 msgid "Item set"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:214
+#: src/Site/BlockRegistry.php:234
 msgid "Item Set Dashboard"
 msgstr ""
 
@@ -1153,7 +1153,7 @@ msgstr ""
 msgid "Knowledge graph"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:221
+#: src/Site/BlockRegistry.php:241
 msgid "Knowledge Graph"
 msgstr ""
 
@@ -1393,11 +1393,11 @@ msgid "Network"
 msgstr ""
 
 #: config/client-strings.json:networkExplorer
-#: src/Site/BlockRegistry.php:114
+#: src/Site/BlockRegistry.php:126
 msgid "Network explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:110
+#: src/Site/BlockRegistry.php:121
 msgid "Network Explorer"
 msgstr ""
 
@@ -1483,7 +1483,7 @@ msgstr ""
 msgid "Not counted: {words}. A word is counted only when it occurs in at least {min} articles."
 msgstr ""
 
-#: src/Controller/Site/EmbedController.php:157
+#: src/Controller/Site/EmbedController.php:171
 msgid "Not found"
 msgstr ""
 
@@ -1739,7 +1739,7 @@ msgstr ""
 msgid "Photo"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:121
+#: src/Site/BlockRegistry.php:133
 msgid "Photo Browsing"
 msgstr ""
 
@@ -1775,8 +1775,8 @@ msgstr ""
 msgid "Places of origin and current locations"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:129
-#: src/Site/BlockRegistry.php:133
+#: src/Site/BlockRegistry.php:142
+#: src/Site/BlockRegistry.php:147
 msgid "Podcasts"
 msgstr ""
 
@@ -1827,11 +1827,11 @@ msgid "Project %s"
 msgstr ""
 
 #: config/client-strings.json:explorerTitle
-#: src/Site/BlockRegistry.php:144
+#: src/Site/BlockRegistry.php:159
 msgid "Project explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:140
+#: src/Site/BlockRegistry.php:154
 msgid "Project Explorer"
 msgstr ""
 
@@ -1877,8 +1877,8 @@ msgid "publications"
 msgstr ""
 
 #: config/client-strings.json:publications
-#: src/Site/BlockRegistry.php:151
-#: src/Site/BlockRegistry.php:155
+#: src/Site/BlockRegistry.php:166
+#: src/Site/BlockRegistry.php:171
 msgid "Publications"
 msgstr ""
 
@@ -1935,7 +1935,7 @@ msgstr ""
 msgid "Rebuilding from here needs a GitHub token, saved in the module configuration."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:185
+#: src/Site/BlockRegistry.php:203
 msgid "Recent additions and the most-active projects, in 3 / 6 / 12-month windows. No configuration needed."
 msgstr ""
 
@@ -1959,7 +1959,7 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.similarity
 #: config/client-strings.json:semanticMapTitle
-#: src/Site/BlockRegistry.php:166
+#: src/Site/BlockRegistry.php:183
 msgid "Records by similarity"
 msgstr ""
 
@@ -2134,7 +2134,7 @@ msgstr ""
 msgid "Select a project…"
 msgstr ""
 
-#: Module.php:142
+#: Module.php:143
 msgid "Select a public canonical site."
 msgstr ""
 
@@ -2158,7 +2158,7 @@ msgstr ""
 msgid "Semantic map"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:162
+#: src/Site/BlockRegistry.php:178
 msgid "Semantic Map"
 msgstr ""
 
@@ -2238,19 +2238,19 @@ msgstr ""
 msgid "Showing the first %s images"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:235
+#: src/Site/BlockRegistry.php:255
 msgid "Sibling Items Sparkline"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:70
+#: src/Site/BlockRegistry.php:77
 msgid "Side-by-side comparison of any two entities of the same type (projects, people, institutions, subjects, languages, genres), with an in-page type switcher. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:81
+#: src/Site/BlockRegistry.php:89
 msgid "Side-by-side comparison of two genres. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:242
+#: src/Site/BlockRegistry.php:262
 msgid "Similar Items"
 msgstr ""
 
@@ -2275,11 +2275,11 @@ msgstr ""
 msgid "Spatial exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:173
+#: src/Site/BlockRegistry.php:190
 msgid "Spatial Exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:177
+#: src/Site/BlockRegistry.php:195
 msgid "Spatial exploration (map of places)"
 msgstr ""
 
@@ -2429,7 +2429,7 @@ msgstr ""
 msgid "The countries the articles write about: the darker a country, the more articles name it. Choose a decade to see how the journal’s attention moved, and select a country to list its articles."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:48
+#: src/Site/BlockRegistry.php:53
 msgid "The full set of aggregate visualisations across the entire collection. For a curated, home-page-friendly subset use the \"Collection Overview\" block instead. No configuration needed."
 msgstr ""
 
@@ -2729,7 +2729,7 @@ msgstr ""
 msgid "Videos counted by the playlist they belong to."
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:219
+#: view/common/block-layout/photo-browse.phtml:216
 msgid "View as"
 msgstr ""
 
@@ -2750,7 +2750,7 @@ msgid "Visualisation ready."
 msgstr ""
 
 #: config/client-strings.json:visualisations
-#: src/Site/BlockRegistry.php:228
+#: src/Site/BlockRegistry.php:248
 msgid "Visualisations"
 msgstr ""
 
@@ -2785,11 +2785,11 @@ msgid "What to compare"
 msgstr ""
 
 #: config/client-strings.json:whatsNewTitle
-#: src/Site/BlockRegistry.php:188
+#: src/Site/BlockRegistry.php:207
 msgid "What's new"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:184
+#: src/Site/BlockRegistry.php:202
 msgid "What's New"
 msgstr ""
 
@@ -2901,8 +2901,8 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:195
-#: src/Site/BlockRegistry.php:199
+#: src/Site/BlockRegistry.php:214
+#: src/Site/BlockRegistry.php:219
 msgid "YouTube"
 msgstr ""
 
