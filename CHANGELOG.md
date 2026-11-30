@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.58.0] - 2026-11-30
+
 ### Changed
 
 - **Item pages load a few hundred bytes instead of whole datasets** (#49). *Records on similar topics* downloaded the whole similar-items file (about 2 MB, 363 KB compressed) to show six links, and the project sparkline a project's whole dashboard (up to 319 KB) for its timeline, on every item page and before the reader scrolled anywhere near them. Both now read the item's own context file, which the precompute fills with the item's neighbours and its projects' timelines, and only once the reader nears the block. **Regenerate now** after updating; until then the blocks read the old files as before.
@@ -1290,7 +1292,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.58.0...HEAD
+[2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.3...v2.58.0
 [2.57.3]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...v2.57.3
 [2.57.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...v2.57.2
 [2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.0...v2.57.1
