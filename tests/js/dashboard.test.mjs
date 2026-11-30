@@ -304,3 +304,42 @@ test('stat cards take balanced columns, at most four, so no row is left with a l
     // 4 → one row; 5 → 3 + 2; 9 → 3 × 3; 10 → 4 + 4 + 2.
     assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(ns.statColumns), [1, 2, 3, 4, 3, 3, 4, 4, 3, 4]);
 });
+
+// #41: the snapshot carries label and subtitle keys; the page's language words them.
+function statCards(lang, strings) {
+    const window = { RV: {}, RV_I18N: strings };
+    const context = { window, document: { documentElement: { lang } }, navigator: {}, Intl };
+    vm.runInNewContext(readFileSync(new URL('../../asset/js/core/base.js', import.meta.url), 'utf8'), context);
+    window.RV.ICONS = new Proxy({}, { get: () => '' });
+    window.RV.formatNumber = (n) => new Intl.NumberFormat(lang).format(n);
+    vm.runInNewContext(readFileSync(new URL('../../asset/js/dashboard-stat-cards.js', import.meta.url), 'utf8'), context);
+    vm.runInNewContext(readFileSync(new URL('../../asset/js/dashboard-charts-radar.js', import.meta.url), 'utf8'), context);
+    return window.RV;
+}
+
+test('stat-card labels and subtitles are composed in the page language from keys', () => {
+    const ns = statCards('fr', {
+        'stat.locations': 'Lieux',
+        statInCountriesOne: 'dans {n} pays',
+        statInCountriesOther: 'dans {n} pays',
+        'radarAxis.span': 'Période',
+    });
+    const html = ns.renderStatCards([{ key: 'locations', label: 'locations', value: 1234, sub: { key: 'inCountries', n: 1200 } }]);
+    assert.match(html, /rv-stat-label">Lieux</);
+    assert.match(html, /rv-stat-sub">dans 1\u202f200 pays</);
+    assert.equal(ns.radarAxisLabel('span'), 'Période');
+    // No translation: the English fallback, pluralised for the count.
+    const en = statCards('en', {});
+    assert.equal(en.statSubtitle({ sub: { key: 'inCountries', n: 1 } }), 'in 1 country');
+    assert.equal(en.statSubtitle({ sub: { key: 'minutesPerEpisode', n: 42 } }), '42 minutes per episode on average');
+    assert.equal(en.statLabel('publicationCountries'), 'Countries of publication');
+});
+
+test('an older snapshot\'s English labels and subtitles still show as they stand', () => {
+    const ns = statCards('en', {});
+    const html = ns.renderStatCards([{ key: 'locations', label: 'Locations', value: 3, subtitle: 'in 2 countries' }]);
+    assert.match(html, /rv-stat-label">Locations</);
+    assert.match(html, /rv-stat-sub">in 2 countries</);
+    assert.equal(ns.radarAxisLabel('Year span'), 'Year span');
+    assert.equal(ns.statLabel('constructor'), 'constructor');
+});

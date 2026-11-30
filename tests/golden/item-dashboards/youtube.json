@@ -107,10 +107,10 @@
     ]
   },
   "stats": [
-    {"key":"youtube","label":"Videos","value":12},
-    {"key":"playlists","label":"Playlists","value":2},
-    {"key":"languages","label":"Languages","value":4},
-    {"key":"people","label":"Speakers","value":15}
+    {"key":"youtube","label":"videos","value":12},
+    {"key":"playlists","label":"playlists","value":2},
+    {"key":"languages","label":"languages","value":4},
+    {"key":"people","label":"speakers","value":15}
   ],
   "subjects": [
     {"itemId":703,"name":"Christianity","value":2},

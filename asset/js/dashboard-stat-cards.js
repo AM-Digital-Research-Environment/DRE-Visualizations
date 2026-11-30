@@ -5,8 +5,15 @@
  * subtitle) from a precomputed `stats` array. Any dashboard/overview can use it:
  * compute the counts the standard PHP precompute way (see
  * Aggregators::buildStatCards) and emit a `stats` array of
- * `{key, label, value, subtitle?}`; the orchestrator (dashboard.js) renders it
- * whenever a dashboard carries one. Dashboards without `stats` are unaffected.
+ * `{key, label, value, sub?, subtitle?}`; the orchestrator (dashboard.js)
+ * renders it whenever a dashboard carries one. Dashboards without `stats` are
+ * unaffected.
+ *
+ * TRANSLATION (#41) — the snapshot holds keys, not English: `label` names an
+ * entry of LABELS and `sub` (`{key, n}`) one of SUBTITLES, so the card reads in
+ * the page's language, with the count formatted and pluralised for it. A label
+ * that is not a key (a snapshot written before 2.60) is shown as it stands, and
+ * so is `subtitle`, which carries data such as a list of language names.
  *
  * The `key` selects an icon: a canonical lucide icon if one is registered, else
  * a synonym from ALIAS, else a generic fallback — so a brand-new card key always
@@ -89,12 +96,84 @@
         return ns.formatNumber ? ns.formatNumber(v) : String(v);
     }
 
+    // Each label as a literal ns.t() call, so the build collects it for the
+    // translation catalogue (scripts/lib/client-strings.mjs).
+    var LABELS = {
+        researchItems: function () { return ns.t('stat.researchItems', 'Research items'); },
+        projects: function () { return ns.t('stat.projects', 'Research projects'); },
+        people: function () { return ns.t('stat.people', 'People'); },
+        organisations: function () { return ns.t('stat.organisations', 'Organisations'); },
+        locations: function () { return ns.t('stat.locations', 'Locations'); },
+        languages: function () { return ns.t('stat.languages', 'Languages'); },
+        subjectsTags: function () { return ns.t('stat.subjectsTags', 'Subjects and tags'); },
+        publications: function () { return ns.t('stat.publications', 'Publications'); },
+        podcastEpisodes: function () { return ns.t('stat.podcastEpisodes', 'Podcast episodes'); },
+        youtubeVideos: function () { return ns.t('stat.youtubeVideos', 'YouTube videos'); },
+        clusterChronicles: function () { return ns.t('stat.clusterChronicles', 'Cluster Chronicles'); },
+        peerReviewed: function () { return ns.t('stat.peerReviewed', 'Peer-reviewed'); },
+        fullTexts: function () { return ns.t('stat.fullTexts', 'Full texts'); },
+        publicationTypes: function () { return ns.t('stat.publicationTypes', 'Publication types'); },
+        authorsAndEditors: function () { return ns.t('stat.authorsAndEditors', 'Authors and editors'); },
+        journals: function () { return ns.t('stat.journals', 'Journals'); },
+        publishers: function () { return ns.t('stat.publishers', 'Publishers'); },
+        publicationCountries: function () { return ns.t('stat.publicationCountries', 'Countries of publication'); },
+        videos: function () { return ns.t('stat.videos', 'Videos'); },
+        playlists: function () { return ns.t('stat.playlists', 'Playlists'); },
+        speakers: function () { return ns.t('stat.speakers', 'Speakers'); },
+        episodes: function () { return ns.t('stat.episodes', 'Episodes'); },
+        series: function () { return ns.t('stat.series', 'Series'); },
+        hoursOfAudio: function () { return ns.t('stat.hoursOfAudio', 'Hours of audio'); }
+    };
+
+    // Subtitles composed from a count: `{n}` takes the formatted number, and
+    // the plural form follows the page locale's rules.
+    function counted(template, n) {
+        return ns.fill(template, { n: fmt(n) });
+    }
+    var SUBTITLES = {
+        inCountries: function (n) {
+            return counted(ns.plural(n, 'statInCountries', 'in {n} country', 'in {n} countries'), n);
+        },
+        ofPublications: function (n) {
+            return counted(ns.plural(n, 'statOfPublications', 'of {n} publication', 'of {n} publications'), n);
+        },
+        openAccessPdfs: function () {
+            return ns.t('stat.openAccessPdfs', 'open-access PDFs you can read here');
+        },
+        andBookSeries: function (n) {
+            return counted(ns.plural(n, 'statAndBookSeries', 'and {n} book series', 'and {n} book series'), n);
+        },
+        publicationCities: function (n) {
+            return counted(ns.plural(n, 'statPublicationCities',
+                '{n} city named as a place of publication', '{n} cities named as places of publication'), n);
+        },
+        minutesPerEpisode: function (n) {
+            return counted(ns.plural(n, 'statMinutesPerEpisode',
+                '{n} minute per episode on average', '{n} minutes per episode on average'), n);
+        }
+    };
+
+    var own = Object.prototype.hasOwnProperty;
+
+    function labelFor(label) {
+        return own.call(LABELS, label) ? LABELS[label]() : String(label == null ? '' : label);
+    }
+
+    function subtitleFor(s) {
+        var sub = s.sub;
+        if (sub && own.call(SUBTITLES, sub.key)) return SUBTITLES[sub.key](sub.n);
+        return s.subtitle || '';
+    }
+    ns.statLabel = labelFor;
+    ns.statSubtitle = subtitleFor;
+
     function cardHtml(s) {
+        var subtitle = subtitleFor(s);
         return '<div class="rv-stat-card">'
             + '<div class="rv-stat-body">'
-            + '<p class="rv-stat-label">' + esc(s.label) + '</p>'
+            + '<p class="rv-stat-label">' + esc(labelFor(s.label)) + '</p>'
             + '<p class="rv-stat-value">' + esc(fmt(s.value)) + '</p>'
-            + (s.subtitle ? '<p class="rv-stat-sub">' + esc(s.subtitle) + '</p>' : '')
+            + (subtitle ? '<p class="rv-stat-sub">' + esc(subtitle) + '</p>' : '')
             + '</div>'
             + '<span class="rv-stat-badge">' + SVG_OPEN + iconFor(s.key) + '</svg></span>'
             + '</div>';
@@ -102,7 +181,7 @@
 
     /**
      * Build the stat-card grid HTML from a `stats` array of
-     * `{key, label, value, subtitle?}`. Returns '' when there is nothing to show.
+     * `{key, label, value, sub?, subtitle?}`. Returns '' when there is nothing to show.
      */
     ns.renderStatCards = function (stats) {
         if (!Array.isArray(stats) || !stats.length) return '';

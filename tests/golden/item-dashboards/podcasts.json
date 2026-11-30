@@ -142,11 +142,16 @@
     ]
   },
   "stats": [
-    {"key":"podcasts","label":"Episodes","value":10},
-    {"key":"series","label":"Series","value":2},
-    {"key":"people","label":"Speakers","value":13},
-    {"key":"duration","label":"Hours of audio","subtitle":"39 minutes per episode on average","value":5},
-    {"key":"languages","label":"Languages","subtitle":"English, French","value":2}
+    {"key":"podcasts","label":"episodes","value":10},
+    {"key":"series","label":"series","value":2},
+    {"key":"people","label":"speakers","value":13},
+    {
+      "key": "duration",
+      "label": "hoursOfAudio",
+      "sub": {"key":"minutesPerEpisode","n":39},
+      "value": 5
+    },
+    {"key":"languages","label":"languages","subtitle":"English, French","value":2}
   ],
   "subjectTrends": {
     "series": [

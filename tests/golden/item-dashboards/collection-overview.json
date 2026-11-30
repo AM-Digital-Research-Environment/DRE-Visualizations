@@ -950,16 +950,21 @@
     "years": [2019,2020,2021,2022,2023,2024,2025]
   },
   "stats": [
-    {"key":"researchItems","label":"Research items","value":120},
-    {"key":"projects","label":"Research projects","value":9},
-    {"key":"people","label":"People","value":25},
-    {"key":"organisations","label":"Organisations","value":16},
-    {"key":"locations","label":"Locations","subtitle":"in 13 countries","value":19},
-    {"key":"languages","label":"Languages","value":7},
-    {"key":"subjectsTags","label":"Subjects and tags","value":30},
-    {"key":"publications","label":"Publications","value":30},
-    {"key":"podcasts","label":"Podcast episodes","value":10},
-    {"key":"youtube","label":"YouTube videos","value":12}
+    {"key":"researchItems","label":"researchItems","value":120},
+    {"key":"projects","label":"projects","value":9},
+    {"key":"people","label":"people","value":25},
+    {"key":"organisations","label":"organisations","value":16},
+    {
+      "key": "locations",
+      "label": "locations",
+      "sub": {"key":"inCountries","n":13},
+      "value": 19
+    },
+    {"key":"languages","label":"languages","value":7},
+    {"key":"subjectsTags","label":"subjectsTags","value":30},
+    {"key":"publications","label":"publications","value":30},
+    {"key":"podcasts","label":"podcastEpisodes","value":10},
+    {"key":"youtube","label":"youtubeVideos","value":12}
   ],
   "subjectTrends": {
     "series": [

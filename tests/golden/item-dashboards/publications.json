@@ -599,15 +599,35 @@
     "years": [2019,2020,2021,2022,2023,2024,2025]
   },
   "stats": [
-    {"key":"publications","label":"Publications","value":30},
-    {"key":"peerReviewed","label":"Peer-reviewed","subtitle":"of 30 publications","value":19},
-    {"key":"fullText","label":"Full texts","subtitle":"open-access PDFs you can read here","value":10},
-    {"key":"types","label":"Publication types","value":3},
-    {"key":"languages","label":"Languages","value":3},
-    {"key":"people","label":"Authors and editors","value":22},
-    {"key":"journals","label":"Journals","subtitle":"and 2 book series","value":5},
-    {"key":"publishers","label":"Publishers","value":8},
-    {"key":"countries","label":"Countries of publication","subtitle":"5 cities named as places of publication","value":8}
+    {"key":"publications","label":"publications","value":30},
+    {
+      "key": "peerReviewed",
+      "label": "peerReviewed",
+      "sub": {"key":"ofPublications","n":30},
+      "value": 19
+    },
+    {
+      "key": "fullText",
+      "label": "fullTexts",
+      "sub": {"key":"openAccessPdfs"},
+      "value": 10
+    },
+    {"key":"types","label":"publicationTypes","value":3},
+    {"key":"languages","label":"languages","value":3},
+    {"key":"people","label":"authorsAndEditors","value":22},
+    {
+      "key": "journals",
+      "label": "journals",
+      "sub": {"key":"andBookSeries","n":2},
+      "value": 5
+    },
+    {"key":"publishers","label":"publishers","value":8},
+    {
+      "key": "countries",
+      "label": "publicationCountries",
+      "sub": {"key":"publicationCities","n":5},
+      "value": 8
+    }
   ],
   "subjects": [
     {"itemId":721,"name":"healing","value":4},

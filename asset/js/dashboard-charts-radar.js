@@ -5,6 +5,10 @@
  * Supports one series (per-entity dashboards) or several overlaid (the Compare
  * view). Axes are pre-normalised in precompute against the per-type maxima.
  *
+ * Each indicator `name` is an axis key (Aggregators::RADAR_AXES), labelled here
+ * in the page's language (#41); a name that is not a key, as in a snapshot
+ * written before 2.60, is shown as it stands.
+ *
  * Registers into window.RV.charts for the dashboard orchestrator.
  */
 (function () {
@@ -15,6 +19,20 @@
     var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
 
     ns.charts = ns.charts || {};
+
+    var AXES = {
+        items: function () { return ns.t('radarAxis.items', 'Items'); },
+        languages: function () { return ns.t('radarAxis.languages', 'Languages'); },
+        subjects: function () { return ns.t('radarAxis.subjects', 'Subjects'); },
+        contributors: function () { return ns.t('radarAxis.contributors', 'People'); },
+        types: function () { return ns.t('radarAxis.types', 'Types'); },
+        span: function () { return ns.t('radarAxis.span', 'Year span'); }
+    };
+
+    function axisLabel(name) {
+        return Object.prototype.hasOwnProperty.call(AXES, name) ? AXES[name]() : String(name == null ? '' : name);
+    }
+    ns.radarAxisLabel = axisLabel;
 
     ns.charts.buildRadar = function (el, data, siteBase) {
         if (!data || !data.indicator || !data.indicator.length
@@ -37,7 +55,7 @@
                 center: ['50%', multi ? '52%' : '54%'],
                 radius: '66%',
                 indicator: data.indicator.map(function (ind) {
-                    return { name: truncateLabel(ind.name, 16), max: ind.max || 1 };
+                    return { name: truncateLabel(axisLabel(ind.name), 16), max: ind.max || 1 };
                 }),
                 axisName: { color: THEME.textMuted, fontSize: THEME.fontSize },
                 splitLine: { lineStyle: { color: THEME.gridLight } },

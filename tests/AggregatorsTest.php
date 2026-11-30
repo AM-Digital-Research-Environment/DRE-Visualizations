@@ -265,6 +265,8 @@ $pA = $aggregators->profileFromItems([1, 2], [
 check($pA === ['items' => 2, 'languages' => 2, 'subjects' => 1, 'contributors' => 1, 'types' => 1, 'span' => 8], 'profileFromItems');
 $radar = $aggregators->buildRadar($pA, $aggregators->profileMaxima([$pA, ['items' => 1, 'languages' => 1, 'subjects' => 1, 'contributors' => 1, 'types' => 1, 'span' => 0]]));
 check(count($radar['indicator']) === 6 && $radar['series'][0]['value'] === [2, 2, 1, 1, 1, 8], 'buildRadar values');
+check(array_column($radar['indicator'], 'name') === ['items', 'languages', 'subjects', 'contributors', 'types', 'span'],
+    'buildRadar names each axis by its key, for the browser to label in the page language');
 
 // --- buildTemplates (resource-template breakdown) ---
 $tplItems = [
@@ -971,6 +973,12 @@ check($aggregators->buildStatCards([['key' => 'loc', 'label' => 'Locations', 'va
 check($aggregators->buildStatCards([['key' => 'loc', 'label' => 'Locations', 'value' => 1, 'subtitle' => null]]) === [['key' => 'loc', 'label' => 'Locations', 'value' => 1]], 'buildStatCards strips a null subtitle');
 check($aggregators->buildStatCards([['label' => 'No key', 'value' => 9], ['key' => 'k', 'value' => 9]]) === [], 'buildStatCards drops cards missing key or label');
 check($aggregators->buildStatCards([]) === [], 'buildStatCards empty input -> empty list');
+check($aggregators->buildStatCards([['key' => 'loc', 'label' => 'locations', 'value' => 5, 'sub' => ['key' => 'inCountries', 'n' => '3', 'x' => 1]]])
+    === [['key' => 'loc', 'label' => 'locations', 'value' => 5, 'sub' => ['key' => 'inCountries', 'n' => 3]]],
+    'buildStatCards keeps a subtitle key and its count, nothing else');
+check($aggregators->buildStatCards([['key' => 'f', 'label' => 'fullTexts', 'value' => 2, 'sub' => ['key' => 'openAccessPdfs']], ['key' => 'g', 'label' => 'g', 'value' => 2, 'sub' => ['n' => 4]]])
+    === [['key' => 'f', 'label' => 'fullTexts', 'value' => 2, 'sub' => ['key' => 'openAccessPdfs']], ['key' => 'g', 'label' => 'g', 'value' => 2]],
+    'buildStatCards keeps a count-free subtitle key and drops a subtitle without one');
 
 // --- clusterPartners (data-driven from isPartOf -> category authority) ---
 $cpItems = [

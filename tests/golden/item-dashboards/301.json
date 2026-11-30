@@ -374,12 +374,12 @@
   ],
   "radar": {
     "indicator": [
-      {"max":25,"name":"Items"},
-      {"max":7,"name":"Languages"},
-      {"max":27,"name":"Subjects"},
-      {"max":18,"name":"People"},
-      {"max":5,"name":"Types"},
-      {"max":69,"name":"Year span"}
+      {"max":25,"name":"items"},
+      {"max":7,"name":"languages"},
+      {"max":27,"name":"subjects"},
+      {"max":18,"name":"contributors"},
+      {"max":5,"name":"types"},
+      {"max":69,"name":"span"}
     ],
     "series": [
       {

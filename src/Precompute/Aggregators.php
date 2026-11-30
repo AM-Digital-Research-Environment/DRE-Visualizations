@@ -118,13 +118,10 @@ final class Aggregators
      */
     public const COMMUNITY_COLOURS = 12;
 
-    public const RADAR_AXES = [
-        ['items', 'Items'],
-        ['languages', 'Languages'],
-        ['subjects', 'Subjects'],
-        ['contributors', 'People'],
-        ['types', 'Types'],
-        ['span', 'Year span'],
-    ];
+    /**
+     * The radar's axes, in drawing order. The snapshot names each axis by this
+     * key; the browser shows its translated label (dashboard-charts-radar.js).
+     */
+    public const RADAR_AXES = ['items', 'languages', 'subjects', 'contributors', 'types', 'span'];
 
 }

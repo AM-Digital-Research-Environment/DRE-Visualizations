@@ -21,4 +21,15 @@ $runner = new OverviewDashboardGenerator(
 $stats = (new ReflectionMethod($runner, 'buildOverviewStats'))->invoke($runner, 999, 12);
 check(($stats[0]['value'] ?? null) === 205 && empty($stats[0]['subtitle']),
     'Canonical counts replace linked-only totals and country subtitles');
+check(($stats[0]['label'] ?? null) === 'locations', 'A DRE Search metric with a label key carries the key, not its English label');
+
+$runner = new OverviewDashboardGenerator(
+    CorpusSnapshot::fromArray($data),
+    AmiraProfile::fromFile(dirname(__DIR__) . '/config/amira-profile.json'),
+    new GeneratorPaths(...array_fill(0, 8, sys_get_temp_dir() . '/dre-overview-test/generations/test/item-dashboards')),
+    corpusStats: [['k' => 'podcasts', 'l' => 'Podcasts', 'n' => 4, 's' => ''], ['k' => 'newMetric', 'l' => 'New metric', 'n' => 2, 's' => '']],
+);
+$stats = (new ReflectionMethod($runner, 'buildOverviewStats'))->invoke($runner, 999, 12);
+check(array_column($stats, 'label') === ['podcastEpisodes', 'New metric'],
+    "Podcasts take the overview's own label key; an unknown metric keeps DRE Search's label");
 finish('Canonical overview counts passed.');

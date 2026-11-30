@@ -69,16 +69,22 @@ trait OverviewChartsTrait
      *
      * The reusable stat-card component on the precompute side: any generator
      * computes its own counts (the standard PHP precompute way) and passes rows
-     * shaped as `['key'=>, 'label'=>, 'value'=>, 'subtitle'=>?]`; this returns
-     * the cleaned list — value cast to int, cards with a non-positive value
-     * dropped, empty / null subtitles removed, and the given order preserved.
+     * shaped as `['key'=>, 'label'=>, 'value'=>, 'sub'=>?, 'subtitle'=>?]`; this
+     * returns the cleaned list — value cast to int, cards with a non-positive
+     * value dropped, empty / null subtitles removed, and the given order kept.
      *
-     * The card `key` selects the lucide icon on the front-end (see STAT_ICONS /
+     * The card `key` selects the lucide icon on the front-end (see ICONS /
      * the alias map in dashboard-stat-cards.js); unknown keys fall back to a
      * generic icon there, so any new card still renders a badge.
      *
-     * @param array<array{key?:string,label?:string,value?:int|float,subtitle?:?string}> $cards
-     * @return list<array{key:string,label:string,value:int,subtitle?:string}>
+     * The snapshot carries no English the visitor reads: `label` is a label key
+     * and `sub` a subtitle key with its count (`['key' => 'inCountries', 'n' =>
+     * 12]`), both translated and composed in the browser, in the page's
+     * language (#41). `subtitle` is for text that is data, such as a list of
+     * language names. A label the browser does not know is shown as it is.
+     *
+     * @param array<array{key?:string,label?:string,value?:int|float,sub?:?array{key:string,n?:int},subtitle?:?string}> $cards
+     * @return list<array{key:string,label:string,value:int,sub?:array{key:string,n?:int},subtitle?:string}>
      */
     public function buildStatCards(array $cards): array
     {
@@ -91,6 +97,10 @@ trait OverviewChartsTrait
                 continue;
             }
             $row = ['key' => $key, 'label' => $label, 'value' => $value];
+            $sub = $card['sub'] ?? null;
+            if (is_array($sub) && is_string($sub['key'] ?? null) && $sub['key'] !== '') {
+                $row['sub'] = ['key' => $sub['key']] + (isset($sub['n']) ? ['n' => (int) $sub['n']] : []);
+            }
             $subtitle = $card['subtitle'] ?? null;
             if ($subtitle !== null && (string) $subtitle !== '') {
                 $row['subtitle'] = (string) $subtitle;
@@ -131,11 +141,11 @@ trait OverviewChartsTrait
     public function profileMaxima(array $profiles): array
     {
         $mx = [];
-        foreach (self::RADAR_AXES as [$k, $l]) {
+        foreach (self::RADAR_AXES as $k) {
             $mx[$k] = 0;
         }
         foreach ($profiles as $p) {
-            foreach (self::RADAR_AXES as [$k, $l]) {
+            foreach (self::RADAR_AXES as $k) {
                 $v = $p[$k] ?? 0;
                 if ($v > $mx[$k]) {
                     $mx[$k] = $v;
@@ -153,12 +163,13 @@ trait OverviewChartsTrait
         $indicator = [];
         $values = [];
         $anyNonzero = false;
-        foreach (self::RADAR_AXES as [$key, $label]) {
+        foreach (self::RADAR_AXES as $key) {
             $mx = $maxima[$key] ?? 0;
             if ($mx <= 0) {
                 continue;
             }
-            $indicator[] = ['name' => $label, 'max' => $mx];
+            // The axis key, labelled in the page's language by the browser.
+            $indicator[] = ['name' => $key, 'max' => $mx];
             $v = $profile[$key] ?? 0;
             $values[] = $v;
             if ($v) {

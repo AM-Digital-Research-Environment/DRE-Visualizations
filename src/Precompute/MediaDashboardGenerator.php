@@ -137,19 +137,19 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // records are metadata-only), so "has media" = full text available.
         $fullTexts = $this->countItemsWithMedia($pubs);
         $dashboard['stats'] = $this->aggregators->buildStatCards([
-            ['key' => 'publications', 'label' => 'Publications', 'value' => count($pubs)],
-            ['key' => 'peerReviewed', 'label' => 'Peer-reviewed', 'value' => $peerReviewed,
-                'subtitle' => 'of ' . count($pubs) . ' publications'],
-            ['key' => 'fullText', 'label' => 'Full texts', 'value' => $fullTexts,
-                'subtitle' => 'open-access PDFs you can read here'],
-            ['key' => 'types', 'label' => 'Publication types', 'value' => count($dashboard['types'] ?? [])],
-            ['key' => 'languages', 'label' => 'Languages', 'value' => count($dashboard['languages'] ?? [])],
-            ['key' => 'people', 'label' => 'Authors and editors', 'value' => count($peopleIds)],
-            ['key' => 'journals', 'label' => 'Journals', 'value' => $journalCount,
-                'subtitle' => $seriesCount > 0 ? 'and ' . $seriesCount . ' book series' : null],
-            ['key' => 'publishers', 'label' => 'Publishers', 'value' => $publisherCount],
-            ['key' => 'countries', 'label' => 'Countries of publication', 'value' => count($dashboard['publicationCountries'] ?? []),
-                'subtitle' => $cityCount > 0 ? $cityCount . ($cityCount === 1 ? ' city' : ' cities') . ' named as places of publication' : null],
+            ['key' => 'publications', 'label' => 'publications', 'value' => count($pubs)],
+            ['key' => 'peerReviewed', 'label' => 'peerReviewed', 'value' => $peerReviewed,
+                'sub' => ['key' => 'ofPublications', 'n' => count($pubs)]],
+            ['key' => 'fullText', 'label' => 'fullTexts', 'value' => $fullTexts,
+                'sub' => ['key' => 'openAccessPdfs']],
+            ['key' => 'types', 'label' => 'publicationTypes', 'value' => count($dashboard['types'] ?? [])],
+            ['key' => 'languages', 'label' => 'languages', 'value' => count($dashboard['languages'] ?? [])],
+            ['key' => 'people', 'label' => 'authorsAndEditors', 'value' => count($peopleIds)],
+            ['key' => 'journals', 'label' => 'journals', 'value' => $journalCount,
+                'sub' => $seriesCount > 0 ? ['key' => 'andBookSeries', 'n' => $seriesCount] : null],
+            ['key' => 'publishers', 'label' => 'publishers', 'value' => $publisherCount],
+            ['key' => 'countries', 'label' => 'publicationCountries', 'value' => count($dashboard['publicationCountries'] ?? []),
+                'sub' => $cityCount > 0 ? ['key' => 'publicationCities', 'n' => $cityCount] : null],
         ]);
 
         // Publications-specific chart wording, plus the Languages pie. The shared
@@ -254,10 +254,10 @@ final class MediaDashboardGenerator extends DashboardGenerator
             }
         }
         $dashboard['stats'] = $this->aggregators->buildStatCards([
-            ['key' => 'youtube', 'label' => 'Videos', 'value' => count($videos)],
-            ['key' => 'playlists', 'label' => 'Playlists', 'value' => count($dashboard['playlists'] ?? [])],
-            ['key' => 'languages', 'label' => 'Languages', 'value' => count($dashboard['languages'] ?? [])],
-            ['key' => 'people', 'label' => 'Speakers', 'value' => count($speakerIds)],
+            ['key' => 'youtube', 'label' => 'videos', 'value' => count($videos)],
+            ['key' => 'playlists', 'label' => 'playlists', 'value' => count($dashboard['playlists'] ?? [])],
+            ['key' => 'languages', 'label' => 'languages', 'value' => count($dashboard['languages'] ?? [])],
+            ['key' => 'people', 'label' => 'speakers', 'value' => count($speakerIds)],
         ]);
 
         // YouTube-specific chart wording. The shared registry titles charts for
@@ -355,20 +355,21 @@ final class MediaDashboardGenerator extends DashboardGenerator
         }
         $langNames = array_map(static fn ($l) => $l['name'], $dashboard['languages'] ?? []);
         $cards = [
-            ['key' => 'podcasts', 'label' => 'Episodes', 'value' => count($ids)],
-            ['key' => 'series', 'label' => 'Series', 'value' => count($seriesIds)],
-            ['key' => 'people', 'label' => 'Speakers', 'value' => count($speakerIds)],
+            ['key' => 'podcasts', 'label' => 'episodes', 'value' => count($ids)],
+            ['key' => 'series', 'label' => 'series', 'value' => count($seriesIds)],
+            ['key' => 'people', 'label' => 'speakers', 'value' => count($speakerIds)],
         ];
         if ($totalSeconds > 0 && $durations) {
             $cards[] = [
-                'key' => 'duration', 'label' => 'Hours of audio',
+                'key' => 'duration', 'label' => 'hoursOfAudio',
                 'value' => (int) round($totalSeconds / 3600),
-                'subtitle' => (int) round($totalSeconds / count($durations) / 60) . ' minutes per episode on average',
+                'sub' => ['key' => 'minutesPerEpisode', 'n' => (int) round($totalSeconds / count($durations) / 60)],
             ];
         }
         $cards[] = [
-            'key' => 'languages', 'label' => 'Languages',
+            'key' => 'languages', 'label' => 'languages',
             'value' => count($langNames),
+            // Language names are data, already in the catalogue's own wording.
             'subtitle' => $langNames ? implode(', ', $langNames) : null,
         ];
         $dashboard['stats'] = $this->aggregators->buildStatCards($cards);

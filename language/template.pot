@@ -47,6 +47,22 @@ msgstr ""
 msgid "{mapped} of {people} linked authors and editors have a mapped affiliation; {mappedPublications} of {publications} publications have at least one of them."
 msgstr ""
 
+#: config/client-strings.json:statPublicationCitiesOther
+msgid "{n} cities named as places of publication"
+msgstr ""
+
+#: config/client-strings.json:statPublicationCitiesOne
+msgid "{n} city named as a place of publication"
+msgstr ""
+
+#: config/client-strings.json:statMinutesPerEpisodeOne
+msgid "{n} minute per episode on average"
+msgstr ""
+
+#: config/client-strings.json:statMinutesPerEpisodeOther
+msgid "{n} minutes per episode on average"
+msgstr ""
+
 #: config/client-strings.json:contentShareOfDecade
 msgid "{share}% of the decade"
 msgstr ""
@@ -213,6 +229,11 @@ msgstr ""
 msgid "and {count} more"
 msgstr ""
 
+#: config/client-strings.json:statAndBookSeriesOne
+#: config/client-strings.json:statAndBookSeriesOther
+msgid "and {n} book series"
+msgstr ""
+
 #: config/client-strings.json:degAnyWeight
 msgid "Any"
 msgstr ""
@@ -276,6 +297,7 @@ msgid "authors and editors"
 msgstr ""
 
 #: config/client-strings.json:authorsAndEditors
+#: config/client-strings.json:stat.authorsAndEditors
 msgid "Authors and editors"
 msgstr ""
 
@@ -390,6 +412,10 @@ msgstr ""
 
 #: config/client-strings.json:contentClosestTo
 msgid "Closest in content to"
+msgstr ""
+
+#: config/client-strings.json:stat.clusterChronicles
+msgid "Cluster Chronicles"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.coAuthorNetwork
@@ -594,6 +620,10 @@ msgstr ""
 msgid "Countries and their number of articles"
 msgstr ""
 
+#: config/client-strings.json:stat.publicationCountries
+msgid "Countries of publication"
+msgstr ""
+
 #: config/client-strings.json:contentPlacesTitle
 msgid "Countries the articles write about"
 msgstr ""
@@ -727,6 +757,10 @@ msgstr ""
 msgid "Episode lengths, grouped into bands."
 msgstr ""
 
+#: config/client-strings.json:stat.episodes
+msgid "Episodes"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.series
 msgid "Episodes by series"
 msgstr ""
@@ -809,6 +843,10 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.sunburst
 msgid "From resource type to language to subject"
+msgstr ""
+
+#: config/client-strings.json:stat.fullTexts
+msgid "Full texts"
 msgstr ""
 
 #: config/client-strings.json:fullscreen
@@ -941,6 +979,10 @@ msgstr ""
 msgid "Hide the most common links"
 msgstr ""
 
+#: config/client-strings.json:stat.hoursOfAudio
+msgid "Hours of audio"
+msgstr ""
+
 #: config/client-strings.json:degSideHint
 msgid "Hover over an entity, or click it, to see what it is connected to."
 msgstr ""
@@ -976,6 +1018,14 @@ msgstr ""
 #: config/client-strings.json:inCountry
 #: config/client-strings.json:spatialInCountry
 msgid "in {country}"
+msgstr ""
+
+#: config/client-strings.json:statInCountriesOther
+msgid "in {n} countries"
+msgstr ""
+
+#: config/client-strings.json:statInCountriesOne
+msgid "in {n} country"
 msgstr ""
 
 #: config/client-strings.json:compareInCommonOf
@@ -1071,6 +1121,7 @@ msgid "items"
 msgstr ""
 
 #: config/client-strings.json:degItemsColumn
+#: config/client-strings.json:radarAxis.items
 msgid "Items"
 msgstr ""
 
@@ -1138,6 +1189,7 @@ msgid "Items:"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.topJournals
+#: config/client-strings.json:stat.journals
 msgid "Journals"
 msgstr ""
 
@@ -1182,6 +1234,8 @@ msgstr ""
 #: config/client-strings.json:chartLabel.topLanguages
 #: config/client-strings.json:compareChartLanguages
 #: config/client-strings.json:compareTypeLanguages
+#: config/client-strings.json:radarAxis.languages
+#: config/client-strings.json:stat.languages
 msgid "Languages"
 msgstr ""
 
@@ -1275,6 +1329,7 @@ msgid "Location"
 msgstr ""
 
 #: config/client-strings.json:locations
+#: config/client-strings.json:stat.locations
 msgid "Locations"
 msgstr ""
 
@@ -1531,6 +1586,14 @@ msgstr ""
 msgid "Number of words"
 msgstr ""
 
+#: config/client-strings.json:statOfPublicationsOne
+msgid "of {n} publication"
+msgstr ""
+
+#: config/client-strings.json:statOfPublicationsOther
+msgid "of {n} publications"
+msgstr ""
+
 #: config/client-strings.json:kgOfItems
 msgid "of all records"
 msgstr ""
@@ -1595,6 +1658,10 @@ msgstr ""
 msgid "Open this subject’s page →"
 msgstr ""
 
+#: config/client-strings.json:stat.openAccessPdfs
+msgid "open-access PDFs you can read here"
+msgstr ""
+
 #: src/Site/BlockLayout/PhotoBrowse.php:79
 msgid "Optional gallery title"
 msgstr ""
@@ -1635,6 +1702,10 @@ msgstr ""
 msgid "Or embed a single chart"
 msgstr ""
 
+#: config/client-strings.json:stat.organisations
+msgid "Organisations"
+msgstr ""
+
 #: config/client-strings.json:affiliationNone
 #: config/client-strings.json:otherSection
 msgid "Other"
@@ -1664,12 +1735,18 @@ msgstr ""
 msgid "Partner institution"
 msgstr ""
 
+#: config/client-strings.json:stat.peerReviewed
+msgid "Peer-reviewed"
+msgstr ""
+
 #: config/client-strings.json:compareNounPeople
 msgid "people"
 msgstr ""
 
 #: config/client-strings.json:compareTypePeople
 #: config/client-strings.json:networkStatPeople
+#: config/client-strings.json:radarAxis.contributors
+#: config/client-strings.json:stat.people
 msgid "People"
 msgstr ""
 
@@ -1775,6 +1852,14 @@ msgstr ""
 msgid "Places of origin and current locations"
 msgstr ""
 
+#: config/client-strings.json:stat.playlists
+msgid "Playlists"
+msgstr ""
+
+#: config/client-strings.json:stat.podcastEpisodes
+msgid "Podcast episodes"
+msgstr ""
+
 #: src/Site/BlockRegistry.php:142
 #: src/Site/BlockRegistry.php:147
 msgid "Podcasts"
@@ -1868,6 +1953,10 @@ msgstr ""
 msgid "Publication scope:"
 msgstr ""
 
+#: config/client-strings.json:stat.publicationTypes
+msgid "Publication types"
+msgstr ""
+
 #: view/dre-visualizations/admin/maintenance/index.phtml:60
 msgid "Publication was withdrawn. The visualisations stay hidden until you click Regenerate now."
 msgstr ""
@@ -1877,6 +1966,7 @@ msgid "publications"
 msgstr ""
 
 #: config/client-strings.json:publications
+#: config/client-strings.json:stat.publications
 #: src/Site/BlockRegistry.php:166
 #: src/Site/BlockRegistry.php:171
 msgid "Publications"
@@ -1912,6 +2002,7 @@ msgid "Published visualisations withdrawn. They stay hidden until you regenerate
 msgstr ""
 
 #: config/client-strings.json:chartLabel.topPublishers
+#: config/client-strings.json:stat.publishers
 msgid "Publishers"
 msgstr ""
 
@@ -1999,6 +2090,10 @@ msgstr ""
 msgid "Required when a basemap URL is configured, but shown only when that style does not already credit its own sources. Most providers (CARTO included) do credit themselves, so this is normally an unused fallback rather than the text on the map."
 msgstr ""
 
+#: config/client-strings.json:stat.researchItems
+msgid "Research items"
+msgstr ""
+
 #: config/client-strings.json:chartDescription.timeline
 msgid "Research items collected each year."
 msgstr ""
@@ -2009,6 +2104,10 @@ msgstr ""
 
 #: config/client-strings.json:chartDescription.sectionUniversity
 msgid "Research items counted by research section and university."
+msgstr ""
+
+#: config/client-strings.json:stat.projects
+msgid "Research projects"
 msgstr ""
 
 #: config/client-strings.json:chartDescription.sectionsBar
@@ -2163,6 +2262,7 @@ msgid "Semantic Map"
 msgstr ""
 
 #: config/client-strings.json:series
+#: config/client-strings.json:stat.series
 msgid "Series"
 msgstr ""
 
@@ -2283,6 +2383,10 @@ msgstr ""
 msgid "Spatial exploration (map of places)"
 msgstr ""
 
+#: config/client-strings.json:stat.speakers
+msgid "Speakers"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.boxplot
 msgid "Spread of items per project"
 msgstr ""
@@ -2334,6 +2438,7 @@ msgstr ""
 
 #: config/client-strings.json:compareChartSubjects
 #: config/client-strings.json:compareTypeSubjects
+#: config/client-strings.json:radarAxis.subjects
 msgid "Subjects"
 msgstr ""
 
@@ -2342,6 +2447,7 @@ msgid "Subjects alongside"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.subjects
+#: config/client-strings.json:stat.subjectsTags
 msgid "Subjects and tags"
 msgstr ""
 
@@ -2672,6 +2778,10 @@ msgstr ""
 msgid "Type a word…"
 msgstr ""
 
+#: config/client-strings.json:radarAxis.types
+msgid "Types"
+msgstr ""
+
 #: config/client-strings.json:undated
 msgid "Undated"
 msgstr ""
@@ -2719,6 +2829,10 @@ msgstr ""
 
 #: config/client-strings.json:value
 msgid "Value"
+msgstr ""
+
+#: config/client-strings.json:stat.videos
+msgid "Videos"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.playlists
@@ -2897,6 +3011,10 @@ msgstr ""
 msgid "Year"
 msgstr ""
 
+#: config/client-strings.json:radarAxis.span
+msgid "Year span"
+msgstr ""
+
 #: config/client-strings.json:yes
 msgid "Yes"
 msgstr ""
@@ -2904,6 +3022,10 @@ msgstr ""
 #: src/Site/BlockRegistry.php:214
 #: src/Site/BlockRegistry.php:219
 msgid "YouTube"
+msgstr ""
+
+#: config/client-strings.json:stat.youtubeVideos
+msgid "YouTube videos"
 msgstr ""
 
 #: config/client-strings.json:mapZoomIn

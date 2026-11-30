@@ -429,12 +429,23 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         return $out;
     }
 
+    /** Overview cards whose label key is the card key itself (DRE Search's metric keys). */
+    private const OVERVIEW_LABELS = [
+        'researchItems', 'projects', 'people', 'organisations', 'locations',
+        'languages', 'subjectsTags', 'publications', 'clusterChronicles',
+    ];
+
     protected function buildOverviewStats(int $researchItemCount, int $countries): array
     {
         if ($this->corpusStats !== null) {
+            // DRE Search's metric keys name the same cards; its English labels
+            // stand in only for a metric this module has no label key for.
+            $labels = ['podcasts' => 'podcastEpisodes', 'youtube' => 'youtubeVideos'];
             return $this->aggregators->buildStatCards(array_map(
                 static fn (array $stat): array => [
-                    'key' => $stat['k'], 'label' => $stat['l'], 'value' => $stat['n'],
+                    'key' => $stat['k'],
+                    'label' => $labels[$stat['k']] ?? (in_array($stat['k'], self::OVERVIEW_LABELS, true) ? $stat['k'] : $stat['l']),
+                    'value' => $stat['n'],
                 ],
                 $this->corpusStats
             ));
@@ -450,17 +461,17 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         // Assemble via the reusable component — it casts values, drops empty
         // cards (Research Items aside, always > 0) and clears null subtitles.
         return $this->aggregators->buildStatCards([
-            ['key' => 'researchItems', 'label' => 'Research items', 'value' => $researchItemCount],
-            ['key' => 'projects', 'label' => 'Research projects', 'value' => $setCount($this->profile->itemSet('project'))],
-            ['key' => 'people', 'label' => 'People', 'value' => $setCount($this->profile->itemSet('person'))],
-            ['key' => 'organisations', 'label' => 'Organisations', 'value' => $setCount($this->profile->itemSet('institution'))],
-            ['key' => 'locations', 'label' => 'Locations', 'value' => $this->statCounts['locations'] ?? 0,
-                'subtitle' => $countries > 0 ? ('in ' . $countries . ' ' . ($countries === 1 ? 'country' : 'countries')) : null],
-            ['key' => 'languages', 'label' => 'Languages', 'value' => $setCount($this->profile->itemSet('language'))],
-            ['key' => 'subjectsTags', 'label' => 'Subjects and tags', 'value' => $setCount($this->profile->itemSet('subject'))],
-            ['key' => 'publications', 'label' => 'Publications', 'value' => $setCount($this->profile->itemSet('publications'))],
-            ['key' => 'podcasts', 'label' => 'Podcast episodes', 'value' => $setCount($this->profile->itemSet('podcasts'))],
-            ['key' => 'youtube', 'label' => 'YouTube videos', 'value' => $setCount($this->profile->itemSet('youtube'))],
+            ['key' => 'researchItems', 'label' => 'researchItems', 'value' => $researchItemCount],
+            ['key' => 'projects', 'label' => 'projects', 'value' => $setCount($this->profile->itemSet('project'))],
+            ['key' => 'people', 'label' => 'people', 'value' => $setCount($this->profile->itemSet('person'))],
+            ['key' => 'organisations', 'label' => 'organisations', 'value' => $setCount($this->profile->itemSet('institution'))],
+            ['key' => 'locations', 'label' => 'locations', 'value' => $this->statCounts['locations'] ?? 0,
+                'sub' => $countries > 0 ? ['key' => 'inCountries', 'n' => $countries] : null],
+            ['key' => 'languages', 'label' => 'languages', 'value' => $setCount($this->profile->itemSet('language'))],
+            ['key' => 'subjectsTags', 'label' => 'subjectsTags', 'value' => $setCount($this->profile->itemSet('subject'))],
+            ['key' => 'publications', 'label' => 'publications', 'value' => $setCount($this->profile->itemSet('publications'))],
+            ['key' => 'podcasts', 'label' => 'podcastEpisodes', 'value' => $setCount($this->profile->itemSet('podcasts'))],
+            ['key' => 'youtube', 'label' => 'youtubeVideos', 'value' => $setCount($this->profile->itemSet('youtube'))],
         ]);
     }
 
