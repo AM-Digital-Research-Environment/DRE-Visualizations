@@ -211,9 +211,15 @@ class Module extends AbstractModule
 
         // The embed endpoint is served into third-party pages via <iframe>, so it
         // must be reachable by everyone — including anonymous visitors. Grant the
-        // null (all) role access to the site-facing embed and data controllers
-        // only; the public site route itself still scopes them to a published site.
-        $acl->allow(null, [Controller\Site\EmbedController::class, Controller\Site\DataController::class]);
+        // null (all) role access to the site-facing embed, data and basemap
+        // controllers only; the public site route itself still scopes them to a
+        // published site. The basemap style is the URL every map (DRE Search's
+        // too) loads when no basemap is configured.
+        $acl->allow(null, [
+            Controller\Site\EmbedController::class,
+            Controller\Site\DataController::class,
+            Controller\Site\BasemapController::class,
+        ]);
 
         // Allow that widget to be framed cross-origin (slides, project sites, …).
         $event->getApplication()->getEventManager()->attach(MvcEvent::EVENT_FINISH, new EmbedFraming(), 100);
