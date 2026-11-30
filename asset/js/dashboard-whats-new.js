@@ -56,6 +56,9 @@
         container.appendChild(body);
 
         function renderBody() {
+            // Dispose the previous period's chart before dropping its node, or
+            // every period switch leaks an ECharts instance.
+            if (ns.disposeWithin) ns.disposeWithin(body);
             ns.setChildren(body);
 
             if (active.topProjects && active.topProjects.length) {
