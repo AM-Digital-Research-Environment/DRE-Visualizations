@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.57.2] - 2026-11-30
+
 ### Fixed
 
 - **The Featured Collections block renders again.** 2.57.1 called `PublishedData` from the block without importing it, a fatal error on any page carrying the block; that build was tagged but never released. This release carries all of 2.57.1's changes.
@@ -1277,7 +1279,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.2...HEAD
+[2.57.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.1...v2.57.2
 [2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.57.0...v2.57.1
 [2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.55.4...v2.56.0
