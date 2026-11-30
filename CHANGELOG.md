@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Added
+
+- **The semantic map names its groups of similar records** (#18). Coloured by group, the map's legend said "Group 1" to "Group 30". The embeddings build now names each group after the public subjects that set it apart (common on its records, rarer on the rest of the map), such as "COVID-19 Pandemic · French" or "Southern Cameroons · British Colonisation"; the legend shows two and a point's tooltip all three. A group with no subject common enough to name it, mostly publications and videos with few subjects, stays "Group n", as does every group until the next embeddings build, which adds `clusterLabels` to the map input. The schema is not bumped: an older build simply has no names.
+
 ### Fixed
 
 - **The fill-pattern toggle tells a screen reader whether it is on** (#12). Switching patterns on changed the button's hover title to "Hide the fill patterns" but left its accessible name as "Tell the colours apart with fill patterns" and exposed no state, so a screen reader announced the same thing either way. The button now keeps one name and carries `aria-pressed`, updated on every chart's toggle when any one is pressed.

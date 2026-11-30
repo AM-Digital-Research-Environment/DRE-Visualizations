@@ -26,15 +26,37 @@
         return groups;
     }
 
-    function seriesFor(items, mode) {
+    /**
+     * Legend names for the clusters: the build's distinctive subjects
+     * (clusterLabels, two of up to three, to keep the legend scannable), or
+     * "Group n" for a cluster without any, or for a map built before the
+     * labels existed. Two clusters can share their top subjects, and a legend
+     * toggles series by name, so a repeated name gets its group number.
+     */
+    function clusterNames(keys, labels) {
+        var fallback = function (key) { return ns.t('semanticClusterName', 'Group') + ' ' + (Number(key) + 1); };
+        var names = {};
+        var seen = {};
+        keys.forEach(function (key) {
+            var subjects = Array.isArray(labels) && Array.isArray(labels[key]) ? labels[key] : [];
+            var name = subjects.length ? subjects.slice(0, 2).join(' · ') : fallback(key);
+            if (seen[name]) name += ' (' + fallback(key) + ')';
+            seen[name] = true;
+            names[key] = name;
+        });
+        return names;
+    }
+
+    function seriesFor(items, mode, labels) {
         var groups = groupItems(items, mode);
-        return Object.keys(groups).sort(function (a, b) {
+        var keys = Object.keys(groups);
+        var names = mode === 'cluster' ? clusterNames(keys.slice().sort(function (a, b) { return Number(a) - Number(b); }), labels) : {};
+        return keys.sort(function (a, b) {
             return mode === 'cluster' ? Number(a) - Number(b) : a.localeCompare(b);
         }).reduce(function (series, key, index) {
             var rows = groups[key];
-            var name = mode === 'cluster'
-                ? ns.t('semanticClusterName', 'Group') + ' ' + (Number(key) + 1)
-                : (rows[0].typeLabel || key);
+            var name = mode === 'cluster' ? names[key] : (rows[0].typeLabel || key);
+            var subjects = mode === 'cluster' && Array.isArray(labels) && Array.isArray(labels[key]) ? labels[key] : [];
             var color = ns.COLORS[index % ns.COLORS.length];
             // Faint low-signal points get a series of their own: past
             // largeThreshold ECharts draws a series in one batch and ignores
@@ -58,6 +80,7 @@
                             id: item.id,
                             title: item.title,
                             typeLabel: item.typeLabel || item.type,
+                            subjects: subjects,
                             lowSignal: faint
                         };
                     })
@@ -67,7 +90,7 @@
         }, []);
     }
 
-    function option(items, mode) {
+    function option(items, mode, labels) {
         return {
             animation: !ns.prefersReducedMotion(),
             animationDuration: 450,
@@ -76,8 +99,12 @@
                 confine: true,
                 formatter: function (params) {
                     var row = params.data || {};
+                    // In cluster mode, all the group's subjects: the legend shows two.
+                    var subjects = row.subjects && row.subjects.length
+                        ? '<br>' + echarts.format.encodeHTML(ns.t('semanticClusterSubjects', 'Subjects of this group') + ': ' + row.subjects.join(' · '))
+                        : '';
                     return '<strong>' + echarts.format.encodeHTML(row.title || '') + '</strong><br>'
-                        + echarts.format.encodeHTML(row.typeLabel || '');
+                        + echarts.format.encodeHTML(row.typeLabel || '') + subjects;
                 }
             },
             // The chart container already has a concise, translatable image
@@ -97,7 +124,7 @@
                 { type: 'inside', xAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true },
                 { type: 'inside', yAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true }
             ],
-            series: seriesFor(items, mode)
+            series: seriesFor(items, mode, labels)
         };
     }
 
@@ -124,7 +151,7 @@
                     button.classList.add('is-active');
                     button.setAttribute('aria-pressed', 'true');
                     chart.setOption({ legend: { selected: {} }, series: [] }, { replaceMerge: ['series'] });
-                    chart.setOption(option(items, mode), { replaceMerge: ['series'] });
+                    chart.setOption(option(items, mode, chart._semanticLabels), { replaceMerge: ['series'] });
                     chart._semanticRestoreLabel();
                 });
                 group.appendChild(button);
@@ -246,6 +273,7 @@
 
         var chart = ns.initChart(chartEl);
         chart._semanticMode = 'type';
+        chart._semanticLabels = payload.clusterLabels;
         chart._noDecal = true;
         chart._noDataTable = true;   // the record list below is this map's alternative
         chart._zoomable = true;      // zoom buttons in the panel toolbar (core/toolbar.js)
@@ -253,7 +281,7 @@
             chartEl.setAttribute('role', 'img');
             chartEl.setAttribute('aria-label', chartLabel);
         };
-        chart.setOption(option(items, 'type'));
+        chart.setOption(option(items, 'type', chart._semanticLabels));
         chart._semanticRestoreLabel();
         chart.on('click', function (params) {
             var id = Number(params.data && params.data.id);
@@ -262,7 +290,7 @@
             }
         });
         chart._rvRebuild = function () {
-            chart.setOption(option(items, chart._semanticMode || 'type'), true);
+            chart.setOption(option(items, chart._semanticMode || 'type', chart._semanticLabels), true);
             chart._semanticRestoreLabel();
         };
         toolbar.appendChild(modeControl(chart, items));

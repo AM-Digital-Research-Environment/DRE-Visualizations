@@ -36,6 +36,8 @@ const SEMANTIC = {
     type: i % 2 ? 'podcasts' : 'publications', typeLabel: i % 2 ? 'Podcast' : 'Publication',
     cluster: i % 3, lowSignal: i % 11 === 0, title: `Public record ${i + 1}`,
   })),
+  // Two clusters share their top two subjects; the third has none.
+  clusterLabels: [['Music', 'Ghana', 'Drums'], ['Music', 'Ghana'], []],
 };
 
 /**
@@ -477,6 +479,17 @@ test.describe('every block boots', () => {
     await expect(first).toHaveAttribute('title', 'Hide the fill patterns');
     await first.click();
     await expect(first).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the semantic map names its clusters by their subjects', async ({ page }) => {
+    await stubData(page, fullData);
+    await openSurface(page, 'semantic');
+    await page.getByRole('button', { name: 'Group of similar records' }).click();
+    const names = () => page.locator('.semantic-map-chart').evaluate((el) => [...new Set(
+      window.echarts.getInstanceByDom(el).getOption().series.map((series) => series.name))]);
+    // Two subjects in the legend; a repeated name gets its group number; a
+    // cluster with no subject keeps the numbered fallback.
+    await expect.poll(names).toEqual(['Music · Ghana', 'Music · Ghana (Group 2)', 'Group 3']);
   });
 
   test('journals, publishers and book series share one panel with a switch', async ({ page }) => {

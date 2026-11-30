@@ -306,6 +306,44 @@ class EmbeddingBuildTests(unittest.TestCase):
         finally:
             emb.OUT_DIR, emb.RELEASE_DIR, emb.OUTPUT_DIMS = old_out, old_release, old_dims
 
+    def test_cluster_labels_name_clusters_by_their_distinctive_subjects(self):
+        def card(item_id, subjects):
+            return emb.Card(item_id, "research-items", "Research item", "T", "", "h", 1, 1, False, False, [], subjects=subjects)
+
+        cards = [
+            # Cluster 0: every record says "Music"; one variant repeats it.
+            card(1, ["African Music", "Music", "Ghana", "Africa"]),
+            card(2, ["African Music", "Music", "Ghana", "Africa"]),
+            card(3, ["African Music", "Ghana", "Africa"]),
+            # Cluster 1: tagged mostly with what the whole map shares.
+            card(4, ["Africa"]),
+            card(5, ["Africa", "Kenya"]),
+            card(6, []),
+            card(7, []),
+            card(8, []),
+            card(9, []),
+            card(10, []),
+            card(11, []),
+            card(12, []),
+        ]
+        clusters = [0, 0, 0] + [1] * 9
+        labels = emb.cluster_labels(cards, clusters, 2)
+        # "Music" says what "African Music" already says; "Africa" is on most
+        # of the map, so it sets cluster 0 apart less than its own subjects.
+        self.assertEqual([["African Music", "Ghana"], []], [labels[0][:2], labels[1]])
+        self.assertNotIn("Music", labels[0])
+        # "Kenya" is on one record of nine: too few to name the cluster.
+        self.assertEqual([], labels[1])
+
+    def test_cluster_labels_keep_at_most_the_limit(self):
+        cards = [
+            emb.Card(i, "projects", "Project", "T", "", "h", 1, 1, False, False, [], subjects=["Alpha", "Beta", "Gamma", "Delta"])
+            for i in range(1, 4)
+        ] + [emb.Card(4, "projects", "Project", "T", "", "h", 1, 1, False, False, [], subjects=["Other"])]
+        labels = emb.cluster_labels(cards, [0, 0, 0, 1], 2, limit=2)
+        self.assertEqual(2, len(labels[0]))
+        self.assertEqual([], labels[1])  # one record: a subject needs two
+
     def test_two_record_projection_does_not_enter_invalid_umap_mode(self):
         import numpy as np
 
@@ -378,6 +416,7 @@ class EmbeddingBuildTests(unittest.TestCase):
                     {"id", "x", "y", "type", "typeLabel", "cluster", "lowSignal", "title"},
                     set(map_data["items"][0]),
                 )
+                self.assertEqual([[], []], map_data["clusterLabels"])
                 self.assertEqual("Episode", similar_data["catalog"]["1"]["title"])
                 self.assertEqual(2, similar_data["items"]["1"][0]["id"])
                 self.assertEqual(2, report["totals"]["cards"])

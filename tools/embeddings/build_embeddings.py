@@ -23,7 +23,7 @@ import time
 import tempfile
 from array import array
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
@@ -57,6 +57,10 @@ FLUSH_EVERY_BATCHES = int(os.environ.get("DRE_EMBEDDING_FLUSH_EVERY", "10"))
 CARD_MAX_WORDS = 900
 LOW_SIGNAL_THRESHOLD = 100
 SIMILAR_TOP_K = 12
+# Cluster names: up to this many subjects, each on at least this share of
+# the cluster's records and more common there than across the whole map.
+CLUSTER_LABEL_SUBJECTS = 3
+CLUSTER_LABEL_MIN_SHARE = 0.2
 UMAP_NEIGHBORS = 15
 UMAP_MIN_DIST = 0.1
 UMAP_SEED = 42
@@ -109,6 +113,9 @@ class Card:
     low_signal: bool
     languages: list[str]
     signal_chars: int = 0
+    # The record's public subject labels, kept apart from the card text to
+    # name the map's clusters (cluster_labels).
+    subjects: list[str] = field(default_factory=list)
 
 
 def utc_now() -> str:
@@ -359,6 +366,7 @@ def build_card(
         low_signal=signal_chars < low_signal_threshold,
         languages=languages,
         signal_chars=signal_chars,
+        subjects=subjects,
     )
 
 
@@ -591,6 +599,61 @@ def project_and_cluster(matrix):
     return coords, clusters, cluster_count
 
 
+def _label_words(text: str) -> set[str]:
+    return {word for word in re.findall(r"\w+", text.casefold()) if len(word) >= 4}
+
+
+def _labels_overlap(a: str, b: str) -> bool:
+    """True for two names that say one thing twice: "African Music" and "Music",
+    or "COVID-19 Pandemic" and "COVID-19 (Disease)"."""
+    a_key, b_key = a.casefold(), b.casefold()
+    return a_key in b_key or b_key in a_key or bool(_label_words(a) & _label_words(b))
+
+
+def cluster_labels(
+    cards: Sequence[Card],
+    clusters,
+    cluster_count: int,
+    limit: int = CLUSTER_LABEL_SUBJECTS,
+    min_share: float = CLUSTER_LABEL_MIN_SHARE,
+) -> list[list[str]]:
+    """Name each k-means cluster by the subjects that set it apart.
+
+    A subject scores share * log(lift): how many of the cluster's records carry
+    it, weighted by how much more common it is there than on the whole map, so
+    a subject every cluster shares names none of them. Subjects on fewer than
+    `min_share` of the cluster's records are left out: a cluster of mostly
+    untagged publications gets no name rather than one borrowed from five of
+    its ninety records, and the map falls back to its resource type. Subjects
+    are public values already on the cards, so the names reveal nothing new.
+    """
+    total = len(cards)
+    overall = Counter(subject for card in cards for subject in set(card.subjects))
+    members: list[list[Card]] = [[] for _ in range(cluster_count)]
+    for index, card in enumerate(cards):
+        members[int(clusters[index])].append(card)
+    labels: list[list[str]] = []
+    for rows in members:
+        size = len(rows)
+        counts = Counter(subject for card in rows for subject in set(card.subjects))
+        scored = []
+        for subject, count in counts.items():
+            share = count / size
+            lift = share / (overall[subject] / total)
+            if count < 2 or share < min_share or lift <= 1:
+                continue
+            scored.append((-share * math.log(lift), -count, subject))
+        chosen: list[str] = []
+        for _, _, subject in sorted(scored):
+            if any(_labels_overlap(subject, kept) for kept in chosen):
+                continue
+            chosen.append(subject)
+            if len(chosen) == limit:
+                break
+        labels.append(chosen)
+    return labels
+
+
 def corpus_layouts(cards: Sequence[Card], matrix, corpora: Sequence[str] = LAYOUT_CORPORA) -> dict[str, list[list[float]]]:
     """Per-corpus 2-D layouts as [id, x, y] rows, for the dashboard panels."""
     layouts: dict[str, list[list[float]]] = {}
@@ -770,6 +833,9 @@ def write_derived(
             "seed": UMAP_SEED,
         },
         "clustering": {"algorithm": "k-means", "clusters": cluster_count, "seed": UMAP_SEED},
+        # Indexed by cluster number; an empty list is a cluster with no subject
+        # common enough to name it.
+        "clusterLabels": cluster_labels(cards, clusters, cluster_count),
         "types": dict(sorted(counts.items())),
         "items": [
             {
@@ -889,6 +955,15 @@ def validate_artifacts(out_dir: Path = OUT_DIR, release_dir: Path = RELEASE_DIR)
         raise ValueError("Semantic artifacts contain duplicate resource IDs.")
     if set(map_ids) != set(catalog_ids) or map_ids != vector_ids:
         raise ValueError("Map, recommendation catalog, and vector row IDs disagree.")
+
+    labels = map_data.get("clusterLabels")
+    cluster_count = (map_data.get("clustering") or {}).get("clusters")
+    if labels is not None and (
+        not isinstance(labels, list)
+        or len(labels) != cluster_count
+        or any(not isinstance(row, list) or not all(isinstance(v, str) and v for v in row) for row in labels)
+    ):
+        raise ValueError("Semantic map clusterLabels must hold one list of subject names per cluster.")
 
     map_types = {str(row.get("id")): row.get("type") for row in map_items}
     layouts = map_data.get("corpusLayouts", {})

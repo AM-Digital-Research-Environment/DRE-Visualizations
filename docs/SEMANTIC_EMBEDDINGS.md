@@ -92,7 +92,14 @@ Input payloads:
   In the shared map one corpus fills a small patch; its own layout spreads it
   over a dashboard panel. The *by similarity* panels read it: publications
   coloured by type, podcast episodes by series, YouTube videos by playlist
-  (the eight largest groups, the rest as "Other");
+  (the eight largest groups, the rest as "Other"). `clusterLabels` names
+  the k-means clusters, one list per cluster number: up to three public
+  subject labels, each on at least 20 % of the cluster's records, ranked by
+  share × log(lift) against the whole map and without near-repeats ("Music"
+  after "African Music"). A cluster with no such subject, typically
+  publications or videos with few subjects, has an empty list and the map
+  calls it "Group n", as it does for a build made before the labels
+  existed. The legend shows the first two; the tooltip all of them;
 - `similar.json`: a display catalog and up to 12 cosine neighbours per eligible
   source, each `{id, score}`;
 - `report.json`: corpus/publicity counts, low-signal and truncation totals, cache
