@@ -13,6 +13,19 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Blocks show nothing, not an error, when there is no data to show** (#52). The thirteen site-page blocks that load their data in the browser mounted a spinner whatever the snapshot held, so on a non-canonical site, before the first regeneration, or while publication was withdrawn (including the automatic withdrawal after a privatising edit), the home page's Collection Overview and every widget ended in the error state. Each block now renders only when its artifact is published for the canonical site, and its embed answers 404 otherwise.
+- **Person networks colour their groups apart and keep top people connected** (#53). The Network Explorer's collaboration graph and the YouTube and podcast speaker networks now build their communities as the co-author network does: the people shown are chosen so that a top-ranked person is never an isolated dot, groups are found among those people only, numbered by size, and those past the palette's twelve colours share one *Smaller groups* colour instead of repeating others. **Regenerate now** after updating.
+- **Screen readers hear what is drawn** (#51). A chart keeps its name after a light/dark switch instead of ECharts' generic English summary; the knowledge graph's connection list and the Places country list follow the sliders, legend and decade buttons while open; and the photo lightbox is named by the photo's title.
+- **Anonymous visitors can load the default basemap** (#54). The `/dre-basemap/light` style, which every map (DRE Search's too) uses when no basemap is configured, required a login.
+- **Smaller front-end fixes** (#54). Scrolling the page over the Photo Browsing map no longer zooms it; the Entity Network's arrow keys and search no longer throw without WebGL; switching What's New periods no longer leaks a chart; the first ArrowLeft in a graph lands on the last node; and the network and map legend swatches stay round at any font size.
+- **Uninstalling removes the downloaded semantic inputs** too, as the administration guide says (#55).
+
+### Changed
+
+- **The semantic build pipeline** (#50). The newest release is chosen by its publication date, not its commit's date, which nightly builds on one commit share (in the workflow and in the module). The model is installed in a job whose token can only read, and a separate job publishes; the word-cloud workflow is split the same way. Full-vector releases are no longer published when the vectors are unchanged, and only the ten newest are kept, plus any tag listed in the new `SEMANTIC_VECTORS_PINNED` repository variable: add the tag amira-mcp-server pins (if any) there before the next nightly build.
+
 ## [2.57.0] - 2026-11-26
 
 ### Added
