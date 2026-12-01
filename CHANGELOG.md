@@ -16,6 +16,8 @@ workflow publishes it as the notes of the GitHub release
 ### Changed
 
 - The vendored design-token rules follow DRE-theme's: a wrapped `var()` fallback is no longer linted as active lengths, `-1px` to `-3px` hairlines pass, and two-hyphen logical longhands are checked against the spacing scale. Nothing in this module needed to change.
+- The vendored token table carries DRE-theme 2.56's `--sticky-top`, and the generated `asset/css/dre-tokens-fallback.min.css` is rebuilt from it (both vendorings had left it stale, failing CI's bundle check).
+- Development tooling only: cross-spawn moves to 7.1.2 (GHSA-ghv9-86vm-4v8m, critical, through ESLint) and the `glob` override from 14.0.4 to 14.0.7 (GHSA-qxr8-q827-836c), as in DRE-theme and DRE Search. The release zip ships none of it.
 
 ## [2.61.0] - 2026-11-30
 
