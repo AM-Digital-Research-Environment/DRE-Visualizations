@@ -1,92 +1,113 @@
 {
-  "$comment": "Group labels for the ILAM full-text map, applied with `fulltext_map.py label`. A label applies only while its group keeps the recorded size: a re-export that changes the groups drops the labels instead of misplacing them.",
+  "$comment": "Group labels for the ILAM full-text map, applied with `fulltext_map.py label`. A label applies only while its group holds the articles it was written for (`members`, a digest of their sorted ids recorded with `label --pin`): a re-export that changes the groups drops the labels instead of misplacing them.",
   "labelledBy": "Claude Opus 5.5 (Anthropic)",
   "from": "the titles of each group's articles",
   "date": "2026-11-04",
   "groups": {
     "1": {
       "size": 47,
-      "label": "Popular music, identity and politics"
+      "label": "Popular music, identity and politics",
+      "members": "e01eb91970b27a14"
     },
     "2": {
       "size": 34,
-      "label": "ILAM, Hugh Tracey and record releases"
+      "label": "ILAM, Hugh Tracey and record releases",
+      "members": "6d43d28b1cb9990f"
     },
     "3": {
       "size": 34,
-      "label": "Dance, ritual and spirit possession"
+      "label": "Dance, ritual and spirit possession",
+      "members": "efaa8941a4888e45"
     },
     "4": {
       "size": 32,
-      "label": "Musical instruments and their classification"
+      "label": "Musical instruments and their classification",
+      "members": "56816d4d91d10d1b"
     },
     "5": {
       "size": 31,
-      "label": "Xylophone, mbira and harp music: tunings and structure"
+      "label": "Xylophone, mbira and harp music: tunings and structure",
+      "members": "5ec8d2017ddd5a1a"
     },
     "6": {
       "size": 28,
-      "label": "Colleges, societies and conferences"
+      "label": "Colleges, societies and conferences",
+      "members": "b6e84c83ccfb2f6d"
     },
     "7": {
       "size": 28,
-      "label": "Book reviews: jazz and urban popular music"
+      "label": "Book reviews: jazz and urban popular music",
+      "members": "413a903302215c54"
     },
     "8": {
       "size": 23,
-      "label": "Reviews of reference works and recordings"
+      "label": "Reviews of reference works and recordings",
+      "members": "fab52fed1755c33b"
     },
     "9": {
       "size": 22,
-      "label": "Church music and Christian worship"
+      "label": "Church music and Christian worship",
+      "members": "185775a5da1f34d8"
     },
     "10": {
       "size": 22,
-      "label": "Early reviews of books and records"
+      "label": "Early reviews of books and records",
+      "members": "3a598a88cabae035"
     },
     "11": {
       "size": 19,
-      "label": "Music, society and education"
+      "label": "Music, society and education",
+      "members": "2f4231d9ef53c173"
     },
     "12": {
       "size": 19,
-      "label": "Rhythm, melody and musical analysis"
+      "label": "Rhythm, melody and musical analysis",
+      "members": "bdd1aab142ea1e56"
     },
     "13": {
       "size": 18,
-      "label": "Sahara, North Africa and the Swahili coast"
+      "label": "Sahara, North Africa and the Swahili coast",
+      "members": "3fe4c14f9a2d3f16"
     },
     "14": {
       "size": 17,
-      "label": "Yoruba and Nigerian music"
+      "label": "Yoruba and Nigerian music",
+      "members": "5828a61332d439b6"
     },
     "15": {
       "size": 16,
-      "label": "Ghanaian drumming: Akan and Ewe"
+      "label": "Ghanaian drumming: Akan and Ewe",
+      "members": "17051b7170cab8b0"
     },
     "16": {
       "size": 16,
-      "label": "Mbira and lamellophones: names and history"
+      "label": "Mbira and lamellophones: names and history",
+      "members": "b40c2400173d5769"
     },
     "17": {
       "size": 16,
-      "label": "Hip hop, highlife and urban youth"
+      "label": "Hip hop, highlife and urban youth",
+      "members": "124e4346a1e6dce8"
     },
     "18": {
       "size": 14,
-      "label": "Guitar music in East and Central Africa"
+      "label": "Guitar music in East and Central Africa",
+      "members": "68dbc82dc9da0e60"
     },
     "19": {
       "size": 13,
-      "label": "Recording tours and fieldwork"
+      "label": "Recording tours and fieldwork",
+      "members": "41a999f31b9fad75"
     },
     "20": {
       "size": 11,
-      "label": "Reviews: German-language and Afro-Brazilian studies"
+      "label": "Reviews: German-language and Afro-Brazilian studies",
+      "members": "6fd563908e3c69ae"
     },
     "21": {
       "size": 10,
-      "label": "Early reviews of periodicals and studies"
+      "label": "Early reviews of periodicals and studies",
+      "members": "5c73d9d7da7e78b8"
     }
   }
 }

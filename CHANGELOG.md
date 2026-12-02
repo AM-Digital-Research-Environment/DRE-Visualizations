@@ -13,6 +13,20 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **The heatmap's data table and CSV match the chart.** Each heatmap cell is a column, a row and a count, but the shared table builder read it as a plain series: it labelled the cell by its position in the data, dropped the row name and wrote `1 | 0 | 7` as its value, so a count under French could appear under English. The heatmap now supplies its own rows (row, column, value), resolved as its tooltip resolves them, for the download and the accessible table alike.
+- **Episode-length bands read in the page's language.** "Under 20 min" and the other podcast duration bands reached the chart, its table and its CSV in English on every page. The snapshot now carries a key per band beside the English name, and the browser words it through the translation catalogue, as the stat cards do since #41. **Regenerate now** after updating; until then the bands show the old snapshot's English. The schema is not bumped: an older snapshot's names still show as written.
+- **A linked publisher keeps its spelling and link whatever the order of the records.** When a publication naming a publisher as text (`test press`) came before one linking its Omeka record (`Test Press`), the two were counted together but the row kept the literal spelling and lost its link. The row now starts from the linked record either way.
+- **"Try again" recovers from a malformed snapshot file.** The loader shares each downloaded body between the blocks that ask for it and kept a body that failed to parse, so retrying parsed the same broken text again instead of downloading it. A body that is not JSON is now dropped, and the retry fetches it afresh.
+- **ILAM Places: a country named inside a longer name counts once** (#32). Each name pattern ran on its own, so "Democratic Republic of the Congo" counted for both Congos, and "Belgian Congo", "Congo Free State", "Congo belge" and "Southern Rhodesia" counted twice for the Democratic Republic of the Congo or Zimbabwe, which could lift an article over the three-mention threshold. Each stretch of text now counts once, for the longest name found there; "Ruanda-Urundi" still names both Rwanda and Burundi. The shipped Places data is unchanged until `fulltext_map.py features` is re-run on the private harvest.
+
+### Changed
+
+- **ILAM group labels are tied to their articles, not only their group's size** (#32). HDBSCAN numbers groups by size, so two groups of the same size could trade numbers in a rebuild and keep each other's names. The labels file now records a digest of each group's sorted article ids (`fulltext_map.py label --pin`, run once after naming), and `label` applies a name only to a group with the same articles. The 21 current ILAM labels are pinned to the shipped map; nothing on the page changes.
+- **The ILAM harvest keeps the last good copy when the key loses access to private text.** It wrote `items.jsonl` and its report before noticing that no item carried full text, so a metadata-only answer replaced a usable harvest. It now checks first, and writes both files beside the old ones before swapping them in.
+- The full-text tools have their own tests (`python -m unittest discover -s tools/fulltext/tests -v`), run in CI's `embeddings` job.
+
 ## [2.62.0] - 2026-12-02
 
 ### Changed

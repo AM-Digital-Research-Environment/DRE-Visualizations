@@ -578,12 +578,26 @@
 
     ns.charts = ns.charts || {};
 
+    // The snapshot names each episode-length band by key (#41); each label is a
+    // literal ns.t() call so the build collects it for the translation catalogue.
+    // An entry without a known key (an older snapshot) shows its name as written.
+    var BANDS = {
+        'duration.under20': function () { return ns.t('duration.under20', 'Under 20 min'); },
+        'duration.20to30': function () { return ns.t('duration.20to30', '20–30 min'); },
+        'duration.30to40': function () { return ns.t('duration.30to40', '30–40 min'); },
+        'duration.40to50': function () { return ns.t('duration.40to50', '40–50 min'); },
+        'duration.50to60': function () { return ns.t('duration.50to60', '50–60 min'); },
+        'duration.over60': function () { return ns.t('duration.over60', '60 min +'); }
+    };
+
     ns.charts.buildHistogram = function (el, data) {
         var entries = toEntries(data);
         if (!entries.length) return;
         var chart = initChart(el);
 
-        var names = entries.map(function (e) { return e.name; });
+        var names = entries.map(function (e) {
+            return Object.prototype.hasOwnProperty.call(BANDS, e.key) ? BANDS[e.key]() : e.name;
+        });
         var values = entries.map(function (e) { return e.value; });
 
         chart.setOption({
@@ -1048,6 +1062,17 @@
                 }
             ]
         });
+        // Each cell is [column index, row index, count]: the generic series walk
+        // in ns.chartCsvRows would label it by its position in the data and write
+        // the triple as its value. Resolve both labels as the tooltip does, so
+        // the CSV and the data table read like the picture.
+        chart.csvRows = function () {
+            var cells = data.values.filter(function (v) {
+                return data.rows[v[1]] != null && data.cols[v[0]] != null;
+            }).sort(function (a, b) { return a[1] - b[1] || a[0] - b[0]; });
+            return [[ns.t('row', 'Row'), ns.t('column', 'Column'), ns.t('value', 'Value')]]
+                .concat(cells.map(function (v) { return [data.rows[v[1]], data.cols[v[0]], v[2]]; }));
+        };
         // Re-apply the theme-aware ramp when the light/dark theme toggles.
         chart._rvRebuild = function () {
             chart.setOption({ visualMap: { inRange: { color: ns.accentRamp() } } });

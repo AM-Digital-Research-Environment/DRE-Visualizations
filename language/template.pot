@@ -105,6 +105,26 @@ msgstr[1] ""
 msgid "+{count} more — keep typing to narrow"
 msgstr ""
 
+#: config/client-strings.json:duration.20to30
+msgid "20–30 min"
+msgstr ""
+
+#: config/client-strings.json:duration.30to40
+msgid "30–40 min"
+msgstr ""
+
+#: config/client-strings.json:duration.40to50
+msgid "40–50 min"
+msgstr ""
+
+#: config/client-strings.json:duration.50to60
+msgid "50–60 min"
+msgstr ""
+
+#: config/client-strings.json:duration.over60
+msgid "60 min +"
+msgstr ""
+
 #: src/Site/BlockRegistry.php:65
 msgid "A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
 msgstr ""
@@ -504,6 +524,10 @@ msgstr ""
 
 #: config/client-strings.json:kgHalosTitle
 msgid "Colour the rings to group entities that keep appearing together"
+msgstr ""
+
+#: config/client-strings.json:column
+msgid "Column"
 msgstr ""
 
 #: config/client-strings.json:comesFromHere
@@ -2156,6 +2180,10 @@ msgstr ""
 msgid "Resume the layout"
 msgstr ""
 
+#: config/client-strings.json:row
+msgid "Row"
+msgstr ""
+
 #: view/dre-visualizations/admin/maintenance/index.phtml:150
 msgid "Run this again after removing the block by mistake. It changes only sites you can edit, leaves every other block where it is, and does nothing where the block is already present."
 msgstr ""
@@ -2788,6 +2816,10 @@ msgstr ""
 
 #: config/client-strings.json:undated
 msgid "Undated"
+msgstr ""
+
+#: config/client-strings.json:duration.under20
+msgid "Under 20 min"
 msgstr ""
 
 #: config/client-strings.json:unknownCountry

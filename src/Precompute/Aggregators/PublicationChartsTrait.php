@@ -54,11 +54,13 @@ trait PublicationChartsTrait
     {
         $rows = [];      // key => row; 'i<id>' for a linked record, 't<lower>' for text
         $byTitle = [];   // lower-cased linked title => row key
+        $linked = [];    // row key => the linked record's row, before any count
         foreach ($itemIds as $iid) {
             foreach ($links[$iid] ?? [] as [$t, , $vrid]) {
                 $title = trim((string) ($items[$vrid]['title'] ?? ''));
                 if ($t === $term && $title !== '') {
                     $byTitle[mb_strtolower($title)] ??= 'i' . $vrid;
+                    $linked['i' . $vrid] ??= ['name' => $title, 'value' => 0, 'itemId' => $vrid];
                 }
             }
         }
@@ -83,7 +85,9 @@ trait PublicationChartsTrait
                     continue;
                 }
                 $seen[$key] = true;
-                $rows[$key] ??= ['name' => $val, 'value' => 0];
+                // A literal matching a linked record starts that record's row,
+                // canonical title and link included, whichever item comes first.
+                $rows[$key] ??= $linked[$key] ?? ['name' => $val, 'value' => 0];
                 $rows[$key]['value']++;
             }
         }

@@ -84,6 +84,17 @@
                 }
             ]
         });
+        // Each cell is [column index, row index, count]: the generic series walk
+        // in ns.chartCsvRows would label it by its position in the data and write
+        // the triple as its value. Resolve both labels as the tooltip does, so
+        // the CSV and the data table read like the picture.
+        chart.csvRows = function () {
+            var cells = data.values.filter(function (v) {
+                return data.rows[v[1]] != null && data.cols[v[0]] != null;
+            }).sort(function (a, b) { return a[1] - b[1] || a[0] - b[0]; });
+            return [[ns.t('row', 'Row'), ns.t('column', 'Column'), ns.t('value', 'Value')]]
+                .concat(cells.map(function (v) { return [data.rows[v[1]], data.cols[v[0]], v[2]]; }));
+        };
         // Re-apply the theme-aware ramp when the light/dark theme toggles.
         chart._rvRebuild = function () {
             chart.setOption({ visualMap: { inRange: { color: ns.accentRamp() } } });

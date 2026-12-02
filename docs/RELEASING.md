@@ -5,7 +5,8 @@
 2. On a clean `main`, run `npm run build`, `npm run check`, `npm run test:browser`, and with an
    Omeka S core checkout `OMEKA_CORE=… npm run test:php` (also with
    `-- --php 8.4`) and `OMEKA_CORE=… npm run phpstan`, plus
-   `python -m unittest discover -s tools/embeddings/tests -v` with the embedding
+   `python -m unittest discover -s tools/embeddings/tests -v` and
+   `python -m unittest discover -s tools/fulltext/tests -v` with the embedding
    dependencies installed. If generated artifacts changed shape, confirm
    `SnapshotPublisher::SCHEMA_VERSION` was bumped and say in the changelog that
    the upgrade needs a regeneration.

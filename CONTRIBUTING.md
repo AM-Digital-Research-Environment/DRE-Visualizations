@@ -26,6 +26,7 @@ npm run check:lighthouse                        # page weight and scores, after 
 OMEKA_CORE=/path/to/omeka-s npm run test:php   # PHP 8.5 in Docker; add -- --php 8.4
 OMEKA_CORE=/path/to/omeka-s npm run phpstan
 python -m unittest discover -s tools/embeddings/tests -v
+python -m unittest discover -s tools/fulltext/tests -v
 ```
 
 `npm run check:lighthouse` loads every block fixture that renders the golden

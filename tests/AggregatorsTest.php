@@ -297,6 +297,13 @@ check($aggregators->buildTopValues([1, 2, 3, 4, 5], $pubLinks, $pubLits, $pubIte
 ], 'buildTopValues counts links by record and folds matching literals into them');
 check($aggregators->buildTopValues([1, 2, 3], $pubLinks, $pubLits, $pubItems, 'dcterms:isPartOf') === null, 'buildTopValues null when term absent');
 check($aggregators->countDistinctValues([1, 2, 3, 4, 5], $pubLinks, $pubLits, $pubItems, 'dcterms:publisher') === 3, 'countDistinctValues counts linked and literal publishers once each');
+// The literal's item first: the row still takes the linked record's spelling and link.
+$orderItems = [710 => ['title' => 'Test Press']];
+$orderLinks = [2 => [['dcterms:publisher', 'P', 710]]];
+$orderLits = [1 => ['dcterms:publisher' => ['test press']]];
+$canonical = [['name' => 'Test Press', 'value' => 2, 'itemId' => 710]];
+check($aggregators->buildTopValues([1, 2], $orderLinks, $orderLits, $orderItems, 'dcterms:publisher') === $canonical, 'buildTopValues keeps the linked publisher when a literal comes first');
+check($aggregators->buildTopValues([2, 1], $orderLinks, $orderLits, $orderItems, 'dcterms:publisher') === $canonical, 'buildTopValues keeps the linked publisher when the link comes first');
 
 // --- buildTopLinkedOfClass (journals and book series through the records they link) ---
 $venueItems = [
@@ -782,9 +789,9 @@ check($wholeTriangles, 'louvainMultiLevel: never splits a triangle');
 // --- media charts: duration bands + curated PHP word-form fallback ---
 $duration = $aggregators->buildDurationHistogram([0, 15 * 60, 25 * 60, 65 * 60]);
 check($duration === [
-    ['name' => 'Under 20 min', 'value' => 1],
-    ['name' => '20–30 min', 'value' => 1],
-    ['name' => '60 min +', 'value' => 1],
+    ['key' => 'duration.under20', 'name' => 'Under 20 min', 'value' => 1],
+    ['key' => 'duration.20to30', 'name' => '20–30 min', 'value' => 1],
+    ['key' => 'duration.over60', 'name' => '60 min +', 'value' => 1],
 ], 'duration histogram drops invalid/empty bands and preserves natural order');
 $fallbackCloud = $aggregators->buildTranscriptWordCloud([
     '[music] Speaker 1: Studies studying study. Work working works.',

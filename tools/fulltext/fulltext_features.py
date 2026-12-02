@@ -140,14 +140,17 @@ PLACE_OVERRIDES: list[tuple[str, str]] = [
 ]
 
 
-def _patterns() -> list[tuple[str, re.Pattern[str]]]:
-    out = []
+def _patterns() -> list[tuple[str | None, re.Pattern[str]]]:
+    out: list[tuple[str | None, re.Pattern[str]]] = []
     for country, names in COUNTRIES.items():
         if names:
             alternation = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
             out.append((country, re.compile(rf"(?<![\w-])(?:{alternation})(?![\w-])")))
     for country, pattern in PLACE_OVERRIDES:
         out.append((country, re.compile(pattern)))
+    # The Niger river, not the country: a longer span that names no country, so
+    # it swallows the "Niger" inside it as any longer name does.
+    out.append((None, re.compile(r"\b(?:river|River) Niger\b|\bNiger (?:river|River|delta|Delta|bend|Bend)\b")))
     return out
 
 
@@ -158,19 +161,31 @@ PATTERNS = _patterns()
 ADDRESS_RE = re.compile(
     r"(?:International Library of African Music|\bILAM\b|Rhodes University|University of the Witwatersrand|"
     r"University of (?:Cape Town|Natal|KwaZulu-Natal|Pretoria|South Africa|Fort Hare|Venda|Zululand))[^.\n]{0,80}")
-# The Niger river, not the country.
-NIGER_RIVER = re.compile(r"\b(?:river|River) Niger\b|\bNiger (?:river|River|delta|Delta|bend|Bend)\b")
 
 
 def places_in(text: str) -> dict[str, int]:
-    """Country -> mentions in one text, for countries named at least MIN_MENTIONS times."""
+    """Country -> mentions in one text, for countries named at least MIN_MENTIONS times.
+
+    Every pattern runs on its own, so a name inside a longer one matches twice:
+    "Belgian Congo" is also a bare "Congo", "Democratic Republic of the Congo"
+    also "Republic of the Congo", "Southern Rhodesia" also "Rhodesia". Each
+    stretch of text therefore counts once, for the longest name found there.
+    Patterns matching the very same span all count, which is how
+    "Ruanda-Urundi" names both Rwanda and Burundi.
+    """
     text = ADDRESS_RE.sub(" ", text)
-    counts: Counter[str] = Counter()
-    # "Republic of the Congo" must not count for both Congos, nor "South Sudan" for Sudan:
-    # the overrides' lookbehinds handle that; overlapping literal names are matched once.
+    spans: dict[tuple[int, int], set[str | None]] = {}
     for country, pattern in PATTERNS:
-        counts[country] += len(pattern.findall(text))
-    counts["Niger"] -= len(NIGER_RIVER.findall(text))
+        for match in pattern.finditer(text):
+            spans.setdefault(match.span(), set()).add(country)
+    taken: list[tuple[int, int]] = []
+    counts: Counter[str] = Counter()
+    # Longest first, then leftmost: a span overlapping one already taken is part of a longer name.
+    for (start, end), countries in sorted(spans.items(), key=lambda kv: (kv[0][0] - kv[0][1], kv[0][0])):
+        if any(start < taken_end and taken_start < end for taken_start, taken_end in taken):
+            continue
+        taken.append((start, end))
+        counts.update(country for country in countries if country)
     return {country: n for country, n in counts.items() if n >= MIN_MENTIONS}
 
 

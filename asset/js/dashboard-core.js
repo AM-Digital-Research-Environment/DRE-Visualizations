@@ -931,7 +931,8 @@
             return ns._dataBodies[url];
         }
         function read(url) {
-            var body = download(url);
+            var shared = download(url);
+            var body = shared;
             if (signal) {
                 // Honour the caller's cancellation without cancelling the download.
                 body = Promise.race([body, new Promise(function (resolve, reject) {
@@ -944,7 +945,17 @@
                     else signal.addEventListener('abort', abort, { once: true });
                 })]);
             }
-            return body.then(function (text) { return JSON.parse(text); });
+            return body.then(function (text) {
+                try {
+                    return JSON.parse(text);
+                } catch (error) {
+                    // A truncated or mangled body must not stay shared: drop it
+                    // (unless a newer download already replaced it) so "Try
+                    // again" fetches afresh instead of re-parsing the same text.
+                    if (ns._dataBodies[url] === shared) delete ns._dataBodies[url];
+                    throw error;
+                }
+            });
         }
         return ns.dataAsset(path).then(function (url) {
             var manifest = ns._dataManifestPromise;

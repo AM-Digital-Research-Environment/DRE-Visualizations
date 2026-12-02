@@ -22,6 +22,7 @@ Left out before the layout, so they neither show nor shape the map:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -37,8 +38,6 @@ NEIGHBOURS = 8
 
 
 def export(work_dir: Path, out_path: Path, item_set: int) -> int:
-    import hashlib
-
     import numpy as np
     import umap
     from sklearn.cluster import HDBSCAN
@@ -117,22 +116,55 @@ def export(work_dir: Path, out_path: Path, item_set: int) -> int:
     return 0
 
 
+def group_members(payload: dict) -> dict[int, str]:
+    """Group number -> a digest of its sorted article ids, from a map's `items` rows."""
+    members: dict[int, list[int]] = {}
+    for item_id, _x, _y, group in payload["items"]:
+        if group:
+            members.setdefault(int(group), []).append(int(item_id))
+    return {group: hashlib.sha256(",".join(map(str, sorted(ids))).encode("ascii")).hexdigest()[:16]
+            for group, ids in members.items()}
+
+
+def pin_labels(map_path: Path, labels_path: Path) -> int:
+    """Record which articles each label was written for, in the labels file.
+
+    Run once, right after naming the groups, on the map the names were made
+    from: `label` then applies a name only to a group with the same articles.
+    Entries already pinned keep their digest.
+    """
+    members = group_members(json.loads(map_path.read_text(encoding="utf-8")))
+    labels = json.loads(labels_path.read_text(encoding="utf-8"))
+    pinned = 0
+    for key, entry in labels["groups"].items():
+        if "members" not in entry and int(key) in members:
+            entry["members"] = members[int(key)]
+            pinned += 1
+    labels_path.write_text(json.dumps(labels, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{pinned} labels pinned to their groups' articles")
+    return 0
+
+
 def label(map_path: Path, labels_path: Path) -> int:
     """Name the groups of an exported map from a labels file (`labels/<collection>.json`).
 
     Labels are an experiment, made from public data only (an AI model read the
     titles of each group's articles), and the page says so. A label applies
-    only while its group keeps the size recorded beside it, so a re-export that
-    changes the groups drops the labels rather than putting them on the wrong
-    group. Needs no private data: it reads and rewrites the public map.
+    only while its group holds the very articles it was written for (the
+    `members` digest `pin_labels` records), so a re-export that changes the
+    groups drops the labels rather than putting them on the wrong group. A
+    size check alone would not do: HDBSCAN numbers groups by size, and two
+    groups of equal size can trade places. Needs no private data: it reads and
+    rewrites the public map.
     """
     payload = json.loads(map_path.read_text(encoding="utf-8"))
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
+    members = group_members(payload)
     applied = skipped = 0
     for group in payload["groups"]:
         group.pop("label", None)
         entry = labels["groups"].get(str(group["id"]))
-        if entry and entry.get("size") == group["size"] and str(entry.get("label", "")).strip():
+        if entry and entry.get("members") == members.get(group["id"]) and str(entry.get("label", "")).strip():
             group["label"] = str(entry["label"]).strip()[:80]
             applied += 1
         else:

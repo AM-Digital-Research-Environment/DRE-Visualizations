@@ -112,25 +112,45 @@ def main() -> int:
         page += 1
     print()
 
-    with (args.work_dir / "items.jsonl").open("w", encoding="utf-8") as handle:
-        for row in records:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    report = harvest_report(records, args.item_set)
+    print(f"{report['items']} items, {report['withText']} with text, {report['withoutText']} without, {report['words']:,} words")
+    if report["withText"] == 0:
+        # A key that has lost sight of private values gets the public metadata
+        # alone: replacing the last good harvest with that would leave nothing to
+        # rebuild the map from.
+        print("No item carried bibo:content: is the key allowed to see private values? "
+              "The previous harvest is left in place.", file=sys.stderr)
+        return 1
+    publish(args.work_dir, records, report)
+    return 0
 
+
+def harvest_report(records: list[dict], item_set: int) -> dict:
     without = [{"id": r["id"], "title": r["title"]} for r in records if not r["text"].strip()]
-    report = {
-        "itemSet": args.item_set,
+    return {
+        "itemSet": item_set,
         "items": len(records),
         "withText": len(records) - len(without),
         "withoutText": len(without),
         "withoutTextItems": without,
         "words": sum(len(r["text"].split()) for r in records),
     }
-    (args.work_dir / "harvest-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{report['items']} items, {report['withText']} with text, {report['withoutText']} without, {report['words']:,} words")
-    if report["withText"] == 0:
-        print("No item carried bibo:content: is the key allowed to see private values?", file=sys.stderr)
-        return 1
-    return 0
+
+
+def publish(work_dir: Path, records: list[dict], report: dict) -> None:
+    """Write the harvest and its report beside the old ones, then swap them in.
+
+    Both files are complete before either replaces its predecessor, so an
+    interrupted run leaves the previous pair readable.
+    """
+    items_path, report_path = work_dir / "items.jsonl", work_dir / "harvest-report.json"
+    items_tmp, report_tmp = items_path.with_name(items_path.name + ".tmp"), report_path.with_name(report_path.name + ".tmp")
+    with items_tmp.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in records:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    report_tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    items_tmp.replace(items_path)
+    report_tmp.replace(report_path)
 
 
 if __name__ == "__main__":

@@ -19,22 +19,24 @@ trait MediaChartsTrait
     /**
      * Episode-length histogram from a list of durations in seconds. Returns the
      * populated length bands in natural order (so the front-end buildHistogram
-     * renders them left → right), as `[{name, value}]`; null when nothing is
+     * renders them left → right), as `[{key, name, value}]`; null when nothing is
      * countable. Empty bands are dropped to keep the columns tidy.
      *
      * @param list<int> $secondsList
-     * @return list<array{name:string,value:int}>|null
+     * @return list<array{key:string,name:string,value:int}>|null
      */
     public function buildDurationHistogram(array $secondsList): ?array
     {
         // Upper bound (exclusive) of each band, in seconds; the last catches the rest.
+        // The key lets the browser word the band in the page's language (#41);
+        // the English name stays for a reader of an older browser bundle.
         $bands = [
-            ['name' => 'Under 20 min', 'max' => 20 * 60],
-            ['name' => '20–30 min',    'max' => 30 * 60],
-            ['name' => '30–40 min',    'max' => 40 * 60],
-            ['name' => '40–50 min',    'max' => 50 * 60],
-            ['name' => '50–60 min',    'max' => 60 * 60],
-            ['name' => '60 min +',     'max' => PHP_INT_MAX],
+            ['key' => 'duration.under20', 'name' => 'Under 20 min', 'max' => 20 * 60],
+            ['key' => 'duration.20to30', 'name' => '20–30 min', 'max' => 30 * 60],
+            ['key' => 'duration.30to40', 'name' => '30–40 min', 'max' => 40 * 60],
+            ['key' => 'duration.40to50', 'name' => '40–50 min', 'max' => 50 * 60],
+            ['key' => 'duration.50to60', 'name' => '50–60 min', 'max' => 60 * 60],
+            ['key' => 'duration.over60', 'name' => '60 min +', 'max' => PHP_INT_MAX],
         ];
         $counts = array_fill(0, count($bands), 0);
         $any = false;
@@ -57,7 +59,7 @@ trait MediaChartsTrait
         $out = [];
         foreach ($bands as $i => $band) {
             if ($counts[$i] > 0) {
-                $out[] = ['name' => $band['name'], 'value' => $counts[$i]];
+                $out[] = ['key' => $band['key'], 'name' => $band['name'], 'value' => $counts[$i]];
             }
         }
         return $out;

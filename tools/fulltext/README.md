@@ -38,7 +38,8 @@ python fulltext_map.py export --work-dir <private dir> --out ../../config/fullte
 # 5. Word counts by year and the countries each article names (standard library only)
 python fulltext_map.py features --work-dir <private dir> --out ../../config/fulltext-maps/international-library-of-african-music-ilam.json --words-out ../../asset/data/fulltext/international-library-of-african-music-ilam-words.json
 
-# 6. Optional, experimental: name the groups (needs no private data)
+# 6. Optional, experimental: name the groups (needs no private data);
+#    after writing new names, pin them once to their groups' articles with --pin
 python fulltext_map.py label --out ../../config/fulltext-maps/international-library-of-african-music-ilam.json --labels labels/international-library-of-african-music-ilam.json
 ```
 
@@ -110,8 +111,11 @@ neighbours.
   (Claude Opus 5.5) from the public titles of each group's articles, never from
   the full text. The page marks them as AI-generated wherever they appear, and
   shows none if the file does not say who made them. A label is applied only
-  while its group keeps the size recorded beside it, so a re-export that
-  changes the groups drops the labels instead of misplacing them.
+  while its group holds the articles it was written for: `label --pin`,
+  run once on the map the names were made from, records a digest of each
+  group's sorted article ids beside its name. A re-export that changes the
+  groups drops the labels instead of misplacing them, even when two groups of
+  the same size trade numbers.
 
 ## Outputs (in the work directory)
 

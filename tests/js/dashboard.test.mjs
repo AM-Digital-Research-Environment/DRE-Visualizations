@@ -285,6 +285,20 @@ test('concurrent requests for one artifact share a single download', async () =>
     assert.equal(b.totalItems, 7);
 });
 
+test('a body that is not JSON is dropped, so a retry downloads it again', async () => {
+    let downloads = 0;
+    const { ns } = dataLoader(url => {
+        if (url.endsWith('current.json')) return response(200, { generationId: oldId });
+        downloads++;
+        return downloads === 1
+            ? { ok: true, status: 200, text: async () => '{"totalItems": 4' }
+            : response(200, { totalItems: 4 });
+    });
+    await assert.rejects(ns.fetchDataJson('item-dashboards/z.json'), { name: 'SyntaxError' });
+    assert.equal((await ns.fetchDataJson('item-dashboards/z.json')).totalItems, 4);
+    assert.equal(downloads, 2);
+});
+
 test('one caller aborting does not cancel the shared download for another', async () => {
     const { ns } = dataLoader(url => url.endsWith('current.json')
         ? response(200, { generationId: oldId }) : response(200, { totalItems: 9 }));
@@ -342,4 +356,61 @@ test('an older snapshot\'s English labels and subtitles still show as they stand
     assert.match(html, /rv-stat-sub">in 2 countries</);
     assert.equal(ns.radarAxisLabel('Year span'), 'Year span');
     assert.equal(ns.statLabel('constructor'), 'constructor');
+});
+
+/**
+ * Run one chart builder on a stub ECharts instance that records its option, with
+ * the real ns.t and the real ns.chartCsvRows (core/base.js + core/toolbar.js).
+ */
+function chartBuilder(file, strings = {}) {
+    const window = { RV: {}, RV_I18N: strings };
+    const echarts = { format: { encodeHTML: s => String(s) }, graphic: { LinearGradient: function () {} } };
+    const context = { window, echarts, document: { documentElement: { lang: 'en' } }, navigator: {} };
+    vm.createContext(context);
+    for (const name of ['core/base.js', 'core/toolbar.js']) {
+        vm.runInContext(readFileSync(new URL(`../../asset/js/${name}`, import.meta.url), 'utf8'), context, { filename: name });
+    }
+    const ns = window.RV;
+    ns.THEME = {};
+    ns.COLORS = [];
+    ns.accentRamp = () => [];
+    ns.truncateLabel = s => s;
+    ns.initChart = () => {
+        // getOption() returns every component as an array, as ECharts does.
+        const wrap = value => value == null || Array.isArray(value) ? value : [value];
+        return {
+            option: {},
+            setOption(o) { Object.assign(this.option, o); },
+            getOption() { return { ...this.option, xAxis: wrap(this.option.xAxis), yAxis: wrap(this.option.yAxis) }; },
+        };
+    };
+    vm.runInContext(readFileSync(new URL(`../../asset/js/${file}`, import.meta.url), 'utf8'), context, { filename: file });
+    return ns;
+}
+
+test('the heatmap\'s table and CSV name each cell by its row and column, as the tooltip does', () => {
+    const ns = chartBuilder('dashboard-charts-heatmap.js');
+    // Cells are [column, row, count]; the French cell of the second row is 7.
+    const chart = ns.charts.buildHeatmap({}, {
+        rows: ['Article', 'Book'], cols: ['English', 'French'],
+        values: [[1, 1, 7], [0, 0, 3], [0, 1, 1]],
+    });
+    assert.deepEqual(JSON.parse(JSON.stringify(ns.chartCsvRows(chart))), [
+        ['Row', 'Column', 'Value'],
+        ['Article', 'English', 3],
+        ['Book', 'English', 1],
+        ['Book', 'French', 7],
+    ]);
+});
+
+test('episode-length bands read in the page language, and an older snapshot\'s names as written', () => {
+    const ns = chartBuilder('dashboard-charts-histogram.js', { 'duration.under20': 'Moins de 20 min' });
+    const chart = ns.charts.buildHistogram({}, [
+        { key: 'duration.under20', name: 'Under 20 min', value: 2 },
+        { key: 'duration.over60', name: '60 min +', value: 1 },
+        { name: 'Legacy band', value: 4 },
+    ]);
+    assert.deepEqual(JSON.parse(JSON.stringify(chart.option.xAxis.data)), ['Moins de 20 min', '60 min +', 'Legacy band']);
+    assert.deepEqual(JSON.parse(JSON.stringify(ns.chartCsvRows(chart).slice(1).map(row => row.slice(1)))),
+        [['Moins de 20 min', 2], ['60 min +', 1], ['Legacy band', 4]]);
 });

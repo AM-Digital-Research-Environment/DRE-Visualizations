@@ -31,6 +31,7 @@ npm run build:tree     # after adding, moving or removing a tracked file
 OMEKA_CORE=/abs/path/omeka-s npm run test:php   # PHP harnesses + integration suites, in Docker (-- --php 8.4)
 OMEKA_CORE=/abs/path/omeka-s npm run phpstan    # level 5, CI pins the same phar
 python -m unittest discover -s tools/embeddings/tests -v
+python -m unittest discover -s tools/fulltext/tests -v
 ```
 
 `npm run check` does **not** run PHP. CI's `php` job runs `php -l`,

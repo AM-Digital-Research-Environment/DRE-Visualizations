@@ -288,14 +288,16 @@ def main() -> int:
     parser.add_argument("--out", type=Path, help="export: the module's public map file (config/fulltext-maps/<collection>.json)")
     parser.add_argument("--item-set", type=int, default=27724, help="export: the collection's item set")
     parser.add_argument("--labels", type=Path, help="label: group labels (labels/<collection>.json), applied to --out")
+    parser.add_argument("--pin", action="store_true",
+                        help="label: record in --labels which articles each group of --out holds, after naming them")
     parser.add_argument("--words-out", type=Path, help="features: the word counts by year (asset/data/fulltext/<collection>-words.json)")
     args = parser.parse_args()
     if args.stage == "label":
         if args.out is None or args.labels is None:
             parser.error("label needs --out and --labels")
-        from fulltext_export import label
+        from fulltext_export import label, pin_labels
 
-        return label(args.out, args.labels)
+        return pin_labels(args.out, args.labels) if args.pin else label(args.out, args.labels)
     if args.work_dir is None:
         parser.error(f"{args.stage} needs --work-dir")
     if args.stage == "embed":
