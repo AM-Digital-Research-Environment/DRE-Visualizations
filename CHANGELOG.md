@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.62.1] - 2026-12-02
+
 ### Fixed
 
 - **The heatmap's data table and CSV match the chart.** Each heatmap cell is a column, a row and a count, but the shared table builder read it as a plain series: it labelled the cell by its position in the data, dropped the row name and wrote `1 | 0 | 7` as its value, so a count under French could appear under English. The heatmap now supplies its own rows (row, column, value), resolved as its tooltip resolves them, for the download and the accessible table alike.
@@ -1342,7 +1344,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...HEAD
+[2.62.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.0...v2.62.1
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.60.0...v2.61.0
 [2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.59.0...v2.60.0
