@@ -25,15 +25,15 @@
       }
     },
     "maplibre-gl": {
-      "version": "6.16.0",
+      "version": "6.20.0",
       "files": {
         "maplibre-gl.js": {
           "from": "dist/maplibre-gl.mjs",
-          "sha256": "fbbdf8ddd9a48e49059a4be6795a4f214a711314bb5809f72d3730b48e7897e3"
+          "sha256": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9"
         },
         "maplibre-gl-worker.js": {
           "from": "dist/maplibre-gl-worker.mjs",
-          "sha256": "0bf06492bdb7ba3d4132b78e435621bfba60d5250967991c02b1a73affea8cd5"
+          "sha256": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598"
         },
         "maplibre-gl.css": {
           "from": "dist/maplibre-gl.css",
@@ -42,38 +42,38 @@
       }
     },
     "d3-force": {
-      "version": "3.0.0",
+      "version": "3.0.1",
       "files": {
         "d3-force.min.js": {
           "from": "dist/d3-force.min.js",
-          "sha256": "1e07b473241328795d5ea9ad479a7bbabd765012fa2ef95633c83b69868dff6b"
+          "sha256": "ed05b52ecfe280d753ebab954e4e1f24097952480a9d277be55b6ba297bf4a9b"
         }
       }
     },
     "d3-quadtree": {
-      "version": "3.0.1",
+      "version": "3.0.2",
       "files": {
         "d3-quadtree.min.js": {
           "from": "dist/d3-quadtree.min.js",
-          "sha256": "57e2ad12824ed82893ba447523f2a2fb9beeb9222aafb2c778a9f5b313348b0e"
+          "sha256": "6bd9974b3efdf9c22942a6fb9a5a027ee39f81a6c27b09a3444c9e911796f439"
         }
       }
     },
     "d3-dispatch": {
-      "version": "3.0.1",
+      "version": "3.0.2",
       "files": {
         "d3-dispatch.min.js": {
           "from": "dist/d3-dispatch.min.js",
-          "sha256": "94b3bbdb6b98dc1325a15762b051013e8253999b0e0436b27d1da17b952ba0af"
+          "sha256": "5afe071dad74c14cd580f540c9ec85b0755eed78b7f9ed3e9f63b989fc41aa4b"
         }
       }
     },
     "d3-timer": {
-      "version": "3.0.1",
+      "version": "3.0.2",
       "files": {
         "d3-timer.min.js": {
           "from": "dist/d3-timer.min.js",
-          "sha256": "911ceda305f014b6b53ca68d5c896a9a387da120cfd56a421a2c60cca2fc9b36"
+          "sha256": "f6b80ed73b21d01658db60d1c04adb88adc70f885346ae07d59ed69ba0348849"
         }
       }
     }
