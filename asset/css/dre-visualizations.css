@@ -3992,12 +3992,17 @@ body.photo-lightbox-open {
 /*  Reveal-on-scroll (driven by dashboard-core.js)                     */
 /* ------------------------------------------------------------------ */
 
-[data-reveal="hidden"] {
-    opacity: 0;
-    transform: translateY(12px);
+/* The transition sits on both states: a transition takes its duration from
+   the state it moves to, so declared on "hidden" alone the arrival at
+   "shown" snapped. */
+[data-reveal] {
     transition:
         opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1),
         transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(12px);
     will-change: opacity, transform;
 }
 [data-reveal="shown"] {
