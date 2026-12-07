@@ -3110,12 +3110,22 @@
     /*  The CSS (`[data-reveal=hidden|shown]`) does the actual transition,  */
     /*  and honours prefers-reduced-motion; with JS off, nodes stay visible */
     /*  (no `data-reveal` is ever set).                                     */
+    /*                                                                      */
+    /*  The theme's asset/js/reveal.js observes the same attribute (its     */
+    /*  resource cards carry it) and can run on the same page, so this one  */
+    /*  behaves as the theme's does: reduced motion is read when used, the  */
+    /*  observer's root is the viewport's own edge, and an element already  */
+    /*  on screen, or already given a `data-reveal` state by either script, */
+    /*  is left alone.                                                      */
     /* ------------------------------------------------------------------ */
 
     ns._revealObserver = null;
     function revealObserver() {
         if (ns._revealObserver) return ns._revealObserver;
         if (!('IntersectionObserver' in window)) return null;
+        // No negative rootMargin: with a shrunk root, an element starting in
+        // its bottom strip on a page too short to scroll it higher never
+        // intersected and stayed at opacity 0.
         ns._revealObserver = new IntersectionObserver(function (entries, obs) {
             entries.forEach(function (e) {
                 if (!e.isIntersecting) return;
@@ -3128,17 +3138,17 @@
                 }
                 obs.unobserve(el);
             });
-        }, { rootMargin: '0px 0px -8% 0px' });
+        });
         return ns._revealObserver;
     }
 
-    var _reducedMotion = !!(window.matchMedia
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
     ns.revealOnScroll = function (node, opts) {
         opts = opts || {};
-        // Reduced motion (or no IntersectionObserver) → leave the node visible.
-        if (_reducedMotion) return;
+        // Reduced motion (read now: it can change while the page is open) or
+        // no IntersectionObserver → leave the node visible.
+        if (ns.prefersReducedMotion()) return;
+        // Already hidden or shown by an observer, this one or the theme's.
+        if (node.hasAttribute('data-reveal')) return;
         var obs = revealObserver();
         if (!obs) return;
         if (opts.delay) node.dataset.rvRevealDelay = String(opts.delay);
@@ -3147,8 +3157,16 @@
     };
 
     function initReveal() {
-        var els = document.querySelectorAll('[data-rv-reveal]');
-        Array.prototype.forEach.call(els, function (el) {
+        if (ns.prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+        var els = document.querySelectorAll('[data-rv-reveal]:not([data-reveal])');
+        // Only what is still below the fold waits to arrive: elements already
+        // on screen have been painted, and hiding them would flash them out
+        // and back in and delay the largest paint. All reads before any write.
+        var fold = window.innerHeight;
+        var pending = Array.prototype.filter.call(els, function (el) {
+            return el.getBoundingClientRect().top >= fold;
+        });
+        pending.forEach(function (el) {
             var d = parseInt(el.getAttribute('data-rv-reveal'), 10);
             ns.revealOnScroll(el, { delay: isFinite(d) ? d : 0 });
         });

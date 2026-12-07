@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Cards no longer flash out and back in as a page opens.** The reveal-on-scroll script hid every card that fades in, the theme's resource cards included, even those already on screen; a card in the bottom strip of a page too short to scroll could stay invisible; and a reduced-motion setting changed after the page loaded was ignored. It now behaves as the theme's own: only cards still below the fold wait to fade in, a card the theme's script has already taken is left to it, the whole viewport counts as on screen, and reduced motion is read each time.
+
 ### Security
 
 - Development tooling only: the npm `overrides` pin of `minimatch` moves from 11.0.7 to 11.0.10, past GHSA-c859-jr93-m5j4 (`minimatch.escape()` output matching more or less than its input, fixed in 11.0.8) and GHSA-3924-r96c-gp9w (proto keys in the shared matcher cache, fixed in 11.0.10). minimatch reaches the tree only through the development toolchain. Nothing in the release zip changes.
