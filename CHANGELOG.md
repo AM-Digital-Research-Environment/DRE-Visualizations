@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.63.0] - 2026-12-07
+
 ### Fixed
 
 - **The Group overview is generated again.** Institutions and Groups share the institution item set, the class `foaf:Organization` and the Organisation template; only their `dcterms:type` (Institution or Group) tells them apart. The overviews split them by class, so all 84 Groups were counted as Institutions and the Group overview (item 22536) was never written. They are now split by type, as LCSH subjects and free tags already are; a record without either type stays an Institution.
@@ -1391,7 +1393,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.63.0...HEAD
+[2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...v2.63.0
 [2.62.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.0...v2.62.1
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.60.0...v2.61.0
