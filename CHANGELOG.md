@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.64.0] - 2026-12-07
+
 ### Changed
 
 - **Gridlines on value axes.** Every chart with a value scale draws a faint dashed line at each tick (the theme's `--border` colour), so a bar can be read against its scale. Without them, a page of short bars (a publishers list's fourth page, all at 1 on a scale to 60) gave no way to tell one value from another. Category and time axes stay bare.
@@ -1401,7 +1403,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.63.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.64.0...HEAD
+[2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...v2.63.0
 [2.62.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.0...v2.62.1
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.61.0...v2.62.0
