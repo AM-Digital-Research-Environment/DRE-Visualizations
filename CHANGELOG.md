@@ -24,6 +24,7 @@ workflow publishes it as the notes of the GitHub release
 - **A plain click on a pinned node keeps it pinned.** Clicking a node that had been dragged into place released it to the simulation while its pin ring stayed drawn; only Alt-click releases a pin now, as the hint says.
 - **The Network Explorer's institution network colours its first institution.** With no node for the page's own institution, the first node read a colour before the start of the palette and was drawn in ECharts' default instead.
 - **The affiliation network's tooltip names the page's own institution as "this institution"** again; the node lost the flag the tooltip reads.
+- **A stat card shows a value that is not a number as written.** It was escaped twice, so `R&D` read `R&amp;D`.
 
 ## [2.62.1] - 2026-12-02
 

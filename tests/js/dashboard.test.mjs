@@ -416,6 +416,14 @@ test('episode-length bands read in the page language, and an older snapshot\'s n
         [['Moins de 20 min', 2], ['60 min +', 1], ['Legacy band', 4]]);
 });
 
+test('a stat card escapes a value that is not a number once, not twice', () => {
+    const ns = statCards('en', {});
+    const html = ns.renderStatCards([{ key: 'locations', label: 'Locations', value: 'R&D', subtitle: 'A & B' }]);
+    assert.match(html, /rv-stat-value">R&amp;D</);
+    assert.match(html, /rv-stat-sub">A &amp; B</);
+    assert.doesNotMatch(html, /&amp;amp;/);
+});
+
 /** chartBuilder() with the extra helpers the network builders read. */
 function networkBuilder(file) {
     const ns = chartBuilder(file);
