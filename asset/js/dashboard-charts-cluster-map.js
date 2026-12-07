@@ -133,6 +133,7 @@
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'rv-cluster-legend__item';
+                btn.setAttribute('data-print', '');   // a legend entry is content: it prints
                 btn.setAttribute('aria-pressed', String(visible[k]));
                 if (!visible[k]) btn.classList.add('is-off');
                 // eslint-disable-next-line no-unsanitized/property -- palette colour + escaped label

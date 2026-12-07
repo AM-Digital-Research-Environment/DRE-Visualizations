@@ -131,6 +131,7 @@
             btn.id = idPrefix + tab.id;
             btn.className = 'compare-type-btn' + (active ? ' is-active' : '');
             btn.setAttribute('role', 'tab');
+            btn.setAttribute('data-print', '');   // the active tab names what printed
             btn.setAttribute('aria-selected', active ? 'true' : 'false');
             btn.setAttribute('aria-controls', panelId);
             btn.tabIndex = active ? 0 : -1;

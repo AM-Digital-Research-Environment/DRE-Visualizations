@@ -250,6 +250,7 @@
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'photo-card';
+        card.setAttribute('data-print', '');   // the photo is the content: it prints
         card.title = p.title || '';
 
         card.appendChild(makeFrame(p, true));
@@ -364,6 +365,7 @@
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'photo-card photo-issue-card';
+        card.setAttribute('data-print', '');
         card.title = group.label;
 
         card.appendChild(makeFrame(rep, true));
@@ -632,6 +634,7 @@
             var thumb = document.createElement('button');
             thumb.type = 'button';
             thumb.className = 'photo-timeline-thumb';
+            thumb.setAttribute('data-print', '');
             thumb.title = u.title;
             thumb.appendChild(makeFrame(u.rep, false));
             thumb.addEventListener('click', u.onOpen);

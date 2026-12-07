@@ -56,6 +56,7 @@
             var chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'rv-kg-legend-chip';
+            chip.setAttribute('data-print', '');   // a legend entry is content: it prints
             chip.setAttribute('aria-pressed', 'true');
             var swatch = el('span', 'rv-kg-legend-swatch');
             swatch.style.background = colorOf(i);

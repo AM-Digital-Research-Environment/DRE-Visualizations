@@ -215,7 +215,7 @@ $this->dashboardAssets(['plan' => $plan]);
             <?php if (count($views) > 1): ?>
             <div class="photo-view-toggle" role="tablist" aria-label="<?= $this->escapeHtmlAttr($this->translate('View as')) ?>">
                 <?php foreach ($views as $v): ?>
-                <button type="button" role="tab"
+                <button type="button" role="tab" data-print
                         class="photo-view-btn<?= $v === $defaultView ? ' is-active' : '' ?>"
                         data-view="<?= $this->escapeHtmlAttr($v) ?>"
                         aria-selected="<?= $v === $defaultView ? 'true' : 'false' ?>">

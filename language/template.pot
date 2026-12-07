@@ -258,7 +258,7 @@ msgstr ""
 msgid "Any"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:179
+#: view/dre-visualizations/embed/index.phtml:181
 msgid "Any visualisation on this site can be placed on another website. Copy the snippet under the one you want and paste it into your page. It loads live from here, so it stays up to date, matches the look of this site, and adjusts its height to fit. Where a page holds several charts, you can also embed a single one."
 msgstr ""
 
@@ -615,12 +615,12 @@ msgid "Contributor roles"
 msgstr ""
 
 #: config/client-strings.json:copied
-#: view/dre-visualizations/embed/index.phtml:223
+#: view/dre-visualizations/embed/index.phtml:225
 msgid "Copied"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:201
-#: view/dre-visualizations/embed/index.phtml:222
+#: view/dre-visualizations/embed/index.phtml:203
+#: view/dre-visualizations/embed/index.phtml:224
 msgid "Copy"
 msgstr ""
 
@@ -733,7 +733,7 @@ msgstr ""
 msgid "editor"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:178
+#: view/dre-visualizations/embed/index.phtml:180
 msgid "Embed a visualisation"
 msgstr ""
 
@@ -745,7 +745,7 @@ msgstr ""
 msgid "Embed visualisations"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:214
+#: view/dre-visualizations/embed/index.phtml:216
 msgid "Embeds use the light theme by default. Add <code>?theme=dark</code> to the address for the dark theme, or <code>?primary=2b6cb0</code> to set your own accent colour."
 msgstr ""
 
@@ -1726,7 +1726,7 @@ msgstr ""
 msgid "Optional. Pick a curated collection to apply its item set, sub-collection filter, journal-issue grouping and views automatically. Leave as “None” to configure a plain gallery below."
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:225
+#: view/dre-visualizations/embed/index.phtml:227
 msgid "Or embed a single chart"
 msgstr ""
 
@@ -1906,7 +1906,7 @@ msgstr ""
 msgid "Press Enter to select."
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:224
+#: view/dre-visualizations/embed/index.phtml:226
 msgid "Preview"
 msgstr ""
 
@@ -2399,7 +2399,7 @@ msgid "Some visualisations could not be loaded."
 msgstr ""
 
 #: config/client-strings.json:source
-#: view/dre-visualizations/layout/embed.phtml:90
+#: view/dre-visualizations/layout/embed.phtml:98
 msgid "Source"
 msgstr ""
 

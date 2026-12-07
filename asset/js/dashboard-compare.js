@@ -164,6 +164,7 @@
             // which clipped these text labels into overlapping squares.
             btn.className = 'compare-type-btn' + (isActive ? ' is-active' : '');
             btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            btn.setAttribute('data-print', '');   // the active type names what printed
             // Lucide icon — reuses the dashboard stat-card icon set (ns.statIconFor),
             // whose alias map already covers institutions → organisations and
             // subjects → subjectsTags. Omitted gracefully if the helper is absent.

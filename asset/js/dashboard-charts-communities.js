@@ -289,6 +289,7 @@
                 ['affiliation', t('colourByAffiliation', 'Affiliation')]].forEach(function (option) {
                 var button = el('button', 'rv-colour-mode-btn', option[1]);
                 button.type = 'button';
+                button.setAttribute('data-print', '');   // the active mode names what printed
                 button.setAttribute('aria-pressed', String(option[0] === mode));
                 button.addEventListener('click', function () {
                     if (mode === option[0]) return;

@@ -182,6 +182,7 @@
                 var b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'rv-word-lang' + (code === curLang ? ' is-active' : '');
+                b.setAttribute('data-print', '');   // the active language names what printed
                 b.setAttribute('aria-pressed', code === curLang ? 'true' : 'false');
                 b.textContent = LANG_NAMES[code] || code.toUpperCase();
                 b.addEventListener('click', function () {
