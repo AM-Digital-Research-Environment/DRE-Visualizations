@@ -66,10 +66,8 @@ abstract class DashboardGenerator
     protected readonly string $outputDir;
     protected readonly string $communitiesDir;
     protected readonly string $countriesGeojson;
-    protected readonly string $knowledgeGraphsDir;
     protected readonly string $galleriesDir;
     protected readonly string $featuredDir;
-    protected readonly string $itemSetDashboardsDir;
     protected readonly string $wordcloudsDir;
     public function __construct(
         protected readonly CorpusSnapshot $corpus,
@@ -90,10 +88,8 @@ abstract class DashboardGenerator
         $this->outputDir = $paths->outputDir;
         $this->communitiesDir = $paths->communitiesDir;
         $this->countriesGeojson = $paths->countriesGeojson;
-        $this->knowledgeGraphsDir = $paths->knowledgeGraphsDir;
         $this->galleriesDir = $paths->galleriesDir;
         $this->featuredDir = $paths->featuredDir;
-        $this->itemSetDashboardsDir = $paths->itemSetDashboardsDir;
         $this->wordcloudsDir = $paths->wordcloudsDir;
         $this->aggregators = new Aggregators($profile->template('persons'), $profile->template('projects'), $profile->universityLabels(), $paths->layoutCacheDir, $this->checkpoint);
         $this->countryIndex = $countryIndex;

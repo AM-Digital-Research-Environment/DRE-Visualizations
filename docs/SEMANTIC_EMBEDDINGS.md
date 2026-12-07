@@ -32,8 +32,10 @@ The first such layer is the ILAM journal's "By content" view in its Photo
 Browsing block. Its full text is private, so the map is built offline with the
 same model contract (`tools/fulltext/`) and only its public result is
 committed: `config/fulltext-maps/<collection slug>.json`, holding Omeka ids,
-coordinates, group numbers and neighbour scores, never text, keywords or
-vectors. `FeaturedCollections\ContentMap` shows a point only when its record is
+coordinates, group numbers and neighbour scores, the group labels a model wrote
+from the groups' article titles (with who wrote them, from what and when), and
+the countries each article names at least `places.minMentions` times; never
+text, passages, keywords or vectors. `FeaturedCollections\ContentMap` shows a point only when its record is
 in the current public gallery snapshot, so a record made private since the
 export leaves the map and every neighbour list at the next regeneration. It is
 not part of the shared space above and needs no workflow run.
@@ -108,7 +110,9 @@ Input payloads:
 The workflow publishes the full-vector payload as a versioned GitHub Release:
 
 - `vectors.f32`: contiguous little-endian float32 rows;
-- `ids.json`: Omeka integer IDs in the exact vector-row order;
+- `ids.json`: one object per vector row, in row order: `{id, type, lowSignal,
+  contentHash}` (the Omeka id, its corpus, the low-signal flag and the hash of
+  the card text);
 - `manifest.json`: schema, model, model revision, inference dtype, dimensions,
   vector dtype and byte order, normalization, task prefix, row count,
   generation time, and SHA-256 of `vectors.f32`.

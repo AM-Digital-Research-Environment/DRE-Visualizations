@@ -222,7 +222,7 @@ jobs:
       # Not fatal: the next regeneration downloads it anyway.
       - name: Tell the site a new build is out
         run: |
-          if ! answer=$(curl -fsS -X POST "${OMEKA_SITE_URL%/}/dre-data/embeddings-refresh"); then
+          if ! answer=$(curl -fsS --max-time 60 -X POST "${OMEKA_SITE_URL%/}/dre-data/embeddings-refresh"); then
             echo "::warning::The site did not take the ping; its next regeneration downloads the build."
           else
             echo "Site answered: $answer"

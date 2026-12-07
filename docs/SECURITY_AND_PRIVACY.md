@@ -88,7 +88,9 @@ HTML escaper, ECharts HTML tooltips encode labels, identifiers are URL-encoded,
 and CI inventories `setHTML`, `innerHTML`, and custom tooltip formatters.
 
 No external basemap is enabled by default. Without configured styles, maps use
-a blank same-origin style. Administrators may configure HTTPS or same-origin
+the module's self-hosted basemap: country outlines and glyphs served from this
+site (`/s/{site}/dre-basemap/{light|dark}`), coloured from the theme's tokens,
+so no visitor request leaves the site. Administrators may configure HTTPS or same-origin
 style/glyph endpoints only after checking institutional entitlement, data
 protection requirements, and the provider's terms. Visible attribution is
 mandatory. Self-hosted OpenMapTiles/OSM-compatible infrastructure is preferred

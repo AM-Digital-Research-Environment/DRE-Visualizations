@@ -21,9 +21,18 @@ workflow publishes it as the notes of the GitHub release
 - **What's New lists new research content, not new authority records.** Every sync also creates the subjects, people, places and journals its records name, and those filled the list (nine of the ten newest entries on AMIRA). The feed now counts research items, projects, publications, podcasts, YouTube videos and Cluster Chronicles (the profile names their item set, `itemSets.clusterChronicles`). Its windows count back by calendar month, so three months before 31 May is 28 February, no longer 3 March, and projects with as many new records are ordered by title, not id.
 - **A DRE Search failure no longer stops a regeneration.** The job asked DRE Search for its corpus counts without catching an error, so an exception there failed the whole precompute. As the theme's integration contract says, the snapshot now carries no corpus statistics in that case, and the job logs a warning.
 
+- **A style URL written `/\host` is refused.** The basemap settings accepted a same-origin path beginning with `/` unless it began with `//`, but browsers read `/\host` as another host too.
+- **A glyph template alone no longer asks for basemap attribution.** The form required an attribution whenever any map URL was set, glyphs included, although its own help text says attribution is for a basemap style.
+- **Two admin messages are translatable.** The "embeddings were not rebuilt" error and the "Forget the saved GitHub token" label carried their `@translate` marker where the extractor could not see it, so they were missing from `language/template.pot`.
+- **Headings no longer skip a level.** The featured-collection cards are `h2` when the block has no heading of its own, and the maintenance page's sections are `h2` under its title.
+
 ### Changed
 
 - **Records with nothing to show get no item-context file.** Every public record had one, including the people, places and subjects with no parent project, no abstract and no semantic neighbour: 12,361 files on AMIRA, two in five of the snapshot. They are no longer written, so those pages make no request for them and a regeneration writes and validates far fewer files. The item-context files now have a schema check like the other artifacts.
+- `source.json` is read under the shared lock; only the first request on a fresh store, which creates the revision, takes it exclusively. Anonymous readers no longer queue behind one another.
+- Snapshot pruning can no longer remove the generations directory itself, only what is inside it.
+- The word-cloud workflow refreshes the README's repository tree when a corpus file is added or removed, so its pull request passes `check:tree`, and the embeddings workflow's ping to the site gives up after a minute.
+- Documentation: the README and the security notes describe the self-hosted basemap (not CartoDB, not a blank style), the semantic-embeddings notes describe what the full-text map file and `ids.json` actually hold, and THIRD_PARTY_NOTICES points to `libs.d3` in `config/asset-plans.json` for the d3 load order.
 - **Network Explorer and What's New load ECharts and d3-force on demand,** like the other dashboards, instead of loading them, the word-cloud extension included, before anything else on the page.
 
 **Upgrade:** Regenerate now after updating. Until then the snapshot keeps the old overviews, Entity Network, knowledge graphs and What's New. The snapshot schema is unchanged.

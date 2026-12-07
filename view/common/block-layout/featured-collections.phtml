@@ -57,6 +57,11 @@ $footer = function (array $entry, array $d) {
 };
 ?>
 
+<?php
+// The cards sit one level under the block's heading, or directly under the
+// page title when the block has none, so no heading level is skipped.
+$cardHeading = $heading !== '' ? 'h3' : 'h2';
+?>
 <div class="resource-vis-block featured-collections-block">
     <?php if ($heading !== ''): ?>
     <h2 class="featured-collections-heading"><?= $this->escapeHtml($heading) ?></h2>
@@ -91,7 +96,7 @@ $footer = function (array $entry, array $d) {
             </div>
 
             <div class="collection-card-body">
-                <h3 class="collection-card-title"><?= $this->escapeHtml($entry['title']) ?></h3>
+                <<?= $cardHeading ?> class="collection-card-title"><?= $this->escapeHtml($entry['title']) ?></<?= $cardHeading ?>>
                 <?php if (!empty($entry['tagline'])): ?>
                 <p class="collection-card-tagline"><?= $this->escapeHtml($entry['tagline']) ?></p>
                 <?php endif; ?>

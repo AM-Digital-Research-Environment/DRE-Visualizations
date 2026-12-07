@@ -176,6 +176,11 @@ try {
         return $event->getResult();
     })();
     verify($head->getStatusCode() === 200 && $head->getContent() === '', 'HEAD answers without a body');
+    // Basemap credit is required for a basemap style, not for a glyph template.
+    $glyphsOnly = DreVisualizations\Form\ConfigValues::fromPost([DreVisualizations\Module::SETTING_MAP_GLYPHS => 'https://fonts.example/{fontstack}/{range}.pbf']);
+    verify($glyphsOnly instanceof DreVisualizations\Form\ConfigValues, 'A glyph template alone needs no basemap attribution');
+    verify(is_string(DreVisualizations\Form\ConfigValues::fromPost([DreVisualizations\Module::SETTING_BASEMAP_DARK => 'https://tiles.example/dark.json'])),
+        'A basemap style without attribution is refused');
     $config = (new DreVisualizations\Module())->getConfig();
     $route = Laminas\Router\Http\Segment::factory($config['router']['routes']['site']['child_routes']['dre-data']['options']);
     $url = $route->assemble(['path' => 'generations/' . $current['generationId'] . '/network-explorer.json']);

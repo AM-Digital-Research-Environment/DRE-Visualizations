@@ -72,7 +72,9 @@ final class ConfigForm extends Form
             $this->add([
                 'name' => ConfigValues::FORGET_TOKEN,
                 'type' => Element\Checkbox::class,
-                'options' => ['label' => 'Forget the saved GitHub token'], // @translate
+                'options' => [
+                    'label' => 'Forget the saved GitHub token', // @translate
+                ],
                 'attributes' => ['id' => ConfigValues::FORGET_TOKEN],
             ]);
         }

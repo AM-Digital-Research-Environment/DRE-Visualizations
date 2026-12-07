@@ -26,7 +26,7 @@ d3-force 3.0.1 and its runtime dependencies
   cdn.jsdelivr.net; each retains its own copyright header. They are separate
   files because d3-force resolves d3-quadtree / d3-dispatch / d3-timer off the
   shared `d3` global, so load order (deps first) is load-bearing — see
-  DashboardAssets::D3_SCRIPTS. Only the force-layout stack is vendored: the
+  `libs.d3` in config/asset-plans.json. Only the force-layout stack is vendored: the
   knowledge graph draws to its own canvas and handles pan/zoom/drag with plain
   pointer events, so no d3-selection / d3-zoom chain is needed. Pinned by
   SHA-256:
