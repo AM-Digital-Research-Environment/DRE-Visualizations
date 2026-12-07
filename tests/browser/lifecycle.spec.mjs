@@ -429,6 +429,33 @@ test.describe('content map', () => {
     expect(csv[0]).toEqual(['Year', 'mbira', 'guitar', 'church', 'jazz', 'women']);
   });
 
+  test('the view tabs follow the tabs pattern: one tab stop, arrow keys, Home and End', async ({ page }) => {
+    await openSurface(page, 'content-map');
+    const tabs = page.getByRole('tab');
+    const panel = page.getByRole('tabpanel');
+    await expect(tabs).toHaveCount(5);
+    await expect(panel).toHaveAccessibleName('By content');
+    for (let i = 0; i < 5; i++) {
+      await expect(tabs.nth(i)).toHaveAttribute('aria-controls', await panel.getAttribute('id'));
+      await expect(tabs.nth(i)).toHaveAttribute('tabindex', i === 2 ? '0' : '-1');
+    }
+    await tabs.nth(2).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(3)).toHaveAttribute('tabindex', '0');
+    await expect(tabs.nth(2)).toHaveAttribute('tabindex', '-1');
+    await expect(panel).toHaveAccessibleName('Words');
+    await page.keyboard.press('Home');
+    await expect(tabs.nth(0)).toBeFocused();
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect(tabs.nth(4)).toBeFocused();
+    await expect(panel).toHaveAccessibleName('Places');
+    await page.keyboard.press('End');
+    await expect(tabs.nth(4)).toBeFocused();
+  });
+
   test('Places shades countries on the shared MapLibre map, filters by decade and lists a country\'s articles', async ({ page }) => {
     await openSurface(page, 'content-map');
     await page.getByRole('tab', { name: 'Places' }).click();

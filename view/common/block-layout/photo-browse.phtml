@@ -215,10 +215,12 @@ $this->dashboardAssets(['plan' => $plan]);
             <?php if (count($views) > 1): ?>
             <div class="photo-view-toggle" role="tablist" aria-label="<?= $this->escapeHtmlAttr($this->translate('View as')) ?>">
                 <?php foreach ($views as $v): ?>
+                <?php // One tab stop, the selected tab; the script adds the ids, aria-controls and the arrow keys. ?>
                 <button type="button" role="tab"
                         class="photo-view-btn<?= $v === $defaultView ? ' is-active' : '' ?>"
                         data-view="<?= $this->escapeHtmlAttr($v) ?>"
-                        aria-selected="<?= $v === $defaultView ? 'true' : 'false' ?>">
+                        aria-selected="<?= $v === $defaultView ? 'true' : 'false' ?>"
+                        tabindex="<?= $v === $defaultView ? '0' : '-1' ?>">
                     <?= $this->escapeHtml($viewLabels[$v]) ?>
                 </button>
                 <?php endforeach; ?>
