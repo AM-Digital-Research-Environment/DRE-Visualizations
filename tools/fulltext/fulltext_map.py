@@ -128,6 +128,17 @@ def load_items(work_dir: Path) -> list[dict]:
         return [json.loads(line) for line in handle]
 
 
+def public_rows(items: list[dict], passages: list[dict]) -> tuple[dict[int, dict], list[int]]:
+    """The public records, by id, and the passage rows that belong to them.
+
+    The harvest reads private records too (the review needs them), so anything
+    meant for the public starts here: a private record must neither show nor
+    shape what is published, nor be counted in it.
+    """
+    public = {item["id"]: item for item in items if item.get("isPublic") is True}
+    return public, [row for row, passage in enumerate(passages) if passage["item"] in public]
+
+
 def passage_table(items: list[dict]) -> list[dict]:
     furniture = corpus_furniture(items)
     rows = []

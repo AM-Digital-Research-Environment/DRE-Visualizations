@@ -60,4 +60,14 @@ $batchBefore = VisibilityState::fromEntities([new FakeItem(1, true, [$title]), n
 $batchAfter = VisibilityState::fromEntities([new FakeItem(1, false, [$title]), new FakeItem(2, true, [new FakeValue(2, 'Abstract', false)]), new FakeItem(3, false, [])]);
 verify(VisibilityState::privatisedIds($batchBefore, $batchAfter) === [1, 2], 'The resources a write hid are named, and only those');
 verify(VisibilityState::privatisedIds($before, $before) === [], 'A write that hides nothing names nobody');
+// One edit hides a public value and deletes an unrelated private one: the
+// private count stays the same, but a private value appeared that was not there.
+$withNote = $state($item(true, [$title, $abstract, new FakeValue(3, 'Internal note', false)]));
+verify(VisibilityState::privatised($withNote, $state($item(true, [$title, new FakeValue(2, 'Abstract', false)]))),
+    'Hiding a value while deleting another private one is privatising');
+verify(!VisibilityState::privatised($withNote, $state($item(true, [$title]))),
+    'Deleting a public and a private value hides nothing');
+// A resource the write's result does not show is unknown: counted as hidden.
+verify(VisibilityState::privatisedIds($batchBefore, VisibilityState::fromEntities([new FakeItem(1, true, [$title])])) === [2],
+    'A public resource missing from the result is counted as hidden');
 echo "Visibility state passed.\n";

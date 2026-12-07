@@ -24,6 +24,8 @@ workflow publishes it as the notes of the GitHub release
 
 ### Security
 
+- **An edit that hides a value now always withdraws the snapshot.** A value counted as hidden only when the record's number of private values grew, so one edit that hid a public value and deleted an unrelated private one left the hidden value published until the next refresh. The check now compares the private values themselves. An update whose result cannot be read, whose result leaves out a record it changed, or whose id the database cannot look up now withdraws the snapshot too, instead of counting as harmless.
+- **The ILAM full-text tools leave private records out of everything public.** `fulltext_map.py export` filtered private records only after computing the shared-text exclusions and the file's counts, so the committed map counted them. It now drops them first. `analyse` wrote private records, with their titles, authors and positions, into `map-public.json` and `map-public.html`; those now show public records and their public neighbours only, with group sizes counted over what is shown. The review outputs still carry every record. The shipped map changes only when the export is re-run.
 - Development tooling only: the npm `overrides` pin of `minimatch` moves from 11.0.7 to 11.0.10, past GHSA-c859-jr93-m5j4 (`minimatch.escape()` output matching more or less than its input, fixed in 11.0.8) and GHSA-3924-r96c-gp9w (proto keys in the shared matcher cache, fixed in 11.0.10). minimatch reaches the tree only through the development toolchain. Nothing in the release zip changes.
 
 ## [2.62.1] - 2026-12-02

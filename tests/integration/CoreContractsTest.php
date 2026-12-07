@@ -141,6 +141,21 @@ try {
     $publish();
     $update($entity(true), new class {});
     verify($request('current.json')->getStatusCode() === 404, 'An update whose earlier state cannot be read is treated as privatising');
+    // What the update did must be readable too, or it is treated as privatising.
+    $updateWith = static function (mixed $id, array $postParams) use ($events, $adapter): void {
+        $apiRequest = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId($id);
+        $events->trigger('api.update.pre', $adapter, ['request' => $apiRequest]);
+        $events->trigger('api.update.post', $adapter, ['request' => $apiRequest] + $postParams);
+    };
+    foreach ([
+        'An update without a readable result is treated as privatising' => [1, []],
+        'An update whose result omits the record is treated as privatising' => [1, ['response' => new Omeka\Api\Response([])]],
+        'An update of an id the database cannot look up is treated as privatising' => ['not-an-id', ['response' => new Omeka\Api\Response([])]],
+    ] as $message => [$id, $postParams]) {
+        $publish();
+        $updateWith($id, $postParams);
+        verify($request('current.json')->getStatusCode() === 404, $message);
+    }
 
     // A write that throws never fires .post; its lock must die with the request.
     $events = new Laminas\EventManager\EventManager($shared, ['Omeka\\Api\\Adapter\\ItemAdapter']);

@@ -11,8 +11,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import fulltext_analyse  # noqa: E402
 import fulltext_export  # noqa: E402
 import fulltext_features  # noqa: E402
+import fulltext_map  # noqa: E402
 import harvest_fulltext  # noqa: E402
 
 
@@ -83,6 +85,32 @@ class LabelTests(unittest.TestCase):
         }), encoding="utf-8")
         fulltext_export.label(self.map_path, self.labels_path)
         self.assertEqual(self.labels_on_map(), {1: None})
+
+
+class PrivacyTests(unittest.TestCase):
+    """The harvest reads private records for the review; nothing public may show or count them."""
+
+    items = [
+        {"id": 1, "title": "Public", "isPublic": True},
+        {"id": 2, "title": "Private", "isPublic": False},
+        {"id": 3, "title": "Unknown"},
+    ]
+
+    def test_only_public_records_and_their_passages_reach_the_export(self) -> None:
+        passages = [{"item": 1}, {"item": 2}, {"item": 1}, {"item": 3}]
+        public, rows = fulltext_map.public_rows(self.items, passages)
+        self.assertEqual(list(public), [1])
+        self.assertEqual(rows, [0, 2])
+
+    def test_the_public_map_drops_private_points_neighbours_and_counts(self) -> None:
+        point = {"title": "t", "year": 1960, "decade": 1960, "authors": [], "x": 0.0, "y": 0.0, "url": "u", "bridges": []}
+        points = [{**point, "id": 1, "cluster": 1}, {**point, "id": 2, "cluster": 1}, {**point, "id": 3, "cluster": 2}]
+        neighbours = {1: [{"id": 2, "score": 0.9}, {"id": 3, "score": 0.8}], 2: [{"id": 1, "score": 0.9}], 3: []}
+        clusters = [{"id": 1, "size": 2, "keywords": ["a"]}, {"id": 2, "size": 1, "keywords": ["b"]}]
+        view = fulltext_analyse.public_view(points, neighbours, clusters, {i["id"]: i for i in self.items})
+        self.assertEqual([p["id"] for p in view["points"]], [1])
+        self.assertEqual(view["neighbours"], {"1": []})
+        self.assertEqual(view["clusters"], [{"id": 1, "size": 1, "keywords": ["a"]}])
 
 
 class HarvestTests(unittest.TestCase):
