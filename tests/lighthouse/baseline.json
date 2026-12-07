@@ -5,7 +5,7 @@
   "runs": 3,
   "pages": {
     "collection-overview": {
-      "performance": 0.81,
+      "performance": 0.74,
       "accessibility": 0.96,
       "best-practices": 1,
       "script": 739943,
@@ -15,7 +15,7 @@
       "requests": 18
     },
     "publications": {
-      "performance": 1,
+      "performance": 0.95,
       "accessibility": 1,
       "best-practices": 1,
       "script": 747451,
@@ -25,7 +25,7 @@
       "requests": 19
     },
     "network-explorer": {
-      "performance": 0.97,
+      "performance": 0.9,
       "accessibility": 1,
       "best-practices": 1,
       "script": 436094,
@@ -35,7 +35,7 @@
       "requests": 16
     },
     "whats-new": {
-      "performance": 0.99,
+      "performance": 0.96,
       "accessibility": 1,
       "best-practices": 1,
       "script": 427495,
@@ -55,7 +55,7 @@
       "requests": 12
     },
     "discursive-communities": {
-      "performance": 0.75,
+      "performance": 0.68,
       "accessibility": 1,
       "best-practices": 1,
       "script": 331490,
