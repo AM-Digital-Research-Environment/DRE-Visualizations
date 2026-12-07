@@ -417,15 +417,23 @@
 
     var NAME_PROPS = ['ADMIN', 'NAME', 'NAME_EN', 'NAME_LONG'];
 
-    /** Fetch + cache the shared countries GeoJSON (promise reused across charts). */
+    /**
+     * Fetch + cache the shared countries GeoJSON (promise reused across charts).
+     * A failed fetch is forgotten, so "Try again" fetches it afresh instead of
+     * replaying the cached rejection.
+     */
     function loadCountries() {
         if (ns._countriesGeoJSON) return ns._countriesGeoJSON;
-        ns._countriesGeoJSON = fetch(ns.moduleAsset('data/geo/countries.geojson'))
+        var pending = fetch(ns.moduleAsset('data/geo/countries.geojson'))
             .then(function (r) {
                 if (!r.ok) throw new Error('countries.geojson ' + r.status);
                 return r.json();
             });
-        return ns._countriesGeoJSON;
+        ns._countriesGeoJSON = pending;
+        pending.catch(function () {
+            if (ns._countriesGeoJSON === pending) ns._countriesGeoJSON = null;
+        });
+        return pending;
     }
 
     /**

@@ -147,3 +147,46 @@ test('a rebuilt chart is named again, not left to ECharts’ generic summary', (
   assert.deepEqual(seen, ['Items by year: one bar per year', undefined],
     'the rebuild meets an unnamed container, so ns.labelChart names it and sets the description');
 });
+
+test('charts resizing in the same frame are all resized, not only the first callback\'s', () => {
+  let observer = null;
+  const frames = [];
+  const window = {
+    RV: {},
+    ResizeObserver: class { constructor(callback) { observer = callback; } observe() {} unobserve() {} },
+  };
+  const resized = [];
+  const echarts = {
+    getInstanceByDom: (el) => ({ isDisposed: () => false, resize: () => resized.push(el.name) }),
+  };
+  window.echarts = echarts;
+  vm.runInNewContext(read('charts.js'), { window, echarts, document: {}, requestAnimationFrame: (fn) => frames.push(fn) },
+    { filename: 'asset/js/core/charts.js' });
+  const [a, b, c] = ['a', 'b', 'c'].map((name) => ({ name }));
+  [a, b, c].forEach((el) => window.RV.observeResize(el));
+  observer([{ target: a }]);
+  observer([{ target: b }, { target: a }]);
+  observer([{ target: c }]);
+  assert.equal(frames.length, 1, 'one frame for every callback before it runs');
+  frames.shift()();
+  assert.deepEqual(resized, ['a', 'b', 'c'], 'each chart once');
+  observer([{ target: b }]);
+  assert.equal(frames.length, 1, 'a later change queues a new frame');
+  frames.shift()();
+  assert.deepEqual(resized, ['a', 'b', 'c', 'b']);
+});
+
+test('a failed countries download is forgotten, so "Try again" fetches it afresh', async () => {
+  const window = { RV: { moduleAsset: (path) => '/modules/DreVisualizations/asset/' + path } };
+  const answers = [() => Promise.reject(new Error('offline')), () => Promise.resolve({ ok: true, json: () => ({ type: 'FeatureCollection' }) })];
+  let fetches = 0;
+  vm.runInNewContext(read('maps.js'), { window, document: { addEventListener() {} }, fetch: () => answers[fetches++]() },
+    { filename: 'asset/js/core/maps.js' });
+  const shading = window.RV.countryShading;
+  await assert.rejects(shading.load(), /offline/);
+  const data = await shading.load();
+  assert.equal(data.type, 'FeatureCollection');
+  assert.equal(fetches, 2);
+  await shading.load();
+  assert.equal(fetches, 2, 'a success stays cached');
+});

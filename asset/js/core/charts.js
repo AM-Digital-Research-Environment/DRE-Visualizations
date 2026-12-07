@@ -69,18 +69,22 @@
 
     // One ResizeObserver for every chart container: a chart resizes when ITS
     // box changes — grid reflow, a sidebar, fullscreen, a late web font — not
-    // only on window resize. Callbacks are coalesced into one frame. MapLibre
-    // maps track their own container (trackResize), so they are not observed.
+    // only on window resize. Callbacks are coalesced into one frame: every
+    // target reported before it runs is resized in it, not only the first
+    // callback's. MapLibre maps track their own container (trackResize), so
+    // they are not observed.
     var _resizeObserver = null;
     var _resizeQueued = null;
     ns.observeResize = function (el) {
         if (typeof window.ResizeObserver !== 'function') return;
         if (!_resizeObserver) {
             _resizeObserver = new window.ResizeObserver(function (entries) {
-                if (_resizeQueued) return;
-                _resizeQueued = entries.map(function (entry) { return entry.target; });
+                var first = !_resizeQueued;
+                if (first) _resizeQueued = new Set();
+                entries.forEach(function (entry) { _resizeQueued.add(entry.target); });
+                if (!first) return;
                 requestAnimationFrame(function () {
-                    var targets = _resizeQueued || [];
+                    var targets = _resizeQueued || new Set();
                     _resizeQueued = null;
                     targets.forEach(function (target) {
                         var chart = window.echarts && echarts.getInstanceByDom(target);
