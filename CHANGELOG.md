@@ -25,6 +25,7 @@ workflow publishes it as the notes of the GitHub release
 - **The Network Explorer's institution network colours its first institution.** With no node for the page's own institution, the first node read a colour before the start of the palette and was drawn in ECharts' default instead.
 - **The affiliation network's tooltip names the page's own institution as "this institution"** again; the node lost the flag the tooltip reads.
 - **A stat card shows a value that is not a number as written.** It was escaped twice, so `R&D` read `R&amp;D`.
+- **ILAM Words has its image and CSV downloads and its data table.** The year-by-word table was mounted before the counts had arrived, when there was nothing to tabulate, so it never appeared, and the view had no chart toolbar. Both now appear once the counts load.
 
 ## [2.62.1] - 2026-12-02
 

@@ -414,6 +414,21 @@ test.describe('content map', () => {
     expect(await lines()).toEqual(['mbira', 'guitar', 'church', 'women', 'music']);
   });
 
+  test('Words gets its image and CSV buttons and its year-by-word table once the counts arrive', async ({ page }) => {
+    await openSurface(page, 'content-map');
+    await page.getByRole('tab', { name: 'Words' }).click();
+    await page.waitForFunction(() => window.RV._allCharts.length === 3);
+    const panel = page.locator('.photo-content-words .chart-panel');
+    await expect(panel.getByRole('button', { name: 'Save this chart as an image' })).toHaveCount(1);
+    await expect(panel.getByRole('button', { name: 'Download data (CSV)' })).toHaveCount(1);
+    await expect(panel.locator('details.rv-data-table')).toHaveCount(1);
+    await panel.locator('details.rv-data-table > summary').click();
+    await expect(panel.locator('.rv-data-table-grid thead th')).toHaveText(['Year', 'mbira', 'guitar', 'church', 'jazz', 'women']);
+    // The CSV carries the same rows: the year, then one column per word.
+    const csv = await page.evaluate(() => window.RV.chartCsvRows(window.RV._allCharts[2]));
+    expect(csv[0]).toEqual(['Year', 'mbira', 'guitar', 'church', 'jazz', 'women']);
+  });
+
   test('Places shades countries on the shared MapLibre map, filters by decade and lists a country\'s articles', async ({ page }) => {
     await openSurface(page, 'content-map');
     await page.getByRole('tab', { name: 'Places' }).click();
