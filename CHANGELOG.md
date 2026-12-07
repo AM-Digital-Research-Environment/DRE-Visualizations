@@ -21,6 +21,9 @@ workflow publishes it as the notes of the GitHub release
 - **Every visualisation repaints on a live light/dark switch.** The cluster-partner map kept the colours of the theme it was first drawn in, the co-authorship network kept its edge colours and their key, the item location map kept its legend dots, and the sibling-items sparkline kept its whole palette. Each now takes the new theme's colours. The sparkline is also named for screen readers (an image role and a label naming the project and this item's year) instead of reading as an unlabelled canvas.
 - **Charts resize together.** When several charts changed size in the same frame (a grid reflow, a sidebar, fullscreen), only those reported first were resized and the others stayed at their old size until the next change. Every chart reported before the frame runs is now resized in it.
 - **"Try again" on a country map fetches the country outlines afresh.** After one failed download, the failure was cached and every retry failed with it until the page was reloaded.
+- **A plain click on a pinned node keeps it pinned.** Clicking a node that had been dragged into place released it to the simulation while its pin ring stayed drawn; only Alt-click releases a pin now, as the hint says.
+- **The Network Explorer's institution network colours its first institution.** With no node for the page's own institution, the first node read a colour before the start of the palette and was drawn in ECharts' default instead.
+- **The affiliation network's tooltip names the page's own institution as "this institution"** again; the node lost the flag the tooltip reads.
 
 ## [2.62.1] - 2026-12-02
 

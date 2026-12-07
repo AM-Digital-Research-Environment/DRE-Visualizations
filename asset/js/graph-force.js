@@ -817,7 +817,9 @@
             if (!dragNode) return;
             if (keepPin) {
                 dragNode.pinned = true;
-            } else if (!dragNode.isCenter) {
+            } else if (!dragNode.isCenter && !dragNode.pinned) {
+                // A plain click on a pinned node keeps it where it was put:
+                // only Alt-click (activate) lets go of a pin and its ring.
                 dragNode.fx = null; dragNode.fy = null;
             }
             engine.fix(dragNode);

@@ -2496,6 +2496,7 @@
                     layoutAnimation: !ns.prefersReducedMotion()
                 }
             };
+        var others = 0;
 
         chart.setOption({
             tooltip: {
@@ -2521,6 +2522,11 @@
                 scaleLimit: { min: 0.3, max: 5 },
                 data: data.nodes.map(function (nd, i) {
                     var isSelf = !!nd.isSelf;
+                    // Palette slots count the other nodes only: with the page's
+                    // own entity first they start at 0, as before, and without
+                    // one (Network Explorer's institutions) node 0 is not
+                    // COLORS[-1], which painted it in ECharts' default.
+                    var slot = isSelf ? -1 : others++;
                     return {
                         name: nd.name, value: nd.value,
                         symbolSize: Math.round(nodeSize(nd) * (layout ? layout.scale : 1)),
@@ -2529,7 +2535,7 @@
                         isSelf: isSelf, itemId: nd.itemId,
                         itemStyle: isSelf
                             ? { color: THEME.accent, borderColor: THEME.text, borderWidth: 3 }
-                            : { color: COLORS[(i - 1) % COLORS.length], borderWidth: 1 },
+                            : { color: COLORS[slot % COLORS.length], borderWidth: 1 },
                         label: {
                             show: isSelf || n <= 10,
                             fontSize: isSelf ? THEME.fontSizeEmphasis : THEME.fontSize,
@@ -2667,6 +2673,8 @@
                         x: layout ? layout.positions[i][0] : undefined,
                         y: layout ? layout.positions[i][1] : undefined,
                         category: catIdx >= 0 ? catIdx : 0,
+                        // Read by the affiliation tooltip ("this institution").
+                        isSelf: isSelf,
                         itemId: nd.itemId,
                         itemStyle: isSelf
                             ? { color: THEME.accent, borderColor: THEME.text, borderWidth: 3 }

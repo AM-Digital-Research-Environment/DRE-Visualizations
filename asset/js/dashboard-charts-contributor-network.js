@@ -105,6 +105,8 @@
                         x: layout ? layout.positions[i][0] : undefined,
                         y: layout ? layout.positions[i][1] : undefined,
                         category: catIdx >= 0 ? catIdx : 0,
+                        // Read by the affiliation tooltip ("this institution").
+                        isSelf: isSelf,
                         itemId: nd.itemId,
                         itemStyle: isSelf
                             ? { color: THEME.accent, borderColor: THEME.text, borderWidth: 3 }
