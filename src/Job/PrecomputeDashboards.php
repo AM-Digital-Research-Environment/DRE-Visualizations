@@ -207,10 +207,18 @@ class PrecomputeDashboards extends AbstractJob
         $moduleConfig = parse_ini_file($moduleRoot . '/config/module.ini');
         $moduleVersion = is_array($moduleConfig) ? (string) ($moduleConfig['version'] ?? '') : '';
         $profile = AmiraProfile::fromFile($moduleRoot . '/config/amira-profile.json');
+        // DRE Search's corpus counts are optional: absent or throwing, the
+        // snapshot carries no corpus statistics (the theme's integration
+        // contract), and the rest of the regeneration goes ahead.
         $countsService = 'DRESearch\Search\CorpusCounts';
-        $corpusStats = $services->has($countsService)
-            ? $services->get($countsService)->forSite($siteId)
-            : null;
+        $corpusStats = null;
+        if ($services->has($countsService)) {
+            try {
+                $corpusStats = $services->get($countsService)->forSite($siteId);
+            } catch (\Throwable $e) {
+                $logger->warn('DreVisualizations: DRE Search corpus counts failed, so the snapshot carries none: ' . $e->getMessage());
+            }
+        }
         $started = time();
         // The revision is filled in by the publisher once it holds the generation lock.
         $sourceScope = ['siteId' => $siteId, 'profile' => ScopedInput::profileHash(), 'revision' => ''];

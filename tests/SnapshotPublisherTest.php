@@ -44,6 +44,9 @@ function snapshotFixture(string $dir, int $marker): array
     ]);
     $writer->write($dir . '/network-explorer.json', ['contributors' => []]);
     $writer->write($dir . '/knowledge-graphs/' . $marker . '.json', ['nodes' => [], 'edges' => []]);
+    $writer->write($dir . '/item-contexts/' . $marker . '.json', [
+        'itemId' => $marker, 'year' => null, 'parents' => [], 'abstract' => 'An abstract.', 'similar' => [],
+    ]);
     // An index with no qualifying collection encodes as [], not {}.
     $writer->write($dir . '/featured-collections/index.json', $marker === 1 ? [] : [
         'museu' => ['itemCount' => $marker, 'photoCount' => null, 'covers' => []],
@@ -75,7 +78,7 @@ try {
     check(($first['scope']['siteId'] ?? null) === 7, 'manifest declares the site scope');
     check(($first['scope']['itemCount'] ?? null) === 1, 'manifest declares the scoped item count');
     check(($first['sourceCounts']['items'] ?? null) === 1, 'manifest carries source counts');
-    check(($first['artifactCounts']['total'] ?? null) === 9, 'all staged JSON is counted');
+    check(($first['artifactCounts']['total'] ?? null) === 10, 'all staged JSON is counted');
     check(is_file($root . '/' . $first['basePath'] . '/featured-collections/index.json'),
         'an empty featured-collections index passes validation');
     check(is_file($root . '/' . $first['basePath'] . '/knowledge-graphs/1.json'),
@@ -147,6 +150,19 @@ try {
         check(false, 'invalid beeswarm point is rejected');
     } catch (RuntimeException $e) {
         check(str_contains($e->getMessage(), 'Beeswarm'), 'invalid beeswarm point is rejected');
+    }
+
+    try {
+        $publisher->publish(static function (string $dir): array {
+            $stats = snapshotFixture($dir, 96);
+            (new JsonArtifactWriter())->write($dir . '/item-contexts/96.json', [
+                'itemId' => 96, 'parents' => [], 'abstract' => null, // the abstract must be a string
+            ]);
+            return $stats;
+        });
+        check(false, 'invalid item context is rejected');
+    } catch (RuntimeException $e) {
+        check(str_contains($e->getMessage(), 'Item context'), 'invalid item context is rejected');
     }
     check(file_get_contents($root . '/current.json') === $currentBeforeFailure,
         'schema failure leaves the current manifest unchanged');

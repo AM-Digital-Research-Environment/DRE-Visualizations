@@ -45,4 +45,11 @@ check(ItemContexts::timeline(['timeline' => [2020 => 9]]) === null, 'a single ye
 check(ItemContexts::timeline(['timeline' => (object) []]) === null && ItemContexts::timeline(null) === null,
     'no dashboard or no timeline is null');
 
+check(!ItemContexts::hasContent(['itemId' => 1, 'year' => 2020, 'parents' => [], 'abstract' => '', 'similar' => []]),
+    'a record with no parent, abstract or neighbour has nothing to show');
+check(ItemContexts::hasContent(['parents' => [['id' => 5]], 'abstract' => ''])
+    && ItemContexts::hasContent(['parents' => [], 'abstract' => 'Text'])
+    && ItemContexts::hasContent(['parents' => [], 'abstract' => '', 'similar' => [['id' => 2]]]),
+    'a parent, an abstract or a neighbour is something to show');
+
 finish('Item contexts passed.');

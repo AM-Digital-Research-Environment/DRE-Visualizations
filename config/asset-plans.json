@@ -72,14 +72,12 @@
       "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-compare-unify.min.js", "js/dashboard-compare.min.js"]
     },
     "network": {
-      "stylesheet": true,
-      "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-network-explorer.min.js"]
+      "after": "prelude",
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-network-explorer.min.js"]
     },
     "whatsNew": {
-      "stylesheet": true,
-      "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["lib:echarts", "lib:wordcloud", "lib:d3", "@core", "@graphRenderer", "@chartBundle", "js/dashboard-whats-new.min.js"]
+      "after": "prelude",
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-whats-new.min.js"]
     },
     "entityGraph": {
       "stylesheet": true,

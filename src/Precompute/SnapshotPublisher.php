@@ -280,6 +280,16 @@ final class SnapshotPublisher
             return;
         }
 
+        if ($group === 'item-contexts') {
+            if (!$isObject || !is_int($payload['itemId'] ?? null)
+                || !is_array($payload['parents'] ?? null) || !array_is_list($payload['parents'])
+                || !is_string($payload['abstract'] ?? null)
+                || (array_key_exists('similar', $payload) && (!is_array($payload['similar']) || !array_is_list($payload['similar'])))) {
+                throw new RuntimeException('Item context has an invalid itemId, parents, abstract or similar list: ' . $relative);
+            }
+            return;
+        }
+
         if ($group === 'item-set-dashboards') {
             if (!$isObject || !is_int($payload['totalItems'] ?? null) || $payload['totalItems'] < 1) {
                 throw new RuntimeException('Item-set dashboard has no valid totalItems: ' . $relative);

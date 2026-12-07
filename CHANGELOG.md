@@ -19,6 +19,12 @@ workflow publishes it as the notes of the GitHub release
 - **The Entity Network types a subject by the record it names.** A `dcterms:subject` can link a person, an organisation or a place directly; every one that was not an LCSH heading was drawn as a Tag, so *Egypt*, *UNAIDS* and *Shakespeare, William* were coloured and filtered as tags. They are now a Location, an Organisation and a Person; only authority records are Subjects or Tags.
 - **A knowledge graph no longer calls a podcast series a publication venue.** A parent of class `fabio:AuthorityFile` (a podcast series, a YouTube playlist, a partner category, the Cluster Chronicles) matched the `fabio:` rule meant for journals and books. It is now a *Collection*, in the same colour as the other groupings.
 - **What's New lists new research content, not new authority records.** Every sync also creates the subjects, people, places and journals its records name, and those filled the list (nine of the ten newest entries on AMIRA). The feed now counts research items, projects, publications, podcasts, YouTube videos and Cluster Chronicles (the profile names their item set, `itemSets.clusterChronicles`). Its windows count back by calendar month, so three months before 31 May is 28 February, no longer 3 March, and projects with as many new records are ordered by title, not id.
+- **A DRE Search failure no longer stops a regeneration.** The job asked DRE Search for its corpus counts without catching an error, so an exception there failed the whole precompute. As the theme's integration contract says, the snapshot now carries no corpus statistics in that case, and the job logs a warning.
+
+### Changed
+
+- **Records with nothing to show get no item-context file.** Every public record had one, including the people, places and subjects with no parent project, no abstract and no semantic neighbour: 12,361 files on AMIRA, two in five of the snapshot. They are no longer written, so those pages make no request for them and a regeneration writes and validates far fewer files. The item-context files now have a schema check like the other artifacts.
+- **Network Explorer and What's New load ECharts and d3-force on demand,** like the other dashboards, instead of loading them, the word-cloud extension included, before anything else on the page.
 
 **Upgrade:** Regenerate now after updating. Until then the snapshot keeps the old overviews, Entity Network, knowledge graphs and What's New. The snapshot schema is unchanged.
 
