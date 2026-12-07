@@ -64,11 +64,16 @@ final class SnapshotInvalidation
                 $before = $write['before'];
                 $response = $event->getParam('response');
                 // Which resources it hid, so the semantic map can keep the rest
-                // until a new build; null (unknown) withdraws it altogether.
-                $hidden = $before && is_object($response) && method_exists($response, 'getContent')
-                    ? VisibilityState::privatisedIds($before, VisibilityState::fromEntities($response->getContent())) : [];
-                $privatised = $before === null || $hidden !== [];
-                $store->endWrite($write['lock'], $privatised, $before === null ? null : $hidden);
+                // until a new build; null (unknown) withdraws it altogether, as
+                // does an update whose result cannot be read.
+                if ($before === null || $before === []) {
+                    $hidden = $before;
+                } elseif (is_object($response) && method_exists($response, 'getContent')) {
+                    $hidden = VisibilityState::privatisedIds($before, VisibilityState::fromEntities($response->getContent()));
+                } else {
+                    $hidden = null;
+                }
+                $store->endWrite($write['lock'], $hidden === null || $hidden !== [], $hidden);
             }
         }
         $target = $event->getTarget();
@@ -94,8 +99,9 @@ final class SnapshotInvalidation
     {
         if (!$this->isVisibilityUpdate($request)) return [];
         $ids = $request->getOperation() === Request::UPDATE ? [$request->getId()] : (array) $request->getIds();
-        $ids = array_filter($ids, 'is_numeric');
         if (!$ids) return [];
+        // An id the database cannot be asked about leaves the state unknown.
+        if (count(array_filter($ids, 'is_numeric')) !== count($ids)) return null;
         $target = $event->getTarget();
         if (!is_object($target) || !method_exists($target, 'getServiceLocator')) return null;
         try {

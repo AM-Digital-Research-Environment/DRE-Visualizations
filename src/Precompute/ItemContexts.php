@@ -12,7 +12,10 @@ namespace DreVisualizations\Precompute;
  *
  * Both keys are written whenever their source exists (an empty list, a null
  * timeline), so the browser can tell "nothing to show" from a snapshot made
- * before they existed, which it still reads the old way.
+ * before they existed, which it still reads the old way. An item with nothing
+ * to show at all (no parent, no abstract, no neighbour) gets no file: its
+ * blocks read the missing file as nothing to show, and the page block that
+ * needs one is not rendered (PublishedData::available).
  */
 final class ItemContexts
 {
@@ -45,6 +48,17 @@ final class ItemContexts
             if (count($out) >= $limit) break;
         }
         return $out;
+    }
+
+    /**
+     * Whether a context gives an item page anything: a parent project, an
+     * abstract or a semantic neighbour.
+     *
+     * @param array<string,mixed> $context
+     */
+    public static function hasContent(array $context): bool
+    {
+        return !empty($context['parents']) || ($context['abstract'] ?? '') !== '' || !empty($context['similar']);
     }
 
     /**

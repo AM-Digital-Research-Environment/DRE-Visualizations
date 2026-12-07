@@ -810,6 +810,7 @@
                 var b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'rv-word-lang' + (code === curLang ? ' is-active' : '');
+                b.setAttribute('data-print', '');   // the active language names what printed
                 b.setAttribute('aria-pressed', code === curLang ? 'true' : 'false');
                 b.textContent = LANG_NAMES[code] || code.toUpperCase();
                 b.addEventListener('click', function () {
@@ -970,6 +971,18 @@
         chart.on('click', function (p) {
             if (p.value && p.value[3] && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.value[3]);
         });
+        // Project, start, end as calendar days (read in UTC, like the bars),
+        // top to bottom as drawn: the generic series walk wrote each bar as
+        // "row | start ms | end ms | item id".
+        function day(ms) {
+            return isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '';
+        }
+        chart.csvRows = function () {
+            return [[ns.t('ganttProject', 'Project'), ns.t('ganttStart', 'Start'), ns.t('ganttEnd', 'End')]]
+                .concat(barData.slice().reverse().map(function (bar) {
+                    return [bar.name, day(bar.value[1]), day(bar.value[2])];
+                }));
+        };
         return chart;
     };
 })();
@@ -1224,6 +1237,9 @@
                 ]
             }]
         });
+        // Every ring segment with its whole path (core/toolbar.js), for the CSV
+        // and the data table: the generic series walk saw the inner ring only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
         return chart;
     };
 })();
@@ -1407,6 +1423,20 @@
                 }
             }]
         });
+
+        // Section, project, start year and items, section by section, for the
+        // CSV and the data table: the generic series walk wrote each dot as
+        // "year | section index".
+        chart.csvRows = function () {
+            var rows = [[ns.t('beeswarmSectionColumn', 'Section'), ns.t('beeswarmProjectColumn', 'Project'),
+                ns.t('beeswarmStartYear', 'Start year'), ns.t('beeswarmItemsColumn', 'Items')]];
+            data.slice().sort(function (a, b) {
+                return catIdx[a.category] - catIdx[b.category] || a.value - b.value;
+            }).forEach(function (d) {
+                rows.push([d.category, d.label, d.value, d.size]);
+            });
+            return rows;
+        };
 
         // Click to navigate to project page
         chart.on('click', function (params) {
@@ -2018,10 +2048,14 @@
         }
         var order = categories.map(function (c) { return c.key; });
         var labelFor = {}, colorFor = {};
-        categories.forEach(function (c, i) {
-            labelFor[c.key] = c.label;
-            colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
-        });
+        categories.forEach(function (c) { labelFor[c.key] = c.label; });
+        // Read on every build: ns.refresh() re-reads ns.COLORS before it calls
+        // create() again, so a light/dark switch repaints markers and legend.
+        function readColors() {
+            categories.forEach(function (c, i) {
+                colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
+            });
+        }
         var emphasised = order[0]; // the first category (AMRCs) reads larger
 
         el.style.borderRadius = '6px';
@@ -2034,6 +2068,7 @@
         // Wrapped so the theme engine can rebuild the map (new basemap + marker
         // colours) on a live light/dark toggle — see dashboard-core ns.refresh().
         function create() {
+            readColors();
             // The legend renders BELOW the map (in the panel). Drop a stale one
             // from a previous (pre-rebuild) render before building the new map.
             var panel = el.closest('.chart-panel') || el.parentNode || el;
@@ -2103,6 +2138,7 @@
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'rv-cluster-legend__item';
+                btn.setAttribute('data-print', '');   // a legend entry is content: it prints
                 btn.setAttribute('aria-pressed', String(visible[k]));
                 if (!visible[k]) btn.classList.add('is-off');
                 // eslint-disable-next-line no-unsanitized/property -- palette colour + escaped label
@@ -2491,6 +2527,7 @@
                     layoutAnimation: !ns.prefersReducedMotion()
                 }
             };
+        var others = 0;
 
         chart.setOption({
             tooltip: {
@@ -2516,6 +2553,11 @@
                 scaleLimit: { min: 0.3, max: 5 },
                 data: data.nodes.map(function (nd, i) {
                     var isSelf = !!nd.isSelf;
+                    // Palette slots count the other nodes only: with the page's
+                    // own entity first they start at 0, as before, and without
+                    // one (Network Explorer's institutions) node 0 is not
+                    // COLORS[-1], which painted it in ECharts' default.
+                    var slot = isSelf ? -1 : others++;
                     return {
                         name: nd.name, value: nd.value,
                         symbolSize: Math.round(nodeSize(nd) * (layout ? layout.scale : 1)),
@@ -2524,7 +2566,7 @@
                         isSelf: isSelf, itemId: nd.itemId,
                         itemStyle: isSelf
                             ? { color: THEME.accent, borderColor: THEME.text, borderWidth: 3 }
-                            : { color: COLORS[(i - 1) % COLORS.length], borderWidth: 1 },
+                            : { color: COLORS[slot % COLORS.length], borderWidth: 1 },
                         label: {
                             show: isSelf || n <= 10,
                             fontSize: isSelf ? THEME.fontSizeEmphasis : THEME.fontSize,
@@ -2662,6 +2704,8 @@
                         x: layout ? layout.positions[i][0] : undefined,
                         y: layout ? layout.positions[i][1] : undefined,
                         category: catIdx >= 0 ? catIdx : 0,
+                        // Read by the affiliation tooltip ("this institution").
+                        isSelf: isSelf,
                         itemId: nd.itemId,
                         itemStyle: isSelf
                             ? { color: THEME.accent, borderColor: THEME.text, borderWidth: 3 }
@@ -2935,6 +2979,9 @@
             var id = top && idByName[top.name];
             if (id) chart.dispatchAction({ type: 'treemapRootToNode', seriesIndex: 0, targetNodeId: id });
         });
+        // Every box with its whole path (core/toolbar.js), for the CSV and the
+        // data table: the generic series walk saw the top level only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
 
         return chart;
     };
@@ -3444,10 +3491,9 @@
 
         var legend = chrome.buildLegend(graph, categories, colorOf);
         var modeSwitch = hasAffiliation ? buildModeSwitch() : null;
+        var lineKeys = ['coauthor', 'mixed', 'coeditor'].filter(function (k) { return present[k]; });
         var lineLegend = hasRel
-            ? chrome.buildLineLegend(['coauthor', 'mixed', 'coeditor']
-                .filter(function (k) { return present[k]; })
-                .map(function (k) { return rel[k]; }))
+            ? chrome.buildLineLegend(lineKeys.map(function (k) { return rel[k]; }))
             : null;
         chrome.mountBelow(container, [
             modeSwitch,
@@ -3455,7 +3501,20 @@
             lineLegend,
             chrome.buildHint(t('communitiesHint', 'Click a person to focus their collaborators; the panel that opens links to their record. Toggle a group in the legend to isolate it. Drag to rearrange — a dragged node stays where you put it (Alt-click to release). Zoom with the + and − buttons, a double-click on the background, or Ctrl + scroll.'))
         ]);
-        graph.onTheme(function () { legend.recolour(); });
+        // The edges and the line key read `rel`, which holds the palette of
+        // the theme the graph was built in: take the new one's colours, then
+        // paint again (the renderer has already repainted with the old ones).
+        graph.onTheme(function () {
+            var fresh = relStyles();
+            Object.keys(rel).forEach(function (k) { rel[k].color = fresh[k].color; });
+            if (lineLegend) {
+                lineLegend.querySelectorAll('.rv-map-legend-line').forEach(function (line, i) {
+                    if (rel[lineKeys[i]]) line.style.background = rel[lineKeys[i]].color;
+                });
+            }
+            legend.recolour();
+            graph.repaint();
+        });
 
         /* -- helpers ------------------------------------------------------ */
 
@@ -3473,6 +3532,7 @@
                 ['affiliation', t('colourByAffiliation', 'Affiliation')]].forEach(function (option) {
                 var button = el('button', 'rv-colour-mode-btn', option[1]);
                 button.type = 'button';
+                button.setAttribute('data-print', '');   // the active mode names what printed
                 button.setAttribute('aria-pressed', String(option[0] === mode));
                 button.addEventListener('click', function () {
                     if (mode === option[0]) return;
@@ -3951,10 +4011,11 @@
     var esc = ns.escapeHtml;
 
     // Group digits for legibility (3,975). Falls back to the raw value if it is
-    // not a finite number (e.g. an unexpected string).
+    // not a finite number (e.g. an unexpected string). Plain text: cardHtml
+    // escapes it once, with the label and subtitle it goes into.
     function fmt(n) {
         var v = Number(n);
-        if (!isFinite(v)) return esc(n);
+        if (!isFinite(v)) return String(n == null ? '' : n);
         return ns.formatNumber ? ns.formatNumber(v) : String(v);
     }
 

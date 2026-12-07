@@ -32,12 +32,16 @@ final class DataController extends AbstractActionController
         if ($ping) return $this->refreshEmbeddings($response, $store, $siteId);
 
         if ($path === 'source.json') {
-            // Exclusive: the first request on a fresh store creates the revision.
-            return $this->json($response, $store->locked(fn (): string => json_encode([
+            // Read under the shared lock; only the first request on a fresh
+            // store, which creates the revision, needs it exclusively, so
+            // anonymous readers do not queue behind one another.
+            $revision = $store->reading(fn (): ?string => $store->readRevision())
+                ?? $store->locked(fn (): string => $store->revision());
+            return $this->json($response, json_encode([
                 'siteId' => $siteId,
-                'revision' => $store->revision(),
+                'revision' => $revision,
                 'profile' => ScopedInput::profileHash(),
-            ], JSON_THROW_ON_ERROR)));
+            ], JSON_THROW_ON_ERROR));
         }
 
         // Resolve and open under the shared lock, then stream without it: the

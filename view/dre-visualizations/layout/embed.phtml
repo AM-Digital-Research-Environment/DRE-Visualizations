@@ -14,13 +14,14 @@
  * the block through dashboardAssets) resolve against. Dark mode then works
  * unchanged — the theme's tokens flip on `body[data-theme]` / prefers-color-
  * scheme. The only thing the theme's own layout does that its style.css cannot
- * is inject the admin-set `primary_color` seed, so we replicate that below.
+ * is inject the admin-set `primary_color` seed and its accessible palette, so we
+ * replicate that below.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var string      $content
  * @var string|null $embedTheme    'dark' opts into dark; anything else renders light (the embed default)
  * @var string|null $embedPrimary  '#rrggbb' brand-seed override, or ''
- * @var string|null $embedTitle    Block label, for <title>
+ * @var string|null $embedTitle    Block label (untranslated, with an optional " — chart" suffix), for <title>
  * @var bool|null   $isGallery     True on the snippet-gallery / not-found page
  */
 $escapeAttr = $this->plugin('escapeHtmlAttr');
@@ -33,6 +34,12 @@ $locale = substr($locale, 0, 2) ?: 'en';
 $embedTheme = isset($embedTheme) ? (string) $embedTheme : '';
 $embedPrimary = isset($embedPrimary) ? (string) $embedPrimary : '';
 $embedTitle = isset($embedTitle) ? (string) $embedTitle : 'DRE Visualizations';
+// The controller passes the registry's English label ("Not found", or a block
+// label with " — <chart>" spelled out from its key): translate the label part,
+// which is in the catalogue; the chart words, made from an identifier, are not.
+$titleParts = explode(' — ', $embedTitle, 2);
+$titleParts[0] = $this->translate($titleParts[0]);
+$embedTitle = implode(' — ', $titleParts);
 $isGallery = !empty($isGallery);
 
 // Load the active theme's compiled stylesheet first, so its :root tokens and
@@ -51,25 +58,26 @@ $hex = function ($v) {
 };
 $primary = $embedPrimary !== '' ? $embedPrimary : $hex($this->themeSetting('primary_color', ''));
 
-// Match the theme layout: pick a legible contrast for text on the brand fill,
-// when the theme ships its contrastColor helper (skipped on other themes).
-$primaryContrast = '';
-if ($primary !== '') {
-    $helpers = $this->getHelperPluginManager();
-    if ($helpers->has('contrastColor')) {
-        $primaryContrast = (string) $this->contrastColor($primary, ['#ffffff', '#1a1a1a']);
-    }
+// Match the theme layout: the DRE theme's BrandPalette helper turns a custom
+// seed into accessible fills per mode (a light seed such as #f59c08 is darkened
+// until white text on it is legible) and the label colour for them, printed as
+// the --brand-{light,dark}-* properties its stylesheet reads. On a theme
+// without the helper only the seed is printed. The helper name is case-exact.
+$brandPalette = [];
+if ($primary !== '' && $this->getHelperPluginManager()->has('BrandPalette')) {
+    $palette = $this->plugin('BrandPalette')($primary);
+    $brandPalette = is_array($palette) ? $palette : [];
 }
 
-// Both brand values are emitted into an inline <style> below — CSS context, not
+// The brand values are emitted into an inline <style> below — CSS context, not
 // an HTML attribute. escapeHtmlAttr() must NOT be used there: it turns '#' into
 // the entity '&#x23;', and inside a <style> (an HTML raw-text element) that
 // entity is left undecoded. Its ';' then prematurely ends the custom-property
 // declaration, so `--primary-base: #009260` degrades to `--primary-base: &#x23`
 // (invalid) — poisoning --primary and every accent color-mixed from it, in both
 // the CSS (--rv-accent…) and the JS token reads (THEME.accent, the heatmap /
-// choropleth ramps). Both values are already validated hex; strip to
-// [#0-9a-fA-F] as a CSS-safe guard and emit them raw.
+// choropleth ramps). The seed is validated hex and the palette is the helper's
+// own #rrggbb; strip each to [#0-9a-fA-F] as a CSS-safe guard and emit it raw.
 $cssHex = function ($v) {
     return preg_replace('/[^#0-9a-fA-F]/', '', (string) $v);
 };
@@ -119,7 +127,11 @@ if (!$isGallery) $this->dashboardAssets(['plan' => 'embedFrame']);
     <?php if ($primary !== ''): ?>
     <style>
         :root { --primary-base: <?= $cssHex($primary) ?>;<?php
-            if ($primaryContrast !== ''): ?> --primary-contrast: <?= $cssHex($primaryContrast) ?>;<?php endif; ?> }
+            foreach ($brandPalette as $paletteMode => $paletteColours):
+                foreach ((array) $paletteColours as $paletteName => $paletteColour):
+                    $paletteProperty = preg_replace('/[^a-z-]/', '', $paletteMode . '-' . $paletteName); ?> --brand-<?= $paletteProperty ?>: <?= $cssHex($paletteColour) ?>;<?php
+                endforeach;
+            endforeach; ?> }
     </style>
     <?php endif; ?>
     <?= $this->headScript() ?>

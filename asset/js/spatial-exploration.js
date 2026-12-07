@@ -136,11 +136,13 @@
         var currentSwatch = el('span', 'rv-spatial-swatch');
         var originChip = el('button', 'rv-spatial-legend-chip', null);
         originChip.type = 'button';
+        originChip.setAttribute('data-print', '');   // legend entries are content: they print
         originChip.setAttribute('aria-pressed', 'true');
         originChip.appendChild(originSwatch);
         originChip.appendChild(el('span', null, ns.t('comesFromHere', 'Comes from here')));
         var currentChip = el('button', 'rv-spatial-legend-chip', null);
         currentChip.type = 'button';
+        currentChip.setAttribute('data-print', '');
         currentChip.setAttribute('aria-pressed', 'true');
         currentChip.appendChild(currentSwatch);
         currentChip.appendChild(el('span', null, ns.t('heldHereToday', 'Held here today')));

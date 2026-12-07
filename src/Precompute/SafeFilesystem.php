@@ -16,7 +16,8 @@ final class SafeFilesystem
         $resolvedParent = realpath($parent);
         $resolvedPath = realpath($path);
         if (is_link($path) || $resolvedParent === false || $resolvedPath === false
-            || !str_starts_with($resolvedPath . DIRECTORY_SEPARATOR, $resolvedParent . DIRECTORY_SEPARATOR)
+            // Strictly inside the parent: never the parent itself.
+            || !str_starts_with($resolvedPath, $resolvedParent . DIRECTORY_SEPARATOR)
             || ($requiredPrefix !== null && !str_starts_with(basename($resolvedPath), $requiredPrefix))) {
             throw new RuntimeException('Refusing to remove an unsafe snapshot path.');
         }

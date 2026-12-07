@@ -127,6 +127,20 @@
             }]
         });
 
+        // Section, project, start year and items, section by section, for the
+        // CSV and the data table: the generic series walk wrote each dot as
+        // "year | section index".
+        chart.csvRows = function () {
+            var rows = [[ns.t('beeswarmSectionColumn', 'Section'), ns.t('beeswarmProjectColumn', 'Project'),
+                ns.t('beeswarmStartYear', 'Start year'), ns.t('beeswarmItemsColumn', 'Items')]];
+            data.slice().sort(function (a, b) {
+                return catIdx[a.category] - catIdx[b.category] || a.value - b.value;
+            }).forEach(function (d) {
+                rows.push([d.category, d.label, d.value, d.size]);
+            });
+            return rows;
+        };
+
         // Click to navigate to project page
         chart.on('click', function (params) {
             if (params.data && params.data._itemId && siteBase && ns.confirmOpen(chart, params)) {

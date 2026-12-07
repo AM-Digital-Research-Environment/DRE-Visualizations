@@ -123,7 +123,17 @@ trait EntityGraphTrait
                         }
                     }
                 } elseif ($term === Terms::SUBJECT) {
-                    $t = isset($lcsh[$vrid]) ? self::ET_SUBJECT : self::ET_TAG;
+                    // A subject can name a person, an organisation or a place
+                    // directly; type it by the record it links to, and only
+                    // an authority is a Subject (LCSH) or a Tag.
+                    $class = (string) ($items[$vrid]['class_term'] ?? '');
+                    $t = match (true) {
+                        $isOrg => self::ET_ORG,
+                        $class === Terms::CLASS_PERSON => self::ET_PERSON,
+                        $class === Terms::CLASS_LOCATION => self::ET_LOCATION,
+                        isset($lcsh[$vrid]) => self::ET_SUBJECT,
+                        default => self::ET_TAG,
+                    };
                     if ($assign($vrid, $t, $title)) {
                         $ents[$vrid] = true;
                     }

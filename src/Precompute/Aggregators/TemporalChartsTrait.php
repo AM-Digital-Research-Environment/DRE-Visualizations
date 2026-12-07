@@ -260,12 +260,17 @@ trait TemporalChartsTrait
     /**
      * Recent additions in 3/6/12-month windows back from the most recent
      * creation date, plus the most-active projects per window. "Now" = the
-     * latest `created` date in the corpus (robust to historical imports).
+     * latest `created` date among $items (robust to historical imports).
+     * The caller passes only the records worth announcing (research items,
+     * publications, podcasts, videos, projects), never the authority records a
+     * sync creates alongside them.
      *
+     * @param array $items            [id => ['title'=>, 'created'=>'Y-m-d', ...]] to count
      * @param array $projectChildren  [projectId => [itemId,…]] (projects only)
+     * @param array $projectTitles    [projectId => title], for projects not in $items
      * @return array{reference:string,windows:list<array>}|null
      */
-    public function buildWhatsNew(array $items, array $projectChildren, array $windows = [3, 6, 12], int $maxItems = 24, int $maxProjects = 10): ?array
+    public function buildWhatsNew(array $items, array $projectChildren, array $windows = [3, 6, 12], int $maxItems = 24, int $maxProjects = 10, array $projectTitles = []): ?array
     {
         $maxDay = '';
         foreach ($items as $info) {
@@ -274,10 +279,9 @@ trait TemporalChartsTrait
                 $maxDay = $d;
             }
         }
-        if ($maxDay === '') {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $maxDay, $ref)) {
             return null;
         }
-        $refTs = strtotime($maxDay . ' 23:59:59');
 
         $parentOf = [];
         foreach ($projectChildren as $pid => $kids) {
@@ -290,7 +294,7 @@ trait TemporalChartsTrait
 
         $out = [];
         foreach ($windows as $months) {
-            $cutoff = date('Y-m-d', strtotime('-' . (int) $months . ' months', $refTs));
+            $cutoff = self::monthsBefore((int) $ref[1], (int) $ref[2], (int) $ref[3], (int) $months);
             $recent = [];
             $projCount = [];
             foreach ($items as $id => $info) {
@@ -309,15 +313,35 @@ trait TemporalChartsTrait
             $totalCount = count($recent);
             $recent = array_slice($recent, 0, $maxItems);
 
-            $this->sortCounts($projCount);
+            $names = [];
+            foreach ($projCount as $pid => $_) {
+                $names[$pid] = $items[$pid]['title'] ?? $projectTitles[$pid] ?? ('Project ' . $pid);
+            }
+            // Ties go to the project title, not its id.
+            $this->sortCountsByName($projCount, $names);
             $topProjects = [];
             foreach (array_slice($projCount, 0, $maxProjects, true) as $pid => $cnt) {
-                $topProjects[] = ['name' => $items[$pid]['title'] ?? ('Project ' . $pid), 'value' => $cnt, 'itemId' => $pid];
+                $topProjects[] = ['name' => $names[$pid], 'value' => $cnt, 'itemId' => $pid];
             }
 
             $out[] = ['months' => (int) $months, 'count' => $totalCount, 'items' => $recent, 'topProjects' => $topProjects];
         }
 
         return ['reference' => $maxDay, 'windows' => $out];
+    }
+
+    /**
+     * The calendar date $months months before Y-M-D, clamped to the end of a
+     * shorter month: 31 May less three months is 28 February, where
+     * strtotime() rolls over into 3 March. Pure arithmetic, so neither the
+     * server's time zone nor a DST change can move it.
+     */
+    private static function monthsBefore(int $year, int $month, int $day, int $months): string
+    {
+        $index = $year * 12 + ($month - 1) - $months;
+        $y = intdiv($index, 12);
+        $m = $index % 12 + 1;
+        $last = (int) gmdate('t', gmmktime(0, 0, 0, $m, 1, $y));
+        return sprintf('%04d-%02d-%02d', $y, $m, min($day, $last));
     }
 }

@@ -86,22 +86,29 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         $personTerms = $this->personCreditTerms(withMembership: false);
         $instTerms = $this->institutionCreditTerms();
 
-        $isLcsh = function (int $sid): bool {
+        // One item set can hold two kinds of record told apart only by their
+        // dcterms:type link to an overview item: LCSH subjects and free tags
+        // share the subject set, Institutions and Groups the institution set
+        // (both are foaf:Organization on template Organisation).
+        $hasType = function (int $sid, string $overview): bool {
+            $marker = $this->profile->overview($overview);
             foreach ($this->links[$sid] ?? [] as [$term, $label, $vrid]) {
-                if ($term === Terms::TYPE && $vrid === $this->profile->overview('lcsh')) {
+                if ($term === Terms::TYPE && $vrid === $marker) {
                     return true;
                 }
             }
             return false;
         };
+        $isLcsh = fn (int $sid): bool => $hasType($sid, 'lcsh');
+        $isGroup = fn (int $sid): bool => $hasType($sid, 'group');
 
         $this->generateOverview($this->profile->overview('genre'), 'Genre', $this->itemSets[$this->profile->itemSet('genre')] ?? [], ['dcterms:format'], 'genreOverview', 'genres');
         $this->generateOverview($this->profile->overview('language'), 'Language', $this->itemSets[$this->profile->itemSet('language')] ?? [], [Terms::LANGUAGE], 'languageOverview', 'topLanguages');
         $this->generateOverview($this->profile->overview('resourceType'), 'Resource Type', $this->itemSets[$this->profile->itemSet('resourceType')] ?? [], [Terms::TYPE], 'resourceTypeOverview', 'topResourceTypes');
         $this->generateOverview($this->profile->overview('targetAudience'), 'Target Audience', $this->itemSets[$this->profile->itemSet('targetAudience')] ?? [], ['dcterms:audience'], 'targetAudienceOverview', 'topAudiences');
         $this->generateOverview($this->profile->overview('person'), 'Person', $this->itemSets[$this->profile->itemSet('person')] ?? [], $personTerms, 'personOverview', 'topPersons');
-        $this->generateOverview($this->profile->overview('institution'), 'Institution', $this->itemSets[$this->profile->itemSet('institution')] ?? [], $instTerms, 'institutionOverview', 'topInstitutions', fn (int $iid) => ($this->items[$iid]['class_term'] ?? '') === self::CLASS_ORGANISATION);
-        $this->generateOverview($this->profile->overview('group'), 'Group', $this->itemSets[$this->profile->itemSet('institution')] ?? [], $instTerms, 'groupOverview', 'topGroups', fn (int $iid) => ($this->items[$iid]['class_term'] ?? '') !== self::CLASS_ORGANISATION);
+        $this->generateOverview($this->profile->overview('institution'), 'Institution', $this->itemSets[$this->profile->itemSet('institution')] ?? [], $instTerms, 'institutionOverview', 'topInstitutions', fn (int $iid) => !$isGroup($iid));
+        $this->generateOverview($this->profile->overview('group'), 'Group', $this->itemSets[$this->profile->itemSet('institution')] ?? [], $instTerms, 'groupOverview', 'topGroups', $isGroup);
         $this->generateOverview($this->profile->overview('lcsh'), 'LCSH Subject', $this->itemSets[$this->profile->itemSet('subject')] ?? [], [Terms::SUBJECT], 'lcshOverview', 'topSubjects', $isLcsh);
         $this->generateOverview($this->profile->overview('tag'), 'Tag', $this->itemSets[$this->profile->itemSet('subject')] ?? [], [Terms::SUBJECT], 'tagOverview', 'topTags', fn (int $sid) => !$isLcsh($sid));
 
@@ -676,7 +683,23 @@ final class OverviewDashboardGenerator extends DashboardGenerator
                 $projectChildren[$pid] = $kids;
             }
         }
-        $whatsNew = $this->aggregators->buildWhatsNew($this->items, $projectChildren);
+        // Only records worth announcing: a sync also creates the subjects,
+        // people, places and journals its records name, and those once filled
+        // the list.
+        $contentTemplates = [$this->profile->template('researchItems') => true, $this->profile->template('projects') => true];
+        $content = [];
+        foreach (['publications', 'podcasts', 'youtube', 'clusterChronicles'] as $set) {
+            foreach ($this->itemSets[$this->profile->itemSet($set)] ?? [] as $iid) {
+                $content[$iid] = true;
+            }
+        }
+        $announced = $this->itemsWhere(fn ($info) => isset($contentTemplates[(int) ($info['template_id'] ?? 0)]));
+        foreach ($content as $iid => $_) {
+            if (isset($this->items[$iid])) {
+                $announced[$iid] = $this->items[$iid];
+            }
+        }
+        $whatsNew = $this->aggregators->buildWhatsNew($announced, $projectChildren);
         if ($whatsNew) {
             $this->writeJson($this->outputDir . '/whats-new.json', $whatsNew);
             $this->log('  whats-new.json: reference ' . $whatsNew['reference'] . ', ' . count($whatsNew['windows']) . ' windows');

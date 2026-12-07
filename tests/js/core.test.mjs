@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { fakeDocument } from './fake-dom.mjs';
 
 // The shared core's own sources (asset/js/core/*.js), each run in a sandbox:
 // the served dashboard-core.js is their concatenation.
@@ -146,4 +147,91 @@ test('a rebuilt chart is named again, not left to ECharts’ generic summary', (
   ns.buildChart(build)._rvRebuild();
   assert.deepEqual(seen, ['Items by year: one bar per year', undefined],
     'the rebuild meets an unnamed container, so ns.labelChart names it and sets the description');
+});
+
+test('charts resizing in the same frame are all resized, not only the first callback\'s', () => {
+  let observer = null;
+  const frames = [];
+  const window = {
+    RV: {},
+    ResizeObserver: class { constructor(callback) { observer = callback; } observe() {} unobserve() {} },
+  };
+  const resized = [];
+  const echarts = {
+    getInstanceByDom: (el) => ({ isDisposed: () => false, resize: () => resized.push(el.name) }),
+  };
+  window.echarts = echarts;
+  vm.runInNewContext(read('charts.js'), { window, echarts, document: {}, requestAnimationFrame: (fn) => frames.push(fn) },
+    { filename: 'asset/js/core/charts.js' });
+  const [a, b, c] = ['a', 'b', 'c'].map((name) => ({ name }));
+  [a, b, c].forEach((el) => window.RV.observeResize(el));
+  observer([{ target: a }]);
+  observer([{ target: b }, { target: a }]);
+  observer([{ target: c }]);
+  assert.equal(frames.length, 1, 'one frame for every callback before it runs');
+  frames.shift()();
+  assert.deepEqual(resized, ['a', 'b', 'c'], 'each chart once');
+  observer([{ target: b }]);
+  assert.equal(frames.length, 1, 'a later change queues a new frame');
+  frames.shift()();
+  assert.deepEqual(resized, ['a', 'b', 'c', 'b']);
+});
+
+test('a failed countries download is forgotten, so "Try again" fetches it afresh', async () => {
+  const window = { RV: { moduleAsset: (path) => '/modules/DreVisualizations/asset/' + path } };
+  const answers = [() => Promise.reject(new Error('offline')), () => Promise.resolve({ ok: true, json: () => ({ type: 'FeatureCollection' }) })];
+  let fetches = 0;
+  vm.runInNewContext(read('maps.js'), { window, document: { addEventListener() {} }, fetch: () => answers[fetches++]() },
+    { filename: 'asset/js/core/maps.js' });
+  const shading = window.RV.countryShading;
+  await assert.rejects(shading.load(), /offline/);
+  const data = await shading.load();
+  assert.equal(data.type, 'FeatureCollection');
+  assert.equal(fetches, 2);
+  await shading.load();
+  assert.equal(fetches, 2, 'a success stays cached');
+});
+
+/** core/base.js and core/embed.js on a fake DOM, with timers held for the test to run. */
+function embedCore() {
+  const document = fakeDocument();
+  const timers = [];
+  const window = { RV: {}, location: { origin: 'https://example.test' } };
+  const context = {
+    window, document, Intl, navigator: { clipboard: { writeText: () => Promise.resolve() } },
+    setTimeout: (fn) => timers.push(fn), clearTimeout() {},
+  };
+  vm.createContext(context);
+  for (const name of ['base.js', 'embed.js']) vm.runInContext(read(name), context, { filename: `asset/js/core/${name}` });
+  const ns = window.RV;
+  ns.ICONS = { embed: '<path/>', check: '<path/>' };
+  ns.announce = () => {};
+  return { ns, document, timers };
+}
+
+test('after "Copied", a labelled embed button keeps its visible text as its name', async () => {
+  const { ns, timers } = embedCore();
+  const labelled = ns.makeEmbedButton({ src: '/e', title: 'Map', label: 'Embed this' });
+  const iconOnly = ns.makeEmbedButton({ src: '/e', title: 'Map' });
+  for (const button of [labelled, iconOnly]) button.click();
+  await tick();
+  assert.equal(labelled.querySelector('.rv-embed-label').textContent, 'Copied');
+  timers.splice(0).forEach((run) => run());
+  assert.equal(labelled.hasAttribute('aria-label'), false, 'no aria-label overrides the visible "Embed this"');
+  assert.equal(labelled.querySelector('.rv-embed-label').textContent, 'Embed this');
+  assert.equal(iconOnly.getAttribute('aria-label'), 'Copy the code to put this on another website');
+});
+
+test('the block actions are a named toolbar', () => {
+  const { ns, document } = embedCore();
+  ns.fullscreenButton = () => document.createElement('button');
+  const wrap = document.body.appendChild(document.createElement('div'));
+  wrap.className = 'resource-vis-block';
+  const host = wrap.appendChild(document.createElement('div'));
+  host.setAttribute('data-embed-slug', 'semantic-map');
+  document.querySelectorAll = () => [host];
+  ns.setupBlockEmbedButtons();
+  const bar = wrap.querySelector('.rv-embed-block-toolbar');
+  assert.equal(bar.getAttribute('role'), 'toolbar');
+  assert.equal(bar.getAttribute('aria-label'), 'Visualisation actions');
 });

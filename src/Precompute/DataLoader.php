@@ -14,7 +14,7 @@ final class DataLoader
      * (publications keep their abstracts in bibo:abstract, everything else in
      * dcterms:abstract — 2.29.0 read the wrong one without noticing).
      */
-    public const LITERAL_TERMS = [Terms::AUTHOR_LIST, Terms::EDITOR_LIST, Terms::IS_PART_OF, Terms::PUBLISHER,
+    public const LITERAL_TERMS = [Terms::AUTHOR_LIST, Terms::EDITOR_LIST, Terms::PUBLISHER,
         Terms::SPATIAL, 'dcterms:extent', Terms::CONTENT, 'dcterms:abstract', 'bibo:abstract',
         'dcterms:identifier', 'dcterms:description', 'bibo:doi', Terms::DRE_ID];
     public const DATE_TERMS = ['dcterms:issued', 'dcterms:created', 'dcterms:date', 'fabio:hasDateCollected'];
@@ -170,7 +170,7 @@ final class DataLoader
         $titled = [];
         foreach ($this->query('SELECT v.resource_id, v.property_id, v.value_resource_id, v.value FROM value v'
             . ' JOIN resource r ON r.id = v.resource_id AND r.resource_type = ? AND r.is_public = 1'
-            . ' WHERE v.is_public = 1 AND v.property_id IN (' . implode(',', array_map('intval', array_keys($propertyIds))) . ')'
+            . ' WHERE v.is_public = 1 AND v.property_id IN (' . (implode(',', array_map('intval', array_keys($propertyIds))) ?: '0') . ')'
             . ' ORDER BY v.resource_id, v.id', [self::ITEM_SET_TYPE]) as $r) {
             $id = (int) $r[0];
             if (!isset($records[$id], $properties[(int) $r[1]])) continue;

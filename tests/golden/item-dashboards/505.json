@@ -13,6 +13,15 @@
       {"category":"person","itemId":417,"name":"Kaboré, Paul","value":1}
     ]
   },
+  "collabNetwork": {
+    "links": [
+      {"source":"Moi University","target":"Digital Research Environment Team","value":1}
+    ],
+    "nodes": [
+      {"isSelf":true,"itemId":505,"name":"Moi University","value":7},
+      {"itemId":511,"name":"Digital Research Environment Team","value":1}
+    ]
+  },
   "contributors": [
     {"itemId":419,"name":"Hoffmann, Felix","value":2},
     {"itemId":417,"name":"Kaboré, Paul","value":2},

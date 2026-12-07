@@ -128,6 +128,29 @@
         };
     }
 
+    /**
+     * The CSV download: every record by type, with its group of similar
+     * records and whether it has little description. The coordinates carry no
+     * units, so the generic "x | y" rows said nothing.
+     */
+    function recordRows(items, labels) {
+        var keys = [];
+        items.forEach(function (item) {
+            if (item.cluster != null && keys.indexOf(String(item.cluster)) === -1) keys.push(String(item.cluster));
+        });
+        var names = clusterNames(keys.sort(function (a, b) { return Number(a) - Number(b); }), labels);
+        var rows = [[ns.t('semanticType', 'Resource type'), ns.t('semanticClusterName', 'Group'),
+            ns.t('title', 'Title'), ns.t('semanticLowSignalColumn', 'Little description')]];
+        items.slice().sort(function (a, b) {
+            return String(a.typeLabel || a.type || '').localeCompare(String(b.typeLabel || b.type || ''), ns.locale)
+                || String(a.title || '').localeCompare(String(b.title || ''), ns.locale);
+        }).forEach(function (item) {
+            rows.push([item.typeLabel || item.type || '', item.cluster != null ? names[String(item.cluster)] : '',
+                item.title || '', item.lowSignal ? ns.t('yes', 'Yes') : '']);
+        });
+        return rows;
+    }
+
     function modeControl(chart, items) {
         var group = node('div', 'semantic-map-mode');
         group.setAttribute('role', 'group');
@@ -281,6 +304,7 @@
             chartEl.setAttribute('role', 'img');
             chartEl.setAttribute('aria-label', chartLabel);
         };
+        chart.csvRows = function () { return recordRows(items, chart._semanticLabels); };
         chart.setOption(option(items, 'type', chart._semanticLabels));
         chart._semanticRestoreLabel();
         chart.on('click', function (params) {

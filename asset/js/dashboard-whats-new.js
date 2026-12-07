@@ -36,6 +36,7 @@
             btn.type = 'button';
             btn.className = 'compare-type-btn whats-new-window-btn' + (w === active ? ' is-active' : '');
             btn.setAttribute('aria-pressed', w === active ? 'true' : 'false');
+            btn.setAttribute('data-print', '');   // the active window names what printed
             btn.textContent = ns.t('whatsNewLast', 'Last') + ' ' + ns.plural(w.months, 'month', 'month', 'months', true);
             btn.addEventListener('click', function () {
                 if (w === active) return;

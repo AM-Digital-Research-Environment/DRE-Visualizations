@@ -13,6 +13,8 @@ private since the export disappears from the map at the next regeneration.
 
 Left out before the layout, so they neither show nor shape the map:
 
+- private records: the harvest reads them for the review, but they count
+  nowhere here, not even in the file's counts;
 - shared text: items with no text of their own, which carry the whole review or
   notes section they sit in (identical text, or article vectors at cosine 0.99
   or more), so they would all be one another's nearest neighbours;
@@ -29,7 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fulltext_analyse import CLUSTER_UMAP_DIMS, FURNITURE_TITLE_RE, HDBSCAN_MIN_CLUSTER, HDBSCAN_MIN_SAMPLES
-from fulltext_map import MODEL, MODEL_REVISION, TASK_PREFIX, UMAP_MIN_DIST, UMAP_NEIGHBORS, UMAP_SEED, load_items
+from fulltext_map import MODEL, MODEL_REVISION, TASK_PREFIX, UMAP_MIN_DIST, UMAP_NEIGHBORS, UMAP_SEED, load_items, public_rows
 
 SCHEMA_VERSION = 1
 SHARED_TEXT_COSINE = 0.99
@@ -42,13 +44,13 @@ def export(work_dir: Path, out_path: Path, item_set: int) -> int:
     import umap
     from sklearn.cluster import HDBSCAN
 
-    items = {item["id"]: item for item in load_items(work_dir)}
     with (work_dir / "passages.jsonl").open(encoding="utf-8") as handle:
         passages = [json.loads(line) for line in handle]
     vectors = np.load(work_dir / "passage-vectors.npy")
+    items, rows = public_rows(load_items(work_dir), passages)
     by_item: dict[int, list[int]] = {}
-    for row, passage in enumerate(passages):
-        by_item.setdefault(passage["item"], []).append(row)
+    for row in rows:
+        by_item.setdefault(passages[row]["item"], []).append(row)
 
     ids = sorted(by_item)
     articles = np.stack([vectors[by_item[i]].mean(axis=0) for i in ids])
@@ -65,9 +67,7 @@ def export(work_dir: Path, out_path: Path, item_set: int) -> int:
         "furniture": {i for i in ids if FURNITURE_TITLE_RE.search(items[i]["title"].strip())},
         "short": {i for i in ids if len(texts[i].split()) < MIN_WORDS},
     }
-    # Only public items: the block filters by the live snapshot as well, but the
-    # file should not name a record the harvest already saw as private.
-    dropped = set().union(*excluded.values()) | {i for i in ids if items[i].get("isPublic") is not True}
+    dropped = set().union(*excluded.values())
     keep = [k for k, i in enumerate(ids) if i not in dropped]
     kept_ids = [ids[k] for k in keep]
     kept = articles[keep]
@@ -103,7 +103,7 @@ def export(work_dir: Path, out_path: Path, item_set: int) -> int:
         "counts": {
             "items": len(items), "withText": len(ids), "shown": len(kept_ids),
             "excluded": {key: len(value) for key, value in excluded.items()},
-            "passages": len(passages),
+            "passages": len(rows),
         },
         "groups": [{"id": label, "size": sizes[label]} for label in sorted(sizes)],
         "items": [[item_id, round(float(layout[k][0]), 4), round(float(layout[k][1]), 4), labels[k]] for k, item_id in enumerate(kept_ids)],

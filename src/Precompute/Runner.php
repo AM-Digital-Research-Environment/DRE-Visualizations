@@ -97,7 +97,12 @@ final class Runner
                 'abstract' => $data->literals[$id]['dcterms:abstract'][0] ?? $data->literals[$id]['bibo:abstract'][0] ?? '',
             ];
             if ($similar !== null) $context['similar'] = ItemContexts::similar($similar, $id);
+            // Most records (people, places, subjects) have nothing an item page
+            // would show; writing their empty context only cost a file each
+            // and a fetch on every one of their pages.
+            if (!ItemContexts::hasContent($context)) continue;
             $this->artifacts->write($paths->generationDir() . '/item-contexts/' . $id . '.json', $context);
+            $count++;
         }
         $log = function (string $message): void {
             ($this->checkpoint)();

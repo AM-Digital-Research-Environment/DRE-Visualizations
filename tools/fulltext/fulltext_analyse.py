@@ -4,7 +4,8 @@ Called by `fulltext_map.py analyse`. Writes into the private work directory:
 
 - `review.html` / `review.csv`: for curators, with the matching passages;
 - `map-public.html` / `map-public.json`: titles, coordinates, clusters,
-  keyword labels and neighbour scores only, no full-text passages;
+  keyword labels and neighbour scores only, no full-text passages, and only
+  public records (the layout is the review's, computed over every record);
 - `analysis-report.json`: coverage, passage counts, clusters, score
   distribution.
 """
@@ -167,6 +168,25 @@ def amira_comparison(amira_dir: Path, ids: list[int], articles) -> dict:
 def excerpt(text: str, words: int) -> str:
     parts = text.split()
     return " ".join(parts[:words]) + (" …" if len(parts) > words else "")
+
+
+def public_view(points: list[dict], neighbours: dict[int, list[dict]], clusters: list[dict], items: dict[int, dict]) -> dict:
+    """The map-public payload: public records only, their public neighbours,
+    and cluster sizes counted over what is shown."""
+    public = {i for i, item in items.items() if item.get("isPublic") is True}
+    shown = [
+        {k: p[k] for k in ("id", "title", "year", "decade", "authors", "x", "y", "cluster", "url", "bridges")}
+        for p in points if p["id"] in public
+    ]
+    sizes = Counter(p["cluster"] for p in shown)
+    return {
+        "points": shown,
+        "clusters": [{**c, "size": sizes.get(c["id"], 0)} for c in clusters if sizes.get(c["id"])],
+        "neighbours": {
+            str(p["id"]): [{"id": n["id"], "score": n["score"]} for n in neighbours[p["id"]] if n["id"] in public]
+            for p in shown
+        },
+    }
 
 
 def analyse(work_dir: Path, amira_dir: Path | None = None) -> int:
@@ -377,10 +397,8 @@ def analyse(work_dir: Path, amira_dir: Path | None = None) -> int:
                 ])
 
     # Public-ready map: no passages, no shared terms, nothing quoted from the full text.
-    public_points = [{k: p[k] for k in ("id", "title", "year", "decade", "authors", "x", "y", "cluster", "url", "bridges")} for p in points]
     public = {
-        "private": False, "points": public_points, "clusters": cluster_info,
-        "neighbours": {str(i): [{"id": n["id"], "score": n["score"]} for n in neighbours[i]] for i in ids},
+        "private": False, **public_view(points, neighbours, cluster_info, items),
         "model": {"name": MODEL, "revision": MODEL_REVISION, "prefix": TASK_PREFIX},
     }
     (work_dir / "map-public.json").write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

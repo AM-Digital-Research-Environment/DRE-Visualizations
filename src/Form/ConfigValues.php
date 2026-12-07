@@ -43,8 +43,9 @@ final readonly class ConfigValues
         if ($glyphs !== '' && (!str_contains($glyphs, '{fontstack}') || !str_contains($glyphs, '{range}'))) {
             return 'The map glyph URL must contain “{fontstack}” and “{range}”.'; // @translate
         }
-        $anyUrl = array_filter(array_intersect_key($settings, array_flip(self::URL_SETTINGS)), static fn (string $url): bool => $url !== '');
-        if ($anyUrl && $settings[Module::SETTING_BASEMAP_ATTRIBUTION] === '') {
+        // A glyph template draws no map, so only a basemap style needs credit.
+        $anyBasemap = $settings[Module::SETTING_BASEMAP_LIGHT] !== '' || $settings[Module::SETTING_BASEMAP_DARK] !== '';
+        if ($anyBasemap && $settings[Module::SETTING_BASEMAP_ATTRIBUTION] === '') {
             return 'Basemap attribution is required when a style URL is configured.'; // @translate
         }
         // The saved token is never shown again, so a blank field keeps it.
@@ -60,11 +61,14 @@ final readonly class ConfigValues
         return new self((int) $value(Module::SETTING_SITE_ID), $settings, $githubToken, !empty($post[self::REBUILD]));
     }
 
-    /** HTTPS, or a same-origin absolute path (not a protocol-relative //host). */
+    /**
+     * HTTPS, or a same-origin absolute path: not a protocol-relative //host,
+     * nor /\host, which browsers resolve the same way.
+     */
     public static function isAllowedUrl(string $url): bool
     {
-        if (str_starts_with($url, '/') && !str_starts_with($url, '//')) {
-            return true;
+        if (str_starts_with($url, '/')) {
+            return !in_array($url[1] ?? '', ['/', '\\'], true);
         }
         return filter_var($url, FILTER_VALIDATE_URL) !== false
             && strtolower((string) parse_url($url, PHP_URL_SCHEME)) === 'https';

@@ -260,10 +260,9 @@
 
         var legend = chrome.buildLegend(graph, categories, colorOf);
         var modeSwitch = hasAffiliation ? buildModeSwitch() : null;
+        var lineKeys = ['coauthor', 'mixed', 'coeditor'].filter(function (k) { return present[k]; });
         var lineLegend = hasRel
-            ? chrome.buildLineLegend(['coauthor', 'mixed', 'coeditor']
-                .filter(function (k) { return present[k]; })
-                .map(function (k) { return rel[k]; }))
+            ? chrome.buildLineLegend(lineKeys.map(function (k) { return rel[k]; }))
             : null;
         chrome.mountBelow(container, [
             modeSwitch,
@@ -271,7 +270,20 @@
             lineLegend,
             chrome.buildHint(t('communitiesHint', 'Click a person to focus their collaborators; the panel that opens links to their record. Toggle a group in the legend to isolate it. Drag to rearrange — a dragged node stays where you put it (Alt-click to release). Zoom with the + and − buttons, a double-click on the background, or Ctrl + scroll.'))
         ]);
-        graph.onTheme(function () { legend.recolour(); });
+        // The edges and the line key read `rel`, which holds the palette of
+        // the theme the graph was built in: take the new one's colours, then
+        // paint again (the renderer has already repainted with the old ones).
+        graph.onTheme(function () {
+            var fresh = relStyles();
+            Object.keys(rel).forEach(function (k) { rel[k].color = fresh[k].color; });
+            if (lineLegend) {
+                lineLegend.querySelectorAll('.rv-map-legend-line').forEach(function (line, i) {
+                    if (rel[lineKeys[i]]) line.style.background = rel[lineKeys[i]].color;
+                });
+            }
+            legend.recolour();
+            graph.repaint();
+        });
 
         /* -- helpers ------------------------------------------------------ */
 
@@ -289,6 +301,7 @@
                 ['affiliation', t('colourByAffiliation', 'Affiliation')]].forEach(function (option) {
                 var button = el('button', 'rv-colour-mode-btn', option[1]);
                 button.type = 'button';
+                button.setAttribute('data-print', '');   // the active mode names what printed
                 button.setAttribute('aria-pressed', String(option[0] === mode));
                 button.addEventListener('click', function () {
                     if (mode === option[0]) return;

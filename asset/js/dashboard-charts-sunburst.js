@@ -33,6 +33,9 @@
                 ]
             }]
         });
+        // Every ring segment with its whole path (core/toolbar.js), for the CSV
+        // and the data table: the generic series walk saw the inner ring only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
         return chart;
     };
 })();

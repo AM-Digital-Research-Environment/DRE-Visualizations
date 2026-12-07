@@ -329,7 +329,7 @@ button.photo-content-search__pick:focus-visible {
 .photo-content-ai-note {
     margin: 0 0 var(--rv-space-3);
     padding: var(--rv-space-2) var(--rv-space-3);
-    border-left: 3px solid var(--rv-accent);
+    border: 1px solid var(--rv-border);
     border-radius: var(--rv-radius-sm);
     background: var(--rv-bg-sunken);
     color: var(--rv-text-strong);
@@ -410,6 +410,8 @@ button.photo-content-search__pick:focus-visible {
 .photo-content-words__field:focus-within {
     border-color: var(--rv-accent);
     box-shadow: var(--rv-focus-ring);
+    /* Forced colours drop the box-shadow and paint this outline instead. */
+    outline: 2px solid transparent;
 }
 
 .photo-content-words__chips {
@@ -501,7 +503,8 @@ button.photo-content-words__remove:focus-visible {
     opacity: 1;
 }
 
-/* The field draws the focus ring (:focus-within); the bare input would draw a second one. */
+/* The field draws the focus ring and its forced-colours outline (:focus-within);
+   the bare input would draw a second one. */
 .photo-content-words__field input.photo-content-words__input:focus-visible {
     outline: none;
     box-shadow: none;
@@ -900,14 +903,16 @@ details.rv-collapsible {
     color: var(--rv-accent);
 }
 
-/* CSS chevron: points down when closed, flips up when open. */
+/* CSS chevron: points down when closed, flips up when open. Two sides of a
+   rotated square, set through border-width so the token lint's side-stripe
+   rule needs no exemption for it. */
 .rv-collapsible__chevron {
     flex-shrink: 0;
     margin-left: auto;
     width: 0.6rem;
     height: 0.6rem;
-    border-right: 2px solid var(--rv-text-color);
-    border-bottom: 2px solid var(--rv-text-color);
+    border: solid var(--rv-text-color);
+    border-width: 0 2px 2px 0;
     transform: translateY(-2px) rotate(45deg);
     transition: transform var(--rv-transition-base), border-color var(--rv-transition-fast);
 }
@@ -3095,9 +3100,8 @@ button.rv-chart-tab:focus-visible {
 }
 
 /* Chart pair rows — always 2 columns for side-by-side comparison. Forced
-   against the theme cascade since 1.11.0 (5968530e); the !important also
-   out-ranks the single-column rule in the ≤599px query below, so phones keep
-   two columns too. */
+   against the theme cascade since 1.11.0 (5968530e); phones keep two
+   columns too. */
 .compare-chart-row {
     /* stylelint-disable declaration-no-important -- see above. */
     display: grid !important;
@@ -3250,10 +3254,6 @@ button.rv-chart-tab:focus-visible {
         height: 280px;
     }
 
-    .compare-chart-row {
-        grid-template-columns: 1fr;
-    }
-
     .compare-selectors {
         flex-direction: column;
     }
@@ -3399,6 +3399,11 @@ button.rv-chart-tab:focus-visible {
     outline: 2px solid transparent;
 }
 
+/* Focus is the ring, not the hover lift's shadow alone. */
+.photo-card:focus-visible {
+    box-shadow: var(--rv-shadow), var(--rv-focus-ring);
+}
+
 /* Image frame — reserves the box with a muted placeholder BEFORE the image
    loads, so lazy images never reflow or flash in; it then settles from the 4:3
    placeholder to the image's natural ratio (set inline by the engine on load). */
@@ -3408,7 +3413,7 @@ button.rv-chart-tab:focus-visible {
     background: var(--rv-bg-sunken);
     overflow: hidden;
     display: block;
-    transition: aspect-ratio var(--rv-transition-base)-out;
+    transition: aspect-ratio var(--rv-transition-base);
 }
 
 .photo-card-frame.is-broken {
@@ -3582,6 +3587,9 @@ button.rv-chart-tab:focus-visible {
     border-color: var(--rv-accent);
     box-shadow: var(--rv-shadow);
     outline: 2px solid transparent;
+}
+.photo-timeline-thumb:focus-visible {
+    box-shadow: var(--rv-shadow), var(--rv-focus-ring);
 }
 /* Journal covers are portrait (ILAM scans run 0.67–0.74 wide per high): a
    square frame cut off the masthead and the foot of every cover. */
@@ -4791,7 +4799,7 @@ body.photo-lightbox-open {
     .knowledge-graph-toolbar,
     .rv-kg-filters,
     .deg-toolbar,
-    .rv-spatial-toolbar,
+    .rv-spatial-focus,
     .rv-spatial-search,
     .semantic-map-toolbar,
     .rv-data-table-toggle,
@@ -4802,13 +4810,19 @@ body.photo-lightbox-open {
         display: none !important;
     }
     /* Tabs that name what printed keep that name, as text: the active one
-       stays, unstyled; the others go. */
+       stays, unstyled; the others go. Each carries `data-print`, as do the
+       legend chips and photo cards, so the theme's print sheet (which hides
+       every other button) leaves them. */
     .compare-type-btn:not(.is-active),
-    .photo-view-btn:not(.is-active) {
+    .photo-view-btn:not(.is-active),
+    .rv-word-lang:not(.is-active),
+    .rv-colour-mode-btn[aria-pressed="false"] {
         display: none !important;
     }
     .compare-type-btn.is-active,
-    .photo-view-btn.is-active {
+    .photo-view-btn.is-active,
+    .rv-word-lang.is-active,
+    .rv-colour-mode-btn[aria-pressed="true"] {
         display: inline !important;
         border: 0;
         background: none;
@@ -4816,6 +4830,82 @@ body.photo-lightbox-open {
         font-weight: 700;
     }
     /* stylelint-enable declaration-no-important */
+    /* Paper has no viewport to scroll into: whatever had not arrived yet
+       would print blank. */
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ==================================================================
+   Forced colours (Windows High Contrast)
+   The system palette replaces backgrounds and drops box-shadows
+   (DESIGN-INTEGRATION.md "Focus and forced colours"). A legend swatch
+   painted with a background would vanish; a pressed or selected
+   segment told only by its fill or an inset shadow would look like
+   its neighbours; the knowledge graph's hand-drawn range slider would
+   lose its track and thumb. Toggled-off legend chips need nothing:
+   they are struck through and dimmed, and both survive.
+   ================================================================== */
+@media (forced-colors: active) {
+    /* The swatch's colour is the information: keep the data colour. */
+    .photo-content-words__swatch,
+    .rv-kg-legend-swatch,
+    .rv-legend-dot,
+    .rv-map-legend-dot,
+    .rv-map-legend-line,
+    .rv-map-legend-swatch,
+    .rv-cluster-legend__dot,
+    .rv-cluster-marker::before,
+    .deg-swatch,
+    .rv-spatial-swatch {
+        forced-color-adjust: none;
+    }
+
+    /* Pressed, selected and highlighted segments and options take the
+       system highlight. */
+    button.semantic-map-mode__button.is-active,
+    button.rv-word-lang[aria-pressed="true"],
+    button.rv-colour-mode-btn[aria-pressed="true"],
+    button.rv-chart-tab[aria-pressed="true"],
+    .compare-type-btn.is-active,
+    .photo-browse-toolbar .photo-view-toggle .photo-view-btn.is-active,
+    .deg-btn.is-on,
+    .rv-spatial-tab.is-active,
+    .rv-spatial-item.is-active,
+    .rv-spatial-item.is-active .rv-spatial-item-count,
+    .photo-content-words__option.is-active,
+    .rv-combobox-option.is-active,
+    .deg-search-hit.is-active {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    /* The slider is drawn by hand (appearance: none), so its parts are
+       given system colours; its focus outline would otherwise keep the
+       brand colour. */
+    .rv-kg-slider input[type="range"] {
+        forced-color-adjust: none;
+        background: ButtonText;
+    }
+    .rv-kg-slider input[type="range"]:focus-visible {
+        outline-color: Highlight;
+    }
+    .rv-kg-slider input[type="range"]::-webkit-slider-thumb {
+        border-color: Canvas;
+        background: Highlight;
+    }
+    .rv-kg-slider input[type="range"]::-moz-range-thumb {
+        border-color: Canvas;
+        background: Highlight;
+    }
+    .rv-kg-slider input[type="range"]::-moz-range-track {
+        background: ButtonText;
+    }
 }
 
 /* Keep recovery visible while the separate live region announces its state.

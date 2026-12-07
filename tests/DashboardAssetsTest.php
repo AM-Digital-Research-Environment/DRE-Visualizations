@@ -84,15 +84,18 @@ check(($payload['type'] ?? '') === 'application/json' && ($payload['id'] ?? '') 
 check(($payload['json']['libs']['d3'] ?? null) === AssetPlans::manifest()['libs']['d3'],
     'the d3 stack is published as its ordered list');
 
-// The network explorer loads its libraries eagerly, before the core.
-$view = new AssetsTestView();
-$helper = assetsHelper($view);
-$helper(['plan' => 'network']);
-$files = $view->head->files;
-check(array_search('vendor/echarts.min.js', $files, true) < array_search('js/dashboard-core.min.js', $files, true)
-    && array_search('vendor/d3-force.min.js', $files, true) < array_search('js/dashboard-core.min.js', $files, true),
-    'an eager library loads before the core');
-check(end($files) === 'js/dashboard-network-explorer.min.js', 'the controller loads last');
+// The network explorer and What's New load their libraries on demand
+// (ns.ensureLibs), like the other dashboards: the core first, no vendor file.
+foreach (['network' => 'js/dashboard-network-explorer.min.js', 'whatsNew' => 'js/dashboard-whats-new.min.js'] as $plan => $controller) {
+    $view = new AssetsTestView();
+    $helper = assetsHelper($view);
+    $helper(['plan' => $plan]);
+    $files = $view->head->files;
+    check(($files[0] ?? null) === 'js/dashboard-core.min.js'
+        && array_filter($files, static fn (string $file): bool => str_starts_with($file, 'vendor/')) === [],
+        $plan . ' loads the core first and no library eagerly');
+    check(end($files) === $controller, $plan . ': the controller loads last');
+}
 
 // A wrong name fails loudly instead of loading nothing.
 foreach ([['plan' => 'no-such-plan'], ['cdn' => true], ['plan' => 'dashboard', 'controller' => 'x']] as $options) {

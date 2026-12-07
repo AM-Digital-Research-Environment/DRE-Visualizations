@@ -1137,4 +1137,53 @@ $hPerson = $aggregators->buildContributorNetwork([920, 921], $hItems, $hLinks);
 $hValues = array_column($hPerson['nodes'] ?? [], 'value', 'itemId');
 check(($hValues[900] ?? null) === 1, 'contributor network: two roles on one item count once');
 
+// Entity Network: a dcterms:subject naming a person, an organisation or a
+// place is typed by the record it links to; only an authority is a Subject
+// (LCSH) or a Tag.
+$egItems = [
+    1100 => ['title' => 'Work one'], 1101 => ['title' => 'Work two'], 1102 => ['title' => 'Work three'],
+    1110 => ['title' => 'Egypt', 'class_term' => 'dcterms:Location'],
+    1111 => ['title' => 'Shakespeare, William', 'class_term' => 'foaf:Person'],
+    1112 => ['title' => 'UNAIDS', 'class_term' => 'foaf:Organization'],
+    1113 => ['title' => 'Music', 'class_term' => 'fabio:AuthorityFile'],
+    1114 => ['title' => 'highlife', 'class_term' => 'fabio:AuthorityFile'],
+];
+$egSubjects = [];
+foreach ([1110, 1111, 1112, 1113, 1114] as $target) {
+    $egSubjects[] = ['dcterms:subject', 'Subject', $target];
+}
+$egLinks = [1100 => $egSubjects, 1101 => $egSubjects, 1102 => $egSubjects];
+$eg = $aggregators->buildEntityGraph([1100, 1101, 1102], $egLinks, $egItems, [1113], 1, 100);
+$egType = [];
+foreach ($eg['nodes'] ?? [] as $node) {
+    $egType[$node[0]] = $eg['types'][$node[2]] ?? null;
+}
+check(($egType[1110] ?? null) === 'Location', 'entity graph: a place named as a subject is a Location');
+check(($egType[1111] ?? null) === 'Person', 'entity graph: a person named as a subject is a Person');
+check(($egType[1112] ?? null) === 'Organisation', 'entity graph: an organisation named as a subject is an Organisation');
+check(($egType[1113] ?? null) === 'Subject' && ($egType[1114] ?? null) === 'Tag',
+    'entity graph: an authority is a Subject when LCSH, else a Tag');
+
+// What's New: windows count back by calendar month, clamped to the end of a
+// shorter month (31 May less three months is 28 February, not 3 March), and
+// project ties go to the title, not the id.
+$wnItems = [
+    1200 => ['title' => 'Newest', 'created' => '2026-05-31'],
+    1201 => ['title' => 'On the cutoff', 'created' => '2026-02-28'],
+    1202 => ['title' => 'A day before', 'created' => '2026-02-27'],
+    1203 => ['title' => 'A year before', 'created' => '2025-05-31'],
+    1204 => ['title' => 'Older', 'created' => '2025-05-30'],
+    1210 => ['title' => 'Zebra project', 'created' => '2020-01-01'],
+    1211 => ['title' => 'Aardvark project', 'created' => '2020-01-01'],
+];
+$wn = $aggregators->buildWhatsNew($wnItems, [1210 => [1200], 1211 => [1201]], [3, 12]);
+check(($wn['reference'] ?? null) === '2026-05-31', 'whats new: the reference is the newest created date');
+check(array_column($wn['windows'][0]['items'] ?? [], 'id') === [1200, 1201],
+    'whats new: three months back from 31 May starts on 28 February');
+check(($wn['windows'][1]['count'] ?? null) === 4, 'whats new: twelve months back from 31 May starts on 31 May');
+check(array_column($wn['windows'][0]['topProjects'] ?? [], 'itemId') === [1211, 1210],
+    'whats new: tied projects are ordered by title');
+check($aggregators->buildWhatsNew([1 => ['title' => 'Undated', 'created' => '']], []) === null,
+    'whats new: nothing dated, nothing to show');
+
 finish('ALL PHP AGGREGATOR TESTS PASS');

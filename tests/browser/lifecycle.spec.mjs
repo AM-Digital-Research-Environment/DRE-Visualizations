@@ -414,6 +414,48 @@ test.describe('content map', () => {
     expect(await lines()).toEqual(['mbira', 'guitar', 'church', 'women', 'music']);
   });
 
+  test('Words gets its image and CSV buttons and its year-by-word table once the counts arrive', async ({ page }) => {
+    await openSurface(page, 'content-map');
+    await page.getByRole('tab', { name: 'Words' }).click();
+    await page.waitForFunction(() => window.RV._allCharts.length === 3);
+    const panel = page.locator('.photo-content-words .chart-panel');
+    await expect(panel.getByRole('button', { name: 'Save this chart as an image' })).toHaveCount(1);
+    await expect(panel.getByRole('button', { name: 'Download data (CSV)' })).toHaveCount(1);
+    await expect(panel.locator('details.rv-data-table')).toHaveCount(1);
+    await panel.locator('details.rv-data-table > summary').click();
+    await expect(panel.locator('.rv-data-table-grid thead th')).toHaveText(['Year', 'mbira', 'guitar', 'church', 'jazz', 'women']);
+    // The CSV carries the same rows: the year, then one column per word.
+    const csv = await page.evaluate(() => window.RV.chartCsvRows(window.RV._allCharts[2]));
+    expect(csv[0]).toEqual(['Year', 'mbira', 'guitar', 'church', 'jazz', 'women']);
+  });
+
+  test('the view tabs follow the tabs pattern: one tab stop, arrow keys, Home and End', async ({ page }) => {
+    await openSurface(page, 'content-map');
+    const tabs = page.getByRole('tab');
+    const panel = page.getByRole('tabpanel');
+    await expect(tabs).toHaveCount(5);
+    await expect(panel).toHaveAccessibleName('By content');
+    for (let i = 0; i < 5; i++) {
+      await expect(tabs.nth(i)).toHaveAttribute('aria-controls', await panel.getAttribute('id'));
+      await expect(tabs.nth(i)).toHaveAttribute('tabindex', i === 2 ? '0' : '-1');
+    }
+    await tabs.nth(2).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(3)).toHaveAttribute('tabindex', '0');
+    await expect(tabs.nth(2)).toHaveAttribute('tabindex', '-1');
+    await expect(panel).toHaveAccessibleName('Words');
+    await page.keyboard.press('Home');
+    await expect(tabs.nth(0)).toBeFocused();
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect(tabs.nth(4)).toBeFocused();
+    await expect(panel).toHaveAccessibleName('Places');
+    await page.keyboard.press('End');
+    await expect(tabs.nth(4)).toBeFocused();
+  });
+
   test('Places shades countries on the shared MapLibre map, filters by decade and lists a country\'s articles', async ({ page }) => {
     await openSurface(page, 'content-map');
     await page.getByRole('tab', { name: 'Places' }).click();

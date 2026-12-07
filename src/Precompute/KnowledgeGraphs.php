@@ -68,7 +68,7 @@ final class KnowledgeGraphs
     ];
 
     /** Priority order for direct relationships when capping. */
-    private const CAT_PRIORITY = ['Person', 'Contributor', 'Subject', 'Project', 'Publication venue', 'Location', 'Institution', 'Genre', 'Related item'];
+    private const CAT_PRIORITY = ['Person', 'Contributor', 'Subject', 'Project', 'Publication venue', 'Collection', 'Location', 'Institution', 'Genre', 'Related item'];
 
     // Node budgets. Raised in v2.22 when the front end moved off the ECharts graph
     // series onto the d3-force canvas renderer: it lays out with Barnes–Hut plus a
@@ -94,11 +94,16 @@ final class KnowledgeGraphs
     {
         $class = (string) ($target['class_term'] ?? '');
         // dcterms:isPartOf is a research item's project, a person's institution,
-        // a city's country, an article's journal and a chapter's book.
+        // a city's country, an article's journal, a chapter's book and an
+        // episode's series.
         if ($term === Terms::IS_PART_OF || $term === Terms::DRE_SERIES) {
             return match (true) {
                 $class === Terms::CLASS_ORGANIZATION => 'Institution',
-                $class === 'dcterms:Location' => 'Location',
+                $class === Terms::CLASS_LOCATION => 'Location',
+                // An authority as a parent is a podcast series, a playlist, a
+                // partner category or the Cluster Chronicles: a grouping, not
+                // where a work was published.
+                $class === Terms::CLASS_AUTHORITY_FILE => 'Collection',
                 $class === Terms::CLASS_JOURNAL, $class === Terms::CLASS_SERIES, str_starts_with($class, 'fabio:') => 'Publication venue',
                 default => $term === Terms::DRE_SERIES ? 'Publication venue' : 'Project',
             };

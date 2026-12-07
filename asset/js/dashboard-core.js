@@ -445,9 +445,11 @@
         // 9 / 10 — the knowledge graph's two discovery-flavoured item buckets
         'related item': 9, 'related items': 9,
         'shared item': 10, 'shared items': 10,
-        // 11 — groupings, the journal or series a publication appeared in among them
+        // 11 — groupings, the journal or series a publication appeared in among
+        //      them, and the authority an episode or a partner belongs to
         'research section': 11, 'research sections': 11, 'section': 11, 'sections': 11,
-        'group': 11, 'groups': 11, 'publication venue': 11, 'publication venues': 11
+        'group': 11, 'groups': 11, 'publication venue': 11, 'publication venues': 11,
+        'collection': 11, 'collections': 11
     };
     var ENTITY_SLOT_FALLBACK = 8;
 
@@ -1388,18 +1390,22 @@
 
     // One ResizeObserver for every chart container: a chart resizes when ITS
     // box changes — grid reflow, a sidebar, fullscreen, a late web font — not
-    // only on window resize. Callbacks are coalesced into one frame. MapLibre
-    // maps track their own container (trackResize), so they are not observed.
+    // only on window resize. Callbacks are coalesced into one frame: every
+    // target reported before it runs is resized in it, not only the first
+    // callback's. MapLibre maps track their own container (trackResize), so
+    // they are not observed.
     var _resizeObserver = null;
     var _resizeQueued = null;
     ns.observeResize = function (el) {
         if (typeof window.ResizeObserver !== 'function') return;
         if (!_resizeObserver) {
             _resizeObserver = new window.ResizeObserver(function (entries) {
-                if (_resizeQueued) return;
-                _resizeQueued = entries.map(function (entry) { return entry.target; });
+                var first = !_resizeQueued;
+                if (first) _resizeQueued = new Set();
+                entries.forEach(function (entry) { _resizeQueued.add(entry.target); });
+                if (!first) return;
                 requestAnimationFrame(function () {
-                    var targets = _resizeQueued || [];
+                    var targets = _resizeQueued || new Set();
                     _resizeQueued = null;
                     targets.forEach(function (target) {
                         var chart = window.echarts && echarts.getInstanceByDom(target);
@@ -2185,15 +2191,23 @@
 
     var NAME_PROPS = ['ADMIN', 'NAME', 'NAME_EN', 'NAME_LONG'];
 
-    /** Fetch + cache the shared countries GeoJSON (promise reused across charts). */
+    /**
+     * Fetch + cache the shared countries GeoJSON (promise reused across charts).
+     * A failed fetch is forgotten, so "Try again" fetches it afresh instead of
+     * replaying the cached rejection.
+     */
     function loadCountries() {
         if (ns._countriesGeoJSON) return ns._countriesGeoJSON;
-        ns._countriesGeoJSON = fetch(ns.moduleAsset('data/geo/countries.geojson'))
+        var pending = fetch(ns.moduleAsset('data/geo/countries.geojson'))
             .then(function (r) {
                 if (!r.ok) throw new Error('countries.geojson ' + r.status);
                 return r.json();
             });
-        return ns._countriesGeoJSON;
+        ns._countriesGeoJSON = pending;
+        pending.catch(function () {
+            if (ns._countriesGeoJSON === pending) ns._countriesGeoJSON = null;
+        });
+        return pending;
     }
 
     /**
@@ -2385,6 +2399,46 @@
             });
         });
         return rows;
+    };
+
+    /**
+     * Rows for a hierarchy chart (treemap, sunburst): every node, parents
+     * first, under one column per level, with its value. A parent without a
+     * value of its own counts its children's, as the chart draws it. The
+     * generic series walk above would list the top level only.
+     *
+     * @param {Array<{name: string, value?: number, children?: Array}>} nodes
+     * @returns {Array<Array>} header row first
+     */
+    ns.hierarchyCsvRows = function (nodes) {
+        var body = [];
+        var depth = 0;
+        function walk(list, path) {
+            var sum = 0;
+            (list || []).forEach(function (node) {
+                if (!node) return;
+                var here = path.concat([node.name == null ? '' : String(node.name)]);
+                var row = [here, null];
+                body.push(row);
+                var below = walk(node.children, here);
+                var own = Number(Array.isArray(node.value) ? node.value[0] : node.value);
+                row[1] = isFinite(own) && node.value != null ? own : below;
+                depth = Math.max(depth, here.length);
+                sum += row[1];
+            });
+            return sum;
+        }
+        walk(nodes, []);
+        var header = [];
+        for (var level = 1; level <= depth; level++) {
+            header.push(ns.fill(ns.t('hierarchyLevel', 'Level {n}'), { n: level }));
+        }
+        header.push(ns.t('value', 'Value'));
+        return [header].concat(body.map(function (row) {
+            var cells = row[0].slice();
+            while (cells.length < depth) cells.push('');
+            return cells.concat([row[1]]);
+        }));
     };
 
     /** Download the chart's tabular fallback as UTF-8 CSV. */
@@ -2788,7 +2842,9 @@
             if (label && label.dataset.label != null) label.textContent = label.dataset.label;
             btn.classList.remove('rv-toolbar-btn-active');
             btn.title = restoreTitle;
-            btn.setAttribute('aria-label', label ? label.dataset.label || restoreTitle : restoreTitle);
+            // Only the icon-only button had an aria-label to restore: on a
+            // labelled one it would override the visible text as its name.
+            if (!label) btn.setAttribute('aria-label', restoreTitle);
         }, COPIED_MS);
     }
 
@@ -2885,6 +2941,8 @@
                 wrap._dreEmbedBtn = true;
                 var bar = document.createElement('div');
                 bar.className = 'rv-embed-block-toolbar';
+                bar.setAttribute('role', 'toolbar');
+                bar.setAttribute('aria-label', ns.t('blockActions', 'Visualisation actions'));
                 bar.appendChild(ns.makeEmbedButton({
                     src: ns.embedUrl(host.getAttribute('data-site-base') || '', host.getAttribute('data-embed-slug')),
                     title: document.title || host.getAttribute('data-embed-slug'),
@@ -3110,12 +3168,22 @@
     /*  The CSS (`[data-reveal=hidden|shown]`) does the actual transition,  */
     /*  and honours prefers-reduced-motion; with JS off, nodes stay visible */
     /*  (no `data-reveal` is ever set).                                     */
+    /*                                                                      */
+    /*  The theme's asset/js/reveal.js observes the same attribute (its     */
+    /*  resource cards carry it) and can run on the same page, so this one  */
+    /*  behaves as the theme's does: reduced motion is read when used, the  */
+    /*  observer's root is the viewport's own edge, and an element already  */
+    /*  on screen, or already given a `data-reveal` state by either script, */
+    /*  is left alone.                                                      */
     /* ------------------------------------------------------------------ */
 
     ns._revealObserver = null;
     function revealObserver() {
         if (ns._revealObserver) return ns._revealObserver;
         if (!('IntersectionObserver' in window)) return null;
+        // No negative rootMargin: with a shrunk root, an element starting in
+        // its bottom strip on a page too short to scroll it higher never
+        // intersected and stayed at opacity 0.
         ns._revealObserver = new IntersectionObserver(function (entries, obs) {
             entries.forEach(function (e) {
                 if (!e.isIntersecting) return;
@@ -3128,17 +3196,17 @@
                 }
                 obs.unobserve(el);
             });
-        }, { rootMargin: '0px 0px -8% 0px' });
+        });
         return ns._revealObserver;
     }
 
-    var _reducedMotion = !!(window.matchMedia
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
     ns.revealOnScroll = function (node, opts) {
         opts = opts || {};
-        // Reduced motion (or no IntersectionObserver) → leave the node visible.
-        if (_reducedMotion) return;
+        // Reduced motion (read now: it can change while the page is open) or
+        // no IntersectionObserver → leave the node visible.
+        if (ns.prefersReducedMotion()) return;
+        // Already hidden or shown by an observer, this one or the theme's.
+        if (node.hasAttribute('data-reveal')) return;
         var obs = revealObserver();
         if (!obs) return;
         if (opts.delay) node.dataset.rvRevealDelay = String(opts.delay);
@@ -3147,8 +3215,16 @@
     };
 
     function initReveal() {
-        var els = document.querySelectorAll('[data-rv-reveal]');
-        Array.prototype.forEach.call(els, function (el) {
+        if (ns.prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+        var els = document.querySelectorAll('[data-rv-reveal]:not([data-reveal])');
+        // Only what is still below the fold waits to arrive: elements already
+        // on screen have been painted, and hiding them would flash them out
+        // and back in and delay the largest paint. All reads before any write.
+        var fold = window.innerHeight;
+        var pending = Array.prototype.filter.call(els, function (el) {
+            return el.getBoundingClientRect().top >= fold;
+        });
+        pending.forEach(function (el) {
             var d = parseInt(el.getAttribute('data-rv-reveal'), 10);
             ns.revealOnScroll(el, { delay: isFinite(d) ? d : 0 });
         });

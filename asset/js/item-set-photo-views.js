@@ -58,6 +58,51 @@
     /*  Per-container setup                                                 */
     /* ------------------------------------------------------------------ */
 
+    var containerCount = 0;   // unique tab and panel ids per gallery on the page
+
+    /**
+     * The view switcher as WAI-ARIA tabs (APG, automatic activation): one tab
+     * stop, the selected tab; Arrow keys move between tabs, wrapping, Home
+     * and End go to the first and last, and moving activates. The stage is
+     * the one tab panel every view is drawn into, named by the selected tab.
+     */
+    function setupTabs(buttons, stage, activate) {
+        var uid = 'rv-photo-views-' + (++containerCount);
+        if (!stage.id) stage.id = uid + '-panel';
+        stage.setAttribute('role', 'tabpanel');
+        buttons.forEach(function (b, i) {
+            if (!b.id) b.id = uid + '-tab-' + i;
+            b.setAttribute('aria-controls', stage.id);
+            b.addEventListener('click', function () { activate(b.dataset.view); });
+            b.addEventListener('keydown', function (e) {
+                var last = buttons.length - 1;
+                var next = e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+                    : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+                        : e.key === 'Home' ? 0
+                            : e.key === 'End' ? last : -1;
+                if (next < 0) return;
+                e.preventDefault();
+                buttons[next].focus();
+                activate(buttons[next].dataset.view);
+            });
+        });
+    }
+
+    /** Mark the tab of `name` selected, the only one in the tab order. */
+    function selectTab(buttons, stage, name) {
+        var any = false;
+        buttons.forEach(function (b) {
+            var on = b.dataset.view === name;
+            any = any || on;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.tabIndex = on ? 0 : -1;
+            if (on && b.id) stage.setAttribute('aria-labelledby', b.id);
+        });
+        // A view with no tab of its own still leaves the tab list reachable.
+        if (!any && buttons.length) buttons[0].tabIndex = 0;
+    }
+
     function setupContainer(container) {
         var dataEl = container.querySelector('script.photo-data');
         var stage = container.querySelector('.photo-browse-stage');
@@ -108,11 +153,7 @@
         function showView(name) {
             if (!views[name]) name = 'masonry';
 
-            buttons.forEach(function (b) {
-                var on = b.dataset.view === name;
-                b.classList.toggle('is-active', on);
-                b.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
+            selectTab(buttons, stage, name);
 
             // Build on first use.
             if (!views[name].built) {
@@ -148,9 +189,7 @@
             });
         }
 
-        buttons.forEach(function (b) {
-            b.addEventListener('click', function () { showView(b.dataset.view); });
-        });
+        if (buttons.length) setupTabs(buttons, stage, showView);
 
         showView(defaultView);
         state.ready();
@@ -250,6 +289,7 @@
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'photo-card';
+        card.setAttribute('data-print', '');   // the photo is the content: it prints
         card.title = p.title || '';
 
         card.appendChild(makeFrame(p, true));
@@ -364,6 +404,7 @@
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'photo-card photo-issue-card';
+        card.setAttribute('data-print', '');
         card.title = group.label;
 
         card.appendChild(makeFrame(rep, true));
@@ -632,6 +673,7 @@
             var thumb = document.createElement('button');
             thumb.type = 'button';
             thumb.className = 'photo-timeline-thumb';
+            thumb.setAttribute('data-print', '');
             thumb.title = u.title;
             thumb.appendChild(makeFrame(u.rep, false));
             thumb.addEventListener('click', u.onOpen);

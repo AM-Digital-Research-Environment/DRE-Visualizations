@@ -89,10 +89,11 @@
     var esc = ns.escapeHtml;
 
     // Group digits for legibility (3,975). Falls back to the raw value if it is
-    // not a finite number (e.g. an unexpected string).
+    // not a finite number (e.g. an unexpected string). Plain text: cardHtml
+    // escapes it once, with the label and subtitle it goes into.
     function fmt(n) {
         var v = Number(n);
-        if (!isFinite(v)) return esc(n);
+        if (!isFinite(v)) return String(n == null ? '' : n);
         return ns.formatNumber ? ns.formatNumber(v) : String(v);
     }
 

@@ -216,7 +216,7 @@ The **Similar Items** resource-page block (Admin > Sites > [site] > Theme > Conf
 
 ### What's New
 
-A recent-additions feed with a **3 / 6 / 12-month** window selector and a "most active projects" bar. Added as a **site-page block** (Admin > Sites > [site] > Pages), it loads the private snapshot's `item-dashboards/whats-new.json`. "Now" is the latest item-creation date in the corpus, so it stays meaningful regardless of when the data was imported.
+A recent-additions feed with a **3 / 6 / 12-month** window selector and a "most active projects" bar. Added as a **site-page block** (Admin > Sites > [site] > Pages), it loads the private snapshot's `item-dashboards/whats-new.json`. It lists research items, projects, publications, podcasts, YouTube videos and Cluster Chronicles, never the people, places, subjects or journals a sync creates alongside them. "Now" is the latest creation date among those records, so it stays meaningful regardless of when the data was imported, and each window counts back by calendar month.
 
 ### Featured Collections
 
@@ -595,7 +595,7 @@ DreVisualizations/
 │           ├── FileUrlFactory.php
 │           ├── ProjectExplorerUrl.php
 │           └── ProjectExplorerUrlFactory.php
-├── tests/                                           # 273 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 279 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)
@@ -715,7 +715,7 @@ live toggle (`body[data-theme="dark"|"light"]`) and the system preference
 |---|---|
 | CSS chrome (panels, buttons, sliders, popups, legends, cards) | The `--rv-*` aliases resolve theme tokens live, so they flip with `body[data-theme]` / `prefers-color-scheme` with **zero JS**. |
 | ECharts charts | `dashboard-core.js` builds an ECharts theme from the tokens and re-applies it live with `chart.setTheme()` (ECharts 6) whenever the theme changes. |
-| MapLibre maps | Basemap switches between CartoDB Positron (light) and Dark Matter (dark); maps rebuild with the new basemap + marker colours on toggle. |
+| MapLibre maps | The self-hosted basemap (or the light and dark styles an administrator configured) follows the mode; maps rebuild with the new basemap and marker colours on toggle. |
 
 The active theme is watched in `dashboard-core.js` (`ns.refresh()`) via a
 `MutationObserver` on `body[data-theme]` plus a `prefers-color-scheme` listener.
@@ -791,4 +791,4 @@ web-server ownership, without replacing newer static inputs from the release.
 A persistent data volume avoids losing generations during module replacement.
 Follow the [release deployment procedure and executable health gate](https://github.com/AM-Digital-Research-Environment/DRE-theme/blob/master/docs/RELEASE-DEPLOYMENT.md).
 Do not consider an update complete until the snapshot gate and live smoke suite
-pass. Patch 2.28.4 changes only the interface and does not require regeneration.
+pass. Whether a release needs a regeneration is said in its CHANGELOG entry.

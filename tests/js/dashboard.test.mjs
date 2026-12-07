@@ -382,6 +382,7 @@ function chartBuilder(file, strings = {}) {
             option: {},
             setOption(o) { Object.assign(this.option, o); },
             getOption() { return { ...this.option, xAxis: wrap(this.option.xAxis), yAxis: wrap(this.option.yAxis) }; },
+            on() {},
         };
     };
     vm.runInContext(readFileSync(new URL(`../../asset/js/${file}`, import.meta.url), 'utf8'), context, { filename: file });
@@ -413,4 +414,50 @@ test('episode-length bands read in the page language, and an older snapshot\'s n
     assert.deepEqual(JSON.parse(JSON.stringify(chart.option.xAxis.data)), ['Moins de 20 min', '60 min +', 'Legacy band']);
     assert.deepEqual(JSON.parse(JSON.stringify(ns.chartCsvRows(chart).slice(1).map(row => row.slice(1)))),
         [['Moins de 20 min', 2], ['60 min +', 1], ['Legacy band', 4]]);
+});
+
+test('a stat card escapes a value that is not a number once, not twice', () => {
+    const ns = statCards('en', {});
+    const html = ns.renderStatCards([{ key: 'locations', label: 'Locations', value: 'R&D', subtitle: 'A & B' }]);
+    assert.match(html, /rv-stat-value">R&amp;D</);
+    assert.match(html, /rv-stat-sub">A &amp; B</);
+    assert.doesNotMatch(html, /&amp;amp;/);
+});
+
+/** chartBuilder() with the extra helpers the network builders read. */
+function networkBuilder(file) {
+    const ns = chartBuilder(file);
+    ns.COLORS.push('#c0', '#c1', '#c2');   // in place: the builders hold the array
+    Object.assign(ns.THEME, { accent: '#accent', text: '#text' });
+    ns.networkNodeSize = () => () => 10;
+    ns.entityColor = name => `#${name}`;
+    ns.prefersReducedMotion = () => false;
+    return ns;
+}
+
+test('a collaboration network without the page\'s own institution colours its first node from the palette', () => {
+    const ns = networkBuilder('dashboard-collab-network.js');
+    const colours = (nodes) => ns.charts.buildCollabNetwork({}, {
+        nodes, links: [{ source: nodes[0].name, target: nodes[1].name, value: 1 }],
+    }).option.series[0].data.map(node => node.itemStyle.color);
+    // Network Explorer's institutions: no node is the page's own.
+    assert.deepEqual(colours([{ name: 'A', value: 3 }, { name: 'B', value: 2 }, { name: 'C', value: 1 }]), ['#c0', '#c1', '#c2']);
+    // An institution page: its own node takes the accent, the others start at the first colour, as before.
+    assert.deepEqual(colours([{ name: 'Self', value: 3, isSelf: true }, { name: 'B', value: 2 }, { name: 'C', value: 1 }]),
+        ['#accent', '#c0', '#c1']);
+});
+
+test('the affiliation network\'s tooltip names the page\'s own institution', () => {
+    const ns = networkBuilder('dashboard-charts-contributor-network.js');
+    const chart = ns.charts.buildAffiliationNetwork({}, {
+        nodes: [
+            { name: 'Bayreuth', value: 4, category: 'institution', isSelf: true },
+            { name: 'Ada', value: 1, category: 'person' },
+        ],
+        links: [{ source: 'Ada', target: 'Bayreuth', value: 1 }],
+        categories: ['person', 'institution'],
+    });
+    const self = chart.option.series[0].data[0];
+    const tooltip = chart.option.tooltip.formatter({ dataType: 'node', name: self.name, data: self });
+    assert.match(tooltip, /<em>this institution<\/em>/);
 });

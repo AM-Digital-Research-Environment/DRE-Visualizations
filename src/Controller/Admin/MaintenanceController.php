@@ -76,7 +76,10 @@ class MaintenanceController extends AbstractActionController
         // Through the controller, as everywhere else: Messenger's own docblocks say string, but it takes a Message.
         $messenger = $controller->messenger();
         if ($error !== null) {
-            $messenger->addError(new Message('The semantic embeddings were not rebuilt: %s', $error)); // @translate
+            $messenger->addError(new Message(
+                'The semantic embeddings were not rebuilt: %s', // @translate
+                $error,
+            ));
             return;
         }
         $message = new Message(

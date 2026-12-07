@@ -100,7 +100,9 @@
             if (label && label.dataset.label != null) label.textContent = label.dataset.label;
             btn.classList.remove('rv-toolbar-btn-active');
             btn.title = restoreTitle;
-            btn.setAttribute('aria-label', label ? label.dataset.label || restoreTitle : restoreTitle);
+            // Only the icon-only button had an aria-label to restore: on a
+            // labelled one it would override the visible text as its name.
+            if (!label) btn.setAttribute('aria-label', restoreTitle);
         }, COPIED_MS);
     }
 
@@ -197,6 +199,8 @@
                 wrap._dreEmbedBtn = true;
                 var bar = document.createElement('div');
                 bar.className = 'rv-embed-block-toolbar';
+                bar.setAttribute('role', 'toolbar');
+                bar.setAttribute('aria-label', ns.t('blockActions', 'Visualisation actions'));
                 bar.appendChild(ns.makeEmbedButton({
                     src: ns.embedUrl(host.getAttribute('data-site-base') || '', host.getAttribute('data-embed-slug')),
                     title: document.title || host.getAttribute('data-embed-slug'),

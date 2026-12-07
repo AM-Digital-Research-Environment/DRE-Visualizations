@@ -34,7 +34,7 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
 
 <div style="margin-top:1.5rem;max-width:640px;">
     <section style="border:1px solid #ddd;border-radius:6px;padding:1.5rem;background:#fff;">
-        <h3 style="margin-top:0;"><?= $translate('Regenerate dashboard data') ?></h3>
+        <h2 style="margin-top:0;"><?= $translate('Regenerate dashboard data') ?></h2>
         <?php if ($scopeSite): ?>
             <p>
                 <strong><?= $translate('Publication scope:') ?></strong>
@@ -81,7 +81,7 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
 
 <div style="margin-top:1.5rem;max-width:640px;">
     <section style="border:1px solid #ddd;border-radius:6px;padding:1.5rem;background:#fff;">
-        <h3 style="margin-top:0;"><?= $translate('Semantic map') ?></h3>
+        <h2 style="margin-top:0;"><?= $translate('Semantic map') ?></h2>
         <p>
             <?= $translate('The semantic map and the similar items are built on GitHub, not on this server. GitHub looks every night at 01:23 UTC and rebuilds when the data changed. Rebuild now to bring in today’s edits sooner. A build takes about five minutes; the site then downloads it and refreshes the map by itself.') ?>
         </p>
@@ -126,7 +126,7 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
 <?php if ($sites): ?>
 <div style="margin-top:1.5rem;max-width:640px;">
     <section style="border:1px solid #ddd;border-radius:6px;padding:1.5rem;background:#fff;">
-        <h3 style="margin-top:0;"><?= $translate('Visualisations on item pages') ?></h3>
+        <h2 style="margin-top:0;"><?= $translate('Visualisations on item pages') ?></h2>
         <p>
             <?= $translate('The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. A site whose item pages were never configured shows it by default. Once a site saves its Resource pages settings, only the blocks listed there appear; this module adds the Visualisations to that list when it is installed or upgraded, after the record’s own blocks.') ?>
         </p>
@@ -158,7 +158,7 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
 
 <div style="margin-top:1.5rem;max-width:640px;">
     <section style="border:1px solid #ddd;border-radius:6px;padding:1.5rem;background:#fff;">
-        <h3 style="margin-top:0;"><?= $translate('Embed visualisations') ?></h3>
+        <h2 style="margin-top:0;"><?= $translate('Embed visualisations') ?></h2>
         <p>
             <?= $translate('Each site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code.') ?>
         </p>
