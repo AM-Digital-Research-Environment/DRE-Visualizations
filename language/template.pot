@@ -2915,6 +2915,10 @@ msgstr ""
 msgid "View organisation"
 msgstr ""
 
+#: config/client-strings.json:blockActions
+msgid "Visualisation actions"
+msgstr ""
+
 #: config/client-strings.json:visualizationReady
 msgid "Visualisation ready."
 msgstr ""

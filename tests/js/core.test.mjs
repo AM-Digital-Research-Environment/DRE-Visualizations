@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { fakeDocument } from './fake-dom.mjs';
 
 // The shared core's own sources (asset/js/core/*.js), each run in a sandbox:
 // the served dashboard-core.js is their concatenation.
@@ -189,4 +190,48 @@ test('a failed countries download is forgotten, so "Try again" fetches it afresh
   assert.equal(fetches, 2);
   await shading.load();
   assert.equal(fetches, 2, 'a success stays cached');
+});
+
+/** core/base.js and core/embed.js on a fake DOM, with timers held for the test to run. */
+function embedCore() {
+  const document = fakeDocument();
+  const timers = [];
+  const window = { RV: {}, location: { origin: 'https://example.test' } };
+  const context = {
+    window, document, Intl, navigator: { clipboard: { writeText: () => Promise.resolve() } },
+    setTimeout: (fn) => timers.push(fn), clearTimeout() {},
+  };
+  vm.createContext(context);
+  for (const name of ['base.js', 'embed.js']) vm.runInContext(read(name), context, { filename: `asset/js/core/${name}` });
+  const ns = window.RV;
+  ns.ICONS = { embed: '<path/>', check: '<path/>' };
+  ns.announce = () => {};
+  return { ns, document, timers };
+}
+
+test('after "Copied", a labelled embed button keeps its visible text as its name', async () => {
+  const { ns, timers } = embedCore();
+  const labelled = ns.makeEmbedButton({ src: '/e', title: 'Map', label: 'Embed this' });
+  const iconOnly = ns.makeEmbedButton({ src: '/e', title: 'Map' });
+  for (const button of [labelled, iconOnly]) button.click();
+  await tick();
+  assert.equal(labelled.querySelector('.rv-embed-label').textContent, 'Copied');
+  timers.splice(0).forEach((run) => run());
+  assert.equal(labelled.hasAttribute('aria-label'), false, 'no aria-label overrides the visible "Embed this"');
+  assert.equal(labelled.querySelector('.rv-embed-label').textContent, 'Embed this');
+  assert.equal(iconOnly.getAttribute('aria-label'), 'Copy the code to put this on another website');
+});
+
+test('the block actions are a named toolbar', () => {
+  const { ns, document } = embedCore();
+  ns.fullscreenButton = () => document.createElement('button');
+  const wrap = document.body.appendChild(document.createElement('div'));
+  wrap.className = 'resource-vis-block';
+  const host = wrap.appendChild(document.createElement('div'));
+  host.setAttribute('data-embed-slug', 'semantic-map');
+  document.querySelectorAll = () => [host];
+  ns.setupBlockEmbedButtons();
+  const bar = wrap.querySelector('.rv-embed-block-toolbar');
+  assert.equal(bar.getAttribute('role'), 'toolbar');
+  assert.equal(bar.getAttribute('aria-label'), 'Visualisation actions');
 });

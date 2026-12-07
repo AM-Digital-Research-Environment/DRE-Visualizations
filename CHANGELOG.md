@@ -18,6 +18,7 @@ workflow publishes it as the notes of the GitHub release
 - Development tooling only: the npm `overrides` pin of `minimatch` moves from 11.0.7 to 11.0.10, past GHSA-c859-jr93-m5j4 (`minimatch.escape()` output matching more or less than its input, fixed in 11.0.8) and GHSA-3924-r96c-gp9w (proto keys in the shared matcher cache, fixed in 11.0.10). minimatch reaches the tree only through the development toolchain. Nothing in the release zip changes.
 
 ### Fixed
+
 - **Every visualisation repaints on a live light/dark switch.** The cluster-partner map kept the colours of the theme it was first drawn in, the co-authorship network kept its edge colours and their key, the item location map kept its legend dots, and the sibling-items sparkline kept its whole palette. Each now takes the new theme's colours. The sparkline is also named for screen readers (an image role and a label naming the project and this item's year) instead of reading as an unlabelled canvas.
 - **Charts resize together.** When several charts changed size in the same frame (a grid reflow, a sidebar, fullscreen), only those reported first were resized and the others stayed at their old size until the next change. Every chart reported before the frame runs is now resized in it.
 - **"Try again" on a country map fetches the country outlines afresh.** After one failed download, the failure was cached and every retry failed with it until the page was reloaded.
@@ -28,6 +29,7 @@ workflow publishes it as the notes of the GitHub release
 - **ILAM Words has its image and CSV downloads and its data table.** The year-by-word table was mounted before the counts had arrived, when there was nothing to tabulate, so it never appeared, and the view had no chart toolbar. Both now appear once the counts load.
 - **The data tables and CSV downloads of six charts list readable rows.** The semantic map and the ILAM content map listed raw coordinates (`0.31 | -2.4`) with no titles; the Gantt chart wrote dates as milliseconds; the beeswarm wrote each dot as a year and a row number; the treemap and the sunburst listed their top level only. They now list each record's type, group and title, each article's group, title and year, each project's start and end day, each project's section, start year and items, and every level of the hierarchy with its path and value.
 - **The Photo Browsing view tabs work from the keyboard as tabs.** The selected tab is the only tab stop, the arrow keys move between tabs and switch the view, Home and End go to the first and last, and the view area is a tab panel named by the selected tab.
+- **"Embed this" keeps its name after "Copied".** Two seconds after a copy, the labelled button was given an `aria-label` that replaced its visible text as its accessible name. The block's "Embed this" and fullscreen buttons are also announced as a named toolbar.
 
 ## [2.62.1] - 2026-12-02
 
