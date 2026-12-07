@@ -480,11 +480,12 @@
     /** Build an ECharts theme object from the resolved THEME tokens. */
     ns.buildEchartsTheme = function () {
         var t = ns.THEME;
-        // One clean axis style for every axis type. No split lines and no split
-        // areas anywhere: charts read cleanly on the panel surface and bar charts
-        // (value axis on the x-axis) no longer get vertical "graph paper" lines.
-        // ECharts keeps the baseline on category axes and hides it on value axes
-        // by default, which is exactly the clean look we want.
+        // One clean axis style for every axis type, and no split areas. Value
+        // (and log) axes draw a faint line at each tick, so a bar can be read
+        // against its scale: without them a page of short bars far from the
+        // labelled ticks gave no way to tell 1 from 3. Category and time axes
+        // stay bare. ECharts keeps the baseline on category axes and hides it
+        // on value axes by default.
         var axis = {
             axisLine:  { lineStyle: { color: t.grid } },
             axisTick:  { lineStyle: { color: t.grid } },
@@ -492,6 +493,9 @@
             splitLine: { show: false },
             splitArea: { show: false }
         };
+        var valueAxis = Object.assign({}, axis, {
+            splitLine: { show: true, lineStyle: { color: t.grid, width: 1, type: 'dashed' } }
+        });
         return {
             color: ns.COLORS,
             backgroundColor: 'transparent',   // let the panel --surface show through
@@ -512,8 +516,8 @@
                 textStyle: { color: t.text, fontFamily: t.fontFamily }
             },
             categoryAxis: axis,
-            valueAxis: axis,
-            logAxis: axis,
+            valueAxis: valueAxis,
+            logAxis: valueAxis,
             timeAxis: axis,
             line: { lineStyle: { width: 2 } },
             pie: { itemStyle: { borderColor: t.border, borderWidth: 2 } },

@@ -782,11 +782,12 @@
     /** Build an ECharts theme object from the resolved THEME tokens. */
     ns.buildEchartsTheme = function () {
         var t = ns.THEME;
-        // One clean axis style for every axis type. No split lines and no split
-        // areas anywhere: charts read cleanly on the panel surface and bar charts
-        // (value axis on the x-axis) no longer get vertical "graph paper" lines.
-        // ECharts keeps the baseline on category axes and hides it on value axes
-        // by default, which is exactly the clean look we want.
+        // One clean axis style for every axis type, and no split areas. Value
+        // (and log) axes draw a faint line at each tick, so a bar can be read
+        // against its scale: without them a page of short bars far from the
+        // labelled ticks gave no way to tell 1 from 3. Category and time axes
+        // stay bare. ECharts keeps the baseline on category axes and hides it
+        // on value axes by default.
         var axis = {
             axisLine:  { lineStyle: { color: t.grid } },
             axisTick:  { lineStyle: { color: t.grid } },
@@ -794,6 +795,9 @@
             splitLine: { show: false },
             splitArea: { show: false }
         };
+        var valueAxis = Object.assign({}, axis, {
+            splitLine: { show: true, lineStyle: { color: t.grid, width: 1, type: 'dashed' } }
+        });
         return {
             color: ns.COLORS,
             backgroundColor: 'transparent',   // let the panel --surface show through
@@ -814,8 +818,8 @@
                 textStyle: { color: t.text, fontFamily: t.fontFamily }
             },
             categoryAxis: axis,
-            valueAxis: axis,
-            logAxis: axis,
+            valueAxis: valueAxis,
+            logAxis: valueAxis,
             timeAxis: axis,
             line: { lineStyle: { width: 2 } },
             pie: { itemStyle: { borderColor: t.border, borderWidth: 2 } },
@@ -1955,16 +1959,143 @@
      */
     var openPopups = [];
 
+    // Clearance kept between a popup and the map's edge, and the height of
+    // MapLibre's tip (its 10px border triangle), which sits inside the popup
+    // container between the content and the point.
+    var POPUP_EDGE = 8;
+    var POPUP_TIP = 10;
+
     ns.mapPopup = function (options) {
+        // The class goes in through the options: MapLibre builds the popup's
+        // element from them on every addTo(), dropping an earlier addClassName().
+        options = Object.assign({ padding: POPUP_EDGE }, options);
+        options.className = ((options.className || '') + ' rv-popup-fitted').trim();
         var popup = new maplibregl.Popup(options);
+        var map = null;
+        var refit = function () { fitPopup(popup, map); };
+
+        // Remember the map the popup opens on (a marker opens it through
+        // addTo() too), and refit it whenever it opens or its content changes
+        // while open: a paged list popup swaps its HTML in place.
+        //
+        // MapLibre focuses the popup's first control on both, BEFORE anything
+        // can fit it, and without preventScroll: a control outside the frame
+        // scrolled the map's clipped container, shifting the whole map. So
+        // its focus is held back while the popup is placed, and given after
+        // the fit, without scrolling. `depth` counts nested calls (setHTML
+        // runs through setDOMContent), so only the outermost one focuses.
+        var depth = 0;
+        function placed(original) {
+            return function () {
+                var focus = popup.options.focusAfterOpen !== false;
+                depth++;
+                popup.options.focusAfterOpen = false;
+                var result;
+                try {
+                    result = original.apply(popup, arguments);
+                } finally {
+                    popup.options.focusAfterOpen = focus;
+                    depth--;
+                }
+                if (depth === 0 && popup.isOpen()) {
+                    refit();
+                    if (focus) focusFirst(popup);
+                }
+                return result;
+            };
+        }
+        var addTo = popup.addTo;
+        popup.addTo = placed(function (target) {
+            map = target;
+            return addTo.call(popup, target);
+        });
+        ['setHTML', 'setDOMContent', 'setText'].forEach(function (name) {
+            if (typeof popup[name] === 'function') popup[name] = placed(popup[name]);
+        });
+        var setLngLat = popup.setLngLat;
+        popup.setLngLat = function () {
+            var result = setLngLat.apply(popup, arguments);
+            if (popup.isOpen()) refit();
+            return result;
+        };
+
         popup.on('open', function () {
             if (openPopups.indexOf(popup) === -1) openPopups.push(popup);
+            refit();
+            if (map) {
+                map.on('move', refit);
+                map.on('resize', refit);
+            }
         });
         popup.on('close', function () {
             openPopups = openPopups.filter(function (p) { return p !== popup; });
+            if (map) {
+                map.off('move', refit);
+                map.off('resize', refit);
+            }
         });
         return popup;
     };
+
+    /**
+     * Keep an open popup inside its map. MapLibre picks the side of the point
+     * a popup opens on from the popup's height, but never shrinks it, and the
+     * map clips what overflows: a long list opened mid-map ran off the frame.
+     * So the popup is capped to the larger room around its point (above or
+     * below; to one side or centred), written as two custom properties the
+     * stylesheet turns into max sizes, and MapLibre then re-anchors it into
+     * that room (setOffset() re-runs its placement with the same offset).
+     */
+    function fitPopup(popup, map) {
+        var el = popup.getElement();
+        if (!el || !map) return;
+        var box = map.getContainer();
+        var lngLat = popup.getLngLat();
+        if (!lngLat) return;
+        var pos = map.project(lngLat);
+        var width = box.clientWidth;
+        var height = box.clientHeight;
+        var offset = popupOffset(popup.options.offset);
+
+        var above = pos.y - POPUP_EDGE;
+        var below = height - pos.y - POPUP_EDGE;
+        var roomY = Math.max(above, below) - offset - POPUP_TIP;
+
+        var left = pos.x - POPUP_EDGE;
+        var right = width - pos.x - POPUP_EDGE;
+        var roomX = Math.max(2 * Math.min(left, right), Math.max(left, right) - offset);
+
+        // A floor, so a point at the very edge of a tiny map still gets a
+        // readable (if scrolling) popup rather than a sliver.
+        var y = Math.max(80, Math.floor(roomY)) + 'px';
+        var x = Math.max(160, Math.floor(roomX)) + 'px';
+        if (el.style.getPropertyValue('--rv-popup-room-y') === y
+            && el.style.getPropertyValue('--rv-popup-room-x') === x) return;
+        el.style.setProperty('--rv-popup-room-y', y);
+        el.style.setProperty('--rv-popup-room-x', x);
+        popup.setOffset(popup.options.offset);
+    }
+
+    // MapLibre's own list of what a popup focuses first (popup.ts).
+    var POPUP_FOCUSABLE = 'a[href], [tabindex]:not([tabindex=\'-1\']), '
+        + '[contenteditable]:not([contenteditable=\'false\']), button:not([disabled]), '
+        + 'input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
+
+    function focusFirst(popup) {
+        var el = popup.getElement();
+        var target = el && el.querySelector(POPUP_FOCUSABLE);
+        if (target) target.focus({ preventScroll: true });
+    }
+
+    /** The largest distance a popup's offset option puts between it and its point. */
+    function popupOffset(offset) {
+        if (typeof offset === 'number') return Math.abs(offset);
+        var values = Array.isArray(offset) ? [offset]
+            : (offset && typeof offset === 'object' ? Object.keys(offset).map(function (k) { return offset[k]; }) : []);
+        return values.reduce(function (max, v) {
+            return Array.isArray(v) ? Math.max(max, Math.abs(v[0] || 0), Math.abs(v[1] || 0)) : max;
+        }, 0);
+    }
 
     // Capture phase, so a popup closes before the fullscreen surface it sits
     // in: the first Escape closes the popup, the next one leaves fullscreen.

@@ -2459,8 +2459,20 @@ button.rv-chart-tab:focus-visible {
     max-width: 320px !important;
 }
 
+/* Every module popup stays inside its map: core/maps.js (fitPopup) writes the
+   room around the popup's point as two properties, and the content box is
+   capped to them, so a long list scrolls inside the frame instead of being
+   clipped by it. The content box carries the cap (not the container, whose
+   max-width MapLibre writes inline), and the container shrinks to it. */
+.rv-popup-fitted .maplibregl-popup-content {
+    box-sizing: border-box;
+    max-width: var(--rv-popup-room-x, none);
+    max-height: var(--rv-popup-room-y, none);
+    overflow-y: auto;
+}
+
 .rv-map-popup .maplibregl-popup-content {
-    max-height: 350px;
+    max-height: min(350px, var(--rv-popup-room-y, 350px));
     overflow-y: auto;
 }
 

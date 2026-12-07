@@ -13,6 +13,14 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Gridlines on value axes.** Every chart with a value scale draws a faint dashed line at each tick (the theme's `--border` colour), so a bar can be read against its scale. Without them, a page of short bars (a publishers list's fourth page, all at 1 on a scale to 60) gave no way to tell one value from another. Category and time axes stay bare.
+
+### Fixed
+
+- **Map popups stay inside their map.** MapLibre opens a popup above or below its point but never shrinks it, and the map clips whatever overflows: a long list opened mid-map, like a city's publications, ran off the bottom of the frame. `ns.mapPopup`, which builds every map popup in the module, now caps each popup to the larger room around its point, refits it as the map pans, resizes or pages its list, and lets MapLibre re-anchor it. The list scrolls inside the popup. MapLibre also focused the popup's first link before it was placed, which scrolled the map's clipped container and shifted the whole map; that focus now comes after the fit and does not scroll.
+
 ## [2.63.0] - 2026-12-07
 
 ### Fixed

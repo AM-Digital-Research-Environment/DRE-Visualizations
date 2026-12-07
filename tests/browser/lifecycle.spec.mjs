@@ -159,6 +159,44 @@ test.describe('lifecycle', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a long map popup stays inside its map, wherever its point is', async ({ page }) => {
+    await stubData(page, fullData);
+    await openSurface(page, 'compare');
+    const overflow = await page.evaluate(async () => {
+      const ns = window.RV;
+      await ns.ensureLibs({ maplibre: true });
+      const el = document.createElement('div');
+      el.className = 'resource-vis-block';
+      el.style.cssText = 'width:600px;height:380px';
+      document.querySelector('#ownership').appendChild(el);
+      const map = new window.maplibregl.Map({ container: el, style: { version: 8, sources: {}, layers: [] }, attributionControl: false, center: [0, 0], zoom: 1 });
+      await new Promise((resolve) => map.once('load', resolve));
+      // ensureLibs() links MapLibre's stylesheet without waiting for it, and
+      // without it a popup is not positioned over its map at all.
+      while (getComputedStyle(el).position !== 'relative') await new Promise((r) => setTimeout(r, 20));
+      const list = '<ul>' + Array.from({ length: 30 }, (_, i) => '<li>Record ' + i + '</li>').join('') + '</ul>';
+      const box = el.getBoundingClientRect();
+      const out = [];
+      // Mid-map (the reported case: too tall for the room above, so MapLibre
+      // opens it below), near each edge and near a corner.
+      for (const [x, y] of [[300, 150], [300, 230], [20, 190], [580, 190], [30, 30], [570, 360]]) {
+        const popup = ns.mapPopup({ offset: 12, maxWidth: '320px', className: 'rv-map-popup' })
+          .setLngLat(map.unproject([x, y])).setHTML(list).addTo(map);
+        const r = popup.getElement().getBoundingClientRect();
+        const spill = Math.max(box.left - r.left, r.right - box.right, box.top - r.top, r.bottom - box.bottom);
+        if (spill > 1) out.push({ x, y, spill: Math.round(spill) });
+        // MapLibre focuses the popup's first control; that must not scroll
+        // the map's clipped container (which shifts the whole map).
+        if (el.scrollTop || el.scrollLeft) out.push({ x, y, scrolled: [el.scrollLeft, el.scrollTop] });
+        if (!popup.getElement().contains(document.activeElement)) out.push({ x, y, focus: 'lost' });
+        popup.remove();
+      }
+      map.remove();
+      return out;
+    });
+    expect(overflow).toEqual([]);
+  });
+
   // Golden networks are small, so the worker path (graph-force.js from
   // WORKER_MIN_NODES) only runs here: a co-author-sized network lays out off the
   // page, answers the keyboard, and takes its worker with it when disposed; a
