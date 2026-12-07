@@ -26,6 +26,7 @@ workflow publishes it as the notes of the GitHub release
 - **The affiliation network's tooltip names the page's own institution as "this institution"** again; the node lost the flag the tooltip reads.
 - **A stat card shows a value that is not a number as written.** It was escaped twice, so `R&D` read `R&amp;D`.
 - **ILAM Words has its image and CSV downloads and its data table.** The year-by-word table was mounted before the counts had arrived, when there was nothing to tabulate, so it never appeared, and the view had no chart toolbar. Both now appear once the counts load.
+- **The data tables and CSV downloads of six charts list readable rows.** The semantic map and the ILAM content map listed raw coordinates (`0.31 | -2.4`) with no titles; the Gantt chart wrote dates as milliseconds; the beeswarm wrote each dot as a year and a row number; the treemap and the sunburst listed their top level only. They now list each record's type, group and title, each article's group, title and year, each project's start and end day, each project's section, start year and items, and every level of the hierarchy with its path and value.
 
 ## [2.62.1] - 2026-12-02
 

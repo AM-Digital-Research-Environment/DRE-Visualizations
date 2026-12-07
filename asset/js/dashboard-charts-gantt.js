@@ -85,6 +85,18 @@
         chart.on('click', function (p) {
             if (p.value && p.value[3] && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.value[3]);
         });
+        // Project, start, end as calendar days (read in UTC, like the bars),
+        // top to bottom as drawn: the generic series walk wrote each bar as
+        // "row | start ms | end ms | item id".
+        function day(ms) {
+            return isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '';
+        }
+        chart.csvRows = function () {
+            return [[ns.t('ganttProject', 'Project'), ns.t('ganttStart', 'Start'), ns.t('ganttEnd', 'End')]]
+                .concat(barData.slice().reverse().map(function (bar) {
+                    return [bar.name, day(bar.value[1]), day(bar.value[2])];
+                }));
+        };
         return chart;
     };
 })();

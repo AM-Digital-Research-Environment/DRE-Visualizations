@@ -2399,6 +2399,46 @@
         return rows;
     };
 
+    /**
+     * Rows for a hierarchy chart (treemap, sunburst): every node, parents
+     * first, under one column per level, with its value. A parent without a
+     * value of its own counts its children's, as the chart draws it. The
+     * generic series walk above would list the top level only.
+     *
+     * @param {Array<{name: string, value?: number, children?: Array}>} nodes
+     * @returns {Array<Array>} header row first
+     */
+    ns.hierarchyCsvRows = function (nodes) {
+        var body = [];
+        var depth = 0;
+        function walk(list, path) {
+            var sum = 0;
+            (list || []).forEach(function (node) {
+                if (!node) return;
+                var here = path.concat([node.name == null ? '' : String(node.name)]);
+                var row = [here, null];
+                body.push(row);
+                var below = walk(node.children, here);
+                var own = Number(Array.isArray(node.value) ? node.value[0] : node.value);
+                row[1] = isFinite(own) && node.value != null ? own : below;
+                depth = Math.max(depth, here.length);
+                sum += row[1];
+            });
+            return sum;
+        }
+        walk(nodes, []);
+        var header = [];
+        for (var level = 1; level <= depth; level++) {
+            header.push(ns.fill(ns.t('hierarchyLevel', 'Level {n}'), { n: level }));
+        }
+        header.push(ns.t('value', 'Value'));
+        return [header].concat(body.map(function (row) {
+            var cells = row[0].slice();
+            while (cells.length < depth) cells.push('');
+            return cells.concat([row[1]]);
+        }));
+    };
+
     /** Download the chart's tabular fallback as UTF-8 CSV. */
     ns.downloadChartCsv = function (chart, title) {
         var rows = ns.chartCsvRows(chart);

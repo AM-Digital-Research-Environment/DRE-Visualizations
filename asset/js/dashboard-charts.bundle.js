@@ -970,6 +970,18 @@
         chart.on('click', function (p) {
             if (p.value && p.value[3] && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.value[3]);
         });
+        // Project, start, end as calendar days (read in UTC, like the bars),
+        // top to bottom as drawn: the generic series walk wrote each bar as
+        // "row | start ms | end ms | item id".
+        function day(ms) {
+            return isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '';
+        }
+        chart.csvRows = function () {
+            return [[ns.t('ganttProject', 'Project'), ns.t('ganttStart', 'Start'), ns.t('ganttEnd', 'End')]]
+                .concat(barData.slice().reverse().map(function (bar) {
+                    return [bar.name, day(bar.value[1]), day(bar.value[2])];
+                }));
+        };
         return chart;
     };
 })();
@@ -1224,6 +1236,9 @@
                 ]
             }]
         });
+        // Every ring segment with its whole path (core/toolbar.js), for the CSV
+        // and the data table: the generic series walk saw the inner ring only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
         return chart;
     };
 })();
@@ -1407,6 +1422,20 @@
                 }
             }]
         });
+
+        // Section, project, start year and items, section by section, for the
+        // CSV and the data table: the generic series walk wrote each dot as
+        // "year | section index".
+        chart.csvRows = function () {
+            var rows = [[ns.t('beeswarmSectionColumn', 'Section'), ns.t('beeswarmProjectColumn', 'Project'),
+                ns.t('beeswarmStartYear', 'Start year'), ns.t('beeswarmItemsColumn', 'Items')]];
+            data.slice().sort(function (a, b) {
+                return catIdx[a.category] - catIdx[b.category] || a.value - b.value;
+            }).forEach(function (d) {
+                rows.push([d.category, d.label, d.value, d.size]);
+            });
+            return rows;
+        };
 
         // Click to navigate to project page
         chart.on('click', function (params) {
@@ -2948,6 +2977,9 @@
             var id = top && idByName[top.name];
             if (id) chart.dispatchAction({ type: 'treemapRootToNode', seriesIndex: 0, targetNodeId: id });
         });
+        // Every box with its whole path (core/toolbar.js), for the CSV and the
+        // data table: the generic series walk saw the top level only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
 
         return chart;
     };
