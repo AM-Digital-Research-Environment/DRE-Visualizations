@@ -3100,9 +3100,8 @@ button.rv-chart-tab:focus-visible {
 }
 
 /* Chart pair rows — always 2 columns for side-by-side comparison. Forced
-   against the theme cascade since 1.11.0 (5968530e); the !important also
-   out-ranks the single-column rule in the ≤599px query below, so phones keep
-   two columns too. */
+   against the theme cascade since 1.11.0 (5968530e); phones keep two
+   columns too. */
 .compare-chart-row {
     /* stylelint-disable declaration-no-important -- see above. */
     display: grid !important;
@@ -3253,10 +3252,6 @@ button.rv-chart-tab:focus-visible {
 
     .chart-container {
         height: 280px;
-    }
-
-    .compare-chart-row {
-        grid-template-columns: 1fr;
     }
 
     .compare-selectors {
@@ -3418,7 +3413,7 @@ button.rv-chart-tab:focus-visible {
     background: var(--rv-bg-sunken);
     overflow: hidden;
     display: block;
-    transition: aspect-ratio var(--rv-transition-base)-out;
+    transition: aspect-ratio var(--rv-transition-base);
 }
 
 .photo-card-frame.is-broken {
