@@ -115,6 +115,9 @@
             var id = top && idByName[top.name];
             if (id) chart.dispatchAction({ type: 'treemapRootToNode', seriesIndex: 0, targetNodeId: id });
         });
+        // Every box with its whole path (core/toolbar.js), for the CSV and the
+        // data table: the generic series walk saw the top level only.
+        chart.csvRows = function () { return ns.hierarchyCsvRows(data); };
 
         return chart;
     };

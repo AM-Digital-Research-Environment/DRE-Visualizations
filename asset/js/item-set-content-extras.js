@@ -404,13 +404,14 @@
         }
 
         smooth.addEventListener('change', draw);
-        ns.attachDataTable(panel, function () {
+        /** The shown words by year, unsmoothed: the data table and the CSV. */
+        function tableRows() {
             if (!data) return [];
             var columns = shown.map(function (word) { return series(data.words[word], data.totals, data.years, false); });
             return [[ns.t('year', 'Year')].concat(shown)].concat(data.years.map(function (year, k) {
                 return [String(year)].concat(columns.map(function (values) { return Math.round(values[k] * 100) / 100; }));
             }));
-        }, ns.t('contentWordsTitle', 'Words over time'));
+        }
         renderChips();
 
         function load() {
@@ -440,8 +441,14 @@
                 chart._noDataTable = true;   // the year-by-word table below
                 // A light/dark switch rebuilds the palette: recolour the chips with the lines.
                 chart._rvRebuild = function () { renderChips(); draw(); };
+                chart.csvRows = tableRows;
                 slot._charts = [chart];
                 addWords(DEFAULT_WORDS.filter(function (word) { return data.words[word]; }));
+                // Only now are there rows to tabulate: ns.attachDataTable
+                // mounts nothing for fewer than two. Both calls skip a panel
+                // that already has their controls, so a retry adds none.
+                ns.attachToolbar(panel, chart, { fullscreen: false });
+                ns.attachDataTable(panel, tableRows, ns.t('contentWordsTitle', 'Words over time'));
             }).catch(function (error) {
                 ns.setChildren(chartEl, [failed('words', load)(error)]);
             });

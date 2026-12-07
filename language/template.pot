@@ -749,6 +749,10 @@ msgstr ""
 msgid "Embeds use the light theme by default. Add <code>?theme=dark</code> to the address for the dark theme, or <code>?primary=2b6cb0</code> to set your own accent colour."
 msgstr ""
 
+#: config/client-strings.json:ganttEnd
+msgid "End"
+msgstr ""
+
 #: config/client-strings.json:langEnglish
 msgid "English"
 msgstr ""
@@ -1148,6 +1152,7 @@ msgstr ""
 msgid "items"
 msgstr ""
 
+#: config/client-strings.json:beeswarmItemsColumn
 #: config/client-strings.json:degItemsColumn
 #: config/client-strings.json:radarAxis.items
 msgid "Items"
@@ -1301,6 +1306,10 @@ msgstr ""
 
 #: config/client-strings.json:kgUnpinTitle
 msgid "Let go of everything you have dragged into place"
+msgstr ""
+
+#: config/client-strings.json:hierarchyLevel
+msgid "Level {n}"
 msgstr ""
 
 #: config/client-strings.json:chartDescription.topSubjects
@@ -1929,8 +1938,10 @@ msgstr ""
 msgid "project"
 msgstr ""
 
+#: config/client-strings.json:beeswarmProjectColumn
 #: config/client-strings.json:compareTypeProject
 #: config/client-strings.json:explorerProject
+#: config/client-strings.json:ganttProject
 #: src/Site/BlockLayout/PhotoBrowse.php:94
 msgid "Project"
 msgstr ""
@@ -2236,6 +2247,7 @@ msgstr ""
 msgid "Search for a {type}…"
 msgstr ""
 
+#: config/client-strings.json:beeswarmSectionColumn
 #: config/client-strings.json:degSection
 msgid "Section"
 msgstr ""
@@ -2421,6 +2433,10 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.boxplot
 msgid "Spread of items per project"
+msgstr ""
+
+#: config/client-strings.json:ganttStart
+msgid "Start"
 msgstr ""
 
 #: config/client-strings.json:beeswarmStartYear
@@ -2753,6 +2769,10 @@ msgstr ""
 msgid "this institution"
 msgstr ""
 
+#: config/client-strings.json:sparklineThisItem
+msgid "This item: {year}"
+msgstr ""
+
 #: config/client-strings.json:semanticLoadError
 msgid "This map is not available yet. It is rebuilt when the collection is next processed."
 msgstr ""
@@ -2901,6 +2921,10 @@ msgstr ""
 
 #: config/client-strings.json:viewOrganisation
 msgid "View organisation"
+msgstr ""
+
+#: config/client-strings.json:blockActions
+msgid "Visualisation actions"
 msgstr ""
 
 #: config/client-strings.json:visualizationReady

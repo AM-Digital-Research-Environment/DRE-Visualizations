@@ -1390,18 +1390,22 @@
 
     // One ResizeObserver for every chart container: a chart resizes when ITS
     // box changes — grid reflow, a sidebar, fullscreen, a late web font — not
-    // only on window resize. Callbacks are coalesced into one frame. MapLibre
-    // maps track their own container (trackResize), so they are not observed.
+    // only on window resize. Callbacks are coalesced into one frame: every
+    // target reported before it runs is resized in it, not only the first
+    // callback's. MapLibre maps track their own container (trackResize), so
+    // they are not observed.
     var _resizeObserver = null;
     var _resizeQueued = null;
     ns.observeResize = function (el) {
         if (typeof window.ResizeObserver !== 'function') return;
         if (!_resizeObserver) {
             _resizeObserver = new window.ResizeObserver(function (entries) {
-                if (_resizeQueued) return;
-                _resizeQueued = entries.map(function (entry) { return entry.target; });
+                var first = !_resizeQueued;
+                if (first) _resizeQueued = new Set();
+                entries.forEach(function (entry) { _resizeQueued.add(entry.target); });
+                if (!first) return;
                 requestAnimationFrame(function () {
-                    var targets = _resizeQueued || [];
+                    var targets = _resizeQueued || new Set();
                     _resizeQueued = null;
                     targets.forEach(function (target) {
                         var chart = window.echarts && echarts.getInstanceByDom(target);
@@ -2187,15 +2191,23 @@
 
     var NAME_PROPS = ['ADMIN', 'NAME', 'NAME_EN', 'NAME_LONG'];
 
-    /** Fetch + cache the shared countries GeoJSON (promise reused across charts). */
+    /**
+     * Fetch + cache the shared countries GeoJSON (promise reused across charts).
+     * A failed fetch is forgotten, so "Try again" fetches it afresh instead of
+     * replaying the cached rejection.
+     */
     function loadCountries() {
         if (ns._countriesGeoJSON) return ns._countriesGeoJSON;
-        ns._countriesGeoJSON = fetch(ns.moduleAsset('data/geo/countries.geojson'))
+        var pending = fetch(ns.moduleAsset('data/geo/countries.geojson'))
             .then(function (r) {
                 if (!r.ok) throw new Error('countries.geojson ' + r.status);
                 return r.json();
             });
-        return ns._countriesGeoJSON;
+        ns._countriesGeoJSON = pending;
+        pending.catch(function () {
+            if (ns._countriesGeoJSON === pending) ns._countriesGeoJSON = null;
+        });
+        return pending;
     }
 
     /**
@@ -2387,6 +2399,46 @@
             });
         });
         return rows;
+    };
+
+    /**
+     * Rows for a hierarchy chart (treemap, sunburst): every node, parents
+     * first, under one column per level, with its value. A parent without a
+     * value of its own counts its children's, as the chart draws it. The
+     * generic series walk above would list the top level only.
+     *
+     * @param {Array<{name: string, value?: number, children?: Array}>} nodes
+     * @returns {Array<Array>} header row first
+     */
+    ns.hierarchyCsvRows = function (nodes) {
+        var body = [];
+        var depth = 0;
+        function walk(list, path) {
+            var sum = 0;
+            (list || []).forEach(function (node) {
+                if (!node) return;
+                var here = path.concat([node.name == null ? '' : String(node.name)]);
+                var row = [here, null];
+                body.push(row);
+                var below = walk(node.children, here);
+                var own = Number(Array.isArray(node.value) ? node.value[0] : node.value);
+                row[1] = isFinite(own) && node.value != null ? own : below;
+                depth = Math.max(depth, here.length);
+                sum += row[1];
+            });
+            return sum;
+        }
+        walk(nodes, []);
+        var header = [];
+        for (var level = 1; level <= depth; level++) {
+            header.push(ns.fill(ns.t('hierarchyLevel', 'Level {n}'), { n: level }));
+        }
+        header.push(ns.t('value', 'Value'));
+        return [header].concat(body.map(function (row) {
+            var cells = row[0].slice();
+            while (cells.length < depth) cells.push('');
+            return cells.concat([row[1]]);
+        }));
     };
 
     /** Download the chart's tabular fallback as UTF-8 CSV. */
@@ -2790,7 +2842,9 @@
             if (label && label.dataset.label != null) label.textContent = label.dataset.label;
             btn.classList.remove('rv-toolbar-btn-active');
             btn.title = restoreTitle;
-            btn.setAttribute('aria-label', label ? label.dataset.label || restoreTitle : restoreTitle);
+            // Only the icon-only button had an aria-label to restore: on a
+            // labelled one it would override the visible text as its name.
+            if (!label) btn.setAttribute('aria-label', restoreTitle);
         }, COPIED_MS);
     }
 
@@ -2887,6 +2941,8 @@
                 wrap._dreEmbedBtn = true;
                 var bar = document.createElement('div');
                 bar.className = 'rv-embed-block-toolbar';
+                bar.setAttribute('role', 'toolbar');
+                bar.setAttribute('aria-label', ns.t('blockActions', 'Visualisation actions'));
                 bar.appendChild(ns.makeEmbedButton({
                     src: ns.embedUrl(host.getAttribute('data-site-base') || '', host.getAttribute('data-embed-slug')),
                     title: document.title || host.getAttribute('data-embed-slug'),

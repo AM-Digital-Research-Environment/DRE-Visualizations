@@ -20,8 +20,10 @@
      * @param {HTMLElement} mapEl  container for the map
      * @param {Object} itemMap     {origins: [{name,lat,lon,itemId}], current: [...]}
      * @param {string} siteBase    base URL for the item links in the popups
+     * @param {Function} [restyle] repaint what sits outside the map (its legend)
+     *                             in the current theme; run on every (re)build
      */
-    function render(mapEl, itemMap, siteBase) {
+    function render(mapEl, itemMap, siteBase, restyle) {
         if (typeof maplibregl === 'undefined') return;
         var origins = itemMap.origins || [];
         var current = itemMap.current || [];
@@ -30,6 +32,7 @@
         var all = origins.concat(current);
 
         function create() {
+            if (restyle) restyle();
             var map = ns.createMap({
                 container: mapEl,
                 style: ns.getBasemapStyle(),
@@ -87,14 +90,21 @@
         wrapper.appendChild(ns.el('h3', null, ns.t('locations', 'Locations')));
 
         var legend = ns.el('div', 'rv-item-map-legend');
-        function addKey(color, label) {
+        // Each key keeps how to read its colour, so the map's rebuild on a
+        // light/dark switch repaints the dots with the markers.
+        var keys = [];
+        function addKey(colorOf, label) {
             var dot = ns.el('span', 'rv-legend-dot');
-            dot.style.background = color;
+            keys.push({ dot: dot, colorOf: colorOf });
             legend.appendChild(dot);
             legend.appendChild(ns.el('span', null, ' ' + label + ' '));
         }
-        if (origins.length) addKey(ns.THEME.accent, ns.t('comesFromHere', 'Comes from here'));
-        if (current.length) addKey(ns.COLORS[2], ns.t('heldHereToday', 'Held here today'));
+        function paintKeys() {
+            keys.forEach(function (key) { key.dot.style.background = key.colorOf(); });
+        }
+        if (origins.length) addKey(function () { return ns.THEME.accent; }, ns.t('comesFromHere', 'Comes from here'));
+        if (current.length) addKey(function () { return ns.COLORS[2]; }, ns.t('heldHereToday', 'Held here today'));
+        paintKeys();
         wrapper.appendChild(legend);
 
         var mapEl = ns.el('div', 'rv-item-map-container');
@@ -105,7 +115,7 @@
         ns.attachPanelFullscreen(wrapper);
 
         ns.ensureLibs({ maplibre: true })
-            .then(function () { render(mapEl, itemMap, siteBase); })
+            .then(function () { render(mapEl, itemMap, siteBase, paintKeys); })
             .catch(function (err) { console.error('DreVisualizations:', err); });
     }
 
