@@ -9,11 +9,13 @@
       {"source":"Santos, Ana Clara","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Universidade Federal da Bahia","value":1},
+      {"source":"Müller, Katharina","target":"Digital Research Environment Team","value":1},
       {"source":"Okonkwo, Chinedu","target":"University Joseph Ki-Zerbo","value":1},
       {"source":"Sawadogo, Mariam","target":"University Joseph Ki-Zerbo","value":1},
       {"source":"Dlamini, Thandiwe","target":"Rhodes University","value":1},
       {"source":"Dlamini, Thandiwe","target":"Institut Fondamental d'Afrique Noire","value":1},
       {"source":"Schmidt, Jonas","target":"University Joseph Ki-Zerbo","value":1},
+      {"source":"Schmidt, Jonas","target":"Digital Research Environment Team","value":1},
       {"source":"Oliveira, Rafael","target":"University Joseph Ki-Zerbo","value":1},
       {"source":"Kiprop, David","target":"University Joseph Ki-Zerbo","value":1},
       {"source":"Traoré, Aïssata","target":"Moi University","value":1},
@@ -31,9 +33,10 @@
       {"source":"Item 424","target":"University of Bayreuth","value":1}
     ],
     "nodes": [
+      {"category":"person","itemId":404,"name":"Müller, Katharina","value":3},
       {"category":"person","itemId":400,"name":"Adeyemi, Folake","value":2},
-      {"category":"person","itemId":404,"name":"Müller, Katharina","value":2},
       {"category":"person","itemId":408,"name":"Dlamini, Thandiwe","value":2},
+      {"category":"person","itemId":409,"name":"Schmidt, Jonas","value":2},
       {"category":"person","itemId":412,"name":"Traoré, Aïssata","value":2},
       {"category":"person","itemId":416,"name":"Achieng, Grace","value":2},
       {"category":"person","itemId":401,"name":"Bakari, Amina","value":1},
@@ -41,7 +44,6 @@
       {"category":"person","itemId":403,"name":"Santos, Ana Clara","value":1},
       {"category":"person","itemId":405,"name":"Okonkwo, Chinedu","value":1},
       {"category":"person","itemId":407,"name":"Sawadogo, Mariam","value":1},
-      {"category":"person","itemId":409,"name":"Schmidt, Jonas","value":1},
       {"category":"person","itemId":410,"name":"Oliveira, Rafael","value":1},
       {"category":"person","itemId":411,"name":"Kiprop, David","value":1},
       {"category":"person","itemId":414,"name":"Weber, Lena","value":1},
@@ -61,6 +63,7 @@
       {"category":"institution","itemId":500,"name":"University of Bayreuth","value":2},
       {"category":"institution","itemId":505,"name":"Moi University","value":2},
       {"category":"institution","itemId":506,"name":"University of Nairobi","value":2},
+      {"category":"institution","itemId":511,"name":"Digital Research Environment Team","value":2},
       {"category":"institution","itemId":509,"name":"Institut Fondamental d'Afrique Noire","value":1}
     ]
   },
@@ -271,6 +274,8 @@
       {"source":"Moi University","target":"CEAO Centro de Estudos Afro-Orientais","value":15},
       {"source":"University of Lagos African Cluster Centre (LACC)","target":"Moi University","value":19},
       {"source":"University Joseph Ki-Zerbo","target":"Moi University","value":16},
+      {"source":"Moi University","target":"Digital Research Environment Team","value":3},
+      {"source":"University Joseph Ki-Zerbo","target":"Digital Research Environment Team","value":10},
       {"source":"University of Lagos African Cluster Centre (LACC)","target":"Universidade Federal da Bahia","value":12},
       {"source":"University of Bayreuth","target":"University of Lagos African Cluster Centre (LACC)","value":15},
       {"source":"University of Bayreuth","target":"Universidade Federal da Bahia","value":9},
@@ -295,18 +300,31 @@
       {"source":"CEAO Centro de Estudos Afro-Orientais","target":"Institut Fondamental d'Afrique Noire","value":3},
       {"source":"University of Bayreuth","target":"Institut Fondamental d'Afrique Noire","value":1},
       {"source":"Universidade Federal da Bahia","target":"CEAO Centro de Estudos Afro-Orientais","value":7},
+      {"source":"University of Bayreuth","target":"Digital Research Environment Team","value":3},
+      {"source":"Deutsche Forschungsgemeinschaft","target":"Digital Research Environment Team","value":1},
       {"source":"University of Bayreuth","target":"Deutsche Forschungsgemeinschaft","value":3},
       {"source":"University Joseph Ki-Zerbo","target":"University of Nairobi","value":3},
       {"source":"University of Lagos African Cluster Centre (LACC)","target":"University of Nairobi","value":5},
       {"source":"University Joseph Ki-Zerbo","target":"CEAO Centro de Estudos Afro-Orientais","value":20},
       {"source":"University of Bayreuth","target":"University of Nairobi","value":9},
       {"source":"Rhodes University","target":"University of Nairobi","value":4},
+      {"source":"University Joseph Ki-Zerbo","target":"Bayreuth Academy Working Group","value":4},
+      {"source":"CEAO Centro de Estudos Afro-Orientais","target":"Bayreuth Academy Working Group","value":2},
+      {"source":"University of Lagos African Cluster Centre (LACC)","target":"Bayreuth Academy Working Group","value":3},
+      {"source":"Rhodes University","target":"Digital Research Environment Team","value":6},
+      {"source":"Universidade Federal da Bahia","target":"Digital Research Environment Team","value":6},
+      {"source":"CEAO Centro de Estudos Afro-Orientais","target":"Digital Research Environment Team","value":4},
+      {"source":"University of Lagos African Cluster Centre (LACC)","target":"Digital Research Environment Team","value":4},
       {"source":"Moi University","target":"Deutsche Forschungsgemeinschaft","value":3},
       {"source":"University of Nairobi","target":"Deutsche Forschungsgemeinschaft","value":2},
       {"source":"Rhodes University","target":"Moi University","value":6},
       {"source":"Deutsche Forschungsgemeinschaft","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
+      {"source":"University of Bayreuth","target":"Bayreuth Academy Working Group","value":1},
+      {"source":"Universidade Federal da Bahia","target":"Bayreuth Academy Working Group","value":1},
+      {"source":"Rhodes University","target":"Bayreuth Academy Working Group","value":1},
       {"source":"Moi University","target":"Institut Fondamental d'Afrique Noire","value":1},
-      {"source":"University of Nairobi","target":"CEAO Centro de Estudos Afro-Orientais","value":1}
+      {"source":"University of Nairobi","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
+      {"source":"Deutsche Forschungsgemeinschaft","target":"Bayreuth Academy Working Group","value":1}
     ],
     "nodes": [
       {"itemId":502,"name":"University Joseph Ki-Zerbo","value":66},
@@ -318,7 +336,9 @@
       {"itemId":503,"name":"Universidade Federal da Bahia","value":26},
       {"itemId":506,"name":"University of Nairobi","value":16},
       {"itemId":507,"name":"Deutsche Forschungsgemeinschaft","value":12},
-      {"itemId":509,"name":"Institut Fondamental d'Afrique Noire","value":7}
+      {"itemId":511,"name":"Digital Research Environment Team","value":11},
+      {"itemId":509,"name":"Institut Fondamental d'Afrique Noire","value":7},
+      {"itemId":510,"name":"Bayreuth Academy Working Group","value":4}
     ]
   }
 }

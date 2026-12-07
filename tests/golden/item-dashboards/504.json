@@ -7,6 +7,7 @@
       {"source":"Santos, Ana Clara","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Universidade Federal da Bahia","value":1},
+      {"source":"Müller, Katharina","target":"Digital Research Environment Team","value":1},
       {"source":"Dlamini, Thandiwe","target":"Rhodes University","value":1},
       {"source":"Dlamini, Thandiwe","target":"Institut Fondamental d'Afrique Noire","value":1}
     ],
@@ -14,9 +15,10 @@
       {"category":"institution","isSelf":true,"itemId":504,"name":"Rhodes University","value":4},
       {"category":"institution","itemId":503,"name":"Universidade Federal da Bahia","value":2},
       {"category":"institution","itemId":509,"name":"Institut Fondamental d'Afrique Noire","value":1},
+      {"category":"institution","itemId":511,"name":"Digital Research Environment Team","value":1},
       {"category":"person","itemId":400,"name":"Adeyemi, Folake","value":2},
       {"category":"person","itemId":403,"name":"Santos, Ana Clara","value":1},
-      {"category":"person","itemId":404,"name":"Müller, Katharina","value":2},
+      {"category":"person","itemId":404,"name":"Müller, Katharina","value":3},
       {"category":"person","itemId":408,"name":"Dlamini, Thandiwe","value":2}
     ]
   },

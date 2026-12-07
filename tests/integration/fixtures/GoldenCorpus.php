@@ -35,6 +35,8 @@ final class GoldenCorpus
 
     /** Ids the AMIRA profile gives meaning to (see config/amira-profile.json). */
     private const LCSH_MARKER = 3167;
+    private const INSTITUTION_MARKER = 22202;
+    private const GROUP_MARKER = 22536;
     private const CLUSTER_AMRC = 37685;
     private const CLUSTER_PRIVILEGED = 39073;
     private const CLUSTER_COOPERATION = 39072;
@@ -196,6 +198,7 @@ final class GoldenCorpus
             'dctype:Text' => 'Text', 'dctype:StillImage' => 'Still Image', 'dctype:Sound' => 'Sound',
             'dctype:MovingImage' => 'Moving Image',
             'bibo:Journal' => 'Journal', 'bibo:Series' => 'Series',
+            'fabio:AuthorityFile' => 'Authority File',
         ];
         $id = 0;
         foreach ($classes as $term => $label) {
@@ -344,6 +347,8 @@ final class GoldenCorpus
         $authorityStamp = '2024-03-01 09:00:00';
         // Markers and authority records the profile names.
         $this->item(self::LCSH_MARKER, null, null, 'Library of Congress Subject Headings', $authorityStamp);
+        $this->item(self::INSTITUTION_MARKER, null, null, 'Institution', $authorityStamp);
+        $this->item(self::GROUP_MARKER, null, null, 'Group', $authorityStamp);
         $this->item(self::CLUSTER_AMRC, null, null, 'Africa Multiple Research Centres', $authorityStamp);
         $this->item(self::CLUSTER_PRIVILEGED, null, null, 'Privileged partner', $authorityStamp);
         $this->item(self::CLUSTER_COOPERATION, null, null, 'Cooperation partners', $authorityStamp);
@@ -435,9 +440,18 @@ final class GoldenCorpus
         // Record-label producers (DECCA / Jambo featured collections).
         $this->item(self::DECCA, self::T_ORG, 'foaf:Organization', 'DECCA West Africa', $stamp, [self::SET_INSTITUTION], kind: 'organisations');
         $this->item(self::JAMBO, self::T_ORG, 'foaf:Organization', 'Jambo Records', $stamp, [self::SET_INSTITUTION], kind: 'organisations');
-        // Groups: institution-set members that are not foaf:Organization (group overview).
-        $this->item(510, self::T_ORG, 'foaf:Group', 'Bayreuth Academy Working Group', $stamp, [self::SET_INSTITUTION], kind: 'groups');
-        $this->item(511, self::T_ORG, 'foaf:Group', 'Digital Research Environment Team', $stamp, [self::SET_INSTITUTION], kind: 'groups');
+        // Groups: institution-set members of the same class and template as
+        // an institution, told apart only by their dcterms:type (as on AMIRA).
+        $this->item(510, self::T_ORG, 'foaf:Organization', 'Bayreuth Academy Working Group', $stamp, [self::SET_INSTITUTION], kind: 'groups');
+        $this->item(511, self::T_ORG, 'foaf:Organization', 'Digital Research Environment Team', $stamp, [self::SET_INSTITUTION], kind: 'groups');
+        foreach ([510, 511] as $group) {
+            $this->link($group, 'dcterms:type', self::GROUP_MARKER);
+        }
+        // Every other organisation is typed Institution, except the record
+        // labels, which carry no type and still count as institutions.
+        foreach ($ids as $institution) {
+            $this->link($institution, 'dcterms:type', self::INSTITUTION_MARKER);
+        }
         $ids['decca'] = self::DECCA;
         $ids['jambo'] = self::JAMBO;
         $ids['workingGroup'] = 510;
@@ -554,13 +568,15 @@ final class GoldenCorpus
         ];
         $out = [];
         foreach ($groups as $key => [$set, $rows]) {
+            // Playlists, like podcast series, are authority records on AMIRA.
+            $class = $key === 'playlists' ? 'fabio:AuthorityFile' : null;
             foreach ($rows as $id => $title) {
-                $this->item($id, null, null, $title, $stamp, [$set], kind: $key);
+                $this->item($id, null, $class, $title, $stamp, [$set], kind: $key);
             }
             $out[$key] = array_keys($rows);
         }
         foreach ([840 => 'Africa Multiple Voices', 841 => 'Knowledge Talks'] as $id => $title) {
-            $this->item($id, null, null, $title, $stamp, kind: 'podcastSeries');
+            $this->item($id, null, 'fabio:AuthorityFile', $title, $stamp, kind: 'podcastSeries');
         }
         $out['series'] = [840, 841];
         return $out;

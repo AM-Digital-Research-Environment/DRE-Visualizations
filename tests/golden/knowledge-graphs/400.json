@@ -23,12 +23,12 @@
     {"name":"references","source":"item_2405","target":"item_400"},
     {"name":"references","source":"item_2409","target":"item_400"},
     {"name":"references","source":"item_2505","target":"item_400"},
-    {"freqPct":8.4,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_404","target":"resource_503"},
+    {"freqPct":8.3,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_404","target":"resource_503"},
     {"freqPct":3.9,"idf":3.24,"isShared":true,"name":"Is Part Of","source":"item_404","target":"resource_504"},
     {"freqPct":3.9,"idf":3.24,"isShared":true,"name":"Is Part Of","source":"item_403","target":"resource_504"},
     {"freqPct":3.9,"idf":3.24,"isShared":true,"name":"Is Part Of","source":"item_408","target":"resource_504"},
-    {"freqPct":8.4,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_423","target":"resource_503"},
-    {"freqPct":8.4,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_508","target":"resource_503"},
+    {"freqPct":8.3,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_423","target":"resource_503"},
+    {"freqPct":8.3,"idf":2.48,"isShared":true,"name":"Is Part Of","source":"item_508","target":"resource_503"},
     {"kind":"cross","name":"Is Part Of","source":"item_1006","target":"item_305"},
     {"kind":"cross","name":"Interviewee","source":"item_1006","target":"item_408"},
     {"kind":"cross","name":"Is Part Of","source":"item_1066","target":"item_300"},
@@ -38,7 +38,7 @@
   ],
   "nodes": [
     {"category":0,"community":-1,"id":"item_400","isCenter":true,"itemId":400,"name":"Adeyemi, Folake","symbolSize":45},
-    {"category":1,"community":1,"freqPct":8.4,"id":"resource_503","itemId":503,"name":"Universidade Federal da Bahia","symbolSize":22},
+    {"category":1,"community":1,"freqPct":8.3,"id":"resource_503","itemId":503,"name":"Universidade Federal da Bahia","symbolSize":22},
     {"category":1,"community":0,"freqPct":3.9,"id":"resource_504","itemId":504,"name":"Rhodes University","symbolSize":22},
     {"category":2,"community":2,"id":"item_300","itemId":300,"name":"Sonic Archives of the Sahel","symbolSize":16},
     {"category":2,"community":0,"id":"item_1006","itemId":1006,"name":"Mosque memory archive (7)","symbolSize":16},
@@ -61,5 +61,5 @@
     {"category":3,"community":1,"id":"item_423","itemId":423,"name":"Njoroge, Peter","sharedCount":1,"strength":2.48,"symbolSize":16},
     {"category":3,"community":1,"id":"item_508","itemId":508,"name":"CEAO Centro de Estudos Afro-Orientais","sharedCount":1,"strength":2.48,"symbolSize":16}
   ],
-  "stats": {"candidateSearchTruncated":false,"candidatesExamined":5,"communityCount":3,"maxFreqPct":8.4,"maxPostingSample":256,"maxStrength":5.72}
+  "stats": {"candidateSearchTruncated":false,"candidatesExamined":5,"communityCount":3,"maxFreqPct":8.3,"maxPostingSample":256,"maxStrength":5.72}
 }

@@ -1,8 +1,10 @@
 [
+  {"id":510,"items":4,"name":"Bayreuth Academy Working Group"},
   {"id":520,"items":8,"name":"Brill"},
   {"id":508,"items":1,"name":"CEAO Centro de Estudos Afro-Orientais"},
   {"id":1219,"items":5,"name":"DECCA West Africa"},
   {"id":507,"items":20,"name":"Deutsche Forschungsgemeinschaft"},
+  {"id":511,"items":3,"name":"Digital Research Environment Team"},
   {"id":1222,"items":3,"name":"Jambo Records"},
   {"id":505,"items":7,"name":"Moi University"},
   {"id":504,"items":11,"name":"Rhodes University"},

@@ -6,23 +6,27 @@
       {"source":"Adeyemi, Folake","target":"Universidade Federal da Bahia","value":1},
       {"source":"Müller, Katharina","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Universidade Federal da Bahia","value":1},
+      {"source":"Müller, Katharina","target":"Digital Research Environment Team","value":1},
       {"source":"Njoroge, Peter","target":"Universidade Federal da Bahia","value":1}
     ],
     "nodes": [
       {"category":"institution","isSelf":true,"itemId":503,"name":"Universidade Federal da Bahia","value":3},
       {"category":"institution","itemId":504,"name":"Rhodes University","value":2},
+      {"category":"institution","itemId":511,"name":"Digital Research Environment Team","value":1},
       {"category":"person","itemId":400,"name":"Adeyemi, Folake","value":2},
-      {"category":"person","itemId":404,"name":"Müller, Katharina","value":2},
+      {"category":"person","itemId":404,"name":"Müller, Katharina","value":3},
       {"category":"person","itemId":423,"name":"Njoroge, Peter","value":1}
     ]
   },
   "collabNetwork": {
     "links": [
-      {"source":"Universidade Federal da Bahia","target":"University of Lagos African Cluster Centre (LACC)","value":2}
+      {"source":"Universidade Federal da Bahia","target":"University of Lagos African Cluster Centre (LACC)","value":2},
+      {"source":"Universidade Federal da Bahia","target":"Bayreuth Academy Working Group","value":1}
     ],
     "nodes": [
       {"isSelf":true,"itemId":503,"name":"Universidade Federal da Bahia","value":28},
-      {"itemId":501,"name":"University of Lagos African Cluster Centre (LACC)","value":2}
+      {"itemId":501,"name":"University of Lagos African Cluster Centre (LACC)","value":2},
+      {"itemId":510,"name":"Bayreuth Academy Working Group","value":1}
     ]
   },
   "contributors": [

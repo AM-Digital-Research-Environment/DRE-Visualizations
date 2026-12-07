@@ -216,7 +216,7 @@ The **Similar Items** resource-page block (Admin > Sites > [site] > Theme > Conf
 
 ### What's New
 
-A recent-additions feed with a **3 / 6 / 12-month** window selector and a "most active projects" bar. Added as a **site-page block** (Admin > Sites > [site] > Pages), it loads the private snapshot's `item-dashboards/whats-new.json`. "Now" is the latest item-creation date in the corpus, so it stays meaningful regardless of when the data was imported.
+A recent-additions feed with a **3 / 6 / 12-month** window selector and a "most active projects" bar. Added as a **site-page block** (Admin > Sites > [site] > Pages), it loads the private snapshot's `item-dashboards/whats-new.json`. It lists research items, projects, publications, podcasts, YouTube videos and Cluster Chronicles, never the people, places, subjects or journals a sync creates alongside them. "Now" is the latest creation date among those records, so it stays meaningful regardless of when the data was imported, and each window counts back by calendar month.
 
 ### Featured Collections
 
@@ -595,7 +595,7 @@ DreVisualizations/
 │           ├── FileUrlFactory.php
 │           ├── ProjectExplorerUrl.php
 │           └── ProjectExplorerUrlFactory.php
-├── tests/                                           # 273 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 275 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)

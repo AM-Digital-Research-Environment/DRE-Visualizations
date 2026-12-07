@@ -193,7 +193,7 @@ final class AmiraProfile
         }
         $required = [
             'templates' => ['organisation', 'location', 'persons', 'projects', 'authority', 'sections', 'researchItems'],
-            'itemSets' => ['genre', 'language', 'resourceType', 'targetAudience', 'person', 'institution', 'subject', 'project', 'publications', 'podcasts', 'youtube', 'youtubePlaylists', 'ilam', 'bayglo'],
+            'itemSets' => ['genre', 'language', 'resourceType', 'targetAudience', 'person', 'institution', 'subject', 'project', 'publications', 'podcasts', 'youtube', 'youtubePlaylists', 'clusterChronicles', 'ilam', 'bayglo'],
             'authorities' => ['deccaProducer', 'jamboProducer'],
             'properties' => ['productionCompany'],
             'overviewItems' => ['genre', 'language', 'resourceType', 'targetAudience', 'person', 'institution', 'group', 'lcsh', 'tag', 'project'],

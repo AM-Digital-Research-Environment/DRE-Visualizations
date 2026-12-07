@@ -231,6 +231,7 @@ $venueItems = [
     34 => ['title' => 'A press', 'class_term' => 'foaf:Organization'],
     35 => ['title' => 'A project', 'class_term' => 'foaf:Project'],
     36 => ['title' => 'A sponsor', 'class_term' => 'foaf:Organization'],
+    37 => ['title' => 'A podcast series', 'class_term' => 'fabio:AuthorityFile'],
 ];
 $venueGraph = KnowledgeGraphs::buildGraph(30, $venueItems, [30 => [
     ['dcterms:isPartOf', 'Is part of', 31],
@@ -239,6 +240,7 @@ $venueGraph = KnowledgeGraphs::buildGraph(30, $venueItems, [30 => [
     ['dcterms:publisher', 'Publisher', 34],
     ['dcterms:isPartOf', 'Is part of', 35],
     ['marcrel:spn', 'Sponsor', 36],
+    ['dcterms:isPartOf', 'Is part of', 37],
 ]], [], [], [], []);
 $venueCats = array_column($venueGraph['categories'] ?? [], 'name');
 $venueCatOf = [];
@@ -250,6 +252,8 @@ check(($venueCatOf[31] ?? null) === 'Publication venue' && ($venueCatOf[32] ?? n
 check(($venueCatOf[33] ?? null) === 'Location', 'a place of publication is a Location, not a Contributor');
 check(($venueCatOf[34] ?? null) === 'Institution', 'a publisher is an Institution');
 check(($venueCatOf[35] ?? null) === 'Project', 'dcterms:isPartOf still files a project under Project');
+check(($venueCatOf[37] ?? null) === 'Collection',
+    'an authority parent (podcast series, playlist, partner category) is a Collection, not a publication venue');
 check(($venueCatOf[36] ?? null) === 'Institution', 'an organisation in a marcrel role is an Institution');
 
 /* ------------------------------------------------------------------ */

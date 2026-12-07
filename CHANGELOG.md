@@ -13,6 +13,15 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **The Group overview is generated again.** Institutions and Groups share the institution item set, the class `foaf:Organization` and the Organisation template; only their `dcterms:type` (Institution or Group) tells them apart. The overviews split them by class, so all 84 Groups were counted as Institutions and the Group overview (item 22536) was never written. They are now split by type, as LCSH subjects and free tags already are; a record without either type stays an Institution.
+- **The Entity Network types a subject by the record it names.** A `dcterms:subject` can link a person, an organisation or a place directly; every one that was not an LCSH heading was drawn as a Tag, so *Egypt*, *UNAIDS* and *Shakespeare, William* were coloured and filtered as tags. They are now a Location, an Organisation and a Person; only authority records are Subjects or Tags.
+- **A knowledge graph no longer calls a podcast series a publication venue.** A parent of class `fabio:AuthorityFile` (a podcast series, a YouTube playlist, a partner category, the Cluster Chronicles) matched the `fabio:` rule meant for journals and books. It is now a *Collection*, in the same colour as the other groupings.
+- **What's New lists new research content, not new authority records.** Every sync also creates the subjects, people, places and journals its records name, and those filled the list (nine of the ten newest entries on AMIRA). The feed now counts research items, projects, publications, podcasts, YouTube videos and Cluster Chronicles (the profile names their item set, `itemSets.clusterChronicles`). Its windows count back by calendar month, so three months before 31 May is 28 February, no longer 3 March, and projects with as many new records are ordered by title, not id.
+
+**Upgrade:** Regenerate now after updating. Until then the snapshot keeps the old overviews, Entity Network, knowledge graphs and What's New. The snapshot schema is unchanged.
+
 ### Security
 
 - Development tooling only: the npm `overrides` pin of `minimatch` moves from 11.0.7 to 11.0.10, past GHSA-c859-jr93-m5j4 (`minimatch.escape()` output matching more or less than its input, fixed in 11.0.8) and GHSA-3924-r96c-gp9w (proto keys in the shared matcher cache, fixed in 11.0.10). minimatch reaches the tree only through the development toolchain. Nothing in the release zip changes.

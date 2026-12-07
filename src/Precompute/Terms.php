@@ -19,6 +19,10 @@ final class Terms
     public const CLASS_RESEARCH_GROUP = 'frapo:ResearchGroup';
     public const CLASS_JOURNAL = 'bibo:Journal';
     public const CLASS_SERIES = 'bibo:Series';
+    public const CLASS_PERSON = 'foaf:Person';
+    public const CLASS_LOCATION = 'dcterms:Location';
+    /** AMIRA's authority class: subjects, but also podcast series, playlists and partner categories. */
+    public const CLASS_AUTHORITY_FILE = 'fabio:AuthorityFile';
 
     // Properties.
     public const IS_PART_OF = 'dcterms:isPartOf';
