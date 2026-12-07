@@ -4791,7 +4791,7 @@ body.photo-lightbox-open {
     .knowledge-graph-toolbar,
     .rv-kg-filters,
     .deg-toolbar,
-    .rv-spatial-toolbar,
+    .rv-spatial-focus,
     .rv-spatial-search,
     .semantic-map-toolbar,
     .rv-data-table-toggle,
@@ -4802,13 +4802,19 @@ body.photo-lightbox-open {
         display: none !important;
     }
     /* Tabs that name what printed keep that name, as text: the active one
-       stays, unstyled; the others go. */
+       stays, unstyled; the others go. Each carries `data-print`, as do the
+       legend chips and photo cards, so the theme's print sheet (which hides
+       every other button) leaves them. */
     .compare-type-btn:not(.is-active),
-    .photo-view-btn:not(.is-active) {
+    .photo-view-btn:not(.is-active),
+    .rv-word-lang:not(.is-active),
+    .rv-colour-mode-btn[aria-pressed="false"] {
         display: none !important;
     }
     .compare-type-btn.is-active,
-    .photo-view-btn.is-active {
+    .photo-view-btn.is-active,
+    .rv-word-lang.is-active,
+    .rv-colour-mode-btn[aria-pressed="true"] {
         display: inline !important;
         border: 0;
         background: none;
@@ -4816,6 +4822,13 @@ body.photo-lightbox-open {
         font-weight: 700;
     }
     /* stylelint-enable declaration-no-important */
+    /* Paper has no viewport to scroll into: whatever had not arrived yet
+       would print blank. */
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* Keep recovery visible while the separate live region announces its state.

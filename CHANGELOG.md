@@ -16,6 +16,7 @@ workflow publishes it as the notes of the GitHub release
 ### Fixed
 
 - **Cards no longer flash out and back in as a page opens.** The reveal-on-scroll script hid every card that fades in, the theme's resource cards included, even those already on screen; a card in the bottom strip of a page too short to scroll could stay invisible; and a reduced-motion setting changed after the page loaded was ignored. It now behaves as the theme's own: only cards still below the fold wait to fade in, a card the theme's script has already taken is left to it, the whole viewport counts as on screen, and reduced motion is read each time.
+- **Printed pages keep their legends, photos and the name of what was printed.** The theme's print sheet hides every button not marked as content, and the module had marked none, so the legends of the collaboration, knowledge-graph, cluster-partner and spatial maps, the photo gallery's cards and timeline thumbnails, and the active colour mode or word-cloud language vanished on paper. They now print, the active tab as plain text; anything still waiting to fade in prints in full.
 
 ### Security
 

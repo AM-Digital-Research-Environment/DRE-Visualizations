@@ -810,6 +810,7 @@
                 var b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'rv-word-lang' + (code === curLang ? ' is-active' : '');
+                b.setAttribute('data-print', '');   // the active language names what printed
                 b.setAttribute('aria-pressed', code === curLang ? 'true' : 'false');
                 b.textContent = LANG_NAMES[code] || code.toUpperCase();
                 b.addEventListener('click', function () {
@@ -2103,6 +2104,7 @@
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'rv-cluster-legend__item';
+                btn.setAttribute('data-print', '');   // a legend entry is content: it prints
                 btn.setAttribute('aria-pressed', String(visible[k]));
                 if (!visible[k]) btn.classList.add('is-off');
                 // eslint-disable-next-line no-unsanitized/property -- palette colour + escaped label
@@ -3473,6 +3475,7 @@
                 ['affiliation', t('colourByAffiliation', 'Affiliation')]].forEach(function (option) {
                 var button = el('button', 'rv-colour-mode-btn', option[1]);
                 button.type = 'button';
+                button.setAttribute('data-print', '');   // the active mode names what printed
                 button.setAttribute('aria-pressed', String(option[0] === mode));
                 button.addEventListener('click', function () {
                     if (mode === option[0]) return;
