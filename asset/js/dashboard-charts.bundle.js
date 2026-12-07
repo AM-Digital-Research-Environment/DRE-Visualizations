@@ -2018,10 +2018,14 @@
         }
         var order = categories.map(function (c) { return c.key; });
         var labelFor = {}, colorFor = {};
-        categories.forEach(function (c, i) {
-            labelFor[c.key] = c.label;
-            colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
-        });
+        categories.forEach(function (c) { labelFor[c.key] = c.label; });
+        // Read on every build: ns.refresh() re-reads ns.COLORS before it calls
+        // create() again, so a light/dark switch repaints markers and legend.
+        function readColors() {
+            categories.forEach(function (c, i) {
+                colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
+            });
+        }
         var emphasised = order[0]; // the first category (AMRCs) reads larger
 
         el.style.borderRadius = '6px';
@@ -2034,6 +2038,7 @@
         // Wrapped so the theme engine can rebuild the map (new basemap + marker
         // colours) on a live light/dark toggle — see dashboard-core ns.refresh().
         function create() {
+            readColors();
             // The legend renders BELOW the map (in the panel). Drop a stale one
             // from a previous (pre-rebuild) render before building the new map.
             var panel = el.closest('.chart-panel') || el.parentNode || el;
@@ -3444,10 +3449,9 @@
 
         var legend = chrome.buildLegend(graph, categories, colorOf);
         var modeSwitch = hasAffiliation ? buildModeSwitch() : null;
+        var lineKeys = ['coauthor', 'mixed', 'coeditor'].filter(function (k) { return present[k]; });
         var lineLegend = hasRel
-            ? chrome.buildLineLegend(['coauthor', 'mixed', 'coeditor']
-                .filter(function (k) { return present[k]; })
-                .map(function (k) { return rel[k]; }))
+            ? chrome.buildLineLegend(lineKeys.map(function (k) { return rel[k]; }))
             : null;
         chrome.mountBelow(container, [
             modeSwitch,
@@ -3455,7 +3459,20 @@
             lineLegend,
             chrome.buildHint(t('communitiesHint', 'Click a person to focus their collaborators; the panel that opens links to their record. Toggle a group in the legend to isolate it. Drag to rearrange — a dragged node stays where you put it (Alt-click to release). Zoom with the + and − buttons, a double-click on the background, or Ctrl + scroll.'))
         ]);
-        graph.onTheme(function () { legend.recolour(); });
+        // The edges and the line key read `rel`, which holds the palette of
+        // the theme the graph was built in: take the new one's colours, then
+        // paint again (the renderer has already repainted with the old ones).
+        graph.onTheme(function () {
+            var fresh = relStyles();
+            Object.keys(rel).forEach(function (k) { rel[k].color = fresh[k].color; });
+            if (lineLegend) {
+                lineLegend.querySelectorAll('.rv-map-legend-line').forEach(function (line, i) {
+                    if (rel[lineKeys[i]]) line.style.background = rel[lineKeys[i]].color;
+                });
+            }
+            legend.recolour();
+            graph.repaint();
+        });
 
         /* -- helpers ------------------------------------------------------ */
 

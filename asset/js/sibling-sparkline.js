@@ -6,14 +6,15 @@
  * Stays hidden when not applicable (no parent project with a multi-year
  * dashboard).
  *
- * Depends on: dashboard-core.js (window.RV: THEME, COLORS, initChart).
+ * Depends on: dashboard-core.js (window.RV: THEME, COLORS, initChart, buildChart).
  */
 (function () {
     'use strict';
 
     var ns = window.RV;
     if (!ns) return;
-    var THEME = ns.THEME, initChart = ns.initChart;
+    // Updated in place by ns.readTheme(), so a rebuild reads the new tokens.
+    var THEME = ns.THEME;
 
     function render(container, block, timeline, itemYear, projectName, siteBase, projectId) {
         var years = Object.keys(timeline).sort();
@@ -34,41 +35,55 @@
         var el = ns.el('div', 'sibling-sparkline-chart');
         ns.setChildren(container, [head, el]);
 
-        var chart = initChart(el);
         var data = years.map(function (y) { return timeline[y]; });
-        var markData = (itemYear && timeline[itemYear] !== undefined)
-            ? [{ xAxis: String(itemYear), yAxis: timeline[itemYear] }] : [];
+        var marked = !!itemYear && timeline[itemYear] !== undefined;
+        var markData = marked ? [{ xAxis: String(itemYear), yAxis: timeline[itemYear] }] : [];
+        // The canvas says nothing to a screen reader: name it after the
+        // heading, and say where this item falls.
+        var label = text + (marked
+            ? '. ' + ns.fill(ns.t('sparklineThisItem', 'This item: {year}'), { year: itemYear })
+            : '');
 
-        chart.setOption({
-            tooltip: { trigger: 'axis', confine: true },
-            grid: { left: 38, right: 16, top: 16, bottom: 26 },
-            xAxis: {
-                type: 'category', data: years, boundaryGap: false,
-                axisLabel: { color: THEME.textMuted, fontSize: THEME.fontSize },
-                axisLine: { lineStyle: { color: THEME.grid } }
-            },
-            yAxis: {
-                type: 'value', minInterval: 1,
-                axisLabel: { color: THEME.textMuted, fontSize: THEME.fontSize },
-                splitLine: { lineStyle: { color: THEME.gridLight } }
-            },
-            series: [{
-                type: 'line', data: data, smooth: true, showSymbol: true, symbolSize: 5,
-                lineStyle: { color: THEME.accent, width: 2 },
-                itemStyle: { color: THEME.accent },
-                areaStyle: { color: THEME.accent, opacity: 0.12 },
-                markPoint: markData.length ? {
-                    symbolSize: 44, symbol: 'pin',
-                    itemStyle: { color: ns.COLORS[1] },
-                    data: markData,
-                    // Dark label: the pin is always a light amber (COLORS[1]) in
-                    // both themes, so the theme's ink-on-pastel reads far better
-                    // than white.
-                    label: { formatter: ns.t('thisItem', 'this'), color: ns.cssColor('--ink-on-pastel', '#332619'), fontSize: THEME.fontSize - 2 }
-                } : undefined
-            }]
+        // Through ns.buildChart, so a light/dark switch disposes the instance
+        // and runs this again: the colours below are baked into the option.
+        return ns.buildChart(function () {
+            el.setAttribute('role', 'img');
+            el.setAttribute('aria-label', label);
+            var chart = ns.initChart(el);
+            chart.setOption({
+                // With aria on, ECharts writes its own generic summary over the
+                // container's name unless it is given this description.
+                aria: { enabled: true, label: { description: label } },
+                tooltip: { trigger: 'axis', confine: true },
+                grid: { left: 38, right: 16, top: 16, bottom: 26 },
+                xAxis: {
+                    type: 'category', data: years, boundaryGap: false,
+                    axisLabel: { color: THEME.textMuted, fontSize: THEME.fontSize },
+                    axisLine: { lineStyle: { color: THEME.grid } }
+                },
+                yAxis: {
+                    type: 'value', minInterval: 1,
+                    axisLabel: { color: THEME.textMuted, fontSize: THEME.fontSize },
+                    splitLine: { lineStyle: { color: THEME.gridLight } }
+                },
+                series: [{
+                    type: 'line', data: data, smooth: true, showSymbol: true, symbolSize: 5,
+                    lineStyle: { color: THEME.accent, width: 2 },
+                    itemStyle: { color: THEME.accent },
+                    areaStyle: { color: THEME.accent, opacity: 0.12 },
+                    markPoint: markData.length ? {
+                        symbolSize: 44, symbol: 'pin',
+                        itemStyle: { color: ns.COLORS[1] },
+                        data: markData,
+                        // Dark label: the pin is always a light amber (COLORS[1]) in
+                        // both themes, so the theme's ink-on-pastel reads far better
+                        // than white.
+                        label: { formatter: ns.t('thisItem', 'this'), color: ns.cssColor('--ink-on-pastel', '#332619'), fontSize: THEME.fontSize - 2 }
+                    } : undefined
+                }]
+            });
+            return chart;
         });
-        return chart;
     }
 
     function initSparkline(container) {

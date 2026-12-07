@@ -48,10 +48,14 @@
         }
         var order = categories.map(function (c) { return c.key; });
         var labelFor = {}, colorFor = {};
-        categories.forEach(function (c, i) {
-            labelFor[c.key] = c.label;
-            colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
-        });
+        categories.forEach(function (c) { labelFor[c.key] = c.label; });
+        // Read on every build: ns.refresh() re-reads ns.COLORS before it calls
+        // create() again, so a light/dark switch repaints markers and legend.
+        function readColors() {
+            categories.forEach(function (c, i) {
+                colorFor[c.key] = ns.COLORS[PALETTE[i % PALETTE.length] % ns.COLORS.length] || ns.COLORS[0];
+            });
+        }
         var emphasised = order[0]; // the first category (AMRCs) reads larger
 
         el.style.borderRadius = '6px';
@@ -64,6 +68,7 @@
         // Wrapped so the theme engine can rebuild the map (new basemap + marker
         // colours) on a live light/dark toggle — see dashboard-core ns.refresh().
         function create() {
+            readColors();
             // The legend renders BELOW the map (in the panel). Drop a stale one
             // from a previous (pre-rebuild) render before building the new map.
             var panel = el.closest('.chart-panel') || el.parentNode || el;

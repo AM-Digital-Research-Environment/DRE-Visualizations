@@ -538,6 +538,7 @@
     "showPatterns": "Tell the colours apart with fill patterns",
     "smallerGroups": "Smaller groups",
     "source": "Source",
+    "sparklineThisItem": "This item: {year}",
     "spatialClearSelection": "Clear selection: {name}",
     "spatialCountryOne": "country",
     "spatialCountryOther": "countries",

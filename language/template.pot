@@ -2745,6 +2745,10 @@ msgstr ""
 msgid "this institution"
 msgstr ""
 
+#: config/client-strings.json:sparklineThisItem
+msgid "This item: {year}"
+msgstr ""
+
 #: config/client-strings.json:semanticLoadError
 msgid "This map is not available yet. It is rebuilt when the collection is next processed."
 msgstr ""
