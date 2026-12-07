@@ -83,10 +83,11 @@ const BASE_RULES = {
       'asset/css/dre-tokens-fallback.min.css',
     ],
   },
-  // A 0.6rem square with two 2px borders is a CSS chevron caret — construction,
-  // not the "accent side-stripe" tell. The theme allowlists the same idiom in
-  // _linked-resources.scss and _navigation.scss.
-  stripe: { allow: ['asset/css/dre-visualizations.css'] },
+  // No `stripe` exemption. It once covered the whole stylesheet for the sake
+  // of one CSS chevron (.rv-collapsible__chevron), and so also let a real
+  // accent side-stripe through. The chevron now sets its two sides with
+  // `border-width`, which the rule does not read as a stripe. The allowlist is
+  // per file, so a caret that needs one belongs in a file of its own.
   // Page geometry in JS is layout maths (canvas sizes, force-graph radii), not
   // CSS, and the px rules do not apply to it.
   pxGeometry: { allow: ['asset/js/', 'view/'] },

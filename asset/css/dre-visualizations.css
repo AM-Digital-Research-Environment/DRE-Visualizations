@@ -329,7 +329,7 @@ button.photo-content-search__pick:focus-visible {
 .photo-content-ai-note {
     margin: 0 0 var(--rv-space-3);
     padding: var(--rv-space-2) var(--rv-space-3);
-    border-left: 3px solid var(--rv-accent);
+    border: 1px solid var(--rv-border);
     border-radius: var(--rv-radius-sm);
     background: var(--rv-bg-sunken);
     color: var(--rv-text-strong);
@@ -903,14 +903,16 @@ details.rv-collapsible {
     color: var(--rv-accent);
 }
 
-/* CSS chevron: points down when closed, flips up when open. */
+/* CSS chevron: points down when closed, flips up when open. Two sides of a
+   rotated square, set through border-width so the token lint's side-stripe
+   rule needs no exemption for it. */
 .rv-collapsible__chevron {
     flex-shrink: 0;
     margin-left: auto;
     width: 0.6rem;
     height: 0.6rem;
-    border-right: 2px solid var(--rv-text-color);
-    border-bottom: 2px solid var(--rv-text-color);
+    border: solid var(--rv-text-color);
+    border-width: 0 2px 2px 0;
     transform: translateY(-2px) rotate(45deg);
     transition: transform var(--rv-transition-base), border-color var(--rv-transition-fast);
 }
