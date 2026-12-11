@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.65.0] - 2026-12-11
+
 ### Fixed
 
 - **Writes on other sites no longer withdraw or rebuild the canonical site's visualisations.** `SnapshotInvalidation` previously treated every API write across the Omeka S installation as affecting the published snapshot, so editing or making private an item, medium, item set or site belonging solely to another site (such as the ICDL bibliography) marked AMIRA's snapshot stale or withdrew it immediately. Off-site writes are now ignored while any write that touches the canonical site (or cannot be proved off-site) keeps its fail-closed behaviour.
@@ -1409,7 +1411,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.64.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.65.0...HEAD
+[2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.64.0...v2.65.0
 [2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...v2.63.0
 [2.62.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.0...v2.62.1
