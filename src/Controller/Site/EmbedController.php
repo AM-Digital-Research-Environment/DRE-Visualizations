@@ -74,12 +74,18 @@ class EmbedController extends AbstractActionController
      */
     public function indexAction()
     {
+        $site = $this->currentSite();
+        if (!$site || !$site->isPublic()
+            || $site->id() !== (int) $this->settings()->get(Module::SETTING_SITE_ID, 0)) {
+            return $this->notFound();
+        }
+
         $this->layout()->setTemplate('dre-visualizations/layout/embed');
         $this->layout()->setVariable('isGallery', true);
 
         $view = new ViewModel([
             'blocks' => self::blocks(),
-            'siteSlug' => $this->currentSite()->slug(),
+            'siteSlug' => $site->slug(),
         ]);
         $view->setTemplate('dre-visualizations/embed/index');
         return $view;

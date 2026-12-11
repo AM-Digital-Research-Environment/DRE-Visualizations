@@ -13,6 +13,12 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Writes on other sites no longer withdraw or rebuild the canonical site's visualisations.** `SnapshotInvalidation` previously treated every API write across the Omeka S installation as affecting the published snapshot, so editing or making private an item, medium, item set or site belonging solely to another site (such as the ICDL bibliography) marked AMIRA's snapshot stale or withdrew it immediately. Off-site writes are now ignored while any write that touches the canonical site (or cannot be proved off-site) keeps its fail-closed behaviour.
+- **Non-canonical sites no longer load visualisation assets or expose a broken embed gallery.** `Module::addAssets()` now skips injecting the visualisation CSS/JS/JSON prelude on sites other than the configured canonical public site, and `/s/{slug}/dre-embed` returns 404 there (matching individual embed endpoints).
+- **Maintenance block placement and embed links stay on the canonical site.** Installing the module, running the maintenance *Add the Visualisations block to item pages* action and listing the embed gallery now target only the configured canonical site instead of every site on the installation.
+
 ## [2.64.0] - 2026-12-07
 
 ### Changed

@@ -95,6 +95,10 @@ msgstr ""
 msgid "%1$s, downloaded %2$s. Records were made private since, so the semantic map shows this build without them until the next one."
 msgstr ""
 
+#: src/Controller/Admin/MaintenanceController.php:192
+msgid "%s already shows the Visualisations block on item pages."
+msgstr ""
+
 #: view/common/block-layout/photo-browse.phtml:188
 msgid "%s image"
 msgid_plural "%s images"
@@ -157,12 +161,12 @@ msgstr ""
 msgid "Add a word…"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:154
+#: view/dre-visualizations/admin/maintenance/index.phtml:149
 msgid "Add the Visualisations block to item pages"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:180
-msgid "Added the Visualisations block to the item pages of these sites: %s."
+#: src/Controller/Admin/MaintenanceController.php:187
+msgid "Added the Visualisations block to the item pages of %s."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.affiliationMap
@@ -562,6 +566,10 @@ msgstr ""
 msgid "Comparison ready."
 msgstr ""
 
+#: src/Controller/Admin/MaintenanceController.php:174
+msgid "Configure a canonical public site in the DRE Visualizations module settings before placing the block."
+msgstr ""
+
 #: src/Controller/Admin/MaintenanceController.php:138
 msgid "Configure a canonical public site in the DRE Visualizations module settings before regenerating data."
 msgstr ""
@@ -725,10 +733,6 @@ msgstr ""
 msgid "Each dot on this map is a public record from the collection: a project, a research item, a publication, a podcast episode or a video. Records about similar topics appear close to each other, even when they are in different languages. Only the distance between dots matters. The axes have no meaning."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:163
-msgid "Each site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code."
-msgstr ""
-
 #: config/client-strings.json:roleEditor
 msgid "editor"
 msgstr ""
@@ -741,7 +745,7 @@ msgstr ""
 msgid "Embed this"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:161
+#: view/dre-visualizations/admin/maintenance/index.phtml:156
 msgid "Embed visualisations"
 msgstr ""
 
@@ -799,10 +803,6 @@ msgstr ""
 
 #: config/client-strings.json:spatialDescription
 msgid "Every place the research items refer to, shown as a bubble sized by the number of items that mention it. Places are split between where items come from and where they are held today. Use the legend to show or hide either layer, pick a project or person on the left to see only its places, choose a country to zoom in, or click a bubble to open that place’s page."
-msgstr ""
-
-#: src/Controller/Admin/MaintenanceController.php:184
-msgid "Every site you can edit already shows the Visualisations block on item pages."
 msgstr ""
 
 #: config/client-strings.json:exitFullscreen
@@ -1104,7 +1104,7 @@ msgstr ""
 msgid "Institutions with the most items"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:206
+#: src/Controller/Admin/MaintenanceController.php:216
 msgid "Invalid form submission. Please reload the page and try again."
 msgstr ""
 
@@ -1128,15 +1128,15 @@ msgstr ""
 msgid "item in total"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:139
+#: view/dre-visualizations/admin/maintenance/index.phtml:130
 msgid "Item pages are configured without the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:138
+#: view/dre-visualizations/admin/maintenance/index.phtml:129
 msgid "Item pages show the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:140
+#: view/dre-visualizations/admin/maintenance/index.phtml:131
 msgid "Item pages use the default blocks, which include the Visualisations."
 msgstr ""
 
@@ -1575,7 +1575,7 @@ msgstr ""
 msgid "Not counted: {words}. A word is counted only when it occurs in at least {min} articles."
 msgstr ""
 
-#: src/Controller/Site/EmbedController.php:171
+#: src/Controller/Site/EmbedController.php:177
 msgid "Not found"
 msgstr ""
 
@@ -2199,8 +2199,8 @@ msgstr ""
 msgid "Row"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:150
-msgid "Run this again after removing the block by mistake. It changes only sites you can edit, leaves every other block where it is, and does nothing where the block is already present."
+#: view/dre-visualizations/admin/maintenance/index.phtml:145
+msgid "Run this again after removing the block by mistake. It changes only the canonical site, leaves every other block where it is, and does nothing when the block is already present."
 msgstr ""
 
 #: view/dre-visualizations/config-form.phtml:34
@@ -2277,7 +2277,7 @@ msgstr ""
 msgid "Select a project…"
 msgstr ""
 
-#: Module.php:143
+#: Module.php:151
 msgid "Select a public canonical site."
 msgstr ""
 
@@ -2575,6 +2575,10 @@ msgstr ""
 msgid "The book and working-paper series these publications belong to most often."
 msgstr ""
 
+#: view/dre-visualizations/admin/maintenance/index.phtml:158
+msgid "The canonical site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code."
+msgstr ""
+
 #: config/client-strings.json:chartDescription.languageTimeline
 msgid "The changing mix of languages from year to year."
 msgstr ""
@@ -2697,8 +2701,8 @@ msgstr ""
 msgid "The visualisation could not be loaded."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:131
-msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. A site whose item pages were never configured shows it by default. Once a site saves its Resource pages settings, only the blocks listed there appear; this module adds the Visualisations to that list when it is installed or upgraded, after the record’s own blocks."
+#: view/dre-visualizations/admin/maintenance/index.phtml:138
+msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once the canonical site saves its Resource pages settings, only the blocks listed there appear; other sites do not serve visualisations."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.transcriptWordcloud
@@ -2936,7 +2940,7 @@ msgstr ""
 msgid "Visualisations"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:129
+#: view/dre-visualizations/admin/maintenance/index.phtml:136
 msgid "Visualisations on item pages"
 msgstr ""
 
@@ -3085,6 +3089,10 @@ msgstr ""
 
 #: config/client-strings.json:yes
 msgid "Yes"
+msgstr ""
+
+#: src/Controller/Admin/MaintenanceController.php:181
+msgid "You do not have permission to edit the canonical site."
 msgstr ""
 
 #: src/Site/BlockRegistry.php:214

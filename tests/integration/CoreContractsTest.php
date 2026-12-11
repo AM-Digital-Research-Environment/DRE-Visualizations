@@ -186,6 +186,109 @@ try {
     $url = $route->assemble(['path' => 'generations/' . $current['generationId'] . '/network-explorer.json']);
     $http = new Laminas\Http\Request(); $http->setUri('https://example.test' . $url);
     verify($route->match($http)?->getParam('path') === 'generations/' . $current['generationId'] . '/network-explorer.json', 'Nested data path routes and assembles correctly');
+
+    // Off-site writes (e.g. a separate site such as ICDL on the same instance)
+    // must neither withdraw nor stale the canonical site's published snapshot.
+    foreach ([
+        'CREATE TABLE item_site (item_id INTEGER, site_id INTEGER)',
+        'CREATE TABLE site_item_set (site_id INTEGER, item_set_id INTEGER)',
+        'CREATE TABLE item_item_set (item_id INTEGER, item_set_id INTEGER)',
+    ] as $sql) $db->executeStatement($sql);
+    $db->insert('item_site', ['item_id' => 1, 'site_id' => 1]);
+    $db->insert('resource', ['id' => 2, 'is_public' => 1]);
+    $db->insert('item_site', ['item_id' => 2, 'site_id' => 3]);
+    $db->insert('resource', ['id' => 20, 'is_public' => 1]);
+    $db->insert('media', ['id' => 20, 'item_id' => 2]);
+    $db->insert('resource', ['id' => 30, 'is_public' => 1]);
+    $db->insert('site_item_set', ['site_id' => 3, 'item_set_id' => 30]);
+    $db->insert('item_item_set', ['item_id' => 2, 'item_set_id' => 30]);
+    $services->setService('Omeka\Settings', new class {
+        public function get(string $key, mixed $default = null): mixed {
+            return $key === DreVisualizations\Module::SETTING_SITE_ID ? 1 : $default;
+        }
+    });
+    $offSiteItem = static fn (int $id, bool $public, array $siteIds): object => new class($id, $public, $siteIds) {
+        public function __construct(private int $id, private bool $public, private array $siteIds) {}
+        public function getId() { return $this->id; }
+        public function isPublic() { return $this->public; }
+        public function getValues() { return []; }
+        public function getMedia() { return []; }
+        public function getSites() {
+            return array_map(static fn (int $sid): object => new class($sid) {
+                public function __construct(private int $sid) {}
+                public function getId() { return $this->sid; }
+            }, $this->siteIds);
+        }
+    };
+    $publish();
+    verify($fresh(), 'Canonical snapshot starts fresh before off-site writes');
+    // Privatising an off-site item leaves the canonical snapshot fresh and served.
+    $offUpdate = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(2);
+    $events->trigger('api.update.pre', $adapter, ['request' => $offUpdate]);
+    $events->trigger('api.update.post', $adapter, ['request' => $offUpdate, 'response' => new Omeka\Api\Response($offSiteItem(2, false, [3]))]);
+    verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Privatising an off-site item keeps the canonical snapshot fresh and served');
+    // Creating an off-site item with explicit o:site leaves the snapshot fresh.
+    $offCreate = (new Omeka\Api\Request(Omeka\Api\Request::CREATE, 'items'))->setContent(['o:site' => [['o:id' => 3]]]);
+    $events->trigger('api.create.pre', $adapter, ['request' => $offCreate]);
+    $events->trigger('api.create.post', $adapter, ['request' => $offCreate, 'response' => new Omeka\Api\Response($offSiteItem(99, true, [3]))]);
+    verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Creating an off-site item leaves the canonical snapshot fresh');
+    // Updating an off-site medium or item set or site leaves the snapshot fresh.
+    $mediaEvents = new Laminas\EventManager\EventManager($shared, ['Omeka\\Api\\Adapter\\MediaAdapter']);
+    $offMedia = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'media'))->setId(20);
+    $mediaEvents->trigger('api.update.pre', $adapter, ['request' => $offMedia]);
+    $mediaEvents->trigger('api.update.post', $adapter, ['request' => $offMedia, 'response' => new Omeka\Api\Response([])]);
+    verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Privatising an off-site medium leaves the canonical snapshot fresh');
+    $setEvents = new Laminas\EventManager\EventManager($shared, ['Omeka\\Api\\Adapter\\ItemSetAdapter']);
+    $offSet = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'item_sets'))->setId(30);
+    $setEvents->trigger('api.update.pre', $adapter, ['request' => $offSet]);
+    $setEvents->trigger('api.update.post', $adapter, ['request' => $offSet, 'response' => new Omeka\Api\Response([])]);
+    verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Updating an off-site item set leaves the canonical snapshot fresh');
+    $siteEvents = new Laminas\EventManager\EventManager($shared, ['Omeka\\Api\\Adapter\\SiteAdapter']);
+    $offSite = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'sites'))->setId(3);
+    $siteEvents->trigger('api.update.pre', $adapter, ['request' => $offSite]);
+    $siteEvents->trigger('api.update.post', $adapter, ['request' => $offSite, 'response' => new Omeka\Api\Response([])]);
+    verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Updating another site leaves the canonical snapshot fresh');
+    // Privatising an item on the canonical site still withdraws immediately.
+    $onUpdate = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(1);
+    $events->trigger('api.update.pre', $adapter, ['request' => $onUpdate]);
+    $events->trigger('api.update.post', $adapter, ['request' => $onUpdate, 'response' => new Omeka\Api\Response($entity(false))]);
+    verify($request('current.json')->getStatusCode() === 404, 'Privatising a canonical-site item still withdraws publication');
+    // Embed gallery index rejects non-canonical and private sites.
+    $embedPlugins = clone $plugins;
+    $embedPlugins->setService('layout', new class extends AbstractPlugin {
+        public function __invoke() {
+            return new class {
+                public function setTemplate(string $t) {}
+                public function setVariable(string $k, mixed $v) {}
+            };
+        }
+    });
+    $embedController = new DreVisualizations\Controller\Site\EmbedController();
+    $embedController->setPluginManager($embedPlugins);
+    $site->siteId = 2; $site->public = true;
+    $embedController->indexAction();
+    verify($embedController->getResponse()->getStatusCode() === 404, 'Embed gallery returns 404 on a non-canonical site');
+    $embedController2 = new DreVisualizations\Controller\Site\EmbedController();
+    $embedController2->setPluginManager($embedPlugins);
+    $site->siteId = 1; $site->public = false;
+    $embedController2->indexAction();
+    verify($embedController2->getResponse()->getStatusCode() === 404, 'Embed gallery returns 404 on a private canonical site');
+    $site->public = true;
+    // Module::addAssets() skips non-canonical sites.
+    $calledAssets = false;
+    $fakeView = new class($calledAssets) extends Laminas\View\Renderer\PhpRenderer {
+        public function __construct(private bool &$called) { parent::__construct(); }
+        public function __call($method, $argv) {
+            return match ($method) {
+                'currentSite' => new class { public function id() { return 2; } public function isPublic() { return true; } },
+                'setting' => 1,
+                'dashboardAssets' => $this->called = true,
+                default => parent::__call($method, $argv),
+            };
+        }
+    };
+    (new DreVisualizations\Module())->addAssets(new Laminas\EventManager\Event('view.show.before', $fakeView));
+    verify(!$calledAssets, 'Module::addAssets skips non-canonical sites');
 } finally {
     if (is_dir($root)) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $entry) {

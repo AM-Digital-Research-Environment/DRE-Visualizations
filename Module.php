@@ -46,11 +46,12 @@ class Module extends AbstractModule
             'SELECT id FROM site WHERE is_public = 1 ORDER BY id ASC'
         )->fetchFirstColumn();
         if (count($ids) === 1) {
-            $serviceLocator->get('Omeka\Settings')->set(self::SETTING_SITE_ID, (int) $ids[0]);
+            $canonicalId = (int) $ids[0];
+            $serviceLocator->get('Omeka\Settings')->set(self::SETTING_SITE_ID, $canonicalId);
+            // A site whose item-page blocks were saved ignores the module default
+            // (config resource_page_blocks_default): add the Visualisations there.
+            Site\ResourcePagePlacement::repair($connection, [$canonicalId]);
         }
-        // A site whose item-page blocks were saved ignores the module default
-        // (config resource_page_blocks_default): add the Visualisations there.
-        Site\ResourcePagePlacement::repair($connection);
     }
 
     public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $serviceLocator)
@@ -67,9 +68,16 @@ class Module extends AbstractModule
         }
         if (version_compare((string) $oldVersion, '2.38.0', '<')) {
             // Project dashboards live on the project item page, so the
-            // Visualisations block must be there on every site, including those
-            // whose saved Resource pages configuration predates it.
-            Site\ResourcePagePlacement::repair($serviceLocator->get('Omeka\Connection'));
+            // Visualisations block must be there on the canonical site,
+            // including when its saved Resource pages configuration predates it.
+            $settings = $serviceLocator->get('Omeka\Settings');
+            $canonicalId = is_object($settings) && method_exists($settings, 'get')
+                ? (int) $settings->get(self::SETTING_SITE_ID, 0)
+                : 0;
+            Site\ResourcePagePlacement::repair(
+                $serviceLocator->get('Omeka\Connection'),
+                $canonicalId > 0 ? [$canonicalId] : null,
+            );
         }
     }
 
@@ -246,6 +254,10 @@ class Module extends AbstractModule
 
     public function addAssets($event)
     {
-        $event->getTarget()->dashboardAssets(['plan' => 'prelude']);
+        $view = $event->getTarget();
+        if (!Site\PublishedData::onCanonicalSite($view)) {
+            return;
+        }
+        $view->dashboardAssets(['plan' => 'prelude']);
     }
 }

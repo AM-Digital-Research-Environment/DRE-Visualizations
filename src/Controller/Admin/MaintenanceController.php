@@ -168,20 +168,30 @@ class MaintenanceController extends AbstractActionController
     public function placeBlockAction(): Response
     {
         if ($this->validPost()) {
-            // Only the sites whose settings this user may change.
-            $titles = [];
-            foreach ($this->api()->search('sites')->getContent() as $site) {
-                if ($site->userIsAllowed('update')) $titles[(int) $site->id()] = (string) $site->title();
+            $scopeSite = $this->canonicalSite->publicSite();
+            if ($scopeSite === null) {
+                $this->messenger()->addError(
+                    'Configure a canonical public site in the DRE Visualizations module settings before placing the block.' // @translate
+                );
+                return $this->backToIndex();
             }
-            $changed = $titles ? ResourcePagePlacement::repair($this->connection, array_keys($titles)) : [];
-            $changedTitles = array_map(static fn (int $id): string => $titles[$id], $changed);
+            $siteId = (int) $scopeSite['id'];
+            $site = $this->api()->read('sites', $siteId)->getContent();
+            if (!$site->userIsAllowed('update')) {
+                $this->messenger()->addError('You do not have permission to edit the canonical site.'); // @translate
+                return $this->backToIndex();
+            }
+            $changed = ResourcePagePlacement::repair($this->connection, [$siteId]);
             if ($changed) {
                 $this->messenger()->addSuccess(new Message(
-                    'Added the Visualisations block to the item pages of these sites: %s.', // @translate
-                    implode(', ', $changedTitles)
+                    'Added the Visualisations block to the item pages of %s.', // @translate
+                    (string) $site->title(),
                 ));
             } else {
-                $this->messenger()->addSuccess('Every site you can edit already shows the Visualisations block on item pages.'); // @translate
+                $this->messenger()->addSuccess(new Message(
+                    '%s already shows the Visualisations block on item pages.', // @translate
+                    (string) $site->title(),
+                ));
             }
         }
         return $this->backToIndex();
