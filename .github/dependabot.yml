@@ -7,6 +7,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    assignees: [fmadore]
     # Let a release age before it is proposed: a compromised or broken
     # publish is usually yanked within days.
     cooldown:
@@ -22,6 +23,7 @@ updates:
       - /tools/wordclouds
     schedule:
       interval: weekly
+    assignees: [fmadore]
     cooldown:
       default-days: 5
     groups:
@@ -33,6 +35,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    assignees: [fmadore]
     groups:
       github-actions:
         patterns:
