@@ -16,6 +16,9 @@ updates:
       build-toolchain:
         patterns:
           - '*'
+        # Majors arrive one PR each, so a breaking one cannot hold
+        # back the routine bumps grouped here.
+        update-types: [minor, patch]
 
   - package-ecosystem: pip
     directories:
@@ -30,6 +33,9 @@ updates:
       python-tools:
         patterns:
           - '*'
+        # Majors arrive one PR each, so a breaking one cannot hold
+        # back the routine bumps grouped here.
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: /
