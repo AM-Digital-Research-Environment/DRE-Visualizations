@@ -17,14 +17,12 @@
  */
 
 $this->dashboardAssets(['plan' => $plan]);
-
-$siteSlug = $this->currentSite()->slug();
 ?>
 
 <div class="resource-vis-block sibling-sparkline-block" hidden>
     <div class="sibling-sparkline-container"
          data-item-id="<?= $resource->id() ?>"
          data-base-path="<?= $this->escapeHtmlAttr($this->basePath()) ?>"
-         data-site-base="<?= $this->escapeHtmlAttr($this->basePath() . '/s/' . $siteSlug) ?>">
+         data-site-base="<?= $this->escapeHtmlAttr($this->currentSite()->siteUrl()) ?>">
     </div>
 </div>

@@ -79,7 +79,7 @@ msgstr ""
 msgid "{word}, {count} occurrences"
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:180
+#: view/common/block-layout/photo-browse.phtml:181
 msgid "%1$s issues · %2$s articles"
 msgstr ""
 
@@ -99,7 +99,7 @@ msgstr ""
 msgid "%s already shows the Visualisations block on item pages."
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:188
+#: view/common/block-layout/photo-browse.phtml:189
 msgid "%s image"
 msgid_plural "%s images"
 msgstr[0] ""
@@ -353,7 +353,7 @@ msgstr ""
 msgid "Book series"
 msgstr ""
 
-#: view/common/block-layout/featured-collections.phtml:118
+#: view/common/block-layout/featured-collections.phtml:120
 msgid "Browse"
 msgstr ""
 
@@ -370,7 +370,7 @@ msgstr ""
 msgid "Built on GitHub for the current data (%s)."
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:165
+#: view/common/block-layout/photo-browse.phtml:166
 msgid "By content"
 msgstr ""
 
@@ -430,7 +430,7 @@ msgstr ""
 msgid "Close popup"
 msgstr ""
 
-#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:33
+#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:35
 msgid "Closest in content"
 msgstr ""
 
@@ -922,7 +922,7 @@ msgstr ""
 msgid "GitHub token for embedding builds"
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:162
+#: view/common/block-layout/photo-browse.phtml:163
 msgid "Grid"
 msgstr ""
 
@@ -1357,7 +1357,7 @@ msgid "Little description"
 msgstr ""
 
 #: config/client-strings.json:loading
-#: view/common/block-layout/partials/async-surface.phtml:31
+#: view/common/block-layout/partials/async-surface.phtml:32
 msgid "Loading…"
 msgstr ""
 
@@ -1376,7 +1376,7 @@ msgstr ""
 
 #: config/client-strings.json:mapTitle
 #: src/Site/BlockLayout/PhotoBrowse.php:85
-#: view/common/block-layout/photo-browse.phtml:163
+#: view/common/block-layout/photo-browse.phtml:164
 msgid "Map"
 msgstr ""
 
@@ -1881,7 +1881,7 @@ msgstr ""
 msgid "places"
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:167
+#: view/common/block-layout/photo-browse.phtml:168
 msgid "Places"
 msgstr ""
 
@@ -2079,7 +2079,7 @@ msgstr ""
 msgid "records"
 msgstr ""
 
-#: view/common/resource-page-block-layout/similar-items.phtml:20
+#: view/common/resource-page-block-layout/similar-items.phtml:19
 msgid "Records about similar topics, from anywhere in the collection and in any language. The percentage shows how closely each one matches this record."
 msgstr ""
 
@@ -2101,7 +2101,7 @@ msgstr ""
 msgid "Records counted by the description template they use: Article, Book, Research Item, and so on."
 msgstr ""
 
-#: view/common/resource-page-block-layout/similar-items.phtml:19
+#: view/common/resource-page-block-layout/similar-items.phtml:18
 msgid "Records on similar topics"
 msgstr ""
 
@@ -2265,7 +2265,7 @@ msgstr ""
 msgid "See these entities as a list"
 msgstr ""
 
-#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:50
+#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:52
 msgid "See this article on the map of the collection"
 msgstr ""
 
@@ -2378,7 +2378,7 @@ msgstr ""
 msgid "Showing the first {count} rows. Download data (CSV) for all of them."
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:185
+#: view/common/block-layout/photo-browse.phtml:186
 msgid "Showing the first %s images"
 msgstr ""
 
@@ -2563,7 +2563,7 @@ msgstr ""
 msgid "That is not a GitHub token. Paste the whole token, which starts with “github_pat_”."
 msgstr ""
 
-#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:35
+#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:37
 msgid "The articles in the %1$s collection whose full text is closest to this one, from any decade. They are found by comparing semantic embeddings of the full texts, made with the open model %2$s; the texts themselves stay private."
 msgstr ""
 
@@ -2805,12 +2805,12 @@ msgstr ""
 msgid "This visualisation cannot be embedded."
 msgstr ""
 
-#: view/common/block-layout/partials/async-surface.phtml:46
+#: view/common/block-layout/partials/async-surface.phtml:49
 msgid "This visualisation needs JavaScript."
 msgstr ""
 
 #: src/Site/BlockLayout/PhotoBrowse.php:86
-#: view/common/block-layout/photo-browse.phtml:164
+#: view/common/block-layout/photo-browse.phtml:165
 msgid "Timeline"
 msgstr ""
 
@@ -2859,7 +2859,7 @@ msgid "Unknown"
 msgstr ""
 
 #: config/client-strings.json:untitled
-#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:42
+#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:44
 msgid "Untitled"
 msgstr ""
 
@@ -2911,7 +2911,7 @@ msgstr ""
 msgid "Videos counted by the playlist they belong to."
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:216
+#: view/common/block-layout/photo-browse.phtml:217
 msgid "View as"
 msgstr ""
 
@@ -2954,7 +2954,7 @@ msgstr ""
 msgid "Vol. {volume} No. {issue}"
 msgstr ""
 
-#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:26
+#: view/common/resource-page-block-layout/partials/content-neighbours.phtml:28
 msgid "Vol. %1$s No. %2$s"
 msgstr ""
 
@@ -3043,7 +3043,7 @@ msgstr ""
 msgid "Without a token, start a build on GitHub:"
 msgstr ""
 
-#: view/common/block-layout/photo-browse.phtml:166
+#: view/common/block-layout/photo-browse.phtml:167
 msgid "Words"
 msgstr ""
 

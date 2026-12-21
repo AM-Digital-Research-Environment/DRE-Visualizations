@@ -22,7 +22,8 @@
  *                                            the `data-` prefix; null skips one
  *   bool                      $statusInside  dashboard form (default false)
  *
- * The container always carries data-base-path and data-site-base.
+ * The container always carries data-base-path and data-site-base (the site's
+ * base URL from Omeka's router, which may be '/' or absolute).
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  */
@@ -31,7 +32,9 @@ $statusInside = !empty($statusInside);
 $loading = $this->translate('Loading…');
 $attributes = array_merge($data ?? [], [
     'base-path' => $this->basePath(),
-    'site-base' => $this->basePath() . '/s/' . $this->currentSite()->slug(),
+    // The router's base, as is: '/s/<slug>' in core, but '/' or absolute once
+    // DRE Site URLs moves the site. ns.siteUrl() joins paths onto it.
+    'site-base' => $this->currentSite()->siteUrl(),
 ]);
 
 $status = '<p class="rv-dashboard-status rv-async-status" role="status" aria-live="polite" aria-atomic="true">'

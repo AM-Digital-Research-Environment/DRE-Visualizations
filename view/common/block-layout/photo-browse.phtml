@@ -51,8 +51,9 @@ $prefix = ($identifierPrefix ?? '') !== '' ? (string) $identifierPrefix : null;
 // build complete tables of contents; a plain gallery is bounded so a runaway
 // set can't serialise forever. The cap is always surfaced, never silent.
 $MAX_PHOTOS = $issueMode ? 5000 : 600;
-$siteSlug = $this->currentSite()->slug();
-$siteBase = $this->basePath() . '/s/' . $siteSlug;
+// From the router, not '/s/' . slug: a site may live elsewhere (DRE Site URLs).
+// Trimmed, since a site at the root of its host is '/'.
+$siteBase = rtrim($this->currentSite()->siteUrl(), '/');
 $photos = [];
 $capped = false;
 

@@ -222,6 +222,18 @@ test('after "Copied", a labelled embed button keeps its visible text as its name
   assert.equal(iconOnly.getAttribute('aria-label'), 'Copy the code to put this on another website');
 });
 
+test('links join onto any site base the router gives: /s/<slug>, a host root, another host', () => {
+  const { ns } = embedCore();
+  assert.equal(ns.itemUrl('/s/amira', 5), '/s/amira/item/5');
+  assert.equal(ns.itemUrl('/', 5), '/item/5', 'a site at the root of its host is "/", never "//item/5"');
+  assert.equal(ns.itemUrl('https://wm2w.example/', 5), 'https://wm2w.example/item/5');
+  assert.equal(ns.siteUrl('/omeka/amira', '/page/about'), '/omeka/amira/page/about');
+  assert.equal(ns.embedUrl('/s/amira', 'semantic-map'), 'https://example.test/s/amira/dre-embed/semantic-map');
+  assert.equal(ns.embedUrl('/', 'dashboard', 'map'), 'https://example.test/dre-embed/dashboard/map');
+  assert.equal(ns.embedUrl('https://wm2w.example/', 'dashboard'), 'https://wm2w.example/dre-embed/dashboard',
+    'an absolute base keeps its own origin');
+});
+
 test('the block actions are a named toolbar', () => {
   const { ns, document } = embedCore();
   ns.fullscreenButton = () => document.createElement('button');

@@ -11,7 +11,6 @@
  */
 
 $this->dashboardAssets(['plan' => $plan]);
-$siteSlug = $this->currentSite()->slug();
 ?>
 
 <section class="resource-vis-block semantic-similar-block" hidden
@@ -21,6 +20,6 @@ $siteSlug = $this->currentSite()->slug();
     <div class="semantic-similar-container"
          data-item-id="<?= $resource->id() ?>"
          data-base-path="<?= $this->escapeHtmlAttr($this->basePath()) ?>"
-         data-site-base="<?= $this->escapeHtmlAttr($this->basePath() . '/s/' . $siteSlug) ?>"
+         data-site-base="<?= $this->escapeHtmlAttr($this->currentSite()->siteUrl()) ?>"
          aria-live="polite"></div>
 </section>

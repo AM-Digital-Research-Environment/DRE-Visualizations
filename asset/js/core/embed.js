@@ -44,8 +44,11 @@
 
     /** Absolute embed URL for a block (and optional chart key). */
     ns.embedUrl = function (siteBase, slug, chartKey) {
+        var url = ns.siteUrl(siteBase, '/dre-embed/' + slug + (chartKey ? '/' + chartKey : ''));
+        // A site on another host has an absolute base: it names its own origin.
+        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(url)) return url;
         var origin = (window.location && window.location.origin) || '';
-        return origin + siteBase + '/dre-embed/' + slug + (chartKey ? '/' + chartKey : '');
+        return origin + url;
     };
 
     function fallbackCopy(text) {

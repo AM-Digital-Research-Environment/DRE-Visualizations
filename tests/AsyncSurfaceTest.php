@@ -39,16 +39,22 @@ final class AsyncSurfaceView
         return $this->base;
     }
 
+    /** As Omeka's router answers without DRE Site URLs: '<base path>/s/<slug>'. */
     public function currentSite(): object
     {
-        return new class ($this->siteSlug) {
-            public function __construct(private string $slug)
+        return new class ($this->base, $this->siteSlug) {
+            public function __construct(private string $base, private string $slug)
             {
             }
 
             public function slug(): string
             {
                 return $this->slug;
+            }
+
+            public function siteUrl(): string
+            {
+                return $this->base . '/s/' . $this->slug;
             }
         };
     }

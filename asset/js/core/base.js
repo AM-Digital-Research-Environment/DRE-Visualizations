@@ -90,7 +90,18 @@
      * an href; inside HTML markup it still goes through ns.escapeHtml.
      */
     ns.itemUrl = function (siteBase, id) {
-        return (siteBase || '') + '/item/' + encodeURIComponent(String(id));
+        return ns.siteUrl(siteBase, '/item/' + encodeURIComponent(String(id)));
+    };
+
+    /**
+     * A path (with its leading slash) under a site's base URL, data-site-base.
+     * The base comes from Omeka's router: `/s/<slug>` in core, but `/` for a
+     * site at the root of its host and absolute for a site on another host
+     * (DRE Site URLs), so a trailing slash is dropped rather than doubled into
+     * `//item/5`, which a browser reads as the host "item".
+     */
+    ns.siteUrl = function (siteBase, path) {
+        return String(siteBase || '').replace(/\/+$/, '') + path;
     };
 
     /**

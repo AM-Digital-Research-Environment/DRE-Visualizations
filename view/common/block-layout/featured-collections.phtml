@@ -19,7 +19,9 @@ if (empty($entries)) {
     return;
 }
 
-$siteBase = $this->basePath() . '/s/' . $this->currentSite()->slug();
+// From the router, not '/s/' . slug: a site may live elsewhere (DRE Site URLs).
+// Trimmed, since a site at the root of its host is '/'.
+$siteBase = rtrim($this->currentSite()->siteUrl(), '/');
 
 // Reveal-on-scroll lives in dashboard-core; the grid is otherwise pure DOM.
 $this->dashboardAssets(['plan' => $plan]);

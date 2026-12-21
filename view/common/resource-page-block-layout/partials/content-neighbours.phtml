@@ -17,7 +17,9 @@
  */
 
 $this->dashboardAssets(['plan' => $plan]);
-$siteBase = $this->basePath() . '/s/' . $this->currentSite()->slug();
+// From the router, not '/s/' . slug: a site may live elsewhere (DRE Site URLs).
+// Trimmed, since a site at the root of its host is '/'.
+$siteBase = rtrim($this->currentSite()->siteUrl(), '/');
 $headingId = 'content-neighbours-title-' . $resource->id();
 $meta = function (array $record): string {
     $parts = [];

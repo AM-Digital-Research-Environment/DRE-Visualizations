@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Links follow a site to a new address.** Six templates (Featured Collections, the asynchronous surfaces, Photo Browsing, Closest in content, the sibling sparkline and Records on similar topics) wrote a site's links as `basePath() . '/s/' . slug`. They now take the site's base from Omeka's router (`$site->siteUrl()`), so with DRE Site URLs a site at the root of its own host, or without `/s/`, links to its real pages instead of a redirect. The scripts join paths onto that base through `ns.siteUrl()`, which drops the trailing slash of a site at the root of its host (`/`, not `//item/5`), and an embed code keeps the origin of an absolute base. Without DRE Site URLs, or with its rules off, every URL is the same as before.
+
 ## [2.65.0] - 2026-12-11
 
 ### Fixed
