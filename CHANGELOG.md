@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.66.0] - 2026-12-21
+
 ### Fixed
 
 - **Links follow a site to a new address.** Six templates (Featured Collections, the asynchronous surfaces, Photo Browsing, Closest in content, the sibling sparkline and Records on similar topics) wrote a site's links as `basePath() . '/s/' . slug`. They now take the site's base from Omeka's router (`$site->siteUrl()`), so with DRE Site URLs a site at the root of its own host, or without `/s/`, links to its real pages instead of a redirect. The scripts join paths onto that base through `ns.siteUrl()`, which drops the trailing slash of a site at the root of its host (`/`, not `//item/5`), and an embed code keeps the origin of an absolute base. Without DRE Site URLs, or with its rules off, every URL is the same as before.
@@ -1415,7 +1417,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.65.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.66.0...HEAD
+[2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.64.0...v2.65.0
 [2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.62.1...v2.63.0
