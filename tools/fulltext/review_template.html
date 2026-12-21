@@ -311,7 +311,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
     h += '</ol>';
     if ((p.bridges || []).length) {
       h += `<p class="kw" style="margin-top:14px"><strong>Elsewhere in AMIRA</strong><br><span class="meta">This article's full text compared with the metadata of other AMIRA records</span></p><ol class="nb">` +
-        p.bridges.map(b => `<li><div class="nbhead"><span class="rank">·</span><a href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/${b.id}" target="_blank" rel="noopener">${esc(b.title || 'Record ' + b.id)}</a><span class="score">${b.score.toFixed(3)}</span></div><div class="why">${esc(b.type)}</div></li>`).join('') + '</ol>';
+        p.bridges.map(b => `<li><div class="nbhead"><span class="rank">·</span><a href="https://data.africamultiple.uni-bayreuth.de/resource/${b.id}" target="_blank" rel="noopener">${esc(b.title || 'Record ' + b.id)}</a><span class="score">${b.score.toFixed(3)}</span></div><div class="why">${esc(b.type)}</div></li>`).join('') + '</ol>';
     }
     side.innerHTML = h;
     side.querySelectorAll('button.go').forEach(b => b.addEventListener('click', () => select(+b.dataset.id)));

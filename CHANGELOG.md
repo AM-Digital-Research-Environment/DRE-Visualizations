@@ -13,6 +13,13 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- The full-text map tool (`tools/fulltext/`, not part of the module) links
+  each record in its private review report through its persistent URI,
+  `/resource/{id}`, instead of a hand-built `/s/amira/item/{id}` page URL,
+  which AMIRA's move to `/amira/` turned into a redirect.
+
 ## [2.66.0] - 2026-12-21
 
 ### Fixed

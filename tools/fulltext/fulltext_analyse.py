@@ -22,7 +22,10 @@ from pathlib import Path
 
 from fulltext_map import MODEL, MODEL_REVISION, TASK_PREFIX, TOP_K, UMAP_MIN_DIST, UMAP_NEIGHBORS, UMAP_SEED, load_items
 
-SITE_ITEM_URL = "https://data.africamultiple.uni-bayreuth.de/s/amira/item/{}"
+# A record's persistent URI (DRE Linked Data), not its page: a browser is sent
+# on to the page with a 303, and the URI survives a change of site address,
+# as when AMIRA moved from /s/amira to /amira with DRE Site URLs.
+SITE_ITEM_URL = "https://data.africamultiple.uni-bayreuth.de/resource/{}"
 HDBSCAN_MIN_CLUSTER = 10
 HDBSCAN_MIN_SAMPLES = 4
 CLUSTER_UMAP_DIMS = 10
