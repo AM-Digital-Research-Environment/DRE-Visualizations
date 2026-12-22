@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.68.1] - 2026-12-22
+
 When upgrading from a version before 2.68.0, follow the 2.68.0 notes: regenerate once after installing. From 2.68.0 there is nothing to do.
 
 ### Fixed
@@ -1476,7 +1478,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.1...HEAD
+[2.68.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.0...v2.68.1
 [2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.67.0...v2.68.0
 [2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.65.0...v2.66.0
