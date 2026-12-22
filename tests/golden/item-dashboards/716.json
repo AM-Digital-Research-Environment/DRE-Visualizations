@@ -27,12 +27,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"},
-        {"id":2501,"title":"ILAM article 2"},
-        {"id":2502,"title":"ILAM article 3"},
-        {"id":2508,"title":"ILAM article 9"}
-      ],
+      "itemIds": [1093,2501,2502,2508],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -40,11 +35,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"}
-      ],
+      "itemIds": [2600,2603,2604],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -52,9 +43,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1115,"title":"River radio (116)"}
-      ],
+      "itemIds": [1115],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -62,15 +51,14 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1063,"title":"Voices road church (64)"}
-      ],
+      "itemIds": [1063],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1063":"Voices road church (64)","1093":"Road mosque ritual (94)","1115":"River radio (116)","2501":"ILAM article 2","2502":"ILAM article 3","2508":"ILAM article 9","2600":"Gramophone side 1","2603":"Gramophone side 4","2604":"Gramophone side 5"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":3},
     {"itemId":812,"name":"Portuguese","value":2},
@@ -82,11 +70,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"}
-      ],
+      "itemIds": [2600,2603,2604],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -94,9 +78,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -104,9 +86,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1093],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -114,9 +94,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",

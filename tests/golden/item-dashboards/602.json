@@ -19,11 +19,7 @@
   "currentLocations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"},
-        {"id":1071,"title":"Language voices (72)"},
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1067,1071,1101],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -31,11 +27,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1046,"title":"School river (47)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1022,1046,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -43,9 +35,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1013],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -53,9 +43,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -85,6 +73,7 @@
       {"itemId":607,"lat":-12.9777,"lon":-38.5016,"name":"Salvador"}
     ]
   },
+  "itemTitles": {"1005":"Memory market drum (6)","1011":"Ritual healing radio (12)","1013":"Road harvest (14)","1022":"Ritual radio (23)","1043":"Mosque healing (44)","1046":"School river (47)","1067":"Drum voices ritual (68)","1070":"Migration healing river (71)","1071":"Language voices (72)","1086":"Song migration church migration (87)","1101":"Family mosque (102)","1109":"Voices family city (110)","2200":"Episode 1: Projets africa studies music","2202":"Episode 3: Langues archive africa research","2404":"Field photograph 5","2408":"Field photograph 9"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":814,"name":"Swahili","value":4},
@@ -96,21 +85,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1011,"title":"Ritual healing radio (12)"},
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1046,"title":"School river (47)"},
-        {"id":1070,"title":"Migration healing river (71)"},
-        {"id":1086,"title":"Song migration church migration (87)"},
-        {"id":1109,"title":"Voices family city (110)"},
-        {"id":2200,"title":"Episode 1: Projets africa studies music"},
-        {"id":2202,"title":"Episode 3: Langues archive africa research"},
-        {"id":2404,"title":"Field photograph 5"},
-        {"id":2408,"title":"Field photograph 9"}
-      ],
+      "itemIds": [1005,1011,1013,1022,1043,1046,1070,1086,1109,2200,2202,2404,2408],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -118,9 +93,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -128,9 +101,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -138,9 +109,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -148,9 +117,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -158,9 +125,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"}
-      ],
+      "itemIds": [1043],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -168,9 +133,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -178,9 +141,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

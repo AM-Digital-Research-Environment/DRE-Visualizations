@@ -49,12 +49,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1096,"title":"Ritual radio (97)"}
-      ],
+      "itemIds": [1001,1020,1044,1096],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -62,9 +57,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -72,9 +65,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1063,"title":"Voices road church (64)"}
-      ],
+      "itemIds": [1063],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -82,9 +73,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1038,"title":"Migration radio harvest (39)"}
-      ],
+      "itemIds": [1038],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -92,15 +81,14 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 1
     }
   ],
+  "itemTitles": {"1001":"Festival radio memory voices (2)","1015":"City family (16)","1020":"Migration ritual memory (21)","1029":"School festival language (30)","1038":"Migration radio harvest (39)","1044":"School harvest city family (45)","1050":"Memory memory (51)","1058":"River harvest (59)","1063":"Voices road church (64)","1089":"River migration healing (90)","1096":"Ritual radio (97)","1116":"Church archive (117)"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":5},
     {"itemId":811,"name":"French","value":4},
@@ -113,11 +101,7 @@
   "locations": [
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"},
-        {"id":1029,"title":"School festival language (30)"},
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1015,1029,1050],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -125,11 +109,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1058,"title":"River harvest (59)"}
-      ],
+      "itemIds": [1001,1044,1058],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -137,9 +117,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -147,9 +125,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -157,9 +133,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -167,9 +141,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -177,9 +149,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -187,9 +157,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -197,9 +165,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

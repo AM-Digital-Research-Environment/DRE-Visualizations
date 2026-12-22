@@ -39,20 +39,14 @@
   "currentLocations": [
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"},
-        {"id":1030,"title":"Archive language (31)"},
-        {"id":1055,"title":"Drum voices (56)"},
-        {"id":1062,"title":"Road festival river radio (63)"},
-        {"id":1075,"title":"Road festival voices (76)"},
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1023,1030,1055,1062,1075,1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
       "value": 6
     }
   ],
+  "itemTitles": {"1023":"Ritual festival school migration (24)","1030":"Archive language (31)","1055":"Drum voices (56)","1062":"Road festival river radio (63)","1075":"Road festival voices (76)","1105":"Drum radio (106)"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":2},
     {"itemId":810,"name":"English","value":1},
@@ -64,9 +58,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1055],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -74,9 +66,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1062,"title":"Road festival river radio (63)"}
-      ],
+      "itemIds": [1062],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -84,9 +74,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

@@ -29,12 +29,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1005,1040,1069,1083],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -42,11 +37,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"},
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1063,"title":"Voices road church (64)"}
-      ],
+      "itemIds": [1012,1013,1063],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -54,10 +45,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1003,1024],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -65,9 +53,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1071,"title":"Language voices (72)"}
-      ],
+      "itemIds": [1071],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -75,15 +61,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1005":"Memory market drum (6)","1008":"Market river river (9)","1011":"Ritual healing radio (12)","1012":"Healing church (13)","1013":"Road harvest (14)","1021":"Road radio harvest (22)","1024":"Migration city voices (25)","1026":"Migration festival song harvest (27)","1034":"Radio memory (35)","1040":"Migration harvest drum healing (41)","1048":"Drum migration market drum (49)","1063":"Voices road church (64)","1069":"City song language mosque (70)","1071":"Language voices (72)","1083":"School migration church archive (84)","1091":"Voices language market ritual (92)","1092":"City song language (93)","1095":"Road river (96)","1108":"Festival language river harvest (109)"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":6},
     {"itemId":813,"name":"Yoruba","value":6},
@@ -96,12 +81,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1091,"title":"Voices language market ritual (92)"},
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1040,1069,1091,1092],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -109,11 +89,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1011,"title":"Ritual healing radio (12)"},
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1005,1011,1013],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -121,10 +97,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1021,"title":"Road radio harvest (22)"},
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1021,1048],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -132,10 +105,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1005,1048],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -143,9 +113,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1108,"title":"Festival language river harvest (109)"}
-      ],
+      "itemIds": [1108],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -153,9 +121,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -163,9 +129,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1024],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -173,9 +137,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -183,9 +145,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -193,9 +153,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1034,"title":"Radio memory (35)"}
-      ],
+      "itemIds": [1034],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -203,9 +161,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -213,9 +169,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -223,9 +177,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1092],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -233,9 +185,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

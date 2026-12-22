@@ -114,11 +114,13 @@ final class MediaDashboardGenerator extends DashboardGenerator
 
         // Summary stat cards: total publications, distinct publication types
         // (dcterms:type), languages, and the people credited as authors or editors
-        // — distinct linked Person records across bibo:authorList + bibo:editorList.
+        // — distinct linked Person records across bibo:authorList + bibo:editorList
+        // (an institute credited as an author is not a person).
         $peopleIds = [];
         foreach ($pubs as $iid) {
             foreach ($this->links[$iid] ?? [] as [$term, , $vrid]) {
-                if ($term === Terms::AUTHOR_LIST || $term === Terms::EDITOR_LIST) {
+                if (($term === Terms::AUTHOR_LIST || $term === Terms::EDITOR_LIST)
+                    && ($this->items[$vrid]['template_id'] ?? null) === $this->profile->template('persons')) {
                     $peopleIds[$vrid] = true;
                 }
             }
@@ -485,6 +487,9 @@ final class MediaDashboardGenerator extends DashboardGenerator
         $json = ScopedInput::read($path, $this->sourceScope);
         $byLang = is_array($json) ? ($json['byLang'] ?? null) : null;
         if (!is_array($byLang) || !$byLang) {
+            // The plain tokeniser takes over, which looks like a working word
+            // cloud, so say why the lemmatised one was not used.
+            $this->log('  WARNING: the lemmatised word list ' . $corpus . ' was built for another revision or profile and is ignored; run the wordclouds workflow to rebuild it');
             return null;
         }
         $languages = $json['languages'] ?? array_keys($byLang);

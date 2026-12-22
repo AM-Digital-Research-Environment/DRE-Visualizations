@@ -22,9 +22,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -32,15 +30,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1054,"title":"Family migration voices voices (55)"}
-      ],
+      "itemIds": [1054],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1020":"Migration ritual memory (21)","1037":"Harvest memory (38)","1054":"Family migration voices voices (55)","1088":"Drum family church city (89)"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":2},
     {"itemId":811,"name":"French","value":1},
@@ -50,10 +47,7 @@
   "locations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1020,1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -61,9 +55,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1037,"title":"Harvest memory (38)"}
-      ],
+      "itemIds": [1037],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -71,9 +63,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -81,9 +71,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",

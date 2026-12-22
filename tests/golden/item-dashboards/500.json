@@ -44,12 +44,7 @@
   "currentLocations": [
     {
       "itemId": 500,
-      "items": [
-        {"id":1007,"title":"Archive festival archive (8)"},
-        {"id":1008,"title":"Market river river (9)"},
-        {"id":1036,"title":"Radio road mosque healing (37)"},
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1007,1008,1036,1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -57,15 +52,14 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
       "value": 1
     }
   ],
+  "itemTitles": {"1007":"Archive festival archive (8)","1008":"Market river river (9)","1036":"Radio road mosque healing (37)","1041":"Road song festival (42)","1064":"Healing language ritual (65)","1089":"River migration healing (90)"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":811,"name":"French","value":5},
@@ -77,9 +71,7 @@
   "locations": [
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -87,9 +79,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -97,9 +87,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -107,9 +95,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -117,9 +103,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

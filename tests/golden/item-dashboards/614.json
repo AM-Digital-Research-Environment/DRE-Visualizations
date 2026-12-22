@@ -9,9 +9,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -19,9 +17,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -41,6 +37,7 @@
       {"itemId":607,"lat":-12.9777,"lon":-38.5016,"name":"Salvador"}
     ]
   },
+  "itemTitles": {"1022":"Ritual radio (23)","1066":"Migration river festival (67)","1095":"Road river (96)","1116":"Church archive (117)"},
   "languages": [
     {"itemId":810,"name":"English","value":2},
     {"itemId":816,"name":"Mooré","value":2},
@@ -49,12 +46,7 @@
   "locations": [
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1066,"title":"Migration river festival (67)"},
-        {"id":1095,"title":"Road river (96)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1022,1066,1095,1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -62,9 +54,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -72,9 +62,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1066,"title":"Migration river festival (67)"}
-      ],
+      "itemIds": [1066],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -82,9 +70,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

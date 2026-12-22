@@ -104,9 +104,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -114,9 +112,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -124,9 +120,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1099,"title":"Festival road mosque voices (100)"}
-      ],
+      "itemIds": [1099],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -134,9 +128,7 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -175,6 +167,7 @@
       [3,1,1]
     ]
   },
+  "itemTitles": {"1006":"Mosque memory archive (7)","1033":"Market road road (34)","1043":"Mosque healing (44)","1064":"Healing language ritual (65)","1082":"Festival market market school (83)","1088":"Drum family church city (89)","1099":"Festival road mosque voices (100)","1116":"Church archive (117)"},
   "languageTimeline": {
     "series": [
       {
@@ -215,10 +208,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1043,1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -226,9 +216,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -236,9 +224,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -246,9 +232,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1033,"title":"Market road road (34)"}
-      ],
+      "itemIds": [1033],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -256,9 +240,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -266,9 +248,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -276,9 +256,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -286,9 +264,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"}
-      ],
+      "itemIds": [1043],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -296,9 +272,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -306,9 +280,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -342,32 +314,32 @@
   ],
   "sankey": {
     "links": [
-      {"source":"Adeyemi, Folake","target":"Urban Ecologies of Lagos","value":5},
-      {"source":"Urban Ecologies of Lagos","target":"Video","value":7},
-      {"source":"Urban Ecologies of Lagos","target":"Sound recording","value":9},
-      {"source":"Kiprop, David","target":"Urban Ecologies of Lagos","value":4},
-      {"source":"Dlamini, Thandiwe","target":"Urban Ecologies of Lagos","value":2},
-      {"source":"Okonkwo, Chinedu","target":"Urban Ecologies of Lagos","value":7},
-      {"source":"Urban Ecologies of Lagos","target":"Interview","value":2},
+      {"source":"Adeyemi, Folake","target":"Urban Ecologies of Lagos","value":3},
+      {"source":"Kiprop, David","target":"Urban Ecologies of Lagos","value":2},
+      {"source":"Dlamini, Thandiwe","target":"Urban Ecologies of Lagos","value":1},
+      {"source":"Urban Ecologies of Lagos","target":"Video","value":3},
+      {"source":"Urban Ecologies of Lagos","target":"Sound recording","value":4},
+      {"source":"Okonkwo, Chinedu","target":"Urban Ecologies of Lagos","value":4},
       {"source":"Mensah, Kwame","target":"Urban Ecologies of Lagos","value":1},
-      {"source":"Nkosi, Sipho","target":"Urban Ecologies of Lagos","value":3},
+      {"source":"Urban Ecologies of Lagos","target":"Interview","value":1},
+      {"source":"Nkosi, Sipho","target":"Urban Ecologies of Lagos","value":2},
       {"source":"Traoré, Aïssata","target":"Urban Ecologies of Lagos","value":1},
-      {"source":"Urban Ecologies of Lagos","target":"Photograph","value":7},
+      {"source":"Urban Ecologies of Lagos","target":"Photograph","value":3},
       {"source":"Bayreuth Academy Working Group","target":"Urban Ecologies of Lagos","value":1},
-      {"source":"Ouédraogo, Issa","target":"Urban Ecologies of Lagos","value":2},
+      {"source":"Ouédraogo, Issa","target":"Urban Ecologies of Lagos","value":1},
       {"source":"Mwangi, Wanjiru","target":"Urban Ecologies of Lagos","value":1},
-      {"source":"Urban Ecologies of Lagos","target":"Journal article","value":2}
+      {"source":"Urban Ecologies of Lagos","target":"Journal article","value":1}
     ],
     "nodes": [
       {"name":"Adeyemi, Folake"},
+      {"name":"Kiprop, David"},
+      {"name":"Dlamini, Thandiwe"},
       {"name":"Urban Ecologies of Lagos"},
       {"name":"Video"},
       {"name":"Sound recording"},
-      {"name":"Kiprop, David"},
-      {"name":"Dlamini, Thandiwe"},
       {"name":"Okonkwo, Chinedu"},
-      {"name":"Interview"},
       {"name":"Mensah, Kwame"},
+      {"name":"Interview"},
       {"name":"Nkosi, Sipho"},
       {"name":"Traoré, Aïssata"},
       {"name":"Photograph"},
@@ -475,110 +447,126 @@
       "children": [
         {
           "children": [
-            {"name":"highlife","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"highlife","value":0.1667},
+            {"items":1,"name":"Oral tradition","value":0.1667},
+            {"items":1,"name":"Popular music","value":0.1667}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"Collective memory","value":1}
+            {"items":1,"name":"Collective memory","value":1}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"capoeira","value":1},
-            {"name":"radio","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"radio","value":0.125},
+            {"items":1,"name":"urban farming","value":0.125}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"capoeira","value":1},
-            {"name":"radio","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"radio","value":0.125},
+            {"items":1,"name":"urban farming","value":0.125}
           ],
+          "items": 1,
           "name": "Hausa"
         }
       ],
+      "items": 3,
       "name": "Video"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Candomblé","value":1},
-            {"name":"diaspora","value":1},
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Afrobeat","value":0.1667},
+            {"items":1,"name":"Candomblé","value":0.25},
+            {"items":1,"name":"diaspora","value":0.25},
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"highlife","value":0.1667},
+            {"items":1,"name":"Kinship","value":0.25},
+            {"items":1,"name":"Oral tradition","value":0.1667},
+            {"items":1,"name":"photography","value":0.1667},
+            {"items":2,"name":"Other subjects","value":0.3333}
           ],
+          "items": 3,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"Gender","value":0.125},
+            {"items":1,"name":"griot","value":0.125},
+            {"items":1,"name":"Popular music","value":0.125}
           ],
+          "items": 1,
           "name": "French"
         }
       ],
+      "items": 4,
       "name": "Sound recording"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Colonialism","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"Colonialism","value":0.5},
+            {"items":1,"name":"urban farming","value":0.5}
           ],
+          "items": 1,
           "name": "Hausa"
         }
       ],
+      "items": 1,
       "name": "Interview"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Popular music","value":2},
-            {"name":"capoeira","value":1},
-            {"name":"diaspora","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1}
+            {"items":2,"name":"Popular music","value":0.625},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"diaspora","value":0.5},
+            {"items":1,"name":"Gender","value":0.125},
+            {"items":1,"name":"griot","value":0.125}
           ],
+          "items": 2,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"photography","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Afrobeat","value":0.1667},
+            {"items":1,"name":"photography","value":0.1667},
+            {"items":1,"name":"Urbanization","value":0.1667}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 3,
       "name": "Photograph"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Kinship","value":1}
+            {"items":1,"name":"Kinship","value":1}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 1,
       "name": "Journal article"
     }
   ],

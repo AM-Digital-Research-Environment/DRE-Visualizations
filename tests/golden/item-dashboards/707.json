@@ -42,14 +42,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":2500,"title":"ILAM article 1"},
-        {"id":2504,"title":"ILAM article 5"},
-        {"id":2505,"title":"ILAM article 6"},
-        {"id":2506,"title":"ILAM article 7"},
-        {"id":2507,"title":"ILAM article 8"}
-      ],
+      "itemIds": [1082,2500,2504,2505,2506,2507],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -57,11 +50,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"}
-      ],
+      "itemIds": [2601,2605,2606],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -69,10 +58,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1096,"title":"Ritual radio (97)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1096,1111],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -80,9 +66,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -90,15 +74,14 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1107,"title":"Song healing memory road (108)"}
-      ],
+      "itemIds": [1107],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1039":"Ritual archive ritual (40)","1082":"Festival market market school (83)","1088":"Drum family church city (89)","1096":"Ritual radio (97)","1105":"Drum radio (106)","1107":"Song healing memory road (108)","1111":"Language language radio (112)","2500":"ILAM article 1","2504":"ILAM article 5","2505":"ILAM article 6","2506":"ILAM article 7","2507":"ILAM article 8","2601":"Gramophone side 2","2605":"Gramophone side 6","2606":"Gramophone side 7"},
   "languages": [
     {"itemId":811,"name":"French","value":6},
     {"itemId":810,"name":"English","value":4},
@@ -111,11 +94,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1006,1039,1111],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -123,10 +102,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1111,"title":"Language language radio (112)"},
-        {"id":2601,"title":"Gramophone side 2"}
-      ],
+      "itemIds": [1111,2601],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -134,10 +110,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"}
-      ],
+      "itemIds": [2605,2606],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -145,9 +118,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -155,9 +126,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -165,9 +134,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -175,9 +142,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -185,9 +150,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -195,9 +158,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

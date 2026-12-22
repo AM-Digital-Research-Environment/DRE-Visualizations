@@ -61,9 +61,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -71,9 +69,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -81,9 +77,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -91,9 +85,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1076],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -101,9 +93,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -111,15 +101,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1017":"Radio city family (18)","1020":"Migration ritual memory (21)","1021":"Road radio harvest (22)","1036":"Radio road mosque healing (37)","1042":"Song family (43)","1067":"Drum voices ritual (68)","1072":"Language language (73)","1076":"Church mosque road (77)","1105":"Drum radio (106)","2200":"Episode 1: Projets africa studies music"},
   "languages": [
     {"itemId":811,"name":"French","value":5},
     {"itemId":812,"name":"Portuguese","value":4},
@@ -131,11 +120,7 @@
   "locations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1017,1020,1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -143,10 +128,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1017,1076],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -154,10 +136,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1021,"title":"Road radio harvest (22)"},
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1021,1067],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -165,10 +144,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1072,"title":"Language language (73)"},
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1072,1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -176,9 +152,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -186,9 +160,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2200,"title":"Episode 1: Projets africa studies music"}
-      ],
+      "itemIds": [2200],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

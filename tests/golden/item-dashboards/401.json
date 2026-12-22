@@ -4,12 +4,12 @@
   ],
   "coAuthors": [
     {"itemId":406,"name":"Mwangi, Wanjiru","value":4},
-    {"itemId":414,"name":"Weber, Lena","value":3},
     {"itemId":400,"name":"Adeyemi, Folake","value":2},
     {"itemId":419,"name":"Hoffmann, Felix","value":2},
     {"itemId":420,"name":"Mensah, Kwame","value":2},
     {"itemId":409,"name":"Schmidt, Jonas","value":2},
     {"itemId":412,"name":"Traoré, Aïssata","value":2},
+    {"itemId":414,"name":"Weber, Lena","value":2},
     {"itemId":415,"name":"Balogun, Tunde","value":1},
     {"itemId":421,"name":"Diallo, Fatoumata","value":1},
     {"itemId":418,"name":"Ferreira, Luíza","value":1},
@@ -60,11 +60,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1065,"title":"Mosque language (66)"},
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1005,1065,1087],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -72,10 +68,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1107,"title":"Song healing memory road (108)"}
-      ],
+      "itemIds": [1022,1107],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -83,9 +76,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1096,"title":"Ritual radio (97)"}
-      ],
+      "itemIds": [1096],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -93,15 +84,14 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
       "value": 1
     }
   ],
+  "itemTitles": {"1005":"Memory market drum (6)","1022":"Ritual radio (23)","1023":"Ritual festival school migration (24)","1065":"Mosque language (66)","1072":"Language language (73)","1087":"Harvest city (88)","1096":"Ritual radio (97)","1107":"Song healing memory road (108)","1118":"Radio church language (119)"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":811,"name":"French","value":4},
@@ -114,10 +104,7 @@
   "locations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"},
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1023,1087],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -125,10 +112,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1005,1022],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -136,9 +120,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -146,9 +128,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1072,"title":"Language language (73)"}
-      ],
+      "itemIds": [1072],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -156,9 +136,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -166,9 +144,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

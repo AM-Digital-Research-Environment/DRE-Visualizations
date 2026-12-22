@@ -108,12 +108,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1084,"title":"School family radio healing (85)"},
-        {"id":1111,"title":"Language language radio (112)"},
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1044,1084,1111,1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -121,11 +116,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1097,"title":"Drum song memory family (98)"}
-      ],
+      "itemIds": [1025,1040,1097],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -133,10 +124,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"},
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1049,1056],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -144,9 +132,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"}
-      ],
+      "itemIds": [1002],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -154,9 +140,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -164,9 +148,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1063,"title":"Voices road church (64)"}
-      ],
+      "itemIds": [1063],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -174,9 +156,7 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1007,"title":"Archive festival archive (8)"}
-      ],
+      "itemIds": [1007],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -246,6 +226,7 @@
       [0,4,1]
     ]
   },
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1007":"Archive festival archive (8)","1025":"Healing river ritual (26)","1029":"School festival language (30)","1040":"Migration harvest drum healing (41)","1044":"School harvest city family (45)","1049":"Healing migration (50)","1056":"Language road (57)","1063":"Voices road church (64)","1079":"City road (80)","1084":"School family radio healing (85)","1091":"Voices language market ritual (92)","1097":"Drum song memory family (98)","1105":"Drum radio (106)","1111":"Language language radio (112)","1112":"Archive mosque song (113)"},
   "languageTimeline": {
     "series": [
       {
@@ -291,11 +272,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1056,"title":"Language road (57)"},
-        {"id":1091,"title":"Voices language market ritual (92)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1056,1091,1111],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -303,11 +280,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1040,1044,1091],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -315,10 +288,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1029,"title":"School festival language (30)"},
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1029,1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -326,10 +296,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1111,"title":"Language language radio (112)"},
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1111,1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -337,9 +304,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -347,9 +312,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1079,"title":"City road (80)"}
-      ],
+      "itemIds": [1079],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -357,9 +320,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -367,9 +328,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1049],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -377,9 +336,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -387,9 +344,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -411,41 +366,41 @@
   ],
   "sankey": {
     "links": [
-      {"source":"Njoroge, Peter","target":"Mobile Knowledges in East Africa","value":3},
-      {"source":"Mobile Knowledges in East Africa","target":"Video","value":8},
-      {"source":"Mobile Knowledges in East Africa","target":"Sound recording","value":8},
-      {"source":"Weber, Lena","target":"Mobile Knowledges in East Africa","value":2},
-      {"source":"Achieng, Grace","target":"Mobile Knowledges in East Africa","value":11},
+      {"source":"Njoroge, Peter","target":"Mobile Knowledges in East Africa","value":2},
+      {"source":"Weber, Lena","target":"Mobile Knowledges in East Africa","value":1},
+      {"source":"Mobile Knowledges in East Africa","target":"Video","value":5},
+      {"source":"Mobile Knowledges in East Africa","target":"Sound recording","value":4},
+      {"source":"Achieng, Grace","target":"Mobile Knowledges in East Africa","value":9},
       {"source":"Kiprop, David","target":"Pilot Study on Language Policy","value":3},
-      {"source":"Pilot Study on Language Policy","target":"Sound recording","value":3},
       {"source":"Müller, Katharina","target":"Pilot Study on Language Policy","value":2},
       {"source":"Balogun, Tunde","target":"Pilot Study on Language Policy","value":1},
-      {"source":"Mobile Knowledges in East Africa","target":"Interview","value":8},
-      {"source":"Mwangi, Wanjiru","target":"Mobile Knowledges in East Africa","value":5},
-      {"source":"Mobile Knowledges in East Africa","target":"Photograph","value":8},
-      {"source":"Weber, Lena","target":"Pilot Study on Language Policy","value":3},
-      {"source":"Pilot Study on Language Policy","target":"Field notes","value":3},
+      {"source":"Pilot Study on Language Policy","target":"Sound recording","value":1},
+      {"source":"Mobile Knowledges in East Africa","target":"Interview","value":5},
+      {"source":"Mwangi, Wanjiru","target":"Mobile Knowledges in East Africa","value":4},
+      {"source":"Mobile Knowledges in East Africa","target":"Photograph","value":5},
+      {"source":"Weber, Lena","target":"Pilot Study on Language Policy","value":2},
+      {"source":"Pilot Study on Language Policy","target":"Field notes","value":2},
       {"source":"Pilot Study on Language Policy","target":"Interview","value":2},
       {"source":"Ouédraogo, Issa","target":"Pilot Study on Language Policy","value":1},
       {"source":"Ouédraogo, Issa","target":"Mobile Knowledges in East Africa","value":1},
-      {"source":"Hoffmann, Felix","target":"Mobile Knowledges in East Africa","value":5},
-      {"source":"Mobile Knowledges in East Africa","target":"Field notes","value":8},
-      {"source":"Balogun, Tunde","target":"Mobile Knowledges in East Africa","value":2},
-      {"source":"Kiprop, David","target":"Mobile Knowledges in East Africa","value":8},
-      {"source":"Pilot Study on Language Policy","target":"Video","value":2},
-      {"source":"Abubakar, Hauwa","target":"Mobile Knowledges in East Africa","value":3}
+      {"source":"Hoffmann, Felix","target":"Mobile Knowledges in East Africa","value":4},
+      {"source":"Balogun, Tunde","target":"Mobile Knowledges in East Africa","value":1},
+      {"source":"Kiprop, David","target":"Mobile Knowledges in East Africa","value":6},
+      {"source":"Mobile Knowledges in East Africa","target":"Field notes","value":3},
+      {"source":"Pilot Study on Language Policy","target":"Video","value":1},
+      {"source":"Abubakar, Hauwa","target":"Mobile Knowledges in East Africa","value":2}
     ],
     "nodes": [
       {"name":"Njoroge, Peter"},
+      {"name":"Weber, Lena"},
       {"name":"Mobile Knowledges in East Africa"},
       {"name":"Video"},
       {"name":"Sound recording"},
-      {"name":"Weber, Lena"},
       {"name":"Achieng, Grace"},
       {"name":"Kiprop, David"},
-      {"name":"Pilot Study on Language Policy"},
       {"name":"Müller, Katharina"},
       {"name":"Balogun, Tunde"},
+      {"name":"Pilot Study on Language Policy"},
       {"name":"Interview"},
       {"name":"Mwangi, Wanjiru"},
       {"name":"Photograph"},
@@ -559,243 +514,275 @@
       "children": [
         {
           "children": [
-            {"name":"Music","value":2},
-            {"name":"Colonialism","value":1},
-            {"name":"griot","value":1},
-            {"name":"Language policy","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"Popular music","value":1},
-            {"name":"sound recording","value":1}
+            {"items":2,"name":"Music","value":0.4167},
+            {"items":1,"name":"Colonialism","value":0.1667},
+            {"items":1,"name":"griot","value":0.1667},
+            {"items":1,"name":"Language policy","value":0.1667},
+            {"items":1,"name":"mobile phones","value":0.1667},
+            {"items":1,"name":"Popular music","value":0.25},
+            {"items":1,"name":"sound recording","value":0.1667}
           ],
+          "items": 3,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"mobile phones","value":1},
-            {"name":"Music","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"mobile phones","value":0.1667},
+            {"items":1,"name":"Music","value":0.1667},
+            {"items":1,"name":"sound recording","value":0.1667}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Christianity","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"Religion","value":1}
+            {"items":1,"name":"Christianity","value":0.5},
+            {"items":1,"name":"mobile phones","value":1},
+            {"items":1,"name":"Religion","value":0.5}
           ],
+          "items": 2,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"mobile phones","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"Popular music","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"mobile phones","value":0.25},
+            {"items":1,"name":"Oral tradition","value":0.25},
+            {"items":1,"name":"Popular music","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 1,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Colonialism","value":1},
-            {"name":"griot","value":1},
-            {"name":"Language policy","value":1}
+            {"items":1,"name":"Colonialism","value":0.1667},
+            {"items":1,"name":"griot","value":0.1667},
+            {"items":1,"name":"Language policy","value":0.1667}
           ],
+          "items": 1,
           "name": "English"
         }
       ],
+      "items": 6,
       "name": "Video"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Music","value":1},
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Music","value":0.25},
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Colonialism","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"Religion","value":1},
-            {"name":"restitution","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Afrobeat","value":0.25},
+            {"items":1,"name":"Colonialism","value":0.25},
+            {"items":1,"name":"Kinship","value":0.25},
+            {"items":1,"name":"Religion","value":0.25},
+            {"items":1,"name":"restitution","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 2,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"radio","value":1}
+            {"items":1,"name":"capoeira","value":0.5},
+            {"items":1,"name":"radio","value":0.5}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"highlife","value":1}
+            {"items":1,"name":"highlife","value":1}
           ],
+          "items": 1,
           "name": "French"
         }
       ],
+      "items": 5,
       "name": "Sound recording"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Candomblé","value":1},
-            {"name":"healing","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Candomblé","value":0.25},
+            {"items":1,"name":"healing","value":0.25},
+            {"items":1,"name":"Oral tradition","value":0.25},
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Education","value":1}
+            {"items":1,"name":"Education","value":0.25}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"griot","value":1},
-            {"name":"photography","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"griot","value":1},
+            {"items":1,"name":"photography","value":0.5},
+            {"items":1,"name":"sound recording","value":0.5}
           ],
+          "items": 3,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"photography","value":1},
-            {"name":"restitution","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Education","value":0.0625},
+            {"items":1,"name":"highlife","value":0.0625},
+            {"items":1,"name":"photography","value":0.0625},
+            {"items":1,"name":"restitution","value":1},
+            {"items":1,"name":"sound recording","value":0.0625}
           ],
+          "items": 2,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"photography","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Education","value":0.0625},
+            {"items":1,"name":"highlife","value":0.0625},
+            {"items":1,"name":"photography","value":0.0625},
+            {"items":1,"name":"sound recording","value":0.0625}
           ],
+          "items": 1,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 1,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 7,
       "name": "Interview"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Collective memory","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Collective memory","value":0.1667},
+            {"items":1,"name":"mobile phones","value":0.1667},
+            {"items":1,"name":"photography","value":0.1667}
           ],
+          "items": 1,
           "name": "French"
         },
         {
           "children": [
-            {"name":"photography","value":2},
-            {"name":"Collective memory","value":1},
-            {"name":"healing","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"Popular music","value":1}
+            {"items":2,"name":"photography","value":0.5},
+            {"items":1,"name":"Collective memory","value":0.1667},
+            {"items":1,"name":"healing","value":0.3333},
+            {"items":1,"name":"mobile phones","value":0.1667},
+            {"items":1,"name":"Oral tradition","value":0.3333},
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 3,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Gender","value":0.1667},
+            {"items":1,"name":"griot","value":0.1667},
+            {"items":1,"name":"sound recording","value":0.1667}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Gender","value":0.1667},
+            {"items":1,"name":"griot","value":0.1667},
+            {"items":1,"name":"sound recording","value":0.1667}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Language policy","value":1}
+            {"items":1,"name":"Language policy","value":1}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Popular music","value":0.25}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 5,
       "name": "Photograph"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"Language policy","value":1}
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"Language policy","value":1}
           ],
+          "items": 2,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Education","value":1}
+            {"items":1,"name":"Education","value":0.25}
           ],
+          "items": 1,
           "name": "French"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Education","value":1}
+            {"items":1,"name":"capoeira","value":0.5},
+            {"items":1,"name":"Education","value":0.5}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"photography","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Education","value":0.0625},
+            {"items":1,"name":"highlife","value":0.0625},
+            {"items":1,"name":"photography","value":0.0625},
+            {"items":1,"name":"sound recording","value":0.0625}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"photography","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"Afrobeat","value":0.25},
+            {"items":1,"name":"Education","value":0.0625},
+            {"items":1,"name":"highlife","value":0.0625},
+            {"items":1,"name":"Kinship","value":0.25},
+            {"items":1,"name":"photography","value":0.0625},
+            {"items":1,"name":"sound recording","value":0.0625}
           ],
+          "items": 2,
           "name": "Swahili"
         }
       ],
+      "items": 5,
       "name": "Field notes"
     }
   ],

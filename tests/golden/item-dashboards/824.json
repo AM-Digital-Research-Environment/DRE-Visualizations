@@ -25,11 +25,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1024,"title":"Migration city voices (25)"},
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1003,1024,1089],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -37,11 +33,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1054,"title":"Family migration voices voices (55)"},
-        {"id":1083,"title":"School migration church archive (84)"},
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1054,1083,1087],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -49,10 +41,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1001,1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -60,10 +49,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1016,1076],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -71,9 +57,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1030,"title":"Archive language (31)"}
-      ],
+      "itemIds": [1030],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -81,9 +65,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -91,15 +73,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1001":"Festival radio memory voices (2)","1003":"Migration harvest (4)","1016":"Voices city (17)","1024":"Migration city voices (25)","1030":"Archive language (31)","1033":"Market road road (34)","1036":"Radio road mosque healing (37)","1042":"Song family (43)","1044":"School harvest city family (45)","1054":"Family migration voices voices (55)","1076":"Church mosque road (77)","1079":"City road (80)","1083":"School migration church archive (84)","1086":"Song migration church migration (87)","1087":"Harvest city (88)","1089":"River migration healing (90)","1104":"Festival family road river (105)"},
   "languages": [
     {"itemId":811,"name":"French","value":4},
     {"itemId":814,"name":"Swahili","value":4},
@@ -112,10 +93,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"},
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1024,1076],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -123,10 +101,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1033,"title":"Market road road (34)"}
-      ],
+      "itemIds": [1016,1033],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -134,10 +109,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1001,1044],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -145,10 +117,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"},
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1042,1087],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -156,10 +125,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"},
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1083,1089],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -167,9 +133,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -177,9 +141,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -187,9 +149,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1079,"title":"City road (80)"}
-      ],
+      "itemIds": [1079],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -197,9 +157,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -207,9 +165,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -217,9 +173,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1086,"title":"Song migration church migration (87)"}
-      ],
+      "itemIds": [1086],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -227,9 +181,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1104,"title":"Festival family road river (105)"}
-      ],
+      "itemIds": [1104],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

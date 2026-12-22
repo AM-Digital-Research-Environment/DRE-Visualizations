@@ -65,7 +65,8 @@ final class Runner
             if ($name === 'similar') $similar = $input;
         }
         $aggregators = new Aggregators();
-        $countries = $aggregators->buildCountryIndex($data->geo, $aggregators->loadCountryFeatures($paths->countriesGeojson));
+        $countries = $aggregators->buildCountryIndex($data->geo, $aggregators->loadCountryFeatures($paths->countriesGeojson),
+            $data->links, $data->items, $aggregators->loadCountryNames($paths->countriesGeojson));
         $count = 0;
         // Order matters: each generator receives the stat counts gathered so far
         // (OverviewDashboardGenerator reads EntityDashboardGenerator's).

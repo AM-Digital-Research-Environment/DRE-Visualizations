@@ -57,10 +57,7 @@
   "currentLocations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"},
-        {"id":1071,"title":"Language voices (72)"}
-      ],
+      "itemIds": [1067,1071],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -68,9 +65,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"}
-      ],
+      "itemIds": [1012],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -78,15 +73,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1008":"Market river river (9)","1012":"Healing church (13)","1017":"Radio city family (18)","1067":"Drum voices ritual (68)","1071":"Language voices (72)","1079":"City road (80)","2200":"Episode 1: Projets africa studies music"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":812,"name":"Portuguese","value":5},
@@ -97,9 +91,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -107,9 +99,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1079,"title":"City road (80)"}
-      ],
+      "itemIds": [1079],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -117,9 +107,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -127,9 +115,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -137,9 +123,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2200,"title":"Episode 1: Projets africa studies music"}
-      ],
+      "itemIds": [2200],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

@@ -2,16 +2,16 @@
   "affiliationNetwork": {
     "categories": ["person","institution"],
     "links": [
-      {"source":"Bakari, Amina","target":"University of Lagos African Cluster Centre (LACC)","value":1},
       {"source":"Achieng, Grace","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
       {"source":"Achieng, Grace","target":"University of Lagos African Cluster Centre (LACC)","value":1},
+      {"source":"Bakari, Amina","target":"University of Lagos African Cluster Centre (LACC)","value":1},
       {"source":"Abubakar, Hauwa","target":"University of Lagos African Cluster Centre (LACC)","value":1}
     ],
     "nodes": [
       {"category":"institution","isSelf":true,"itemId":501,"name":"University of Lagos African Cluster Centre (LACC)","value":3},
       {"category":"institution","itemId":508,"name":"CEAO Centro de Estudos Afro-Orientais","value":1},
-      {"category":"person","itemId":401,"name":"Bakari, Amina","value":1},
       {"category":"person","itemId":416,"name":"Achieng, Grace","value":2},
+      {"category":"person","itemId":401,"name":"Bakari, Amina","value":1},
       {"category":"person","itemId":422,"name":"Abubakar, Hauwa","value":1}
     ]
   },
@@ -42,10 +42,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1025,1083],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -53,9 +50,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"}
-      ],
+      "itemIds": [1012],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -63,15 +58,14 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
       "value": 1
     }
   ],
+  "itemTitles": {"1012":"Healing church (13)","1025":"Healing river ritual (26)","1083":"School migration church archive (84)","1101":"Family mosque (102)"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":2},
     {"itemId":811,"name":"French","value":1},
@@ -81,9 +75,7 @@
   "locations": [
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -91,9 +83,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -101,9 +91,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

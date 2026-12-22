@@ -52,17 +52,17 @@ final class BlockRegistry
             'label'       => 'Collection Dashboard', // @translate
             'description' => 'The full set of aggregate visualisations across the entire collection. For a curated, home-page-friendly subset use the "Collection Overview" block instead. No configuration needed.', // @translate
             'plan'        => 'dashboard',
-            'data'        => 'item-dashboards/collection-overview.json',
+            'data'        => 'item-dashboards/collection-dashboard.json',
             'embed'       => [
                 'label' => 'Collection dashboard', // @translate
-                'kind' => 'dashboard', 'itemId' => 'collection-overview', 'layout' => 'section',
+                'kind' => 'dashboard', 'itemId' => 'collection-dashboard', 'layout' => 'section',
             ],
         ],
         'collection-overview' => [
             'invokable'   => 'dreCollectionOverview',
             'class'       => BlockLayout\CollectionOverview::class,
             'label'       => 'Collection Overview', // @translate
-            'description' => 'A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the "Collection Dashboard" block instead. No configuration needed.', // @translate
+            'description' => 'A curated overview for the home page: the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the "Collection Dashboard" block instead. No configuration needed.', // @translate
             'plan'        => 'dashboard',
             'data'        => 'item-dashboards/collection-overview.json',
             'embed'       => [

@@ -35,10 +35,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1020,1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -46,10 +43,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"},
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1023,1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -57,15 +51,14 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1071,"title":"Language voices (72)"}
-      ],
+      "itemIds": [1071],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1015":"City family (16)","1020":"Migration ritual memory (21)","1023":"Ritual festival school migration (24)","1044":"School harvest city family (45)","1071":"Language voices (72)","1105":"Drum radio (106)","2416":"Field photograph 17","2418":"Field photograph 19"},
   "languages": [
     {"itemId":810,"name":"English","value":3},
     {"itemId":811,"name":"French","value":2},
@@ -78,10 +71,7 @@
   "locations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1020,1023],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -89,9 +79,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -99,9 +87,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -109,9 +95,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"}
-      ],
+      "itemIds": [1015],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -119,9 +103,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -129,9 +111,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":2418,"title":"Field photograph 19"}
-      ],
+      "itemIds": [2418],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -139,9 +119,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -149,9 +127,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -159,9 +135,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2416,"title":"Field photograph 17"}
-      ],
+      "itemIds": [2416],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",

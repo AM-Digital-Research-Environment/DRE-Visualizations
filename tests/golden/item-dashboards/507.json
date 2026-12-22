@@ -38,16 +38,14 @@
   "currentLocations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"},
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1042,1049],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 2
     }
   ],
+  "itemTitles": {"1011":"Ritual healing radio (12)","1042":"Song family (43)","1049":"Healing migration (50)"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":8},
     {"itemId":811,"name":"French","value":5},
@@ -58,9 +56,7 @@
   "locations": [
     {
       "itemId": 609,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1049],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -68,9 +64,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -78,9 +72,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1011,"title":"Ritual healing radio (12)"}
-      ],
+      "itemIds": [1011],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

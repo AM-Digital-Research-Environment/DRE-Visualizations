@@ -10,10 +10,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1099,"title":"Festival road mosque voices (100)"}
-      ],
+      "itemIds": [1040,1099],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -21,9 +18,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -42,6 +37,7 @@
       {"itemId":503,"lat":-12.9777,"lon":-38.5016,"name":"Universidade Federal da Bahia"}
     ]
   },
+  "itemTitles": {"1023":"Ritual festival school migration (24)","1040":"Migration harvest drum healing (41)","1099":"Festival road mosque voices (100)"},
   "languages": [
     {"itemId":816,"name":"Mooré","value":2},
     {"itemId":810,"name":"English","value":1},
@@ -51,9 +47,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"}
-      ],
+      "itemIds": [1040],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -61,9 +55,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

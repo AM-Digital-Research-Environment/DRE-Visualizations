@@ -35,10 +35,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"},
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1002,1093],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -46,10 +43,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1063,"title":"Voices road church (64)"},
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1063,1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -57,9 +51,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -67,15 +59,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1020":"Migration ritual memory (21)","1036":"Radio road mosque healing (37)","1063":"Voices road church (64)","1085":"Archive city (86)","1093":"Road mosque ritual (94)","1102":"Road drum memory river (103)"},
   "languages": [
     {"itemId":815,"name":"Hausa","value":4},
     {"itemId":813,"name":"Yoruba","value":4},
@@ -87,9 +78,7 @@
   "locations": [
     {
       "itemId": 601,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1093],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -97,9 +86,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -107,9 +94,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -117,9 +102,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1102,"title":"Road drum memory river (103)"}
-      ],
+      "itemIds": [1102],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -127,9 +110,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

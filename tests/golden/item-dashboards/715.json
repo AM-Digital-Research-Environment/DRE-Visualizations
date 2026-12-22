@@ -41,17 +41,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1099,"title":"Festival road mosque voices (100)"},
-        {"id":2452,"title":"Acervo APMESTRENO003"},
-        {"id":2457,"title":"Acervo TRABNEGRBA001"},
-        {"id":2458,"title":"Acervo TRABNEGRBA002"},
-        {"id":2460,"title":"Acervo TRABNEGRBA004"},
-        {"id":2461,"title":"Acervo TRABNEGRBA005"},
-        {"id":2463,"title":"Acervo ORIXAFGM002"},
-        {"id":2466,"title":"Acervo OTHERPREFIX001"}
-      ],
+      "itemIds": [1040,1099,2452,2457,2458,2460,2461,2463,2466],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -59,10 +49,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1107,"title":"Song healing memory road (108)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1107,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -70,9 +57,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -80,9 +65,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1030,"title":"Archive language (31)"}
-      ],
+      "itemIds": [1030],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -90,9 +73,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -100,15 +81,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1026":"Migration festival song harvest (27)","1030":"Archive language (31)","1040":"Migration harvest drum healing (41)","1050":"Memory memory (51)","1064":"Healing language ritual (65)","1067":"Drum voices ritual (68)","1082":"Festival market market school (83)","1099":"Festival road mosque voices (100)","1104":"Festival family road river (105)","1107":"Song healing memory road (108)","1109":"Voices family city (110)","2401":"Field photograph 2","2402":"Field photograph 3","2403":"Field photograph 4","2406":"Field photograph 7","2408":"Field photograph 9","2409":"Field photograph 10","2410":"Field photograph 11","2412":"Field photograph 13","2452":"Acervo APMESTRENO003","2457":"Acervo TRABNEGRBA001","2458":"Acervo TRABNEGRBA002","2460":"Acervo TRABNEGRBA004","2461":"Acervo TRABNEGRBA005","2463":"Acervo ORIXAFGM002","2466":"Acervo OTHERPREFIX001"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":10},
     {"itemId":810,"name":"English","value":3},
@@ -121,17 +101,7 @@
   "locations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1104,"title":"Festival family road river (105)"},
-        {"id":2452,"title":"Acervo APMESTRENO003"},
-        {"id":2457,"title":"Acervo TRABNEGRBA001"},
-        {"id":2458,"title":"Acervo TRABNEGRBA002"},
-        {"id":2460,"title":"Acervo TRABNEGRBA004"},
-        {"id":2461,"title":"Acervo TRABNEGRBA005"},
-        {"id":2463,"title":"Acervo ORIXAFGM002"},
-        {"id":2466,"title":"Acervo OTHERPREFIX001"}
-      ],
+      "itemIds": [1082,1104,2452,2457,2458,2460,2461,2463,2466],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -139,11 +109,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1040,1082,1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -151,10 +117,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"},
-        {"id":2401,"title":"Field photograph 2"}
-      ],
+      "itemIds": [1026,2401],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -162,10 +125,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"},
-        {"id":2412,"title":"Field photograph 13"}
-      ],
+      "itemIds": [1067,2412],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -173,10 +133,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"},
-        {"id":2402,"title":"Field photograph 3"}
-      ],
+      "itemIds": [1064,2402],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -184,10 +141,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"},
-        {"id":2408,"title":"Field photograph 9"}
-      ],
+      "itemIds": [1109,2408],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -195,9 +149,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":2410,"title":"Field photograph 11"}
-      ],
+      "itemIds": [2410],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -205,9 +157,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":2409,"title":"Field photograph 10"}
-      ],
+      "itemIds": [2409],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -215,9 +165,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -225,9 +173,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":2403,"title":"Field photograph 4"}
-      ],
+      "itemIds": [2403],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -235,9 +181,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -245,9 +189,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2406,"title":"Field photograph 7"}
-      ],
+      "itemIds": [2406],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -255,9 +197,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

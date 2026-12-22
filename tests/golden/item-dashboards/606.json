@@ -19,12 +19,7 @@
   "currentLocations": [
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"},
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1063,"title":"Voices road church (64)"},
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1012,1013,1063,1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -32,11 +27,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -44,9 +35,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -54,9 +43,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -64,9 +51,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -94,6 +79,7 @@
       {"itemId":602,"lat":12.3714,"lon":-1.5197,"name":"Ouagadougou"}
     ]
   },
+  "itemTitles": {"1012":"Healing church (13)","1013":"Road harvest (14)","1056":"Language road (57)","1063":"Voices road church (64)","1083":"School migration church archive (84)","1085":"Archive city (86)","1089":"River migration healing (90)","2206":"Episode 7: Healing archive","2605":"Gramophone side 6","2606":"Gramophone side 7","2607":"Gramophone side 8"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":4},
     {"itemId":815,"name":"Hausa","value":2},
@@ -106,15 +92,7 @@
   "locations": [
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"},
-        {"id":1083,"title":"School migration church archive (84)"},
-        {"id":1089,"title":"River migration healing (90)"},
-        {"id":2206,"title":"Episode 7: Healing archive"},
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [1056,1083,1089,2206,2605,2606,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -122,9 +100,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -132,9 +108,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -142,9 +116,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1013],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

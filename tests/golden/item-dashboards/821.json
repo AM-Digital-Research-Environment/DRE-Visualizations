@@ -23,9 +23,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -33,9 +31,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1075,"title":"Road festival voices (76)"}
-      ],
+      "itemIds": [1075],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -43,9 +39,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -53,9 +47,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -63,9 +55,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1107,"title":"Song healing memory road (108)"}
-      ],
+      "itemIds": [1107],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -73,9 +63,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1065,"title":"Mosque language (66)"}
-      ],
+      "itemIds": [1065],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -83,15 +71,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1007,"title":"Archive festival archive (8)"}
-      ],
+      "itemIds": [1007],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1007":"Archive festival archive (8)","1010":"Family radio (11)","1037":"Harvest memory (38)","1041":"Road song festival (42)","1059":"Mosque voices (60)","1065":"Mosque language (66)","1068":"City market (69)","1075":"Road festival voices (76)","1082":"Festival market market school (83)","1085":"Archive city (86)","1100":"Church drum (101)","1101":"Family mosque (102)","1107":"Song healing memory road (108)"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":5},
     {"itemId":811,"name":"French","value":3},
@@ -104,11 +91,7 @@
   "locations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1010,1082,1101],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -116,10 +99,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1059,"title":"Mosque voices (60)"}
-      ],
+      "itemIds": [1010,1059],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -127,10 +107,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1068,"title":"City market (69)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1068,1100],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -138,9 +115,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1037,"title":"Harvest memory (38)"}
-      ],
+      "itemIds": [1037],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -148,9 +123,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -158,9 +131,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -168,9 +139,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",

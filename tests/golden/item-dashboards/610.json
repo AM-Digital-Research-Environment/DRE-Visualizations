@@ -12,9 +12,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1024],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -22,9 +20,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1076],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -42,6 +38,7 @@
       {"itemId":504,"lat":-33.3106,"lon":26.5256,"name":"Rhodes University"}
     ]
   },
+  "itemTitles": {"1010":"Family radio (11)","1017":"Radio city family (18)","1024":"Migration city voices (25)","1059":"Mosque voices (60)","1076":"Church mosque road (77)","2409":"Field photograph 10"},
   "languages": [
     {"itemId":815,"name":"Hausa","value":2},
     {"itemId":813,"name":"Yoruba","value":2},
@@ -50,14 +47,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1024,"title":"Migration city voices (25)"},
-        {"id":1059,"title":"Mosque voices (60)"},
-        {"id":1076,"title":"Church mosque road (77)"},
-        {"id":2409,"title":"Field photograph 10"}
-      ],
+      "itemIds": [1010,1017,1024,1059,1076,2409],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -65,9 +55,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -75,9 +63,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"}
-      ],
+      "itemIds": [1010],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

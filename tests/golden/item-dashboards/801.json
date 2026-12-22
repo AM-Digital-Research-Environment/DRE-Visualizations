@@ -25,12 +25,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1001,1044,1098,1111],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -38,11 +33,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1035,"title":"Language ritual mosque market (36)"},
-        {"id":1046,"title":"School river (47)"}
-      ],
+      "itemIds": [1022,1035,1046],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -50,10 +41,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1003,1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -61,9 +49,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -71,15 +57,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1065,"title":"Mosque language (66)"}
-      ],
+      "itemIds": [1065],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1001":"Festival radio memory voices (2)","1003":"Migration harvest (4)","1015":"City family (16)","1022":"Ritual radio (23)","1029":"School festival language (30)","1035":"Language ritual mosque market (36)","1039":"Ritual archive ritual (40)","1041":"Road song festival (42)","1044":"School harvest city family (45)","1046":"School river (47)","1047":"Market ritual ritual (48)","1065":"Mosque language (66)","1079":"City road (80)","1082":"Festival market market school (83)","1088":"Drum family church city (89)","1095":"Road river (96)","1098":"Ritual festival road (99)","1111":"Language language radio (112)","1116":"Church archive (117)","1118":"Radio church language (119)","2400":"Field photograph 1","2401":"Field photograph 2","2402":"Field photograph 3","2403":"Field photograph 4","2404":"Field photograph 5","2406":"Field photograph 7","2408":"Field photograph 9","2409":"Field photograph 10","2410":"Field photograph 11","2412":"Field photograph 13","2413":"Field photograph 14","2414":"Field photograph 15","2415":"Field photograph 16","2416":"Field photograph 17","2418":"Field photograph 19","2419":"Field photograph 20"},
   "languages": [
     {"itemId":816,"name":"Mooré","value":7},
     {"itemId":811,"name":"French","value":5},
@@ -92,14 +77,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1047,"title":"Market ritual ritual (48)"},
-        {"id":1079,"title":"City road (80)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1118,"title":"Radio church language (119)"},
-        {"id":2401,"title":"Field photograph 2"},
-        {"id":2414,"title":"Field photograph 15"}
-      ],
+      "itemIds": [1047,1079,1098,1118,2401,2414],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -107,12 +85,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1088,"title":"Drum family church city (89)"},
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1041,1044,1088,1095],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -120,12 +93,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1046,"title":"School river (47)"},
-        {"id":2404,"title":"Field photograph 5"},
-        {"id":2408,"title":"Field photograph 9"}
-      ],
+      "itemIds": [1022,1046,2404,2408],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -133,11 +101,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1039,1098,1111],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -145,11 +109,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1001,1044,1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -157,11 +117,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":2403,"title":"Field photograph 4"},
-        {"id":2413,"title":"Field photograph 14"},
-        {"id":2419,"title":"Field photograph 20"}
-      ],
+      "itemIds": [2403,2413,2419],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -169,11 +125,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":2406,"title":"Field photograph 7"},
-        {"id":2415,"title":"Field photograph 16"}
-      ],
+      "itemIds": [1039,2406,2415],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -181,11 +133,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1111,"title":"Language language radio (112)"},
-        {"id":2402,"title":"Field photograph 3"},
-        {"id":2416,"title":"Field photograph 17"}
-      ],
+      "itemIds": [1111,2402,2416],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -193,11 +141,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1095,"title":"Road river (96)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1022,1095,1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -205,10 +149,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":2400,"title":"Field photograph 1"},
-        {"id":2410,"title":"Field photograph 11"}
-      ],
+      "itemIds": [2400,2410],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -216,10 +157,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"},
-        {"id":1029,"title":"School festival language (30)"}
-      ],
+      "itemIds": [1015,1029],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -227,10 +165,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":2412,"title":"Field photograph 13"},
-        {"id":2418,"title":"Field photograph 19"}
-      ],
+      "itemIds": [2412,2418],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -238,9 +173,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":2409,"title":"Field photograph 10"}
-      ],
+      "itemIds": [2409],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -248,9 +181,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -258,9 +189,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

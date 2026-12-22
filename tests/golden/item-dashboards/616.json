@@ -12,10 +12,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"},
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1112,1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -31,6 +28,7 @@
       {"itemId":600,"lat":6.5244,"lon":3.3792,"name":"Lagos"}
     ]
   },
+  "itemTitles": {"1006":"Mosque memory archive (7)","1018":"Language city (19)","1112":"Archive mosque song (113)","1113":"Voices church family song (114)"},
   "languages": [
     {"itemId":810,"name":"English","value":1},
     {"itemId":815,"name":"Hausa","value":1},
@@ -41,12 +39,7 @@
   "locations": [
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1018,"title":"Language city (19)"},
-        {"id":1112,"title":"Archive mosque song (113)"},
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1006,1018,1112,1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -54,9 +47,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1018,"title":"Language city (19)"}
-      ],
+      "itemIds": [1018],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -64,9 +55,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -74,9 +63,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",

@@ -26,9 +26,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -36,9 +34,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1038,"title":"Migration radio harvest (39)"}
-      ],
+      "itemIds": [1038],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -46,15 +42,14 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 1
     }
   ],
+  "itemTitles": {"1021":"Road radio harvest (22)","1038":"Migration radio harvest (39)","1041":"Road song festival (42)","1042":"Song family (43)","1072":"Language language (73)","1113":"Voices church family song (114)","2200":"Episode 1: Projets africa studies music","2206":"Episode 7: Healing archive"},
   "languages": [
     {"itemId":810,"name":"English","value":4},
     {"itemId":816,"name":"Mooré","value":2},
@@ -65,9 +60,7 @@
   "locations": [
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -75,9 +68,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1021,"title":"Road radio harvest (22)"}
-      ],
+      "itemIds": [1021],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -85,9 +76,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -95,9 +84,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1072,"title":"Language language (73)"}
-      ],
+      "itemIds": [1072],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -105,9 +92,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -115,9 +100,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2206,"title":"Episode 7: Healing archive"}
-      ],
+      "itemIds": [2206],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -125,9 +108,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2200,"title":"Episode 1: Projets africa studies music"}
-      ],
+      "itemIds": [2200],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

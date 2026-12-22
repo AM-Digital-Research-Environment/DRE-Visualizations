@@ -47,6 +47,7 @@
     {"key":"duration.50to60","name":"50–60 min","value":1},
     {"key":"duration.over60","name":"60 min +","value":1}
   ],
+  "itemTitles": {"2200":"Episode 1: Projets africa studies music","2202":"Episode 3: Langues archive africa research","2204":"Episode 5: Knowledge city","2206":"Episode 7: Healing archive","2208":"Episode 9: Archive city"},
   "labels": {"chord":"Subjects that appear together","choropleth":"Episodes by country","contributors":"Speakers and hosts","duration":"Episode length","locations":"Places the episodes are about","series":"Episodes by series","similarity":"Episodes by similarity","speakerNetwork":"Who appears together","subjectTrends":"Subjects over time","subjects":"Subjects","timeline":"Episodes by year","transcriptWordcloud":"Words in the transcripts"},
   "languages": [
     {"itemId":810,"name":"English","value":8},
@@ -55,10 +56,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":2204,"title":"Episode 5: Knowledge city"},
-        {"id":2208,"title":"Episode 9: Archive city"}
-      ],
+      "itemIds": [2204,2208],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -66,10 +64,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2200,"title":"Episode 1: Projets africa studies music"},
-        {"id":2202,"title":"Episode 3: Langues archive africa research"}
-      ],
+      "itemIds": [2200,2202],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -77,9 +72,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2206,"title":"Episode 7: Healing archive"}
-      ],
+      "itemIds": [2206],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

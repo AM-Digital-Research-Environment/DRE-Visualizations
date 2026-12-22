@@ -77,13 +77,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1115,"title":"River radio (116)"},
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1001,1020,1098,1115,1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -91,11 +85,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"},
-        {"id":1089,"title":"River migration healing (90)"},
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1024,1089,1093],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -103,11 +93,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1114,"title":"Market harvest harvest memory (115)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"}
-      ],
+      "itemIds": [1069,1114,1040],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -115,16 +101,14 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"},
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1116,1028],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 2
     }
   ],
+  "itemTitles": {"1001":"Festival radio memory voices (2)","1018":"Language city (19)","1020":"Migration ritual memory (21)","1024":"Migration city voices (25)","1028":"School festival ritual (29)","1040":"Migration harvest drum healing (41)","1044":"School harvest city family (45)","1048":"Drum migration market drum (49)","1068":"City market (69)","1069":"City song language mosque (70)","1086":"Song migration church migration (87)","1089":"River migration healing (90)","1090":"City archive (91)","1093":"Road mosque ritual (94)","1098":"Ritual festival road (99)","1100":"Church drum (101)","1102":"Road drum memory river (103)","1108":"Festival language river harvest (109)","1114":"Market harvest harvest memory (115)","1115":"River radio (116)","1116":"Church archive (117)","2208":"Episode 9: Archive city","2400":"Field photograph 1","2404":"Field photograph 5","2406":"Field photograph 7","2408":"Field photograph 9","2413":"Field photograph 14","2416":"Field photograph 17"},
   "languages": [
     {"itemId":811,"name":"French","value":7},
     {"itemId":810,"name":"English","value":6},
@@ -137,12 +121,7 @@
   "locations": [
     {
       "itemId": 605,
-      "items": [
-        {"id":1068,"title":"City market (69)"},
-        {"id":1100,"title":"Church drum (101)"},
-        {"id":1028,"title":"School festival ritual (29)"},
-        {"id":1090,"title":"City archive (91)"}
-      ],
+      "itemIds": [1068,1100,1028,1090],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -150,12 +129,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"}
-      ],
+      "itemIds": [1001,1069,1044,1040],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -163,11 +137,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"},
-        {"id":1108,"title":"Festival language river harvest (109)"},
-        {"id":2400,"title":"Field photograph 1"}
-      ],
+      "itemIds": [1089,1108,2400],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -175,11 +145,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"},
-        {"id":1093,"title":"Road mosque ritual (94)"},
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1048,1093,1028],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -187,11 +153,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1102,"title":"Road drum memory river (103)"},
-        {"id":2208,"title":"Episode 9: Archive city"},
-        {"id":2416,"title":"Field photograph 17"}
-      ],
+      "itemIds": [1102,2208,2416],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -199,11 +161,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1086,"title":"Song migration church migration (87)"},
-        {"id":2404,"title":"Field photograph 5"},
-        {"id":2408,"title":"Field photograph 9"}
-      ],
+      "itemIds": [1086,2404,2408],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -211,10 +169,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1018,"title":"Language city (19)"},
-        {"id":1098,"title":"Ritual festival road (99)"}
-      ],
+      "itemIds": [1018,1098],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -222,10 +177,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":2413,"title":"Field photograph 14"}
-      ],
+      "itemIds": [1020,2413],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -233,10 +185,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1048,1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -244,9 +193,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -254,9 +201,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1024],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -264,9 +209,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1098,"title":"Ritual festival road (99)"}
-      ],
+      "itemIds": [1098],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -274,9 +217,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1018,"title":"Language city (19)"}
-      ],
+      "itemIds": [1018],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -284,9 +225,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2406,"title":"Field photograph 7"}
-      ],
+      "itemIds": [2406],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -294,9 +233,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -304,9 +241,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -314,9 +249,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

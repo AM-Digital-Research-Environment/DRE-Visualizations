@@ -49,9 +49,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"}
-      ],
+      "itemIds": [1003],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -59,15 +57,14 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1076],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1015":"City family (16)","1037":"Harvest memory (38)","1059":"Mosque voices (60)","1076":"Church mosque road (77)","1079":"City road (80)","2206":"Episode 7: Healing archive","2402":"Field photograph 3","2414":"Field photograph 15","2415":"Field photograph 16","2418":"Field photograph 19","2419":"Field photograph 20"},
   "languages": [
     {"itemId":810,"name":"English","value":2},
     {"itemId":816,"name":"Mooré","value":2},
@@ -79,10 +76,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"},
-        {"id":1059,"title":"Mosque voices (60)"}
-      ],
+      "itemIds": [1076,1059],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -90,10 +84,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":2414,"title":"Field photograph 15"},
-        {"id":1079,"title":"City road (80)"}
-      ],
+      "itemIds": [2414,1079],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -101,9 +92,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1037,"title":"Harvest memory (38)"}
-      ],
+      "itemIds": [1037],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -111,9 +100,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"}
-      ],
+      "itemIds": [1015],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -121,9 +108,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":2418,"title":"Field photograph 19"}
-      ],
+      "itemIds": [2418],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -131,9 +116,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":2419,"title":"Field photograph 20"}
-      ],
+      "itemIds": [2419],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -141,9 +124,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2415,"title":"Field photograph 16"}
-      ],
+      "itemIds": [2415],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -151,9 +132,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2402,"title":"Field photograph 3"}
-      ],
+      "itemIds": [2402],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -161,9 +140,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2206,"title":"Episode 7: Healing archive"}
-      ],
+      "itemIds": [2206],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

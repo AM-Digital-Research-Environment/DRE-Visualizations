@@ -39,10 +39,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1003,1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -50,10 +47,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"},
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1012,1013],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -61,9 +55,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -71,9 +63,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1030,"title":"Archive language (31)"}
-      ],
+      "itemIds": [1030],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -81,9 +71,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -91,15 +79,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1114,"title":"Market harvest harvest memory (115)"}
-      ],
+      "itemIds": [1114],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1011":"Ritual healing radio (12)","1012":"Healing church (13)","1013":"Road harvest (14)","1030":"Archive language (31)","1056":"Language road (57)","1068":"City market (69)","1082":"Festival market market school (83)","1112":"Archive mosque song (113)","1114":"Market harvest harvest memory (115)"},
   "languages": [
     {"itemId":811,"name":"French","value":3},
     {"itemId":812,"name":"Portuguese","value":3},
@@ -112,10 +99,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1011,"title":"Ritual healing radio (12)"},
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1011,1013],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -123,9 +107,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -133,9 +115,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1068,"title":"City market (69)"}
-      ],
+      "itemIds": [1068],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -143,9 +123,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -153,9 +131,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -163,9 +139,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -173,9 +147,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -183,9 +155,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

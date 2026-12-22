@@ -36,10 +36,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1087,"title":"Harvest city (88)"},
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1087,1005],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -47,15 +44,14 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1035,"title":"Language ritual mosque market (36)"}
-      ],
+      "itemIds": [1035],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
       "value": 1
     }
   ],
+  "itemTitles": {"1005":"Memory market drum (6)","1015":"City family (16)","1033":"Market road road (34)","1035":"Language ritual mosque market (36)","1087":"Harvest city (88)"},
   "languages": [
     {"itemId":811,"name":"French","value":5},
     {"itemId":815,"name":"Hausa","value":2},
@@ -64,10 +60,7 @@
   "locations": [
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"},
-        {"id":1033,"title":"Market road road (34)"}
-      ],
+      "itemIds": [1015,1033],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -75,9 +68,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -85,9 +76,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1087],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -95,9 +84,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

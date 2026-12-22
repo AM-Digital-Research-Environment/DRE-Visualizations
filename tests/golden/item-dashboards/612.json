@@ -14,9 +14,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -34,6 +32,7 @@
       {"itemId":618,"lat":14.667,"lon":-17.398,"name":"Gorée"}
     ]
   },
+  "itemTitles": {"1041":"Road song festival (42)","1044":"School harvest city family (45)","1070":"Migration healing river (71)","1088":"Drum family church city (89)","1095":"Road river (96)"},
   "languages": [
     {"itemId":816,"name":"Mooré","value":4},
     {"itemId":811,"name":"French","value":1}
@@ -41,13 +40,7 @@
   "locations": [
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1070,"title":"Migration healing river (71)"},
-        {"id":1088,"title":"Drum family church city (89)"},
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1041,1044,1070,1088,1095],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -55,9 +48,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -65,9 +56,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -75,9 +64,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -85,9 +72,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

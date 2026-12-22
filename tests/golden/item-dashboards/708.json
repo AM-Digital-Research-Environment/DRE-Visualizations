@@ -37,10 +37,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1020,1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -48,9 +45,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -58,9 +53,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1107,"title":"Song healing memory road (108)"}
-      ],
+      "itemIds": [1107],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -68,9 +61,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1028],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -78,15 +69,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1005":"Memory market drum (6)","1020":"Migration ritual memory (21)","1028":"School festival ritual (29)","1079":"City road (80)","1085":"Archive city (86)","1107":"Song healing memory road (108)","1112":"Archive mosque song (113)"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":4},
     {"itemId":810,"name":"English","value":2},
@@ -98,9 +88,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1079,"title":"City road (80)"}
-      ],
+      "itemIds": [1079],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -108,9 +96,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1028],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -118,9 +104,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1028],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -128,9 +112,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -138,9 +120,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -148,9 +128,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -158,9 +136,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"}
-      ],
+      "itemIds": [1112],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -168,9 +144,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -178,9 +152,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

@@ -2,11 +2,11 @@
 /**
  * Collection Dashboard page block — the full set of visualizations.
  *
- * Loads the precomputed collection-overview.json and renders every chart using
+ * Loads the precomputed collection-dashboard.json and renders every chart using
  * the standard dashboard orchestrator with the complete `section` layout (the
- * JSON carries `resourceType: "section"`). The curated home-page subset lives in
- * the sibling "Collection Overview" block (collection-overview.phtml), which
- * loads the SAME JSON but overrides the layout via `data-layout`.
+ * JSON carries `resourceType: "section"`). The curated home-page subset is the
+ * sibling "Collection Overview" block (collection-overview.phtml), which loads
+ * a smaller file holding only its own charts.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation $block
@@ -15,7 +15,7 @@
  */
 ?>
 <?= $this->partial('common/block-layout/partials/dashboard-async', [
-    'itemId'  => 'collection-overview',
+    'itemId'  => 'collection-dashboard',
     'slug'    => $slug,
     'plan'    => $plan,
 ]) ?>

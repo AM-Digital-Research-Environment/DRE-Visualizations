@@ -13,10 +13,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1001,1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -24,10 +21,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1069,"title":"City song language mosque (70)"}
-      ],
+      "itemIds": [1040,1069],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -35,9 +29,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -45,9 +37,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -75,6 +65,7 @@
       {"itemId":504,"lat":-33.3106,"lon":26.5256,"name":"Rhodes University"}
     ]
   },
+  "itemTitles": {"1001":"Festival radio memory voices (2)","1040":"Migration harvest drum healing (41)","1044":"School harvest city family (45)","1058":"River harvest (59)","1069":"City song language mosque (70)","1082":"Festival market market school (83)","1091":"Voices language market ritual (92)","1092":"City song language (93)","1109":"Voices family city (110)"},
   "languages": [
     {"itemId":816,"name":"Mooré","value":3},
     {"itemId":814,"name":"Swahili","value":3},
@@ -85,17 +76,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1001,"title":"Festival radio memory voices (2)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1058,"title":"River harvest (59)"},
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1091,"title":"Voices language market ritual (92)"},
-        {"id":1092,"title":"City song language (93)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1001,1040,1044,1058,1069,1082,1091,1092,1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -103,10 +84,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1082,1092],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -114,9 +92,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -124,9 +100,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -134,9 +108,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
