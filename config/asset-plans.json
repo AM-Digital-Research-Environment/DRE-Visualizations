@@ -92,7 +92,7 @@
     "semanticMap": {
       "stylesheet": true,
       "publish": ["echarts"],
-      "scripts": ["@core", "js/semantic-map.min.js"]
+      "scripts": ["@core", "js/point-map.min.js", "js/semantic-map.min.js"]
     },
     "knowledgeGraph": {
       "after": "prelude",
@@ -113,7 +113,7 @@
     "photoBrowse": {
       "stylesheet": true,
       "publish": ["echarts", "maplibre", "maplibreWorker", "maplibreCss"],
-      "scripts": ["@core", "js/item-set-content-map.min.js", "js/item-set-content-extras.min.js", "js/item-set-photo-views.min.js"]
+      "scripts": ["@core", "js/point-map.min.js", "js/item-set-content-map.min.js", "js/item-set-content-extras.min.js", "js/item-set-photo-views.min.js"]
     },
     "embedFrame": {
       "scripts": ["js/embed-height.min.js"]

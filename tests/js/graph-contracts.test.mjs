@@ -150,8 +150,8 @@ test('entity colours are stable across graphs and discovery order', () => {
     // swatch in one hue and dots in another. The paint expression has to go through
     // the same helper the swatches do.
     const eg = readFileSync(join(ROOT, 'asset/js/entity-graph.js'), 'utf8');
-    if (!/expr\.push\(i,\s*typeColor\(i\)\)/.test(eg)) {
-      fail('entity-graph.js must build its type paint expression from typeColor(i), '
+    if (!/expr\.push\(i,[^)]*isRing\(i\)[^)]*typeColor\(i\)\)/.test(eg)) {
+      fail('entity-graph.js must build its type paint expression from typeColor(i) and isRing(i), '
         + 'so the map circles match the legend swatches beside them');
     }
   }

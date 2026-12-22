@@ -453,7 +453,7 @@
         var frozen = false;
         var hiddenCats = {};      // category index → true when toggled off
         var onPinChangeCb = null;
-        var onThemeCb = null;
+        var onThemeCbs = [];   // the legend's and the card's: each repaints its own swatches
         var onSelectCb = null;
         // Bumped whenever the picture under the focus changes (positions, colours,
         // visibility, rings). graph-canvas.js caches the dimmed graph against it, so
@@ -720,6 +720,10 @@
         }
 
         canvas.addEventListener('pointerdown', function (ev) {
+            // Only the primary button (or a finger) presses the graph: a right
+            // click opens the browser's menu and a middle click scrolls, and
+            // neither should pick a node up or change the selection.
+            if (ev.button) return;
             canvas.focus({ preventScroll: true });
             var p = localPos(ev);
             pointers[ev.pointerId] = p;
@@ -859,6 +863,17 @@
 
         canvas.addEventListener('pointerup', endPointer);
         canvas.addEventListener('pointercancel', endPointer);
+        // A context menu can open on a primary press (Ctrl-click on macOS, a long
+        // press on a touch screen) and then swallow the release: let go here, or
+        // the node would follow the pointer once the menu closes.
+        canvas.addEventListener('contextmenu', function () {
+            pointers = {};
+            pinchStart = null;
+            pressStart = null;
+            panning = false;
+            releaseDrag(false);
+            requestPaint();
+        });
         canvas.addEventListener('pointerleave', function () {
             if (!dragNode && !panning) { hoverId = null; hoverLink = null; hideTooltip(); requestPaint(); }
         });
@@ -903,8 +918,19 @@
             hideWheelHint();
             ev.preventDefault();
             var p = localPos(ev);
-            if (gc.zoomAt(p.x, p.y, ev.deltaY < 0 ? 1.12 : 1 / 1.12)) requestPaint();
+            if (gc.zoomAt(p.x, p.y, wheelFactor(ev))) requestPaint();
         }, { passive: false });
+
+        /**
+         * The zoom one wheel event asks for. A mouse sends a notch of about 100 px
+         * at a time; a trackpad pinch sends dozens of events of a pixel or two, so
+         * the step follows the distance (the rate browsers use for a pinch),
+         * capped at the notch's 12% so a mouse zooms as it always has.
+         */
+        function wheelFactor(ev) {
+            var px = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 400 : 1);
+            return Math.min(1.12, Math.max(1 / 1.12, Math.exp(-px * 0.01)));
+        }
 
         function showWheelHint() {
             wheelHint.classList.add('rv-graph-wheel-hint-on');
@@ -962,7 +988,18 @@
             }
 
             if (ev.key === 'Enter' || ev.key === ' ') {
-                if (focusId && byId[focusId]) { activate(byId[focusId], ev.altKey); ev.preventDefault(); }
+                if (focusId && byId[focusId]) {
+                    var was = selectedId;
+                    activate(byId[focusId], ev.altKey);
+                    // The card opens beside the canvas, where a screen reader
+                    // would not hear it: say what the key did.
+                    if (selectedId !== was) {
+                        status.textContent = selectedId
+                            ? ns.fill(ns.t('graphSelected', '{name} selected. Its details are now shown.'), { name: byId[selectedId].name })
+                            : ns.t('graphDeselected', 'Selection cleared.');
+                    }
+                    ev.preventDefault();
+                }
                 return;
             } else if (ev.key === '+' || ev.key === '=') {
                 zoomBy(1.25); ev.preventDefault(); return;
@@ -1040,7 +1077,7 @@
         var untrack = ns.trackRenderer(container, function () {
             version++;
             gc.paint(scene());
-            if (onThemeCb) onThemeCb();
+            onThemeCbs.forEach(function (cb) { cb(); });
         }, destroy);
 
         /* ---- Public surface ------------------------------------------- */
@@ -1061,6 +1098,12 @@
                 if (visible) delete hiddenCats[i]; else hiddenCats[i] = true;
                 visCache = null;
                 hideTooltip();
+                // Hiding a type must not leave the graph dimmed around a node that
+                // is no longer drawn, or its card open: same rule as setGraph().
+                hoverId = null;
+                hoverLink = null;
+                if (selectedId && !isVisible(byId[selectedId])) select(null);
+                if (focusId && !isVisible(byId[focusId])) { focusId = null; announce(null); }
                 invalidate();
             },
             /**
@@ -1100,7 +1143,7 @@
             selected: function () { return selectedId ? byId[selectedId] : null; },
             onSelect: function (cb) { onSelectCb = cb; },
             onPinChange: function (cb) { onPinChangeCb = cb; },
-            onTheme: function (cb) { onThemeCb = cb; },
+            onTheme: function (cb) { onThemeCbs.push(cb); },
             pinnedCount: pinnedCount,
             reducedMotion: reduced,
             visibleNodes: function () { return visibleNodes().slice(); },

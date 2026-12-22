@@ -212,6 +212,7 @@
         var hoverPopup = null;
         var pinnedPopup = null;
         var hoverId = null;
+        var flight = 0;         // the latest flyTo(); raised by anything that outdates it
 
         /* ------------------------------------------------------------------ */
         /*  Current view (selection-aware, focus-filtered)                     */
@@ -284,7 +285,7 @@
             var roles = rolesLine(oc, cc);
             if (roles) meta.push(escapeHtml(roles));
             var h = '<div class="rv-popup-content"><strong>' + escapeHtml(p.name) + '</strong>'
-                + '<span class="rv-popup-count">' + meta.join(' · ') + '</span>';
+                + '<br/><span class="rv-popup-count">' + meta.join(' · ') + '</span>';
             if (siteBase) {
                 h += '<a class="rv-popup-location-link" href="' + escapeHtml(ns.itemUrl(siteBase, p.id)) + '">'
                     + escapeHtml(ns.t('openPlacePage', 'Open this place’s page')) + ' →</a>';
@@ -297,6 +298,8 @@
             var f = e.features && e.features[0];
             if (!f) return;
             map.getCanvas().style.cursor = 'pointer';
+            // The pointer moves many times over one bubble: nothing to redo.
+            if (f.id === hoverId && hoverPopup && hoverPopup.isOpen()) return;
             hoverId = ns.moveHover(map, SRC, hoverId, f.id);
             var p = placeById[f.properties.id];
             if (!p) return;
@@ -343,6 +346,12 @@
             }
             if (map && map.getLayer(L_CURRENT)) {
                 map.setLayoutProperty(L_CURRENT, 'visibility', showCurrent ? 'visible' : 'none');
+            }
+            // A name belongs to a bubble: it goes when the last of them does.
+            if (map && map.getLayer(L_LABELS)) {
+                map.setFilter(L_LABELS, ['any',
+                    ['all', showOrigin, ['>', ['get', 'oc'], 0]],
+                    ['all', showCurrent, ['>', ['get', 'cc'], 0]]]);
             }
         }
 
@@ -407,6 +416,7 @@
         function create() {
             // Stale popups belong to the previous (removed) map on a theme rebuild.
             hoverPopup = null; pinnedPopup = null; hoverId = null;
+            flight++;
             map = ns.createMap({
                 container: canvas,
                 style: ns.getBasemapStyle(),
@@ -454,6 +464,10 @@
 
         function applyView(fit) {
             var places = viewPlaces();
+            // An open popup gives the counts of the view being left, for a place
+            // the new one may not have; so would one still on its way.
+            flight++;
+            if (pinnedPopup) pinnedPopup.remove();
             var src = map && map.getSource(SRC);
             if (src) src.setData(featureCollection(places));
             if (map && map.getLayer(L_ORIGIN)) {
@@ -544,13 +558,20 @@
             ns.setChildren(listEl);
             var rows = data.pickers[entityType] || [];
             var q = ns.fold(searchInput.value.trim());
-            var shown = 0;
-            for (var i = 0; i < rows.length && shown < LIST_CAP; i++) {
+            var shown = 0, matching = 0;
+            for (var i = 0; i < rows.length; i++) {
                 if (q && ns.fold(rows[i][1]).indexOf(q) === -1) continue;
+                matching++;
+                if (shown === LIST_CAP) continue;
                 shown++;
                 var row = pickerRow(rows[i]);
                 listEl.appendChild(row);
                 if (focusedId === row.dataset.entityId) row.focus({ preventScroll: true });
+            }
+            if (matching > shown) {
+                listEl.appendChild(el('p', 'rv-spatial-muted',
+                    ns.fill(ns.t('searchCapped', 'Showing {shown} of {total}. Search to narrow the list.'),
+                        { shown: fmtNum(shown), total: fmtNum(matching) })));
             }
             if (shown === 0) {
                 listEl.appendChild(el('div', 'rv-spatial-muted',
@@ -569,7 +590,13 @@
             var chip = el('button', 'rv-spatial-chip', selection.label + ' ×');
             chip.type = 'button';
             chip.setAttribute('aria-label', ns.fill(ns.t('spatialClearSelection', 'Clear selection: {name}'), { name: selection.label }));
-            chip.addEventListener('click', clearEntity);
+            chip.addEventListener('click', function () {
+                var id = selection && selection.id;
+                clearEntity();
+                // The chip has just removed itself: focus goes to the entry it stood
+                // for, or to the search box when the list no longer shows it.
+                (listEl.querySelector('[data-entity-id="' + id + '"]') || searchInput).focus({ preventScroll: true });
+            });
             selBox.appendChild(chip);
             var n = selection.adj.length;
             selBox.appendChild(el('p', 'rv-spatial-summary',
@@ -616,12 +643,18 @@
             applyView(true);
         }
 
+        /** Go to a place and open its popup on arrival, unless the view changed. */
         function flyTo(p) {
             if (!map) return;
             hideHover();
-            try { map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 6), duration: 700 }); }
-            catch (err) { /* ignore */ }
-            setTimeout(function () { openPinned(p, [p.lng, p.lat], p.oc, p.cc); }, 720);
+            var mine = ++flight;
+            try {
+                map.stop();   // ends a flight under way, which must not count as this arrival
+                map.once('moveend', function () {
+                    if (mine === flight) openPinned(p, [p.lng, p.lat], p.oc, p.cc);
+                });
+                map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 6), duration: 700 });
+            } catch (err) { /* ignore */ }
         }
 
         /* -- events -- */

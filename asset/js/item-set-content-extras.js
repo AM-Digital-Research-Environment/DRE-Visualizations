@@ -154,7 +154,6 @@
         var panel = node('section', 'chart-panel chart-panel-wide');
         var heading = node('h3', '', ns.t('contentWordsHeading', 'Words over time, per 10,000 words'));
         var chartEl = node('div', 'chart-container photo-content-words-chart');
-        chartEl.setAttribute('role', 'img');
         panel.appendChild(heading);
         panel.appendChild(chartEl);
         ns.setChildren(view, [intro, method, picker, suggest, panel]);
@@ -367,6 +366,9 @@
 
         function draw() {
             if (!data || !chart) return;
+            // Not before there is a picture: a role of img hides the message shown
+            // while the counts load, and the button when they do not.
+            chartEl.setAttribute('role', 'img');
             chartEl.setAttribute('aria-label', shown.length ? ns.fill(ns.t('contentWordsAria',
                 'Line chart of how often these words occur per 10,000 words, by year: {words}.'), { words: shown.join(', ') })
                 : ns.t('contentWordsNone', 'No word to show.'));
@@ -415,7 +417,7 @@
         renderChips();
 
         function load() {
-            ns.setChildren(chartEl);
+            ns.setChildren(chartEl, [ns.loadingIndicator()]);
             Promise.all([
                 ns.ensureLibs({ echarts: true }),
                 fetch(url, { credentials: 'same-origin' }).then(function (response) {
@@ -436,6 +438,7 @@
                     for (var i = 1; i < counts.length; i += 2) total += counts[i];
                     return [word, total];
                 }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+                ns.setChildren(chartEl);
                 chart = ns.initChart(chartEl);
                 chart._noDecal = true;
                 chart._noDataTable = true;   // the year-by-word table below
@@ -470,8 +473,6 @@
      * the eye can compare decades on one frame.
      */
     ns.buildContentPlaces = function (slot, photos, data, stage) {
-        // ns.moduleAsset needs the Omeka base path, which no dashboard set on this page.
-        if (!ns.basePath && stage.getAttribute('data-base-path')) ns.basePath = stage.getAttribute('data-base-path');
         var shading = ns.countryShading;
         var view = shell(slot, stage, 'photo-content-places');
         var byId = {};
@@ -570,16 +571,23 @@
             };
         }
 
+        /** Outline the selected country. Selecting one changes nothing else on the map. */
+        function paintSelection() {
+            if (map && map.getLayer('content-places-selected')) {
+                map.setFilter('content-places-selected', ['==', ['get', 'ADMIN'], selected || '']);
+            }
+        }
+
         /** Repaint the map for the decade and the selection; the camera stays where it is. */
         function paint() {
             if (!map || !map.getSource(PLACES_SOURCE)) return;
+            paintSelection();
             var counts = counted(decade);
             var max = 1;
             Object.keys(counts).forEach(function (country) { max = Math.max(max, counts[country]); });
             var ramp = shading.ramp();
             map.getSource(PLACES_SOURCE).setData(collection(counts));
             map.setPaintProperty('content-places-fill', 'fill-color', shading.fill(ramp, shading.breaks(max)));
-            map.setFilter('content-places-selected', ['==', ['get', 'ADMIN'], selected || '']);
             var swatches = ramp.stops.map(function (colour) {
                 return '<span class="rv-map-legend-swatch" style="background:' + ns.escapeHtml(colour) + '"></span>';
             }).join('');
@@ -602,7 +610,8 @@
 
         function select(country) {
             selected = country;
-            draw();
+            renderDetail();
+            paintSelection();
         }
 
         /** Build the map; ns.trackMap calls this again to rebuild it on a light/dark switch. */
@@ -715,6 +724,7 @@
         draw();
 
         function load() {
+            ns.setChildren(mapEl, [ns.loadingIndicator(ns.t('loadingMap', 'Loading the map…'))]);
             Promise.all([ns.ensureLibs({ maplibre: true }), shading.load()]).then(function (values) {
                 geo = values[1];
                 (geo.features || []).forEach(function (feature) {

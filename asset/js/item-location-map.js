@@ -39,7 +39,9 @@
                 center: [all[0].lon, all[0].lat],
                 zoom: 3,
                 attributionControl: ns.getMapAttributionOptions(),
-                scrollZoom: false,
+                // Two fingers, or Ctrl + scroll: the map sits in the middle of an
+                // item page, and scrolling past must not get stuck in it.
+                cooperativeGestures: true
             });
             if (!map) return;
             map.addControl(ns.navControl(), 'top-right');
@@ -48,7 +50,9 @@
             function addMarkers(locs, color, roleLabel) {
                 locs.forEach(function (loc) {
                     var popupHtml = '<strong>' + ns.escapeHtml(loc.name || '') + '</strong><br/>'
-                        + '<span class="rv-popup-role" style="color:' + ns.escapeHtml(color) + '">' + ns.escapeHtml(roleLabel) + '</span>';
+                        // The dot of the legend, and ink: the colours are too light for text.
+                        + '<span class="rv-popup-role"><span class="rv-legend-dot" style="background:' + ns.escapeHtml(color) + '"></span> '
+                        + ns.escapeHtml(roleLabel) + '</span>';
                     if (siteBase) popupHtml += '<br/><a class="rv-popup-meta" href="' + ns.escapeHtml(ns.itemUrl(siteBase, loc.itemId)) + '">'
                         + ns.escapeHtml(ns.t('viewLocation', 'View location')) + '</a>';
                     new maplibregl.Marker({ color: color })
@@ -96,8 +100,11 @@
         function addKey(colorOf, label) {
             var dot = ns.el('span', 'rv-legend-dot');
             keys.push({ dot: dot, colorOf: colorOf });
-            legend.appendChild(dot);
-            legend.appendChild(ns.el('span', null, ' ' + label + ' '));
+            // One element per key: the row's gap goes between keys, not inside one.
+            var item = ns.el('span');
+            item.appendChild(dot);
+            item.appendChild(document.createTextNode(label));
+            legend.appendChild(item);
         }
         function paintKeys() {
             keys.forEach(function (key) { key.dot.style.background = key.colorOf(); });
@@ -114,9 +121,18 @@
         // included, fills the screen, and the wheel zooms while it does.
         ns.attachPanelFullscreen(wrapper);
 
-        ns.ensureLibs({ maplibre: true })
-            .then(function () { render(mapEl, itemMap, siteBase, paintKeys); })
-            .catch(function (err) { console.error('DreVisualizations:', err); });
+        (function load() {
+            ns.setChildren(mapEl, [ns.loadingIndicator(ns.t('loadingMap', 'Loading the map…'))]);
+            ns.ensureLibs({ maplibre: true }).then(function () {
+                ns.setChildren(mapEl);
+                render(mapEl, itemMap, siteBase, paintKeys);
+            }).catch(function (err) {
+                console.error('DreVisualizations item location map:', err);
+                var message = ns.t('mapLoadError', 'The map could not be loaded.');
+                ns.setChildren(mapEl, [ns.errorNotice(message, load)]);
+                ns.announce(message);
+            });
+        })();
     }
 
     ns.itemLocationMap = { mount: mount };

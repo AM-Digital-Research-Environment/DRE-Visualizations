@@ -72,6 +72,28 @@
     // cold blue-grey of its own. THEME.muted is re-read on every theme change.
     function dimColor() { return ns.withAlpha(ns.THEME.muted, 0.3); }
 
+    /**
+     * Is this type drawn as a ring? The site gives Subject and Tag one colour,
+     * since both say what an item is about, but here they are two filters: the
+     * second type to use a colour is an outline instead of a disc, on the map
+     * and in every swatch.
+     */
+    function isRing(typeIdx) {
+        var slot = ns.entityColorIndex(_types[typeIdx] || '');
+        for (var i = 0; i < typeIdx; i++) {
+            if (ns.entityColorIndex(_types[i]) === slot) return true;
+        }
+        return false;
+    }
+    function paintSwatch(swatch, typeIdx) {
+        swatch.style[isRing(typeIdx) ? 'borderColor' : 'background'] = typeColor(typeIdx);
+    }
+    function typeSwatch(typeIdx) {
+        var swatch = el('span', isRing(typeIdx) ? 'deg-swatch deg-swatch--ring' : 'deg-swatch');
+        paintSwatch(swatch, typeIdx);
+        return swatch;
+    }
+
     /* ------------------------------------------------------------------ */
     /*  Decode the compact payload                                         */
     /* ------------------------------------------------------------------ */
@@ -125,7 +147,7 @@
         container.appendChild(header);
 
         container.appendChild(el('p', 'chart-description',
-            t('degDescription', 'People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to pan and scroll to zoom; hover over an entity to pick out its links, or click it for a summary and a link to its page.')));
+            t('degDescription', 'People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to move around. To zoom, use the + and − buttons or hold Ctrl and scroll. Hover over an entity to pick out its links, or click it for a summary and a link to its page.')));
 
         /* -- toolbar -- */
         var toolbar = el('div', 'deg-toolbar');
@@ -271,10 +293,15 @@
             // the categories, still live in the paint expression.
             expr = ['match', ['get', 'type']];
             for (i = 0; i < types.length; i++) {
-                expr.push(i, typeColor(i));
+                expr.push(i, isRing(i) ? ns.THEME.surface : typeColor(i));
             }
             expr.push(ns.THEME.textMuted);
             return expr;
+        }
+
+        /** The types drawn as rings, while the circles are coloured by type. */
+        function ringTypes() {
+            return colorMode === 'type' ? types.map(function (_t, i) { return i; }).filter(isRing) : [];
         }
 
         function edgeOpacityExpr(min, max) {
@@ -289,12 +316,19 @@
             return ['case',
                 ['boolean', ['feature-state', 'focus'], false], 3.5,
                 ['boolean', ['feature-state', 'hover'], false], 2.5,
-                1];
+                ringed(2, 1)];
         }
         function strokeColorExpr() {
+            var rings = ringTypes();
             return ['case',
                 ['boolean', ['feature-state', 'focus'], false], ns.THEME.accent,
-                ns.THEME.surface];
+                ringed(rings.length ? typeColor(rings[0]) : ns.THEME.surface, ns.THEME.surface)];
+        }
+        // One ring value is enough: a third type on one colour would need a cue of
+        // its own anyway.
+        function ringed(ring, disc) {
+            var rings = ringTypes();
+            return rings.length ? ['case', ['in', ['get', 'type'], ['literal', rings]], ring, disc] : disc;
         }
 
         /* ------------------------------------------------------------------ */
@@ -318,6 +352,13 @@
             if (!n) return false;
             if (!enabledTypes[n.type]) return false;
             return commFilter == null || n.community === commFilter;
+        }
+
+        /** The links of a node the filters leave on the map, strongest first. */
+        function shownLinks(index) {
+            return (adjacency[index] || []).filter(function (nb) {
+                return visibleNode(nb.j) && nb.w >= weightMin;
+            });
         }
 
         // A facet is "active" whenever the view is narrowed from its default: a type
@@ -359,8 +400,7 @@
         function labelFilter() {
             var base = nodeFilter();
             if (selectedIndex == null) return base;
-            var ids = [selectedIndex];
-            adjacency[selectedIndex].forEach(function (nb) { ids.push(nb.j); });
+            var ids = selectedNodes.slice();
             // The keyboard-focused entity keeps its label even when it sits outside
             // the selected neighbourhood — otherwise arrowing away from a selection
             // moves an invisible cursor.
@@ -387,7 +427,7 @@
             selectedNodes = [];
             selectedEdges = [];
             if (selectedIndex != null) {
-                selectedNodes = [selectedIndex].concat(adjacency[selectedIndex].map(function (nb) { return nb.j; }));
+                selectedNodes = [selectedIndex].concat(shownLinks(selectedIndex).map(function (nb) { return nb.j; }));
                 selectedEdges = incident[selectedIndex].slice();
                 setStates(SRC_NODES, selectedNodes, { sel: true });
                 setStates(SRC_EDGES, selectedEdges, { hl: true });
@@ -402,6 +442,10 @@
             map.setPaintProperty(L_NODES, 'circle-opacity', mode === 'none'
                 ? hoverOpacityExpr(0.9, 1)
                 : ['case', ['boolean', ['feature-state', 'sel'], false], 1, 0.16]);
+            // A ring is all stroke, so the stroke has to fade with the rest.
+            map.setPaintProperty(L_NODES, 'circle-stroke-opacity', mode === 'none' ? 1
+                : ['case', ['boolean', ['feature-state', 'sel'], false], 1,
+                    ['boolean', ['feature-state', 'focus'], false], 1, 0.16]);
         }
         function edgeColorExpr() {
             return ['case', ['boolean', ['feature-state', 'hl'], false], ns.THEME.accent, ns.THEME.grid];
@@ -454,6 +498,8 @@
             // cursor is better than leaving it on something no longer drawn.
             if (focusIndex != null && !visibleNode(focusIndex)) setFocus(null);
             if (listPanel) listPanel.refresh();
+            // The open summary lists only what the filters leave on the map.
+            if (selectedIndex != null) showDetail(selectedIndex);
             if (!map || !map.getLayer(L_EDGES)) return;
             map.setFilter(L_EDGES, edgeFilter());
             map.setFilter(L_NODES, nodeFilter());
@@ -463,8 +509,8 @@
 
         function selectIndex(index) {
             selectedIndex = index;
-            applyFilters();
-            if (index == null) showOverview(); else showDetail(index);
+            if (index == null) showOverview();
+            applyFilters();   // fills the sidebar for a selection
         }
 
         /* ------------------------------------------------------------------ */
@@ -549,6 +595,8 @@
             var f = e.features && e.features[0];
             if (!f) return;
             map.getCanvas().style.cursor = 'pointer';
+            // The pointer moves many times over one node: nothing to redo.
+            if (f.id === hoverId && hoverPopup && hoverPopup.isOpen()) return;
             hoverId = ns.moveHover(map, SRC_NODES, hoverId, f.id);
             var node = data.nodes[Number(f.properties.i)];
             if (!node) return;
@@ -605,7 +653,10 @@
                 // more as a way to walk between entities (see the keyboard walker
                 // below, which matches the knowledge graph's model), and +/-/0 still
                 // zoom, so nothing is lost by taking them.
-                keyboard: false
+                keyboard: false,
+                // Two fingers, or Ctrl + scroll: the block is a screen tall, and a
+                // reader scrolling past must not get stuck in it.
+                cooperativeGestures: true
             });
             if (!map) return;
             map.addControl(ns.navControl(), 'top-right');
@@ -613,8 +664,18 @@
 
             map.on('click', function (e) {
                 if (!map.getLayer(L_NODES)) return;
-                var feats = map.queryRenderedFeatures(e.point, { layers: [L_NODES] });
-                selectIndex(feats.length ? Number(feats[0].properties.i) : null);
+                // A finger covers far more than most nodes: take the nearest one
+                // within reach, so a near miss selects instead of clearing.
+                var ev = e.originalEvent || {};
+                var reach = ev.pointerType === 'touch' ? 14 : 3;
+                var p = e.point;
+                var feats = map.queryRenderedFeatures([[p.x - reach, p.y - reach], [p.x + reach, p.y + reach]],
+                    { layers: [L_NODES] });
+                selectIndex(ns.egUI.nearestNode(p, feats.map(function (f) {
+                    var node = data.nodes[Number(f.properties.i)];
+                    var at = map.project([node.lng, node.lat]);
+                    return { i: Number(f.properties.i), x: at.x, y: at.y, r: Number(f.properties.r) };
+                }), reach));
             });
             map.on('mousemove', L_NODES, showHover);
             map.on('mouseleave', L_NODES, hideHover);
@@ -640,10 +701,9 @@
             types.forEach(function (label, i) {
                 if (!counts[i]) return;
                 var row = el('div', 'deg-type-row');
-                var sw = el('span', 'deg-swatch'); sw.style.background = typeColor(i);
-                row.appendChild(sw);
+                row.appendChild(typeSwatch(i));
                 row.appendChild(el('span', 'deg-type-name', label));
-                row.appendChild(el('span', 'deg-type-val', String(counts[i])));
+                row.appendChild(el('span', 'deg-type-val', ns.formatNumber(counts[i])));
                 list.appendChild(row);
             });
             sidebar.appendChild(list);
@@ -655,11 +715,13 @@
             if (!info) return;
             ns.setChildren(sidebar);
 
-            var typeTag = el('div', 'deg-detail-type', types[info.type] || t('degLabel', 'Entity'));
-            typeTag.style.color = typeColor(info.type);
+            var typeTag = el('div', 'deg-detail-type');
+            typeTag.appendChild(typeSwatch(info.type));
+            typeTag.appendChild(el('span', null, types[info.type] || t('degLabel', 'Entity')));
             sidebar.appendChild(typeTag);
 
             var titleWrap = el('div', 'deg-detail-title');
+            titleWrap.tabIndex = -1;   // where focus goes after following a connection
             if (siteBase && info.id) {
                 var a = el('a', null, info.label);
                 a.href = ns.itemUrl(siteBase, info.id);
@@ -684,21 +746,30 @@
                 }
             }
 
-            var nbrs = adjacency[index] || [];
+            var nbrs = shownLinks(index);
+            if (!nbrs.length && adjacency[index].length) {
+                sidebar.appendChild(el('p', 'deg-side-hint',
+                    t('degConnectionsHidden', 'The filters hide all of its connections.')));
+            }
             if (nbrs.length) {
                 sidebar.appendChild(el('div', 'deg-detail-subhead',
                     ns.fill(t('degStrongest', 'Strongest connections ({shown} of {total})'),
-                        { shown: Math.min(nbrs.length, 15), total: nbrs.length })));
+                        { shown: ns.formatNumber(Math.min(nbrs.length, 15)), total: ns.formatNumber(nbrs.length) })));
                 var ul = el('div', 'deg-neighbors');
                 nbrs.slice(0, 15).forEach(function (nb) {
                     var ni = data.nodes[nb.j];
                     if (!ni) return;
                     var btn = el('button', 'deg-neighbor'); btn.type = 'button';
-                    var sw = el('span', 'deg-swatch'); sw.style.background = typeColor(ni.type);
-                    btn.appendChild(sw);
+                    btn.appendChild(typeSwatch(ni.type));
                     btn.appendChild(el('span', 'deg-neighbor-name', ni.label));
-                    btn.appendChild(el('span', 'deg-neighbor-w', String(nb.w)));
-                    btn.addEventListener('click', function () { focusNode(nb.j); });
+                    btn.appendChild(el('span', 'deg-neighbor-w', ns.formatNumber(nb.w)));
+                    btn.addEventListener('click', function () {
+                        focusNode(nb.j);
+                        // The list this button was in has been replaced: go on from
+                        // the entity it opened.
+                        var title = sidebar.querySelector('.deg-detail-title');
+                        if (title) title.focus({ preventScroll: true });
+                    });
                     ul.appendChild(btn);
                 });
                 sidebar.appendChild(ul);
@@ -747,6 +818,7 @@
         function takeHit(option) {
             var idx = Number(option.dataset.index);
             search.value = data.nodes[idx].label;
+            ns.setChildren(results);   // hits for what was typed, not for this name
             closeResults();
             searchKeys.reset();
             focusNode(idx);
@@ -755,10 +827,13 @@
         var searchKeys = ns.egUI.wireSearchKeys(search, results, {
             hits: currentHits,
             onPick: takeHit,
+            onOpen: runSearch,
             onClose: closeResults
         });
 
-        search.addEventListener('input', function () {
+        search.addEventListener('input', runSearch);
+
+        function runSearch() {
             var q = ns.fold(search.value.trim());
             ns.setChildren(results);
             if (q.length < 2) { closeResults(); searchKeys.sync(); return; }
@@ -776,8 +851,7 @@
                 item.setAttribute('role', 'option');
                 item.setAttribute('aria-selected', 'false');
                 item.dataset.index = String(idx);
-                var sw = el('span', 'deg-swatch'); sw.style.background = typeColor(n.type);
-                item.appendChild(sw);
+                item.appendChild(typeSwatch(n.type));
                 item.appendChild(el('span', 'deg-search-hit-name', n.label));
                 item.addEventListener('mousedown', function (ev) {
                     // mousedown, not click: focusout would otherwise close the list
@@ -789,7 +863,7 @@
             });
             results.hidden = false;
             searchKeys.sync();
-        });
+        }
 
         // Type filter chips ----------------------------------------------
         var chips = el('div', 'deg-chips');
@@ -797,7 +871,7 @@
             if (!data.nodes.some(function (n) { return n.type === i; })) return;
             var chip = el('button', 'deg-chip deg-chip-on'); chip.type = 'button';
             chip.setAttribute('aria-pressed', 'true');
-            var sw = el('span', 'deg-swatch'); sw.style.background = typeColor(i);
+            var sw = typeSwatch(i);
             chip.appendChild(sw);
             chip.appendChild(el('span', null, label));
             chip.addEventListener('click', function () {
@@ -913,6 +987,8 @@
             modeWrap.setAttribute('role', 'group');
             modeWrap.setAttribute('aria-label', t('degColorByLabel', 'Colour entities by'));
             modeWrap.appendChild(el('span', 'deg-colormode-label', t('degColorBy', 'Colour by')));
+            var modeOptions = el('div', 'deg-mode-options');
+            modeWrap.appendChild(modeOptions);
             var modeBtns = {};
             var setMode = function (id) {
                 if (colorMode === id) return;
@@ -922,19 +998,22 @@
                     modeBtns[k].classList.toggle('is-on', on);
                     modeBtns[k].setAttribute('aria-pressed', String(on));
                 });
-                if (map && map.getLayer(L_NODES)) map.setPaintProperty(L_NODES, 'circle-color', nodeColorExpr());
+                if (map && map.getLayer(L_NODES)) {
+                    map.setPaintProperty(L_NODES, 'circle-color', nodeColorExpr());
+                    map.setPaintProperty(L_NODES, 'circle-stroke-color', strokeColorExpr());
+                    map.setPaintProperty(L_NODES, 'circle-stroke-width', strokeWidthExpr());
+                }
                 rebuildLegend();
-                if (selectedIndex != null) showDetail(selectedIndex);
             };
             colorModes.forEach(function (m) {
-                var b = el('button', 'deg-btn deg-mode-btn'); b.type = 'button';
+                var b = el('button', 'deg-mode-btn'); b.type = 'button';
                 b.textContent = m.label;
                 b.title = m.title;
                 b.classList.toggle('is-on', colorMode === m.id);
                 b.setAttribute('aria-pressed', String(colorMode === m.id));
                 b.addEventListener('click', function () { setMode(m.id); });
                 modeBtns[m.id] = b;
-                modeWrap.appendChild(b);
+                modeOptions.appendChild(b);
             });
             toolbar.appendChild(modeWrap);
         }
@@ -959,8 +1038,14 @@
         // a reader drives this graph. The stage's own ResizeObserver picks the new
         // size up, so there is nothing to re-fit by hand.
         var block = container.closest('.communities-block') || container;
-        toolbar.appendChild(ns.egUI.buildFullscreenButton(block, function () {
-            if (map) { try { map.resize(); } catch (err) {} }
+        toolbar.appendChild(ns.egUI.buildFullscreenButton(block, function (on) {
+            if (!map) return;
+            try {
+                // No page left to scroll past, so the wheel zooms. ns.stageMaps does
+                // this for the tracked maps, which this one is not (see below).
+                map.cooperativeGestures[on ? 'disable' : 'enable']();
+                map.resize();
+            } catch (err) { /* ignore */ }
         }));
 
         // Export ----------------------------------------------------------
@@ -1036,8 +1121,7 @@
             types.forEach(function (label, i) {
                 if (!data.nodes.some(function (n) { return n.type === i; })) return;
                 var row = el('span', 'deg-legend-item');
-                var sw = el('span', 'deg-swatch'); sw.style.background = typeColor(i);
-                row.appendChild(sw);
+                row.appendChild(typeSwatch(i));
                 row.appendChild(el('span', null, label));
                 legend.appendChild(row);
             });
@@ -1062,7 +1146,7 @@
                 }
             }
             Array.prototype.forEach.call(chips.querySelectorAll('.deg-chip'), function (chip) {
-                if (chip._sw) chip._sw.style.background = typeColor(chip._i);
+                if (chip._sw) paintSwatch(chip._sw, chip._i);
             });
             rebuildLegend();
             if (listPanel) listPanel.refresh();   // its type swatches follow the theme
@@ -1093,7 +1177,7 @@
                     if (!byType[i]) return null;
                     return {
                         name: label,
-                        color: typeColor(i),
+                        swatch: typeSwatch(i),
                         // Hubs first, the same order the map gives labels to, so the
                         // list reads in the order the picture emphasises.
                         rows: byType[i].sort(function (a, b) { return a.rank - b.rank; })
@@ -1125,9 +1209,7 @@
                     return out.sort(function (a, b) { return data.nodes[a].rank - data.nodes[b].rank; });
                 },
                 neighbours: function (i) {
-                    return (adjacency[i] || [])
-                        .filter(function (nb) { return visibleNode(nb.j) && nb.w >= weightMin; })
-                        .map(function (nb) { return nb.j; });
+                    return shownLinks(i).map(function (nb) { return nb.j; });
                 },
                 describe: function (i) {
                     var n = data.nodes[i];
@@ -1137,7 +1219,13 @@
                         + '. ' + t('degEnterToSelect', 'Press Enter to select.');
                 },
                 onFocus: setFocus,
-                onActivate: function (i) { selectIndex(i === selectedIndex ? null : i); },
+                onActivate: function (i) {
+                    var on = i !== selectedIndex;
+                    selectIndex(on ? i : null);
+                    return on
+                        ? ns.fill(ns.t('graphSelected', '{name} selected. Its details are now shown.'), { name: data.nodes[i].label })
+                        : ns.t('graphDeselected', 'Selection cleared.');
+                },
                 // Report whether the key was consumed, so one Escape clears the
                 // selection and only a second leaves fullscreen.
                 onEscape: function () {

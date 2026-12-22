@@ -17,7 +17,7 @@
 // Site-page block (Module.php does not run on page controllers): load the MapLibre
 // stack only — MapLibre (already vendored for the module's maps), dashboard-core.js
 // (theme tokens + the shared ensureLibs loader), and the spatial-exploration
-// controller. The 'spatial' mode skips the ECharts chart-builder prelude.
+// controller, as the block's asset plan lists them (no ECharts, no chart builders).
 // Single source of truth: DreVisualizations\View\Helper\DashboardAssets.
 $this->dashboardAssets(['plan' => $plan]);
 
