@@ -187,13 +187,16 @@ final class EntityDashboardGenerator extends DashboardGenerator
 
             $coauthors = [];
             foreach ($itemIds as $iid) {
-                foreach ($this->links[$iid] ?? [] as [$term, $label, $vrid]) {
-                    if (($term === Terms::CREATOR || $term === Terms::CONTRIBUTOR || $term === Terms::AUTHOR_LIST || $term === Terms::EDITOR_LIST || str_starts_with($term, 'marcrel:')) && $vrid !== $pid) {
-                        if (($this->items[$vrid]['template_id'] ?? null) === $this->profile->template('persons')) {
-                            $coauthors[$vrid] ??= ['name' => $this->items[$vrid]['title'], 'value' => 0, 'itemId' => $vrid];
-                            $coauthors[$vrid]['value']++;
-                        }
+                // Once per item, however many roles the two share on it.
+                $seen = [$pid => true];
+                foreach ($this->links[$iid] ?? [] as [$term, , $vrid]) {
+                    if (isset($seen[$vrid]) || !Roles::isCredit($term)
+                        || ($this->items[$vrid]['template_id'] ?? null) !== $this->profile->template('persons')) {
+                        continue;
                     }
+                    $seen[$vrid] = true;
+                    $coauthors[$vrid] ??= ['name' => $this->items[$vrid]['title'], 'value' => 0, 'itemId' => $vrid];
+                    $coauthors[$vrid]['value']++;
                 }
             }
             usort($coauthors, static fn ($a, $b) => ($b['value'] <=> $a['value'])

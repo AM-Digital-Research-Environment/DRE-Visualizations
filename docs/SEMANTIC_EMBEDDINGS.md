@@ -125,7 +125,9 @@ backup. Deleting it is safe but causes a full re-embed.
 The workflow runs every night at 01:23 UTC. Its first job reads the site's
 public `source.json` and `current.json` and compares them with the
 `source-state.json` of the newest `semantic-inputs-*` release; it builds only
-when the revision, the published snapshot or the profile changed. While the
+when the revision, the records (`contentChange` in `current.json`) or the
+profile changed. `sourceChange` also moves when the site installs a build, so
+comparing it would make each build cause the next. While the
 site runs another profile than `main` (a profile change not yet deployed) it
 waits. GitHub disables scheduled workflows in a repository with no activity
 for 60 days; re-enable it under Actions if that happens.
@@ -138,6 +140,10 @@ contract suite, fetches only public records, publishes a new vector release
 (optional for a manual run, and skipped when the vectors and their row order
 equal the previous release's), publishes the `semantic-inputs-<n>` release
 (keeping the ten newest), and pings `POST <site>/dre-data/embeddings-refresh`.
+While the vectors are the same, the map keeps the last release's positions
+(`layoutKey` in `map.php`): UMAP draws another map on every runner. Inputs
+equal to the last release's are not published again; only that release's
+`source-state.json` is replaced, so the next night compares with today.
 It keeps the ten newest vector releases and any tag listed, space-separated, in
 the `SEMANTIC_VECTORS_PINNED` repository variable: add the tag a downstream
 index pins there (amira-mcp-server's `AMIRA_SEMANTIC_RELEASE`) before it can be

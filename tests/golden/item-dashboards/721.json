@@ -39,10 +39,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1035,"title":"Language ritual mosque market (36)"},
-        {"id":1078,"title":"Festival river language song (79)"}
-      ],
+      "itemIds": [1035,1078],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -50,9 +47,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -60,15 +55,14 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1055],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
       "value": 1
     }
   ],
+  "itemTitles": {"1035":"Language ritual mosque market (36)","1039":"Ritual archive ritual (40)","1044":"School harvest city family (45)","1055":"Drum voices (56)","1078":"Festival river language song (79)","1104":"Festival family road river (105)"},
   "languages": [
     {"itemId":811,"name":"French","value":5},
     {"itemId":810,"name":"English","value":4},
@@ -79,10 +73,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1039,1055],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -90,9 +81,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -100,9 +89,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -110,9 +97,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -120,9 +105,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1104,"title":"Festival family road river (105)"}
-      ],
+      "itemIds": [1104],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

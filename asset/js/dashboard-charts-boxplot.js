@@ -42,16 +42,19 @@
             ]);
         });
 
+        // Names set upright need about 110px each.
+        var slanted = names.length > 4 || el.clientWidth < names.length * 110;
+
         function render() {
             chart.setOption({
                 tooltip: { confine: true, trigger: 'item' },
                 aria: { enabled: true },
-                grid: { left: 55, right: 18, bottom: names.length > 4 ? 90 : 50, top: 18 },
+                grid: { left: 55, right: 18, bottom: slanted ? 90 : 50, top: 18 },
                 xAxis: {
                     type: 'category', data: names, boundaryGap: true,
                     axisLabel: {
                         color: THEME.textMuted, fontSize: THEME.fontSize, interval: 0,
-                        rotate: names.length > 4 ? 30 : 0,
+                        rotate: slanted ? 30 : 0,
                         formatter: function (v) { return truncateLabel(v, 16); }
                     },
                     axisLine: { lineStyle: { color: THEME.grid } }
@@ -86,6 +89,12 @@
 
         render();
         chart._rvRebuild = render;
+        chart.csvRows = function () {
+            return [[
+                ns.t('category', 'Category'), ns.t('boxplotMin', 'min'), ns.t('boxplotQ1', 'Q1'),
+                ns.t('boxplotMedian', 'median'), ns.t('boxplotQ3', 'Q3'), ns.t('boxplotMax', 'max')
+            ]].concat(boxes.map(function (box, i) { return [names[i]].concat(box); }));
+        };
         return chart;
     };
 })();

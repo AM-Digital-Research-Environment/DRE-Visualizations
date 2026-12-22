@@ -25,8 +25,35 @@ import { isGeneratedJs } from './frontend-sources.mjs';
 import { markedStrings, phpFilesIn } from './php-strings.mjs';
 
 const STRING = String.raw`'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"`;
-const T_CALL = new RegExp(String.raw`(?:\bns\.t|(?<![\w.])t)\(\s*'([\w.]+)'\s*,\s*(${STRING})\s*\)`, 'g');
-const PLURAL = new RegExp(String.raw`\bns\.plural\(\s*[^,()]+(?:\([^()]*\))?\s*,\s*'([\w.]+)'\s*,\s*(${STRING})\s*,\s*(${STRING})`, 'g');
+const IS_STRING = new RegExp(`^(?:${STRING})$`);
+const CALL = /(?:\bns\.(t|plural)|(?<![\w.$])(t))\(/g;
+
+/**
+ * The arguments of the call whose opening bracket ends at `start`, as source
+ * text. Read bracket by bracket rather than by one pattern: a count such as
+ * `Object.keys(counts).length` is an argument like any other, and the pattern
+ * that did not know it left its string out of every catalogue without a word.
+ */
+export function callArguments(source, start) {
+  const args = [];
+  let depth = 0;
+  let from = start;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === "'" || ch === '"' || ch === '`') {
+      for (i++; i < source.length && source[i] !== ch; i++) if (source[i] === '\\') i++;
+    } else if (ch === '(' || ch === '[' || ch === '{') {
+      depth++;
+    } else if (depth && (ch === ')' || ch === ']' || ch === '}')) {
+      depth--;
+    } else if (!depth && (ch === ',' || ch === ')')) {
+      args.push(source.slice(from, i).trim());
+      from = i + 1;
+      if (ch === ')') return args;
+    }
+  }
+  return args;
+}
 
 /** Evaluate one JavaScript string literal (already matched as such). */
 const literal = (source) => vm.runInNewContext(source);
@@ -47,10 +74,22 @@ export function collectClientStrings(root) {
   for (const name of names) {
     if (!name.endsWith('.js') || isGeneratedJs('js/' + name)) continue;
     const source = readFileSync(join(jsDir, name), 'utf8');
-    for (const match of source.matchAll(T_CALL)) add(match[1], literal(match[2]), name);
-    for (const match of source.matchAll(PLURAL)) {
-      add(match[1] + 'One', literal(match[2]), name);
-      add(match[1] + 'Other', literal(match[3]), name);
+    for (const match of source.matchAll(CALL)) {
+      const plural = match[1] === 'plural';
+      const args = callArguments(source, match.index + match[0].length).slice(plural ? 1 : 0);
+      // A key put together at run time is its caller's to declare (the chart
+      // registry's below); one written out must bring its English with it.
+      if (!IS_STRING.test(args[0] || '')) continue;
+      const key = literal(args[0]);
+      const texts = args.slice(1, plural ? 3 : 2);
+      if (texts.length < (plural ? 2 : 1) || !texts.every((text) => IS_STRING.test(text))) {
+        conflicts.push(`${key}: the English in ${name} is not a plain string, so it cannot be collected`);
+      } else if (plural) {
+        add(key + 'One', literal(texts[0]), name);
+        add(key + 'Other', literal(texts[1]), name);
+      } else {
+        add(key, literal(texts[0]), name);
+      }
     }
   }
 

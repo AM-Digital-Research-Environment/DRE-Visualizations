@@ -41,11 +41,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1076,"title":"Church mosque road (77)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1022,1076,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -53,10 +49,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2602,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -64,10 +57,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1003,1089],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -75,9 +65,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -85,9 +73,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1069,"title":"City song language mosque (70)"}
-      ],
+      "itemIds": [1069],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -95,15 +81,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1022":"Ritual radio (23)","1064":"Healing language ritual (65)","1069":"City song language mosque (70)","1076":"Church mosque road (77)","1089":"River migration healing (90)","1091":"Voices language market ritual (92)","1109":"Voices family city (110)","1116":"Church archive (117)","2602":"Gramophone side 3","2607":"Gramophone side 8"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":4},
     {"itemId":814,"name":"Swahili","value":3},
@@ -116,11 +101,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1091,"title":"Voices language market ritual (92)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1069,1091,1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -128,10 +109,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"},
-        {"id":2602,"title":"Gramophone side 3"}
-      ],
+      "itemIds": [1064,2602],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -139,10 +117,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [1089,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -150,10 +125,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1022,1109],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -161,10 +133,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1022,1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -172,9 +141,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -182,9 +149,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1076],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -192,9 +157,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",

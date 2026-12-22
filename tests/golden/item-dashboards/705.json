@@ -52,10 +52,7 @@
   "currentLocations": [
     {
       "itemId": 505,
-      "items": [
-        {"id":1075,"title":"Road festival voices (76)"},
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1075,1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -63,10 +60,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1013,1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -74,9 +68,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -84,9 +76,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -94,15 +84,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1013":"Road harvest (14)","1025":"Healing river ritual (26)","1026":"Migration festival song harvest (27)","1048":"Drum migration market drum (49)","1075":"Road festival voices (76)","1085":"Archive city (86)","1086":"Song migration church migration (87)","1100":"Church drum (101)","1105":"Drum radio (106)","1109":"Voices family city (110)","1116":"Church archive (117)","1118":"Radio church language (119)","2202":"Episode 3: Langues archive africa research","2204":"Episode 5: Knowledge city"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":811,"name":"French","value":4},
@@ -115,12 +104,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1086,"title":"Song migration church migration (87)"},
-        {"id":1109,"title":"Voices family city (110)"},
-        {"id":2202,"title":"Episode 3: Langues archive africa research"}
-      ],
+      "itemIds": [1013,1086,1109,2202],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -128,11 +112,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1048,"title":"Drum migration market drum (49)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1025,1048,1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -140,10 +120,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"},
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1026,1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -151,9 +128,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1100],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -161,9 +136,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -171,9 +144,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1048],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -181,9 +152,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2204,"title":"Episode 5: Knowledge city"}
-      ],
+      "itemIds": [2204],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -191,9 +160,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -201,9 +168,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

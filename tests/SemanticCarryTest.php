@@ -7,7 +7,7 @@ use DreVisualizations\Precompute\ScopedInput;
 use DreVisualizations\Precompute\SemanticCarry;
 use DreVisualizations\Precompute\SnapshotStore;
 
-$root = sys_get_temp_dir() . '/dre-semantic-carry-' . bin2hex(random_bytes(4));
+$root = temporaryDirectory('dre-semantic-carry-');
 
 // ── The revision history ────────────────────────────────────────────────────
 $store = new SnapshotStore($root);

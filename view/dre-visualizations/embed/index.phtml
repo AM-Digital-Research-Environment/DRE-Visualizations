@@ -26,9 +26,12 @@ $escapeAttr = $this->plugin('escapeHtmlAttr');
 // Make RV.LAYOUTS + RV.CHART_LABELS available for the single-chart menu below.
 $this->dashboardAssets(['plan' => 'embedGallery']);
 
-// Absolute origin so a generated snippet works when pasted on another domain.
-$origin = rtrim($this->serverUrl(false), '/');
-$embedBase = $origin . $this->url('site/dre-embed', ['site-slug' => $siteSlug]);
+// Absolute, so a generated snippet works when pasted on another domain. A site
+// with its own hostname (the DRE Site URLs module) already gets an absolute URL.
+$embedBase = $this->url('site/dre-embed', ['site-slug' => $siteSlug]);
+if (!preg_match('#^https?://#i', $embedBase)) {
+    $embedBase = rtrim($this->serverUrl(false), '/') . $embedBase;
+}
 $basePath = $this->basePath();
 
 // Snippets (iframe + resize listener) are built client-side via RV.embedSnippet
@@ -182,6 +185,9 @@ $basePath = $this->basePath();
         'Any visualisation on this site can be placed on another website. Copy the snippet under the one you want and paste it into your page. It loads live from here, so it stays up to date, matches the look of this site, and adjusts its height to fit. Where a page holds several charts, you can also embed a single one.'
     )) ?></p>
 
+    <?php if (!$blocks): ?>
+        <p><?= $escapeHtml($this->translate('No visualisation is published yet.')) ?></p>
+    <?php endif; ?>
     <?php foreach ($blocks as $slug => $info): ?>
         <?php
         $label = $info['label'];

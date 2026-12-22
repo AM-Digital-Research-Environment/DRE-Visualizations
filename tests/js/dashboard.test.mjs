@@ -412,7 +412,7 @@ test('episode-length bands read in the page language, and an older snapshot\'s n
         { name: 'Legacy band', value: 4 },
     ]);
     assert.deepEqual(JSON.parse(JSON.stringify(chart.option.xAxis.data)), ['Moins de 20 min', '60 min +', 'Legacy band']);
-    assert.deepEqual(JSON.parse(JSON.stringify(ns.chartCsvRows(chart).slice(1).map(row => row.slice(1)))),
+    assert.deepEqual(JSON.parse(JSON.stringify(ns.chartCsvRows(chart).slice(1))),
         [['Moins de 20 min', 2], ['60 min +', 1], ['Legacy band', 4]]);
 });
 
@@ -432,6 +432,7 @@ function networkBuilder(file) {
     ns.networkNodeSize = () => () => 10;
     ns.entityColor = name => `#${name}`;
     ns.prefersReducedMotion = () => false;
+    ns.zoomableGraph = () => {};
     return ns;
 }
 

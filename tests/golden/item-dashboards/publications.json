@@ -397,6 +397,7 @@
     {"itemId":507,"name":"Deutsche Forschungsgemeinschaft","value":16},
     {"itemId":500,"name":"University of Bayreuth","value":10}
   ],
+  "itemTitles": {"2100":"Memory and sound: Africa kinship diaspora","2101":"City and music: Education mobility gender mobility music","2103":"Archive and mobility: Music religion gender","2104":"Memory and memory: Language ritual knowledge religion kinship","2106":"Mobility and diaspora: Language city kinship","2107":"Sound and language: Language brazil diaspora heritage sound","2109":"Heritage and africa: Heritage postcolonial ritual gender","2110":"Heritage and religion: Diaspora archive memory archive diaspora","2111":"Language and education: City gender city mobility archive","2112":"Mobility and gender: Africa language brazil ritual","2113":"Memory and brazil: Africa sound ritual memory postcolonial","2114":"Brazil and ritual: City heritage ritual","2115":"Diaspora and music: Memory ritual mobility archive","2116":"Memory and postcolonial: Religion archive heritage knowledge gender","2117":"Religion and brazil: City memory heritage sound","2118":"Heritage and africa: Sound music memory","2119":"Diaspora and gender: Diaspora mobility africa mobility","2121":"Education and mobility: Diaspora archive religion mobility","2122":"Archive and africa: Religion heritage city ritual","2124":"Sound and music: City memory kinship mobility diaspora","2125":"Heritage and sound: Religion city gender language heritage","2126":"Education and language: Gender sound language brazil","2127":"Ritual and religion: Knowledge postcolonial religion","2128":"Education and city: Diaspora archive kinship sound","2129":"Education and brazil: Mobility memory religion"},
   "labels": {"abstractWordcloud":"Words in the abstracts","chord":"Keywords that appear together","coAuthorMap":"Where the co-authors are","coAuthorNetwork":"Collaboration network","fulltextWordcloud":"Words in the full texts","funders":"Funders","locations":"Where the publications appeared","similarity":"Publications by similarity","stackedTimeline":"Publications by year and type","subjects":"Keywords","topJournals":"Journals","topPublishers":"Publishers","topSeries":"Book series","types":"Publication types"},
   "languages": [
     {"itemId":810,"name":"English","value":10},
@@ -406,14 +407,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":2100,"title":"Memory and sound: Africa kinship diaspora"},
-        {"id":2101,"title":"City and music: Education mobility gender mobility music"},
-        {"id":2103,"title":"Archive and mobility: Music religion gender"},
-        {"id":2106,"title":"Mobility and diaspora: Language city kinship"},
-        {"id":2117,"title":"Religion and brazil: City memory heritage sound"},
-        {"id":2128,"title":"Education and city: Diaspora archive kinship sound"}
-      ],
+      "itemIds": [2100,2101,2103,2106,2117,2128],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -421,12 +415,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":2114,"title":"Brazil and ritual: City heritage ritual"},
-        {"id":2119,"title":"Diaspora and gender: Diaspora mobility africa mobility"},
-        {"id":2122,"title":"Archive and africa: Religion heritage city ritual"},
-        {"id":2126,"title":"Education and language: Gender sound language brazil"}
-      ],
+      "itemIds": [2114,2119,2122,2126],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -434,11 +423,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":2111,"title":"Language and education: City gender city mobility archive"},
-        {"id":2115,"title":"Diaspora and music: Memory ritual mobility archive"},
-        {"id":2129,"title":"Education and brazil: Mobility memory religion"}
-      ],
+      "itemIds": [2111,2115,2129],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -446,10 +431,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2121,"title":"Education and mobility: Diaspora archive religion mobility"},
-        {"id":2125,"title":"Heritage and sound: Religion city gender language heritage"}
-      ],
+      "itemIds": [2121,2125],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -457,9 +439,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2112,"title":"Mobility and gender: Africa language brazil ritual"}
-      ],
+      "itemIds": [2112],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -470,16 +450,7 @@
     {
       "count": 8,
       "country": "Germany",
-      "items": [
-        {"id":2101,"title":"City and music: Education mobility gender mobility music"},
-        {"id":2103,"title":"Archive and mobility: Music religion gender"},
-        {"id":2106,"title":"Mobility and diaspora: Language city kinship"},
-        {"id":2113,"title":"Memory and brazil: Africa sound ritual memory postcolonial"},
-        {"id":2116,"title":"Memory and postcolonial: Religion archive heritage knowledge gender"},
-        {"id":2118,"title":"Heritage and africa: Sound music memory"},
-        {"id":2121,"title":"Education and mobility: Diaspora archive religion mobility"},
-        {"id":2128,"title":"Education and city: Diaspora archive kinship sound"}
-      ],
+      "itemIds": [2101,2103,2106,2113,2116,2118,2121,2128],
       "lat": 51,
       "lon": 10,
       "outline": "Germany"
@@ -487,16 +458,7 @@
     {
       "count": 8,
       "country": "United Kingdom",
-      "items": [
-        {"id":2100,"title":"Memory and sound: Africa kinship diaspora"},
-        {"id":2103,"title":"Archive and mobility: Music religion gender"},
-        {"id":2110,"title":"Heritage and religion: Diaspora archive memory archive diaspora"},
-        {"id":2113,"title":"Memory and brazil: Africa sound ritual memory postcolonial"},
-        {"id":2115,"title":"Diaspora and music: Memory ritual mobility archive"},
-        {"id":2118,"title":"Heritage and africa: Sound music memory"},
-        {"id":2125,"title":"Heritage and sound: Religion city gender language heritage"},
-        {"id":2128,"title":"Education and city: Diaspora archive kinship sound"}
-      ],
+      "itemIds": [2100,2103,2110,2113,2115,2118,2125,2128],
       "lat": 54.6,
       "lon": -2,
       "outline": "United Kingdom"
@@ -504,15 +466,7 @@
     {
       "count": 7,
       "country": "Brazil",
-      "items": [
-        {"id":2107,"title":"Sound and language: Language brazil diaspora heritage sound"},
-        {"id":2111,"title":"Language and education: City gender city mobility archive"},
-        {"id":2112,"title":"Mobility and gender: Africa language brazil ritual"},
-        {"id":2115,"title":"Diaspora and music: Memory ritual mobility archive"},
-        {"id":2122,"title":"Archive and africa: Religion heritage city ritual"},
-        {"id":2127,"title":"Ritual and religion: Knowledge postcolonial religion"},
-        {"id":2129,"title":"Education and brazil: Mobility memory religion"}
-      ],
+      "itemIds": [2107,2111,2112,2115,2122,2127,2129],
       "lat": -14,
       "lon": -53,
       "outline": "Brazil"
@@ -520,14 +474,7 @@
     {
       "count": 6,
       "country": "Nigeria",
-      "items": [
-        {"id":2100,"title":"Memory and sound: Africa kinship diaspora"},
-        {"id":2101,"title":"City and music: Education mobility gender mobility music"},
-        {"id":2103,"title":"Archive and mobility: Music religion gender"},
-        {"id":2106,"title":"Mobility and diaspora: Language city kinship"},
-        {"id":2117,"title":"Religion and brazil: City memory heritage sound"},
-        {"id":2128,"title":"Education and city: Diaspora archive kinship sound"}
-      ],
+      "itemIds": [2100,2101,2103,2106,2117,2128],
       "lat": 9,
       "lon": 8,
       "outline": "Nigeria"
@@ -535,12 +482,7 @@
     {
       "count": 4,
       "country": "Singapore",
-      "items": [
-        {"id":2104,"title":"Memory and memory: Language ritual knowledge religion kinship"},
-        {"id":2109,"title":"Heritage and africa: Heritage postcolonial ritual gender"},
-        {"id":2119,"title":"Diaspora and gender: Diaspora mobility africa mobility"},
-        {"id":2124,"title":"Sound and music: City memory kinship mobility diaspora"}
-      ],
+      "itemIds": [2104,2109,2119,2124],
       "lat": 1.3,
       "lon": 103.8,
       "outline": null
@@ -548,12 +490,7 @@
     {
       "count": 4,
       "country": "South Africa",
-      "items": [
-        {"id":2114,"title":"Brazil and ritual: City heritage ritual"},
-        {"id":2119,"title":"Diaspora and gender: Diaspora mobility africa mobility"},
-        {"id":2122,"title":"Archive and africa: Religion heritage city ritual"},
-        {"id":2126,"title":"Education and language: Gender sound language brazil"}
-      ],
+      "itemIds": [2114,2119,2122,2126],
       "lat": -29,
       "lon": 24,
       "outline": "South Africa"
@@ -561,10 +498,7 @@
     {
       "count": 2,
       "country": "Kenya",
-      "items": [
-        {"id":2121,"title":"Education and mobility: Diaspora archive religion mobility"},
-        {"id":2125,"title":"Heritage and sound: Religion city gender language heritage"}
-      ],
+      "itemIds": [2121,2125],
       "lat": 0.1,
       "lon": 38,
       "outline": "Kenya"
@@ -572,9 +506,7 @@
     {
       "count": 1,
       "country": "Burkina Faso",
-      "items": [
-        {"id":2112,"title":"Mobility and gender: Africa language brazil ritual"}
-      ],
+      "itemIds": [2112],
       "lat": 12.2383,
       "lon": -1.5616,
       "outline": "Burkina Faso"

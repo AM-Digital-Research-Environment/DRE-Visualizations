@@ -5,28 +5,21 @@
   "currentLocations": [
     {
       "itemId": 608,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
       "value": 3
     }
   ],
+  "itemTitles": {"2605":"Gramophone side 6","2606":"Gramophone side 7","2607":"Gramophone side 8"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":3}
   ],
   "locations": [
     {
       "itemId": 606,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

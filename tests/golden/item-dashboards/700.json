@@ -41,10 +41,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"},
-        {"id":2503,"title":"ILAM article 4"}
-      ],
+      "itemIds": [1002,2503],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -52,10 +49,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"},
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1012,1013],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -63,9 +57,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -73,9 +65,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -83,15 +73,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1005":"Memory market drum (6)","1012":"Healing church (13)","1013":"Road harvest (14)","1016":"Voices city (17)","1037":"Harvest memory (38)","1039":"Ritual archive ritual (40)","1041":"Road song festival (42)","1067":"Drum voices ritual (68)","1072":"Language language (73)","2503":"ILAM article 4"},
   "languages": [
     {"itemId":815,"name":"Hausa","value":4},
     {"itemId":813,"name":"Yoruba","value":4},
@@ -103,10 +92,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1016,1039],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -114,10 +100,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1005,1013],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -125,9 +108,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1037,"title":"Harvest memory (38)"}
-      ],
+      "itemIds": [1037],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -135,9 +116,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -145,9 +124,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -155,9 +132,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -165,9 +140,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1072,"title":"Language language (73)"}
-      ],
+      "itemIds": [1072],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -175,9 +148,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -185,9 +156,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",

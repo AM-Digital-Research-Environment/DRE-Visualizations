@@ -33,10 +33,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1107,"title":"Song healing memory road (108)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1107,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -44,10 +41,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1114,"title":"Market harvest harvest memory (115)"}
-      ],
+      "itemIds": [1025,1114],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -55,15 +49,14 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1049],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 1
     }
   ],
+  "itemTitles": {"1025":"Healing river ritual (26)","1049":"Healing migration (50)","1059":"Mosque voices (60)","1100":"Church drum (101)","1102":"Road drum memory river (103)","1104":"Festival family road river (105)","1107":"Song healing memory road (108)","1109":"Voices family city (110)","1114":"Market harvest harvest memory (115)"},
   "languages": [
     {"itemId":810,"name":"English","value":3},
     {"itemId":815,"name":"Hausa","value":3},
@@ -74,10 +67,7 @@
   "locations": [
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1025,1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -85,9 +75,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1059,"title":"Mosque voices (60)"}
-      ],
+      "itemIds": [1059],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -95,9 +83,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1100],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -105,9 +91,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -115,9 +99,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1049],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -125,9 +107,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1102,"title":"Road drum memory river (103)"}
-      ],
+      "itemIds": [1102],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -135,9 +115,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -145,9 +123,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1104,"title":"Festival family road river (105)"}
-      ],
+      "itemIds": [1104],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

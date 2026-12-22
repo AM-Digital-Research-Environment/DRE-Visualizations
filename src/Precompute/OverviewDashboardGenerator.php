@@ -20,6 +20,9 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         'Subject', // @translate
     ];
 
+    /** Keys the places map reads beside `locations`; no layout lists them. */
+    private const MAP_OVERLAYS = ['currentLocations', 'geoFlows'];
+
     public function generate(): int
     {
         $this->generateCategoryOverviews();
@@ -322,7 +325,12 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         $countries = is_array($dashboard['choropleth'] ?? null) ? count($dashboard['choropleth']) : 0;
         $dashboard['stats'] = $this->buildOverviewStats(count($researchItems), $countries);
         $dashboard['resourceType'] = 'section';
-        $this->save('collection-overview', $dashboard);
+        // The full set for the Collection Dashboard block, and for the Collection
+        // Overview (AMIRA's home page) only what its layout draws: the place
+        // lists alone, which it has no map for, were 60 % of the file.
+        $this->save('collection-dashboard', $dashboard);
+        $unused = array_diff(DashboardLayouts::charts('section'), DashboardLayouts::charts('collectionOverview'));
+        $this->save('collection-overview', array_diff_key($dashboard, array_flip([...$unused, ...self::MAP_OVERLAYS])));
     }
 
     /**
@@ -670,10 +678,10 @@ final class OverviewDashboardGenerator extends DashboardGenerator
             $itemIds = [];
             foreach ($this->childrenOf[$sid] ?? [] as $pid) {
                 foreach ($this->childrenOf[$pid] ?? [] as $iid) {
-                    $itemIds[] = $iid;
+                    $itemIds[$iid] = $iid;
                 }
             }
-            $sections[$sid] = ['label' => $sinfo['title'], 'itemIds' => $itemIds];
+            $sections[$sid] = ['label' => $sinfo['title'], 'itemIds' => array_values($itemIds)];
         }
 
         // People (capped): the items they are credited on.

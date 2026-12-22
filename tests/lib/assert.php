@@ -17,6 +17,8 @@ declare(strict_types=1);
  *   finish($passed)               prints the summary of check() and exits 1
  *                                 when any failed: scripts/test-php.php and CI
  *                                 read the exit status, not the output.
+ *   temporaryDirectory($prefix)   a new path under the system's temporary
+ *                                 folder, removed when the process ends.
  *
  * Global functions, as the harnesses are plain scripts run one per process.
  */
@@ -58,6 +60,22 @@ function verify(bool $condition, string $message): void
         throw new RuntimeException($message);
     }
     echo "ok: $message\n";
+}
+
+/** The path only: what is tested creates it. */
+function temporaryDirectory(string $prefix): string
+{
+    $path = sys_get_temp_dir() . '/' . $prefix . bin2hex(random_bytes(4));
+    register_shutdown_function(static function () use ($path): void {
+        if (!is_dir($path)) return;
+        $entries = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($entries as $entry) {
+            $entry->isDir() && !$entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
+        }
+        rmdir($path);
+    });
+    return $path;
 }
 
 function finish(string $passed): never

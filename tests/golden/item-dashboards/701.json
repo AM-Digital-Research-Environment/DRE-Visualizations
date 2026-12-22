@@ -45,10 +45,7 @@
   "currentLocations": [
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"},
-        {"id":1062,"title":"Road festival river radio (63)"}
-      ],
+      "itemIds": [1023,1062],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -56,9 +53,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -66,9 +61,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"}
-      ],
+      "itemIds": [1003],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -76,9 +69,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -86,15 +77,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1007,"title":"Archive festival archive (8)"}
-      ],
+      "itemIds": [1007],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1007":"Archive festival archive (8)","1023":"Ritual festival school migration (24)","1025":"Healing river ritual (26)","1062":"Road festival river radio (63)","1068":"City market (69)","1084":"School family radio healing (85)","2208":"Episode 9: Archive city"},
   "languages": [
     {"itemId":810,"name":"English","value":3},
     {"itemId":816,"name":"Mooré","value":3},
@@ -107,10 +97,7 @@
   "locations": [
     {
       "itemId": 605,
-      "items": [
-        {"id":1068,"title":"City market (69)"},
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1068,1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -118,10 +105,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1062,"title":"Road festival river radio (63)"},
-        {"id":2208,"title":"Episode 9: Archive city"}
-      ],
+      "itemIds": [1062,2208],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -129,9 +113,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -139,9 +121,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

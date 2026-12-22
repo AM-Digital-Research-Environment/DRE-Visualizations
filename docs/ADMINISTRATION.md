@@ -2,9 +2,9 @@
 
 ## Requirements and configuration
 
-Supported environments are Omeka S `4.x` and PHP `8.4`–`8.5`. Install the
-release archive as `modules/DreVisualizations`, enable the module, then open its
-configuration form.
+Supported environments are Omeka S `4.2.1` or later in the `4.x` series and PHP
+`8.4`–`8.5`. Install the release archive as `modules/DreVisualizations`, enable
+the module, then open its configuration form.
 
 Choose exactly one canonical public site. All static dashboard data is limited
 to public items currently assigned to that site. Regeneration is disabled until

@@ -108,6 +108,25 @@ function contentMapBlock() {
 }
 
 /**
+ * photo-browse.phtml for a plain gallery: photos of different shapes, three of
+ * them at one place, one whose original no browser can show.
+ */
+function photoGalleryBlock() {
+  const image = (width, height) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="gray"/></svg>`)}`;
+  const photos = Array.from({ length: 12 }, (_, i) => ({
+    id: i + 1, title: `Photo ${i + 1}`, url: `/s/test/item/${i + 1}`,
+    thumb: image(300, [200, 420, 300][i % 3]), full: i === 4 ? '/asset/no-such-original.tif' : image(1500, 1000),
+    year: 1970 + i, date: null, place: i < 3 ? 'Salvador' : 'Elsewhere',
+    lat: i < 3 ? -12.97 : 10 + i, lon: i < 3 ? -38.5 : i * 3,
+  }));
+  const tab = (view, label, on) => `<button type="button" role="tab" class="photo-view-btn${on ? ' is-active' : ''}" data-view="${view}" aria-selected="${on}">${label}</button>`;
+  return `<div class="resource-vis-block photo-browse-block"><h2 class="photo-browse-heading">Photos</h2><div class="photo-browse-container" data-default-view="masonry" data-grouping="photo">`
+    + `<div class="photo-browse-toolbar"><div class="photo-view-toggle" role="tablist" aria-label="View as">${tab('masonry', 'Grid', true)}${tab('map', 'Map', false)}</div>`
+    + `<span class="photo-browse-count">12 images</span></div>${surface('photo-browse-stage')}`
+    + `<script type="application/json" class="photo-data">${inertJson(photos)}</script></div></div>`;
+}
+
+/**
  * name → { plan, body, data }. `data` says which generated data the suite
  * serves: 'synthetic' (small hand-made answers in lifecycle.spec.mjs),
  * 'golden' (tests/golden/, the precompute's output on the synthetic corpus) or
@@ -181,6 +200,11 @@ const PAGES = {
     plan: 'photoBrowse',
     data: 'synthetic',
     body: contentMapBlock(),
+  },
+  'photo-gallery': {
+    plan: 'photoBrowse',
+    data: 'synthetic',
+    body: photoGalleryBlock(),
   },
   'spatial-exploration': {
     plan: 'spatial',

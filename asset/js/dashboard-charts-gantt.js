@@ -56,7 +56,7 @@
                 type: 'time',
                 min: Date.UTC(minYear, 0, 1),
                 max: Date.UTC(maxYear + 1, 0, 1),
-                axisLabel: { fontSize: THEME.fontSize }
+                axisLabel: { fontSize: THEME.fontSize, hideOverlap: true }
             },
             yAxis: {
                 type: 'category', data: names,

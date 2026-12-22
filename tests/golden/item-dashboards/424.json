@@ -33,9 +33,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -43,9 +41,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1030,"title":"Archive language (31)"}
-      ],
+      "itemIds": [1030],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -53,9 +49,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -63,15 +57,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1030":"Archive language (31)","1083":"School migration church archive (84)","1085":"Archive city (86)","1113":"Voices church family song (114)"},
   "languages": [
     {"itemId":811,"name":"French","value":2},
     {"itemId":814,"name":"Swahili","value":2},
@@ -82,9 +75,7 @@
   "locations": [
     {
       "itemId": 616,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -92,9 +83,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

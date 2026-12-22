@@ -21,16 +21,7 @@
   "currentLocations": [
     {
       "itemId": 608,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"},
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2600,2601,2602,2603,2604,2605,2606,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -38,12 +29,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"},
-        {"id":1096,"title":"Ritual radio (97)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1084,1096,1098,1111],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -51,15 +37,14 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"}
-      ],
+      "itemIds": [1002],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
       "value": 1
     }
   ],
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1011":"Ritual healing radio (12)","1018":"Language city (19)","1029":"School festival language (30)","1084":"School family radio healing (85)","1092":"City song language (93)","1095":"Road river (96)","1096":"Ritual radio (97)","1098":"Ritual festival road (99)","1111":"Language language radio (112)","1118":"Radio church language (119)","2600":"Gramophone side 1","2601":"Gramophone side 2","2602":"Gramophone side 3","2603":"Gramophone side 4","2604":"Gramophone side 5","2605":"Gramophone side 6","2606":"Gramophone side 7","2607":"Gramophone side 8"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":9},
     {"itemId":816,"name":"Mooré","value":6},
@@ -72,14 +57,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1111,"title":"Language language radio (112)"},
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"}
-      ],
+      "itemIds": [1111,2600,2601,2602,2603,2604],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -87,11 +65,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1018,"title":"Language city (19)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1018,1098,1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -99,11 +73,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -111,10 +81,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1098,1111],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -122,10 +89,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1029,"title":"School festival language (30)"},
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1029,1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -133,9 +97,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -143,9 +105,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1092],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -153,9 +113,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1018,"title":"Language city (19)"}
-      ],
+      "itemIds": [1018],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -163,9 +121,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1011,"title":"Ritual healing radio (12)"}
-      ],
+      "itemIds": [1011],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -173,9 +129,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1092],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -183,9 +137,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1095,"title":"Road river (96)"}
-      ],
+      "itemIds": [1095],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

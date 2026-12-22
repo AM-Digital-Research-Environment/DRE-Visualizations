@@ -14,9 +14,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1098,"title":"Ritual festival road (99)"}
-      ],
+      "itemIds": [1098],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -34,6 +32,7 @@
       {"itemId":603,"lat":11.1771,"lon":-4.2979,"name":"Bobo-Dioulasso"}
     ]
   },
+  "itemTitles": {"1018":"Language city (19)","1026":"Migration festival song harvest (27)","1047":"Market ritual ritual (48)","1079":"City road (80)","1098":"Ritual festival road (99)","1118":"Radio church language (119)","2401":"Field photograph 2","2414":"Field photograph 15"},
   "languages": [
     {"itemId":810,"name":"English","value":2},
     {"itemId":811,"name":"French","value":1},
@@ -45,16 +44,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1018,"title":"Language city (19)"},
-        {"id":1026,"title":"Migration festival song harvest (27)"},
-        {"id":1047,"title":"Market ritual ritual (48)"},
-        {"id":1079,"title":"City road (80)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1118,"title":"Radio church language (119)"},
-        {"id":2401,"title":"Field photograph 2"},
-        {"id":2414,"title":"Field photograph 15"}
-      ],
+      "itemIds": [1018,1026,1047,1079,1098,1118,2401,2414],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -62,9 +52,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1098,"title":"Ritual festival road (99)"}
-      ],
+      "itemIds": [1098],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -72,9 +60,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1018,"title":"Language city (19)"}
-      ],
+      "itemIds": [1018],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -82,9 +68,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

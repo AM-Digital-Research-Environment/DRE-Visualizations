@@ -114,7 +114,11 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
         <?php else: ?>
             <p>
                 <?= $translate('Rebuilding from here needs a GitHub token, saved in the module configuration.') ?>
-                <a href="<?= $this->escapeHtmlAttr($this->url('admin/default', ['controller' => 'module', 'action' => 'configure'], ['query' => ['id' => 'DreVisualizations']])) ?>"><?= $translate('Open the configuration') ?></a>.
+                <?php if ($this->userIsAllowed('Omeka\Controller\Admin\Module', 'configure')): ?>
+                    <a href="<?= $this->escapeHtmlAttr($this->url('admin/default', ['controller' => 'module', 'action' => 'configure'], ['query' => ['id' => 'DreVisualizations']])) ?>"><?= $translate('Open the configuration') ?></a>.
+                <?php else: ?>
+                    <?= $translate('Only a global administrator can add one.') ?>
+                <?php endif; ?>
                 <?= $translate('Without a token, start a build on GitHub:') ?>
                 <a href="<?= $this->escapeHtmlAttr(EmbeddingWorkflow::PAGE) ?>" target="_blank" rel="noopener"><?= $translate('Build semantic embeddings → Run workflow') ?></a>.
             </p>
@@ -158,10 +162,11 @@ $placementText = match ($placement) {
             <?= $translate('The canonical site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code.') ?>
         </p>
         <p>
-            <a href="<?= $this->escapeHtmlAttr($this->url('site/dre-embed', ['site-slug' => $scopeSite['slug']])) ?>" target="_blank" rel="noopener">
+            <?php $embedUrl = $this->url('site/dre-embed', ['site-slug' => $scopeSite['slug']]); ?>
+            <a href="<?= $this->escapeHtmlAttr($embedUrl) ?>" target="_blank" rel="noopener">
                 <?= $this->escapeHtml($scopeSite['title']) ?>
             </a>
-            <code style="margin-left:0.5rem;font-size:0.85em;color:#666;">/s/<?= $this->escapeHtml($scopeSite['slug']) ?>/dre-embed</code>
+            <code style="margin-left:0.5rem;font-size:0.85em;color:#666;"><?= $this->escapeHtml($embedUrl) ?></code>
         </p>
     </section>
 </div>

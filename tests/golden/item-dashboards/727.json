@@ -34,14 +34,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":2450,"title":"Acervo APMESTRENO001"},
-        {"id":2451,"title":"Acervo APMESTRENO002"},
-        {"id":2453,"title":"Acervo APMESTRENO004"},
-        {"id":2454,"title":"Acervo APMESTRENO005"},
-        {"id":2456,"title":"Acervo APMESTRENO007"},
-        {"id":2459,"title":"Acervo TRABNEGRBA003"}
-      ],
+      "itemIds": [2450,2451,2453,2454,2456,2459],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -49,9 +42,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1096,"title":"Ritual radio (97)"}
-      ],
+      "itemIds": [1096],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -59,15 +50,14 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
       "value": 1
     }
   ],
+  "itemTitles": {"1010":"Family radio (11)","1022":"Ritual radio (23)","1034":"Radio memory (35)","1096":"Ritual radio (97)","1108":"Festival language river harvest (109)","2450":"Acervo APMESTRENO001","2451":"Acervo APMESTRENO002","2453":"Acervo APMESTRENO004","2454":"Acervo APMESTRENO005","2456":"Acervo APMESTRENO007","2459":"Acervo TRABNEGRBA003"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":9},
     {"itemId":810,"name":"English","value":3},
@@ -78,15 +68,7 @@
   "locations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":2450,"title":"Acervo APMESTRENO001"},
-        {"id":2451,"title":"Acervo APMESTRENO002"},
-        {"id":2453,"title":"Acervo APMESTRENO004"},
-        {"id":2454,"title":"Acervo APMESTRENO005"},
-        {"id":2456,"title":"Acervo APMESTRENO007"},
-        {"id":2459,"title":"Acervo TRABNEGRBA003"}
-      ],
+      "itemIds": [1010,2450,2451,2453,2454,2456,2459],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -94,9 +76,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1108,"title":"Festival language river harvest (109)"}
-      ],
+      "itemIds": [1108],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -104,9 +84,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"}
-      ],
+      "itemIds": [1010],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -114,9 +92,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1034,"title":"Radio memory (35)"}
-      ],
+      "itemIds": [1034],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -124,9 +100,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -134,9 +108,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

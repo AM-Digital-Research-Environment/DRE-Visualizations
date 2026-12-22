@@ -103,6 +103,10 @@ $services = $application->getServiceManager();
 $services->get('Omeka\Acl')->allow();
 
 if ($phase === 'omeka') {
+    // The installer ends by opening a session. Omeka S 4.3's laminas-session no
+    // longer skips that once output has been sent, so hold this phase's lines
+    // back; PHP flushes them when the process ends, on a failure too.
+    ob_start();
     $expected = trim((string) getenv('EXPECTED_OMEKA_VERSION'));
     if ($expected !== '') verify(\Omeka\Module::VERSION === $expected, "Omeka S $expected booted");
     $series = trim((string) getenv('EXPECTED_PHP_SERIES'));
@@ -197,6 +201,19 @@ switch ($phase) {
         verify($services->get('ModuleManager')->getModule(MODULE_ID) instanceof Module, 'Laminas loads the module class');
         [$site, $items] = $fixture();
         verify(count($items) === 2, 'The seeded site and items read back through the API');
+
+        // A rejected configuration keeps what was typed, except the token.
+        $configurable = $services->get('ModuleManager')->getModule(MODULE_ID);
+        $form = $services->get('ControllerManager')->get('Omeka\Controller\Admin\Module');
+        $form->getRequest()->getPost()->fromArray([
+            Module::SETTING_SITE_ID => (string) $site->id(),
+            Module::SETTING_BASEMAP_LIGHT => 'ftp://typed.example/style.json',
+            Module::SETTING_GITHUB_TOKEN => 'typed-token',
+        ]);
+        verify($configurable->handleConfigForm($form) === false, 'An invalid basemap URL is rejected');
+        $html = html_entity_decode($configurable->getConfigForm($services->get('ViewRenderer')), ENT_QUOTES | ENT_HTML5);
+        verify(str_contains($html, 'ftp://typed.example/style.json'), 'The rejected form shows the typed URL again');
+        verify(!str_contains($html, 'typed-token'), 'A typed token is never sent back');
 
         // Routes, resolved the way a request is: the match, then the real
         // ModuleRouteListener, then the controller manager.

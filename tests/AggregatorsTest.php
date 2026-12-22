@@ -1186,4 +1186,75 @@ check(array_column($wn['windows'][0]['topProjects'] ?? [], 'itemId') === [1211, 
 check($aggregators->buildWhatsNew([1 => ['title' => 'Undated', 'created' => '']], []) === null,
     'whats new: nothing dated, nothing to show');
 
+// --- counts are of distinct items ---
+// One item, two contributors (one of them twice), five subjects, two languages.
+$countItems = [
+    1 => ['title' => 'Item one'], 2 => ['title' => 'Item two'],
+    10 => ['title' => 'Audio'], 11 => ['title' => 'English'], 12 => ['title' => 'French'],
+    20 => ['title' => 'Project A', 'template_id' => 5], 21 => ['title' => 'Project B', 'template_id' => 5],
+    30 => ['title' => 'Jane', 'template_id' => 4], 31 => ['title' => 'John', 'template_id' => 4],
+    32 => ['title' => 'Ada', 'template_id' => 4], 33 => ['title' => 'Bo', 'template_id' => 4],
+    40 => ['title' => 'Home library'], 41 => ['title' => 'Partner library'],
+];
+foreach (range(50, 59) as $n) $countItems[$n] = ['title' => 'Subject ' . $n];
+$countLinks = [
+    1 => [['dcterms:type', '', 10], ['dcterms:language', '', 11], ['dcterms:language', '', 12],
+        ['dcterms:isPartOf', '', 20], ['dcterms:isPartOf', '', 21],
+        ['marcrel:aut', '', 30], ['dcterms:creator', '', 30], ['dcterms:contributor', '', 31],
+        ['dcterms:contributor', '', 32], ['dcterms:contributor', '', 33],
+        ['dcterms:provenance', '', 40], ['dcterms:provenance', '', 41], ['frapo:isFundedBy', '', 41],
+        ...array_map(static fn (int $n): array => ['dcterms:subject', '', $n], range(50, 59))],
+    2 => [['dcterms:type', '', 10], ['dcterms:language', '', 11], ['dcterms:isPartOf', '', 20], ['marcrel:aut', '', 30]],
+];
+$sankey = $aggregators->buildSankey([1, 2], $countLinks, $countItems);
+$flow = [];
+foreach ($sankey['links'] as $l) $flow[$l['source'] . '>' . $l['target']] = $l['value'];
+checkSame(['Jane>Project A' => 2, 'John>Project A' => 1, 'Ada>Project A' => 1, 'Bo>Project A' => 1, 'Project A>Audio' => 2],
+    array_replace(array_fill_keys(['Jane>Project A', 'John>Project A', 'Ada>Project A', 'Bo>Project A', 'Project A>Audio'], null), $flow),
+    'sankey counts an item once per contributor, keeps a fourth one, and once towards its type');
+$burst = $aggregators->buildSunburst([1, 2], $countLinks, $countItems)[0];
+$english = array_column($burst['children'], null, 'name')['English'];
+$size = static function (array $node) use (&$size): float {
+    return isset($node['children']) ? array_sum(array_map($size, $node['children'])) : $node['value'];
+};
+check($burst['items'] === 2 && $english['items'] === 2 && abs($size($burst) - 2.0) < 0.01,
+    'sunburst rings count items, and their slices add up to the items');
+$other = array_column($english['children'], null, 'name')['Other subjects'] ?? null;
+check($other !== null && $other['items'] === 1 && count($english['children']) === 9,
+    'sunburst folds the subjects past the eighth into one slice');
+$collab = $aggregators->buildCollabNetwork(40, 'Home library', [1, 2], $countItems, $countLinks,
+    [40 => ['dcterms:provenance' => [1]], 41 => ['dcterms:provenance' => [1], 'frapo:isFundedBy' => [1]]],
+    [40 => true, 41 => true], ['dcterms:provenance', 'frapo:isFundedBy']);
+checkSame(1, $collab['links'][0]['value'], 'a partner linked twice on one item shares one item');
+$treemap = $aggregators->buildTreemap([1, 2], $countLinks, $countItems, [], '');
+checkSame(['Project A'], array_column($treemap, 'name'), 'an item in two projects is filed under its first in the treemap, as in the sankey');
+
+// --- a two-sided network draws nobody without a link ---
+$people = [];
+$peopleLinks = [];
+foreach (range(100, 109) as $n) {               // ten people at the big institution only
+    $people[$n] = ['title' => 'P' . $n, 'template_id' => 4];
+    $peopleLinks[$n] = [['dcterms:isPartOf', '', 200]];
+}
+$people[110] = ['title' => 'P110', 'template_id' => 4];  // one at a small one
+$peopleLinks[110] = [['dcterms:isPartOf', '', 201]];
+$people[111] = ['title' => 'P111', 'template_id' => 4];  // two affiliations, both cut
+$peopleLinks[111] = [['dcterms:isPartOf', '', 202], ['dcterms:isPartOf', '', 203]];
+foreach ([200, 201, 202, 203] as $n) $people[$n] = ['title' => 'I' . $n, 'class_term' => 'foaf:Organization'];
+$aff = $aggregators->buildGlobalAffiliationNetwork($people, $peopleLinks, 3, 2);
+$ends = array_unique([...array_column($aff['links'], 'source'), ...array_column($aff['links'], 'target')]);
+$names = array_column($aff['nodes'], 'name');
+sort($ends);
+sort($names);
+checkSame($ends, $names, 'affiliation network: every node has a link');
+check(in_array('P110', $names, true) && count($names) === 5, 'affiliation network: a small institution keeps one of its people');
+
+// --- a place takes its country from its hierarchy before its coordinates ---
+$zanzibar = $aggregators->buildCountryIndex([300 => ['lat' => -6.16, 'lon' => 39.19]],
+    $aggregators->loadCountryFeatures(dirname(__DIR__) . '/asset/data/geo/countries.geojson'),
+    [300 => [['dcterms:isPartOf', '', 301]]],
+    [300 => ['title' => 'Zanzibar', 'class_term' => 'dcterms:Location'], 301 => ['title' => 'Tanzania', 'class_term' => 'dcterms:Location']],
+    $aggregators->loadCountryNames(dirname(__DIR__) . '/asset/data/geo/countries.geojson'));
+checkSame([300 => 'United Republic of Tanzania'], $zanzibar, 'an island outside every outline belongs to the country above it');
+
 finish('ALL PHP AGGREGATOR TESTS PASS');

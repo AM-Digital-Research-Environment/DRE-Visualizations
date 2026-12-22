@@ -41,9 +41,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1038,"title":"Migration radio harvest (39)"}
-      ],
+      "itemIds": [1038],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -66,6 +64,7 @@
       [2,1,1]
     ]
   },
+  "itemTitles": {"1026":"Migration festival song harvest (27)","1037":"Harvest memory (38)","1038":"Migration radio harvest (39)","1058":"River harvest (59)"},
   "languageTimeline": {
     "series": [
       {
@@ -101,9 +100,7 @@
   "locations": [
     {
       "itemId": 613,
-      "items": [
-        {"id":1037,"title":"Harvest memory (38)"}
-      ],
+      "itemIds": [1037],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -111,9 +108,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -121,9 +116,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1058,"title":"River harvest (59)"}
-      ],
+      "itemIds": [1058],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -131,9 +124,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -155,9 +146,9 @@
       {"source":"Abubakar, Hauwa","target":"Faith and Public Morality","value":2},
       {"source":"Faith and Public Morality","target":"Field notes","value":1},
       {"source":"Balogun, Tunde","target":"Faith and Public Morality","value":2},
-      {"source":"Faith and Public Morality","target":"Video","value":7},
       {"source":"Sawadogo, Mariam","target":"Faith and Public Morality","value":1},
       {"source":"Bayreuth Academy Working Group","target":"Faith and Public Morality","value":1},
+      {"source":"Faith and Public Morality","target":"Video","value":3},
       {"source":"Okonkwo, Chinedu","target":"Faith and Public Morality","value":1},
       {"source":"Faith and Public Morality","target":"Interview","value":1},
       {"source":"Santos, Ana Clara","target":"Faith and Public Morality","value":1},
@@ -168,9 +159,9 @@
       {"name":"Faith and Public Morality"},
       {"name":"Field notes"},
       {"name":"Balogun, Tunde"},
-      {"name":"Video"},
       {"name":"Sawadogo, Mariam"},
       {"name":"Bayreuth Academy Working Group"},
+      {"name":"Video"},
       {"name":"Okonkwo, Chinedu"},
       {"name":"Interview"},
       {"name":"Santos, Ana Clara"},
@@ -259,65 +250,74 @@
       "children": [
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"capoeira","value":0.25},
+            {"items":1,"name":"Kinship","value":0.25},
+            {"items":1,"name":"mobile phones","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 1,
           "name": "Swahili"
         }
       ],
+      "items": 1,
       "name": "Field notes"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Gender","value":1},
-            {"name":"Language policy","value":1},
-            {"name":"Music","value":1}
+            {"items":1,"name":"Gender","value":0.25},
+            {"items":1,"name":"Language policy","value":1},
+            {"items":1,"name":"Music","value":0.25}
           ],
+          "items": 2,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Gender","value":1},
-            {"name":"Music","value":1}
+            {"items":1,"name":"Gender","value":0.25},
+            {"items":1,"name":"Music","value":0.25}
           ],
+          "items": 1,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"Archives","value":1},
-            {"name":"photography","value":1},
-            {"name":"pilgrimage","value":1}
+            {"items":1,"name":"Archives","value":0.3333},
+            {"items":1,"name":"photography","value":0.3333},
+            {"items":1,"name":"pilgrimage","value":0.3333}
           ],
+          "items": 1,
           "name": "Hausa"
         }
       ],
+      "items": 3,
       "name": "Video"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Christianity","value":1},
-            {"name":"Colonialism","value":1},
-            {"name":"Education","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Christianity","value":0.125},
+            {"items":1,"name":"Colonialism","value":0.125},
+            {"items":1,"name":"Education","value":0.125},
+            {"items":1,"name":"photography","value":0.125}
           ],
+          "items": 1,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Christianity","value":1},
-            {"name":"Colonialism","value":1},
-            {"name":"Education","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Christianity","value":0.125},
+            {"items":1,"name":"Colonialism","value":0.125},
+            {"items":1,"name":"Education","value":0.125},
+            {"items":1,"name":"photography","value":0.125}
           ],
+          "items": 1,
           "name": "Mooré"
         }
       ],
+      "items": 1,
       "name": "Interview"
     }
   ],

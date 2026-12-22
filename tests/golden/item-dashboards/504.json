@@ -2,24 +2,24 @@
   "affiliationNetwork": {
     "categories": ["person","institution"],
     "links": [
-      {"source":"Adeyemi, Folake","target":"Rhodes University","value":1},
-      {"source":"Adeyemi, Folake","target":"Universidade Federal da Bahia","value":1},
-      {"source":"Santos, Ana Clara","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Rhodes University","value":1},
       {"source":"Müller, Katharina","target":"Universidade Federal da Bahia","value":1},
       {"source":"Müller, Katharina","target":"Digital Research Environment Team","value":1},
+      {"source":"Adeyemi, Folake","target":"Rhodes University","value":1},
+      {"source":"Adeyemi, Folake","target":"Universidade Federal da Bahia","value":1},
       {"source":"Dlamini, Thandiwe","target":"Rhodes University","value":1},
-      {"source":"Dlamini, Thandiwe","target":"Institut Fondamental d'Afrique Noire","value":1}
+      {"source":"Dlamini, Thandiwe","target":"Institut Fondamental d'Afrique Noire","value":1},
+      {"source":"Santos, Ana Clara","target":"Rhodes University","value":1}
     ],
     "nodes": [
       {"category":"institution","isSelf":true,"itemId":504,"name":"Rhodes University","value":4},
       {"category":"institution","itemId":503,"name":"Universidade Federal da Bahia","value":2},
       {"category":"institution","itemId":509,"name":"Institut Fondamental d'Afrique Noire","value":1},
       {"category":"institution","itemId":511,"name":"Digital Research Environment Team","value":1},
-      {"category":"person","itemId":400,"name":"Adeyemi, Folake","value":2},
-      {"category":"person","itemId":403,"name":"Santos, Ana Clara","value":1},
       {"category":"person","itemId":404,"name":"Müller, Katharina","value":3},
-      {"category":"person","itemId":408,"name":"Dlamini, Thandiwe","value":2}
+      {"category":"person","itemId":400,"name":"Adeyemi, Folake","value":2},
+      {"category":"person","itemId":408,"name":"Dlamini, Thandiwe","value":2},
+      {"category":"person","itemId":403,"name":"Santos, Ana Clara","value":1}
     ]
   },
   "contributors": [
@@ -39,24 +39,14 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1035,"title":"Language ritual mosque market (36)"},
-        {"id":1038,"title":"Migration radio harvest (39)"},
-        {"id":1046,"title":"School river (47)"},
-        {"id":1073,"title":"Archive mosque (74)"},
-        {"id":1076,"title":"Church mosque road (77)"},
-        {"id":1078,"title":"Festival river language song (79)"},
-        {"id":1107,"title":"Song healing memory road (108)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1016,1022,1035,1038,1046,1073,1076,1078,1107,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
       "value": 10
     }
   ],
+  "itemTitles": {"1016":"Voices city (17)","1022":"Ritual radio (23)","1035":"Language ritual mosque market (36)","1038":"Migration radio harvest (39)","1046":"School river (47)","1073":"Archive mosque (74)","1076":"Church mosque road (77)","1078":"Festival river language song (79)","1107":"Song healing memory road (108)","1109":"Voices family city (110)"},
   "languages": [
     {"itemId":811,"name":"French","value":3},
     {"itemId":814,"name":"Swahili","value":3},
@@ -67,11 +57,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1046,"title":"School river (47)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1022,1046,1109],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -79,9 +65,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1076],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -89,9 +73,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -99,9 +81,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -109,9 +89,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -119,9 +97,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"}
-      ],
+      "itemIds": [1022],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

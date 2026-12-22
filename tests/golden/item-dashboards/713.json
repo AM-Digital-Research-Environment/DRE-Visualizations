@@ -26,15 +26,14 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
       "value": 1
     }
   ],
+  "itemTitles": {"1026":"Migration festival song harvest (27)","1091":"Voices language market ritual (92)","1113":"Voices church family song (114)","1118":"Radio church language (119)"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":3},
     {"itemId":810,"name":"English","value":2},
@@ -45,10 +44,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"},
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1026,1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -56,9 +52,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -66,9 +60,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -76,9 +68,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -86,9 +76,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

@@ -340,8 +340,12 @@
                 rows.push(el('strong', null, node.name));
                 var cat = categories[node.category];
                 if (cat) {
-                    var cs = el('span', 'rv-kg-tip-cat', cat.name);
-                    cs.style.color = colorOf(node.category);
+                    // Swatch and ink, not coloured text: see graph-chrome.js.
+                    var cs = el('span', 'rv-kg-tip-cat');
+                    var swatch = el('span', 'rv-kg-legend-swatch');
+                    swatch.style.background = colorOf(node.category);
+                    cs.appendChild(swatch);
+                    cs.appendChild(el('span', null, cat.name));
                     rows.push(cs);
                 }
                 if (d.value) rows.push(el('span', 'rv-kg-tip-meta', countLabel(d.value)));

@@ -38,9 +38,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"}
-      ],
+      "itemIds": [1003],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -48,9 +46,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -58,15 +54,14 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1071,"title":"Language voices (72)"}
-      ],
+      "itemIds": [1071],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
       "value": 1
     }
   ],
+  "itemTitles": {"1003":"Migration harvest (4)","1071":"Language voices (72)","1105":"Drum radio (106)"},
   "languages": [
     {"itemId":810,"name":"English","value":1},
     {"itemId":811,"name":"French","value":1},

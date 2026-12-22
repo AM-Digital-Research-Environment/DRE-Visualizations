@@ -20,8 +20,10 @@ trait NetworkChartsTrait
     // this trait states what it relies on and PHP checks the signatures.
     abstract public function findItemsLinkingTo(int $entityId, array $reverseLinks, array $terms): array;
     abstract private function connectedTopNodes(array $adj, array $rankNodes, int $maxNodes): array;
+    abstract private function linkedSides(array $hubsOf, array $members, array $hubs, int $maxMembers, int $maxHubs): array;
     abstract private function louvainMultiLevel(array $adj, array $deg, float $m): array;
     abstract private function personTemplateId(): int;
+    abstract private function projectOf(int $iid, array $links, array $items): ?int;
     abstract private function projectTemplateId(): int;
     abstract private function sortCounts(array &$counts): void;
     abstract private function sortCountsByName(array &$counts, array $titles): void;
@@ -100,69 +102,68 @@ trait NetworkChartsTrait
     }
 
     /**
-     * Build contributor -> project -> resource type Sankey flow. Flows are keyed
-     * by item id, not title: a contributor and a type that share a title would
-     * otherwise collapse into one node and turn the flow into a cycle.
+     * Build contributor -> project -> resource type Sankey flow, for the ten
+     * contributors with the most items. Every link counts distinct items: an
+     * item counts once per contributor whatever roles they hold on it, and once
+     * between its project and its type however many people contributed. Flows
+     * are keyed by item id, not title: a contributor and a type that share a
+     * title would otherwise collapse into one node and turn the flow into a cycle.
      */
     public function buildSankey(array $itemIds, array $links, array $items): ?array
     {
-        $flows = [];
+        $rows = [];
         $titles = [];
-        foreach ($itemIds as $iid) {
-            $itemContributors = [];
-            $itemProject = null;
-            $itemTypes = [];
-            foreach ($links[$iid] ?? [] as [$term, $label, $vrid]) {
+        $contribCounts = [];
+        foreach (array_unique($itemIds) as $iid) {
+            $contributors = [];
+            $types = [];
+            foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
                 $title = $items[$vrid]['title'] ?? '';
                 if ($title === '') {
                     continue;
                 }
                 if (Roles::isCredit($term)) {
-                    $itemContributors[] = $vrid;
-                } elseif ($term === Terms::IS_PART_OF && ($items[$vrid]['template_id'] ?? null) === $this->projectTemplateId()) {
-                    // Only a project: a publication's isPartOf is its journal or book.
-                    $itemProject = $vrid;
+                    $contributors[$vrid] = true;
                 } elseif ($term === Terms::TYPE) {
-                    $itemTypes[] = $vrid;
+                    $types[$vrid] = true;
                 } else {
                     continue;
                 }
                 $titles[$vrid] = $title;
             }
-            if (!$itemProject || !$itemContributors || !$itemTypes) {
+            $project = $this->projectOf($iid, $links, $items);
+            $projectTitle = $project === null ? '' : ($items[$project]['title'] ?? '');
+            if ($projectTitle === '' || !$contributors || !$types) {
                 continue;
             }
-            foreach (array_slice($itemContributors, 0, 3) as $c) {
-                foreach ($itemTypes as $t) {
-                    $k = $c . ',' . $itemProject . ',' . $t;
-                    $flows[$k] = ($flows[$k] ?? 0) + 1;
-                }
+            $titles[$project] = $projectTitle;
+            $rows[] = [array_keys($contributors), $project, array_keys($types)];
+            foreach (array_keys($contributors) as $c) {
+                $contribCounts[$c] = ($contribCounts[$c] ?? 0) + 1;
             }
         }
-        if (!$flows) {
+        if (!$rows) {
             return null;
-        }
-
-        $contribCounts = [];
-        foreach ($flows as $k => $v) {
-            $c = (int) strstr($k, ',', true);
-            $contribCounts[$c] = ($contribCounts[$c] ?? 0) + $v;
         }
         $this->sortCountsByName($contribCounts, $titles);
         $topContribs = array_flip(array_slice(array_keys($contribCounts), 0, 10));
 
         $linkMap = [];
         $nodeIds = [];
-        foreach ($flows as $k => $v) {
-            [$c, $p, $t] = array_map('intval', explode(',', $k));
-            if (!isset($topContribs[$c])) {
+        foreach ($rows as [$contributors, $project, $types]) {
+            $shown = array_filter($contributors, static fn (int $c): bool => isset($topContribs[$c]));
+            if (!$shown) {
                 continue;
             }
-            $nodeIds[$c] = true;
-            $nodeIds[$p] = true;
-            $nodeIds[$t] = true;
-            $linkMap[$c . ',' . $p] = ($linkMap[$c . ',' . $p] ?? 0) + $v;
-            $linkMap[$p . ',' . $t] = ($linkMap[$p . ',' . $t] ?? 0) + $v;
+            foreach ($shown as $c) {
+                $nodeIds[$c] = true;
+                $linkMap[$c . ',' . $project] = ($linkMap[$c . ',' . $project] ?? 0) + 1;
+            }
+            $nodeIds[$project] = true;
+            foreach ($types as $t) {
+                $nodeIds[$t] = true;
+                $linkMap[$project . ',' . $t] = ($linkMap[$project . ',' . $t] ?? 0) + 1;
+            }
         }
         $names = $this->uniqueNames(array_intersect_key($titles, $nodeIds));
 
@@ -170,12 +171,12 @@ trait NetworkChartsTrait
         foreach (array_keys($nodeIds) as $id) {
             $nodes[] = ['name' => $names[$id]];
         }
-        $dedupedLinks = [];
+        $flowLinks = [];
         foreach ($linkMap as $k => $v) {
             [$s, $t] = array_map('intval', explode(',', $k));
-            $dedupedLinks[] = ['source' => $names[$s], 'target' => $names[$t], 'value' => $v];
+            $flowLinks[] = ['source' => $names[$s], 'target' => $names[$t], 'value' => $v];
         }
-        return $dedupedLinks ? ['nodes' => $nodes, 'links' => $dedupedLinks] : null;
+        return ['nodes' => $nodes, 'links' => $flowLinks];
     }
 
     /** Build person -> project force graph from an entity's research items. */
@@ -203,28 +204,24 @@ trait NetworkChartsTrait
     private function personProjectGraph(array $itemIds, array $items, array $links, int $maxPersons, int $maxProjects): ?array
     {
         $personProject = [];
+        $projectsOf = [];
         $personCounts = [];
         $projectCounts = [];
 
         foreach ($itemIds as $iid) {
             $itemPersons = [];
-            $itemProject = null;
             foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
-                if ($this->isPersonContributionTerm($term)) {
-                    if (($items[$vrid]['template_id'] ?? null) === $this->personTemplateId()) {
-                        $itemPersons[$vrid] = true;
-                    }
-                } elseif ($term === Terms::IS_PART_OF) {
-                    if (($items[$vrid]['template_id'] ?? null) === $this->projectTemplateId()) {
-                        $itemProject = $vrid;
-                    }
+                if ($this->isPersonContributionTerm($term) && ($items[$vrid]['template_id'] ?? null) === $this->personTemplateId()) {
+                    $itemPersons[$vrid] = true;
                 }
             }
+            $itemProject = $this->projectOf($iid, $links, $items);
             if (!$itemProject || !$itemPersons) {
                 continue;
             }
             foreach (array_keys($itemPersons) as $pid) {
                 $personProject[$pid . ',' . $itemProject] = ($personProject[$pid . ',' . $itemProject] ?? 0) + 1;
+                $projectsOf[$pid][$itemProject] = $itemProject;
                 $personCounts[$pid] = ($personCounts[$pid] ?? 0) + 1;
             }
             $projectCounts[$itemProject] = ($projectCounts[$itemProject] ?? 0) + 1;
@@ -235,8 +232,10 @@ trait NetworkChartsTrait
 
         $this->sortCounts($personCounts);
         $this->sortCounts($projectCounts);
-        $topPersons = array_flip(array_slice(array_keys($personCounts), 0, $maxPersons));
-        $topProjects = array_flip(array_slice(array_keys($projectCounts), 0, $maxProjects));
+        [$persons, $projects] = $this->linkedSides(array_map('array_values', $projectsOf),
+            array_keys($personCounts), array_keys($projectCounts), $maxPersons, $maxProjects);
+        $topPersons = array_flip($persons);
+        $topProjects = array_flip($projects);
         $names = $this->uniqueNames(
             $this->titlesFor(array_keys($topPersons), $items, 'Person')
             + $this->titlesFor(array_keys($topProjects), $items, 'Project')
@@ -394,8 +393,10 @@ trait NetworkChartsTrait
 
         $this->sortCounts($personCounts);
         $this->sortCounts($institutionCounts);
-        $topPersons = array_flip(array_slice(array_keys($personCounts), 0, $maxPersons));
-        $topInstitutions = array_flip(array_slice(array_keys($institutionCounts), 0, $maxInstitutions));
+        [$persons, $institutions] = $this->linkedSides($personAffiliations,
+            array_keys($personCounts), array_keys($institutionCounts), $maxPersons, $maxInstitutions);
+        $topPersons = array_flip($persons);
+        $topInstitutions = array_flip($institutions);
         $names = $this->uniqueNames(
             $this->titlesFor(array_keys($topPersons), $items, 'Person')
             + $this->titlesFor(array_keys($topInstitutions), $items, 'Institution')
@@ -510,7 +511,7 @@ trait NetworkChartsTrait
         $affiliatedPersons = [];
         foreach ($affiliated as $pid) {
             if (($items[$pid]['template_id'] ?? null) === $this->personTemplateId()) {
-                $affiliatedPersons[] = $pid;
+                $affiliatedPersons[$pid] = $pid;
             }
         }
         if (!$affiliatedPersons) {
@@ -521,20 +522,27 @@ trait NetworkChartsTrait
         $personAffl = [];
         foreach ($affiliatedPersons as $pid) {
             $affls = [];
-            foreach ($links[$pid] ?? [] as [$term, $label, $vrid]) {
+            foreach ($links[$pid] ?? [] as [$term, , $vrid]) {
                 if (Terms::isAffiliation($term, $items, $vrid)) {
-                    $affls[] = $vrid;
-                    $instCounts[$vrid] = ($instCounts[$vrid] ?? 0) + 1;
+                    $affls[$vrid] = $vrid;
                 }
             }
-            $personAffl[$pid] = $affls;
+            foreach ($affls as $vrid) {
+                $instCounts[$vrid] = ($instCounts[$vrid] ?? 0) + 1;
+            }
+            $personAffl[$pid] = array_values($affls);
         }
 
         $this->sortCounts($instCounts);
-        $topInsts = array_flip(array_slice(array_keys($instCounts), 0, $maxNodes));
+        // Everyone here is linked to this institution, so ranking people by their
+        // affiliations keeps the ones who tie it to another.
+        $affiliationCounts = array_map('count', $personAffl);
+        $this->sortCounts($affiliationCounts);
+        [$shownPersons, $shownInsts] = $this->linkedSides($personAffl,
+            array_keys($affiliationCounts), array_keys($instCounts), $maxNodes, $maxNodes);
+        $topInsts = array_flip($shownInsts);
         $topInsts[$instId] = true;
 
-        $shownPersons = array_slice($affiliatedPersons, 0, $maxNodes);
         $names = $this->uniqueNames([$instId => $instTitle]
             + $this->titlesFor(array_keys($topInsts), $items, 'Institution')
             + $this->titlesFor($shownPersons, $items, 'Person'));
@@ -567,10 +575,15 @@ trait NetworkChartsTrait
         $collabCounts = [];
         $instTermsSet = array_flip($instTerms);
         foreach ($itemIds as $iid) {
-            foreach ($links[$iid] ?? [] as [$term, $label, $vrid]) {
+            // Once per item: a partner that both holds and is credited on it shares one item.
+            $partners = [];
+            foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
                 if (isset($instTermsSet[$term]) && $vrid !== $instId && isset($instSet[$vrid])) {
-                    $collabCounts[$vrid] = ($collabCounts[$vrid] ?? 0) + 1;
+                    $partners[$vrid] = true;
                 }
+            }
+            foreach (array_keys($partners) as $vrid) {
+                $collabCounts[$vrid] = ($collabCounts[$vrid] ?? 0) + 1;
             }
         }
         if (!$collabCounts) {

@@ -14,7 +14,7 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
     var toEntries = ns.toEntries, addClickHandler = ns.addClickHandler;
 
@@ -43,12 +43,15 @@
         return btn;
     }
 
-    ns.charts.buildBarChart = function (el, data, siteBase) {
+    ns.charts.buildBarChart = function (el, data, siteBase, dashboard) {
         // Largest first; Array#sort is stable, so ties keep the precompute's
         // order (alphabetical).
         var all = toEntries(data).slice().sort(function (a, b) { return b.value - a.value; });
         if (!all.length) return;
         var chart = initChart(el);
+        // A bar has its name beside it, so past the palette's end the colours
+        // may start again (core/categories.js).
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
         var narrow = window.matchMedia && window.matchMedia('(max-width: 599px)').matches;
         var pageSize = narrow ? PAGE_SIZE_NARROW : PAGE_SIZE;
         // A full-width panel has room for long names (journal titles run past
@@ -89,8 +92,8 @@
                 },
                 series: [{
                     type: 'bar',
-                    data: shown.map(function (e, i) {
-                        return { value: e.value, itemId: e.itemId, itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [0, 3, 3, 0] } };
+                    data: shown.map(function (e) {
+                        return { value: e.value, itemId: e.itemId, itemStyle: { color: scale.cycled(e.name), borderRadius: [0, 3, 3, 0] } };
                     }),
                     barMaxWidth: THEME.barMaxWidth
                 }]
@@ -100,10 +103,7 @@
         render();
         addClickHandler(chart, function () { return shown; }, siteBase);
         // The whole list, for the CSV download and the data table (core/toolbar.js).
-        chart.csvRows = function () {
-            return [[ns.t('series', 'Series'), ns.t('category', 'Category'), ns.t('value', 'Value')]]
-                .concat(all.map(function (e) { return ['bar', e.name, e.value]; }));
-        };
+        chart.csvRows = function () { return ns.entryCsvRows(all); };
 
         // A single page needs no pager, and keeps the dashboard's
         // dispose-and-rebuild on a light/dark switch.
@@ -113,8 +113,8 @@
         }
         if (pages < 2 || !el.parentNode) return chart;
 
-        // A light/dark switch re-renders the page in place (COLORS and THEME are
-        // updated in place), so the pager and the reader's page survive it.
+        // A light/dark switch re-renders the page in place (ns.COLORS and THEME
+        // are updated in place), so the pager and the reader's page survive it.
         chart._rvRebuild = render;
 
         var status = ns.el('span', 'rv-bar-pager-status');

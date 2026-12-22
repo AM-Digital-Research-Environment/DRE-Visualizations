@@ -8,7 +8,7 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart;
     var buildDataZoom = ns.buildDataZoom;
 
@@ -18,10 +18,15 @@
      * Shared stacked area builder.
      * Data format: { years: string[], series: [{ name, data: number[] }] }
      */
-    function buildStackedArea(el, data, stackKey) {
+    function buildStackedArea(el, data, stackKey, dashboard) {
         if (!data || !data.years || !data.series || data.years.length < 2) return;
         var chart = initChart(el);
-        var hasZoom = data.years.length > 15;
+        // Every year from first to last, and a colour per name that the other
+        // charts of the page share (core/base.js, core/categories.js).
+        var full = ns.fillYearSeries(data);
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
+        var series = ns.foldCategories(full.series, scale, ns.sumSeries);
+        var hasZoom = full.years.length > 15;
         var bottomMargin = hasZoom ? 90 : 50;
 
         chart.setOption({
@@ -41,16 +46,17 @@
             grid: { left: 50, right: 30, top: 20, bottom: bottomMargin },
             xAxis: {
                 type: 'category',
-                data: data.years,
+                data: full.years,
                 boundaryGap: false,
                 axisLabel: { fontSize: THEME.fontSize }
             },
             yAxis: {
                 type: 'value',
+                minInterval: 1,   // counts: no 0.5 items on a small page
                 axisLabel: { fontSize: THEME.fontSize }
             },
-            dataZoom: buildDataZoom(data.years.length),
-            series: data.series.map(function (s, i) {
+            dataZoom: buildDataZoom(full.years.length),
+            series: series.map(function (s) {
                 return {
                     name: s.name,
                     type: 'line',
@@ -60,22 +66,23 @@
                     symbol: 'circle',
                     symbolSize: 4,
                     lineStyle: { width: 2 },
-                    itemStyle: { color: COLORS[i % COLORS.length] },
+                    itemStyle: { color: scale.color(s.name) },
                     data: s.data
                 };
             })
         });
 
+        chart.csvRows = function () { return ns.yearSeriesCsvRows(full); };
         return chart;
     }
 
     /** Subject Temporal Trends — top subjects by year. */
-    ns.charts.buildSubjectTrends = function (el, data) {
-        return buildStackedArea(el, data, 'subjects');
+    ns.charts.buildSubjectTrends = function (el, data, siteBase, dashboard) {
+        return buildStackedArea(el, data, 'subjects', dashboard);
     };
 
     /** Language × Time — language distribution by year. */
-    ns.charts.buildLanguageTimeline = function (el, data) {
-        return buildStackedArea(el, data, 'languages');
+    ns.charts.buildLanguageTimeline = function (el, data, siteBase, dashboard) {
+        return buildStackedArea(el, data, 'languages', dashboard);
     };
 })();

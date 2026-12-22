@@ -2,16 +2,16 @@
   "affiliationNetwork": {
     "categories": ["person","institution"],
     "links": [
-      {"source":"Balogun, Tunde","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
       {"source":"Achieng, Grace","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
       {"source":"Achieng, Grace","target":"University of Lagos African Cluster Centre (LACC)","value":1},
+      {"source":"Balogun, Tunde","target":"CEAO Centro de Estudos Afro-Orientais","value":1},
       {"source":"Ferreira, Luíza","target":"CEAO Centro de Estudos Afro-Orientais","value":1}
     ],
     "nodes": [
       {"category":"institution","isSelf":true,"itemId":508,"name":"CEAO Centro de Estudos Afro-Orientais","value":3},
       {"category":"institution","itemId":501,"name":"University of Lagos African Cluster Centre (LACC)","value":1},
-      {"category":"person","itemId":415,"name":"Balogun, Tunde","value":1},
       {"category":"person","itemId":416,"name":"Achieng, Grace","value":2},
+      {"category":"person","itemId":415,"name":"Balogun, Tunde","value":1},
       {"category":"person","itemId":418,"name":"Ferreira, Luíza","value":1}
     ]
   },

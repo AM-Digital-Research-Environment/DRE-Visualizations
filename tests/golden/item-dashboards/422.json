@@ -48,6 +48,7 @@
     ]
   },
   "currentLocations": [],
+  "itemTitles": {"1026":"Migration festival song harvest (27)","1091":"Voices language market ritual (92)"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":3},
     {"itemId":814,"name":"Swahili","value":3},
@@ -59,9 +60,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -69,9 +68,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -79,9 +76,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -89,9 +84,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

@@ -8,9 +8,8 @@
  * JSONs, and renders paired charts + an overlaid radar headline + overlap stats.
  *
  * Depends on:
- *   - dashboard-core.js        (THEME, COLORS, helpers)
+ *   - dashboard-core.js        (THEME, COLORS, ns.comparedCategories, helpers)
  *   - dashboard-registry.js    (CHART_MAP, CHART_LABELS)
- *   - dashboard-compare-unify.js (ns.unifyForComparison)
  */
 (function () {
     'use strict';
@@ -25,7 +24,9 @@
     // Interface copy is resolved once, at load, with literal keys so the string
     // extractor (scripts/lib/client-strings.mjs) sees every one of them. Each type
     // carries its noun in the forms the sentences below need, rather than
-    // lower-casing a translated label (which would break, e.g., German nouns).
+    // lower-casing a translated label (which would break, e.g., German nouns);
+    // the search prompt is written out per type, because its article depends on
+    // the noun ("an institution").
     var t = function (key, fallback) { return ns.t(key, fallback); };
     var CHART = {
         itemsByYearType: t('compareChartItemsByYearType', 'Items by year and type'),
@@ -43,52 +44,52 @@
             index: 'projects-index.json', label: t('compareTypeProjects', 'Projects'),
             singular: t('compareTypeProject', 'Project'),
             nounPlural: t('compareNounProjects', 'projects'), nounSingular: t('compareNounProject', 'project'),
+            search: t('compareSearchProjects', 'Search for a project…'),
             charts: [
                 { key: 'stackedTimeline', label: CHART.itemsByYearType, tall: false },
                 { key: 'types',           label: CHART.types,           tall: false },
                 { key: 'languages',       label: CHART.languages,       tall: false },
                 { key: 'subjects',        label: CHART.subjects,        tall: true  }
             ],
-            unifyKeys: ['types', 'languages', 'subjects'],
             overlapKey: 'subjects', overlapLabel: SUBJECT_OVERLAP, radar: true, grouped: true
         },
         people: {
             index: 'people-index.json', label: t('compareTypePeople', 'People'),
             singular: t('compareTypePerson', 'Person'),
             nounPlural: t('compareNounPeople', 'people'), nounSingular: t('compareNounPerson', 'person'),
+            search: t('compareSearchPeople', 'Search for a person…'),
             charts: [
                 { key: 'timeline',  label: CHART.itemsByYear, tall: false },
                 { key: 'types',     label: CHART.types,       tall: false },
                 { key: 'languages', label: CHART.languages,   tall: false },
                 { key: 'subjects',  label: CHART.subjects,    tall: true  }
             ],
-            unifyKeys: ['types', 'languages', 'subjects'],
             overlapKey: 'subjects', overlapLabel: SUBJECT_OVERLAP, radar: true, grouped: false
         },
         institutions: {
             index: 'institutions-index.json', label: t('compareTypeInstitutions', 'Institutions'),
             singular: t('compareTypeInstitution', 'Institution'),
             nounPlural: t('compareNounInstitutions', 'institutions'), nounSingular: t('compareNounInstitution', 'institution'),
+            search: t('compareSearchInstitutions', 'Search for an institution…'),
             charts: [
                 { key: 'timeline',  label: CHART.itemsByYear, tall: false },
                 { key: 'types',     label: CHART.types,       tall: false },
                 { key: 'languages', label: CHART.languages,   tall: false },
                 { key: 'subjects',  label: CHART.subjects,    tall: true  }
             ],
-            unifyKeys: ['types', 'languages', 'subjects'],
             overlapKey: 'subjects', overlapLabel: SUBJECT_OVERLAP, radar: true, grouped: false
         },
         subjects: {
             index: 'subjects-index.json', label: t('compareTypeSubjects', 'Subjects'),
             singular: t('compareTypeSubject', 'Subject'),
             nounPlural: t('compareNounSubjects', 'subjects'), nounSingular: t('compareNounSubject', 'subject'),
+            search: t('compareSearchSubjects', 'Search for a subject…'),
             charts: [
                 { key: 'timeline',   label: CHART.itemsByYear, tall: false },
                 { key: 'types',      label: CHART.types,       tall: false },
                 { key: 'languages',  label: CHART.languages,   tall: false },
                 { key: 'coSubjects', label: CHART.coSubjects,  tall: true  }
             ],
-            unifyKeys: ['types', 'languages', 'coSubjects'],
             overlapKey: 'coSubjects', overlapLabel: t('compareSharedSubjectOverlap', 'shared subject overlap'),
             radar: false, grouped: false
         },
@@ -96,19 +97,20 @@
             index: 'languages-index.json', label: t('compareTypeLanguages', 'Languages'),
             singular: t('compareTypeLanguage', 'Language'),
             nounPlural: t('compareNounLanguages', 'languages'), nounSingular: t('compareNounLanguage', 'language'),
+            search: t('compareSearchLanguages', 'Search for a language…'),
             charts: [
                 { key: 'timeline',     label: CHART.itemsByYear,  tall: false },
                 { key: 'types',        label: CHART.types,        tall: false },
                 { key: 'subjects',     label: CHART.subjects,     tall: true  },
                 { key: 'contributors', label: CHART.contributors, tall: false }
             ],
-            unifyKeys: ['types', 'subjects', 'contributors'],
             overlapKey: 'subjects', overlapLabel: SUBJECT_OVERLAP, radar: false, grouped: false
         },
         genres: {
             index: 'genres-index.json', label: t('compareTypeGenres', 'Genres'),
             singular: t('compareTypeGenre', 'Genre'),
             nounPlural: t('compareNounGenres', 'genres'), nounSingular: t('compareNounGenre', 'genre'),
+            search: t('compareSearchGenres', 'Search for a genre…'),
             charts: [
                 { key: 'timeline',     label: CHART.itemsByYear,  tall: false },
                 { key: 'types',        label: CHART.types,        tall: false },
@@ -116,7 +118,6 @@
                 { key: 'subjects',     label: CHART.subjects,     tall: true  },
                 { key: 'contributors', label: CHART.contributors, tall: false }
             ],
-            unifyKeys: ['types', 'languages', 'subjects', 'contributors'],
             overlapKey: 'subjects', overlapLabel: SUBJECT_OVERLAP, radar: false, grouped: false
         }
     };
@@ -225,7 +226,7 @@
         input.setAttribute('aria-expanded', 'false');
         input.setAttribute('aria-controls', listId);
         input.setAttribute('aria-labelledby', uid + '-label');
-        input.placeholder = ns.fill(t('compareSearchFor', 'Search for a {type}…'), { type: cfg.nounSingular });
+        input.placeholder = cfg.search;
 
         var list = document.createElement('ul');
         list.className = 'rv-combobox-list';
@@ -270,9 +271,10 @@
         function renderList(query) {
             ns.setChildren(list);
             activeOptions = [];
-            var q = (query || '').toLowerCase().trim();
+            // Accents aside: "cote" finds "Côte d'Ivoire".
+            var q = ns.fold(query).trim();
             var matched = q
-                ? entries.filter(function (p) { return (p.name || '').toLowerCase().indexOf(q) >= 0; })
+                ? entries.filter(function (p) { return ns.fold(p.name).indexOf(q) >= 0; })
                 : entries.slice();
 
             if (!matched.length) {
@@ -459,18 +461,18 @@
         return panel;
     }
 
-    function buildChartPair(key, label, leftData, rightData, siteBase, tall) {
+    function buildChartPair(key, label, leftData, rightData, siteBase, tall, categories) {
         var container = document.createElement('div');
         container.className = 'compare-chart-row';
-        container.appendChild(buildChartSide(key, label + ' (A)', leftData, siteBase, tall));
-        container.appendChild(buildChartSide(key, label + ' (B)', rightData, siteBase, tall));
+        container.appendChild(buildChartSide(key, label + ' (A)', leftData, siteBase, tall, categories));
+        container.appendChild(buildChartSide(key, label + ' (B)', rightData, siteBase, tall, categories));
         return container;
     }
 
     /** Pending chart inits — deferred until DOM is ready. */
     var pendingCharts = [];
 
-    function buildChartSide(key, label, data, siteBase, tall) {
+    function buildChartSide(key, label, data, siteBase, tall, categories) {
         var panel = document.createElement('div');
         panel.className = 'chart-panel compare-chart-panel';
 
@@ -500,7 +502,7 @@
         el.setAttribute('data-chart', key);
         panel.appendChild(el);
 
-        pendingCharts.push({ el: el, key: key, data: chartData, siteBase: siteBase, panel: panel });
+        pendingCharts.push({ el: el, key: key, data: chartData, siteBase: siteBase, panel: panel, categories: categories });
         return panel;
     }
 
@@ -510,7 +512,7 @@
         requestAnimationFrame(function () {
             charts.forEach(function (p) {
                 if (p.el.isConnected && ns.CHART_MAP && ns.CHART_MAP[p.key]) {
-                    var chart = ns.buildChart(function () { return ns.CHART_MAP[p.key](p.el, p.data, p.siteBase); });
+                    var chart = ns.buildChart(function () { return ns.CHART_MAP[p.key](p.el, p.data, p.siteBase, p.categories); });
                     // No panel fullscreen: the block expands whole, selectors included.
                     if (chart) ns.attachToolbar(p.panel, chart, { fullscreen: false });
                 }
@@ -550,7 +552,9 @@
 
         loadType(activeType);
 
-        function loadType(type) {
+        // `refocus`: the reader pressed a type button, which goes with everything
+        // else in the block; its successor takes the focus once it is there.
+        function loadType(type, refocus) {
             disposeType();
             if (ns.disposeWithin) ns.disposeWithin(container);
             activeType = type;
@@ -563,18 +567,18 @@
             ns.fetchDataJson('item-dashboards/' + cfg.index,
                 typeController ? { signal: typeController.signal } : {}).then(function (entries) {
                 if (requestId !== typeRequestId) return;
-                renderType(cfg, entries);
+                renderType(cfg, entries, refocus);
                 state.ready();
             }).catch(function (error) {
                 if (error && error.name === 'AbortError') return;
                 if (requestId !== typeRequestId) return;
                 console.error('DreVisualizations compare:', error);
                 state.error(ns.fill(t('compareListError', 'The list of {types} could not be loaded.'),
-                    { types: cfg.nounPlural }), function () { loadType(type); });
+                    { types: cfg.nounPlural }), function () { loadType(type, refocus); });
             });
         }
 
-        function renderType(cfg, entries) {
+        function renderType(cfg, entries, refocus) {
             ns.setChildren(container);
             var leftId = null, rightId = null;
             var leftData = null, rightData = null;
@@ -596,7 +600,12 @@
             container.appendChild(header);
 
             if (hasSwitcher) {
-                container.appendChild(buildSwitcher(activeType, function (type) { loadType(type); }));
+                var switcher = buildSwitcher(activeType, function (type) { loadType(type, true); });
+                container.appendChild(switcher);
+                // Not if the reader has moved on while the list loaded.
+                if (refocus && (!document.activeElement || document.activeElement === document.body)) {
+                    switcher.querySelector('[aria-pressed="true"]').focus();
+                }
             }
 
             var selectors = document.createElement('div');
@@ -660,17 +669,10 @@
                     return;
                 }
 
-                var unify = ns.unifyForComparison;
-                var uLeft = leftData ? JSON.parse(JSON.stringify(leftData)) : null;
-                var uRight = rightData ? JSON.parse(JSON.stringify(rightData)) : null;
-                if (uLeft && uRight && unify) {
-                    cfg.unifyKeys.forEach(function (key) {
-                        var order = unify.buildUnifiedOrder(uLeft, uRight, key);
-                        uLeft = unify.reorderEntries(uLeft, key, order);
-                        uRight = unify.reorderEntries(uRight, key, order);
-                    });
-                    unify.unifyStackedSeries(uLeft, uRight, 'stackedTimeline');
-                }
+                // One colour per category on both sides: every pair of charts
+                // is coloured from the categories of the two together.
+                var categories = ns.comparedCategories(leftData, rightData,
+                    cfg.charts.map(function (c) { return c.key; }));
 
                 var statsDiv = document.createElement('div');
                 // eslint-disable-next-line no-unsanitized/property -- buildStatsPanel escapes every value it inserts
@@ -695,7 +697,7 @@
                 }
 
                 cfg.charts.forEach(function (c) {
-                    content.appendChild(buildChartPair(c.key, c.label, uLeft, uRight, siteBase, c.tall));
+                    content.appendChild(buildChartPair(c.key, c.label, leftData, rightData, siteBase, c.tall, categories));
                 });
 
                 flushPendingCharts();

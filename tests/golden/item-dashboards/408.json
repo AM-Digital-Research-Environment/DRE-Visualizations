@@ -52,9 +52,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":2503,"title":"ILAM article 4"}
-      ],
+      "itemIds": [2503],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -62,9 +60,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1075,"title":"Road festival voices (76)"}
-      ],
+      "itemIds": [1075],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -72,9 +68,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -82,15 +76,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1008":"Market river river (9)","1015":"City family (16)","1016":"Voices city (17)","1039":"Ritual archive ritual (40)","1075":"Road festival voices (76)","1108":"Festival language river harvest (109)","2503":"ILAM article 4"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":3},
     {"itemId":813,"name":"Yoruba","value":3},
@@ -102,11 +95,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1016,1039,1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -114,10 +103,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1015,"title":"City family (16)"}
-      ],
+      "itemIds": [1016,1015],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -125,9 +111,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1108,"title":"Festival language river harvest (109)"}
-      ],
+      "itemIds": [1108],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -135,9 +119,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -145,9 +127,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",

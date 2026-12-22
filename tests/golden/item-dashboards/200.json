@@ -157,11 +157,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1020,1098,1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -169,11 +165,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1030,"title":"Archive language (31)"},
-        {"id":1062,"title":"Road festival river radio (63)"},
-        {"id":1075,"title":"Road festival voices (76)"}
-      ],
+      "itemIds": [1030,1062,1075],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -181,11 +173,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"},
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1085,"title":"Archive city (86)"}
-      ],
+      "itemIds": [1012,1013,1085],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -193,11 +181,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1076,"title":"Church mosque road (77)"},
-        {"id":1078,"title":"Festival river language song (79)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1076,1078,1109],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -205,10 +189,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1003,1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -216,10 +197,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1028,1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -227,10 +205,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1099,"title":"Festival road mosque voices (100)"}
-      ],
+      "itemIds": [1069,1099],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -238,10 +213,7 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"},
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1036,1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -249,9 +221,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -339,6 +309,7 @@
       [4,2,1]
     ]
   },
+  "itemTitles": {"1003":"Migration harvest (4)","1006":"Mosque memory archive (7)","1010":"Family radio (11)","1012":"Healing church (13)","1013":"Road harvest (14)","1015":"City family (16)","1017":"Radio city family (18)","1020":"Migration ritual memory (21)","1021":"Road radio harvest (22)","1028":"School festival ritual (29)","1030":"Archive language (31)","1033":"Market road road (34)","1036":"Radio road mosque healing (37)","1041":"Road song festival (42)","1043":"Mosque healing (44)","1048":"Drum migration market drum (49)","1062":"Road festival river radio (63)","1064":"Healing language ritual (65)","1069":"City song language mosque (70)","1072":"Language language (73)","1075":"Road festival voices (76)","1076":"Church mosque road (77)","1078":"Festival river language song (79)","1082":"Festival market market school (83)","1085":"Archive city (86)","1088":"Drum family church city (89)","1092":"City song language (93)","1098":"Ritual festival road (99)","1099":"Festival road mosque voices (100)","1100":"Church drum (101)","1101":"Family mosque (102)","1104":"Festival family road river (105)","1108":"Festival language river harvest (109)","1109":"Voices family city (110)","1113":"Voices church family song (114)","1116":"Church archive (117)","1118":"Radio church language (119)"},
   "languageTimeline": {
     "series": [
       {
@@ -384,13 +355,7 @@
   "locations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1092,"title":"City song language (93)"},
-        {"id":1101,"title":"Family mosque (102)"},
-        {"id":1104,"title":"Festival family road river (105)"}
-      ],
+      "itemIds": [1010,1082,1092,1101,1104],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -398,12 +363,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"},
-        {"id":1028,"title":"School festival ritual (29)"},
-        {"id":1033,"title":"Market road road (34)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1015,1028,1033,1100],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -411,12 +371,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1092,"title":"City song language (93)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1069,1082,1092,1109],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -424,11 +379,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1076,"title":"Church mosque road (77)"}
-      ],
+      "itemIds": [1010,1017,1076],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -436,11 +387,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1021,"title":"Road radio harvest (22)"},
-        {"id":1028,"title":"School festival ritual (29)"},
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1021,1028,1048],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -448,11 +395,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"},
-        {"id":1048,"title":"Drum migration market drum (49)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1036,1048,1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -460,11 +403,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1062,"title":"Road festival river radio (63)"},
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1043,1062,1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -472,11 +411,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1017,1020,1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -484,11 +419,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1109,"title":"Voices family city (110)"}
-      ],
+      "itemIds": [1013,1043,1109],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -496,10 +427,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"},
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1041,1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -507,10 +435,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1098,"title":"Ritual festival road (99)"},
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1098,1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -518,10 +443,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1098,"title":"Ritual festival road (99)"}
-      ],
+      "itemIds": [1006,1098],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -529,10 +451,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1006,1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -540,10 +459,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1072,"title":"Language language (73)"}
-      ],
+      "itemIds": [1020,1072],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -551,9 +467,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1108,"title":"Festival language river harvest (109)"}
-      ],
+      "itemIds": [1108],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -561,9 +475,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -587,40 +499,40 @@
   ],
   "sankey": {
     "links": [
-      {"source":"Kaboré, Paul","target":"Kinship Across Borders","value":4},
-      {"source":"Kinship Across Borders","target":"Field notes","value":8},
+      {"source":"Kaboré, Paul","target":"Kinship Across Borders","value":3},
+      {"source":"Kinship Across Borders","target":"Field notes","value":5},
       {"source":"Kinship Across Borders","target":"Photograph","value":3},
-      {"source":"Adeyemi, Folake","target":"Urban Ecologies of Lagos","value":5},
-      {"source":"Urban Ecologies of Lagos","target":"Video","value":3},
-      {"source":"Urban Ecologies of Lagos","target":"Sound recording","value":9},
-      {"source":"Kiprop, David","target":"Urban Ecologies of Lagos","value":4},
-      {"source":"Dlamini, Thandiwe","target":"Urban Ecologies of Lagos","value":2},
-      {"source":"Kinship Across Borders","target":"Interview","value":3},
-      {"source":"Santos, Ana Clara","target":"Afro-Brazilian Memory Work","value":12},
-      {"source":"Afro-Brazilian Memory Work","target":"Sound recording","value":8},
-      {"source":"Afro-Brazilian Memory Work","target":"Interview","value":9},
+      {"source":"Adeyemi, Folake","target":"Urban Ecologies of Lagos","value":3},
+      {"source":"Kiprop, David","target":"Urban Ecologies of Lagos","value":2},
+      {"source":"Dlamini, Thandiwe","target":"Urban Ecologies of Lagos","value":1},
+      {"source":"Urban Ecologies of Lagos","target":"Video","value":1},
+      {"source":"Urban Ecologies of Lagos","target":"Sound recording","value":4},
+      {"source":"Kinship Across Borders","target":"Interview","value":2},
+      {"source":"Santos, Ana Clara","target":"Afro-Brazilian Memory Work","value":11},
+      {"source":"Afro-Brazilian Memory Work","target":"Sound recording","value":6},
+      {"source":"Afro-Brazilian Memory Work","target":"Interview","value":6},
       {"source":"Diallo, Fatoumata","target":"Kinship Across Borders","value":5},
-      {"source":"Ferreira, Luíza","target":"Afro-Brazilian Memory Work","value":6},
-      {"source":"Afro-Brazilian Memory Work","target":"Field notes","value":5},
+      {"source":"Ferreira, Luíza","target":"Afro-Brazilian Memory Work","value":5},
+      {"source":"Afro-Brazilian Memory Work","target":"Field notes","value":4},
       {"source":"Ouédraogo, Issa","target":"Afro-Brazilian Memory Work","value":2},
       {"source":"Dlamini, Thandiwe","target":"Kinship Across Borders","value":2},
       {"source":"Oliveira, Rafael","target":"Afro-Brazilian Memory Work","value":4},
-      {"source":"Afro-Brazilian Memory Work","target":"Video","value":6},
       {"source":"Diallo, Fatoumata","target":"Afro-Brazilian Memory Work","value":3},
+      {"source":"Afro-Brazilian Memory Work","target":"Video","value":3},
       {"source":"Ouédraogo, Issa","target":"Kinship Across Borders","value":7},
       {"source":"Oliveira, Rafael","target":"Kinship Across Borders","value":1},
-      {"source":"Okonkwo, Chinedu","target":"Urban Ecologies of Lagos","value":7},
+      {"source":"Okonkwo, Chinedu","target":"Urban Ecologies of Lagos","value":4},
       {"source":"Urban Ecologies of Lagos","target":"Interview","value":1},
       {"source":"Afro-Brazilian Memory Work","target":"Photograph","value":2},
-      {"source":"Kinship Across Borders","target":"Video","value":5},
-      {"source":"Kinship Across Borders","target":"Sound recording","value":3},
+      {"source":"Kinship Across Borders","target":"Video","value":4},
       {"source":"Kiprop, David","target":"Kinship Across Borders","value":2},
+      {"source":"Kinship Across Borders","target":"Sound recording","value":1},
       {"source":"Kiprop, David","target":"Afro-Brazilian Memory Work","value":1},
       {"source":"Dlamini, Thandiwe","target":"Afro-Brazilian Memory Work","value":1},
-      {"source":"Urban Ecologies of Lagos","target":"Photograph","value":6},
+      {"source":"Urban Ecologies of Lagos","target":"Photograph","value":3},
       {"source":"Ferreira, Luíza","target":"Kinship Across Borders","value":1},
       {"source":"Kaboré, Paul","target":"Afro-Brazilian Memory Work","value":1},
-      {"source":"Ouédraogo, Issa","target":"Urban Ecologies of Lagos","value":2},
+      {"source":"Ouédraogo, Issa","target":"Urban Ecologies of Lagos","value":1},
       {"source":"Urban Ecologies of Lagos","target":"Journal article","value":1}
     ],
     "nodes": [
@@ -629,11 +541,11 @@
       {"name":"Field notes"},
       {"name":"Photograph"},
       {"name":"Adeyemi, Folake"},
+      {"name":"Kiprop, David"},
+      {"name":"Dlamini, Thandiwe"},
       {"name":"Urban Ecologies of Lagos"},
       {"name":"Video"},
       {"name":"Sound recording"},
-      {"name":"Kiprop, David"},
-      {"name":"Dlamini, Thandiwe"},
       {"name":"Interview"},
       {"name":"Santos, Ana Clara"},
       {"name":"Afro-Brazilian Memory Work"},
@@ -759,274 +671,310 @@
       "children": [
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Archives","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"Islam","value":1},
-            {"name":"Religion","value":1}
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"Archives","value":1},
+            {"items":1,"name":"Gender","value":1},
+            {"items":1,"name":"griot","value":0.125},
+            {"items":1,"name":"Islam","value":0.125},
+            {"items":1,"name":"Religion","value":0.125}
           ],
+          "items": 3,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"griot","value":1},
-            {"name":"Music","value":1}
+            {"items":1,"name":"griot","value":0.5},
+            {"items":1,"name":"Music","value":0.5}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Candomblé","value":1},
-            {"name":"Christianity","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"Music","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Afrobeat","value":1},
+            {"items":1,"name":"Candomblé","value":0.5},
+            {"items":1,"name":"Christianity","value":0.25},
+            {"items":1,"name":"Gender","value":0.5},
+            {"items":1,"name":"griot","value":0.25},
+            {"items":1,"name":"Music","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 3,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"mobile phones","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"mobile phones","value":0.5},
+            {"items":1,"name":"Urbanization","value":0.5}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"restitution","value":1}
+            {"items":1,"name":"restitution","value":1}
           ],
+          "items": 1,
           "name": "Swahili"
         }
       ],
+      "items": 9,
       "name": "Field notes"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Archives","value":1},
-            {"name":"Christianity","value":1},
-            {"name":"griot","value":1},
-            {"name":"Islam","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"Music","value":1},
-            {"name":"radio","value":1}
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"Archives","value":0.3333},
+            {"items":1,"name":"Christianity","value":0.3333},
+            {"items":1,"name":"griot","value":0.125},
+            {"items":1,"name":"Islam","value":0.125},
+            {"items":1,"name":"Kinship","value":0.3333},
+            {"items":1,"name":"Music","value":0.3333},
+            {"items":1,"name":"radio","value":0.3333},
+            {"items":2,"name":"Other subjects","value":0.4583}
           ],
+          "items": 3,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"Oral tradition","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Oral tradition","value":0.5},
+            {"items":1,"name":"photography","value":0.5}
           ],
+          "items": 1,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"Popular music","value":2},
-            {"name":"capoeira","value":1},
-            {"name":"diaspora","value":1},
-            {"name":"Education","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1}
+            {"items":2,"name":"Popular music","value":0.625},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"diaspora","value":0.5},
+            {"items":1,"name":"Education","value":1},
+            {"items":1,"name":"Gender","value":0.125},
+            {"items":1,"name":"griot","value":0.125}
           ],
+          "items": 3,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"photography","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Afrobeat","value":0.1667},
+            {"items":1,"name":"photography","value":0.1667},
+            {"items":1,"name":"Urbanization","value":0.1667}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 8,
       "name": "Photograph"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Colonialism","value":1},
-            {"name":"diaspora","value":1},
-            {"name":"highlife","value":1},
-            {"name":"Migration","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"photography","value":1},
-            {"name":"pilgrimage","value":1},
-            {"name":"Popular music","value":1}
+            {"items":1,"name":"Colonialism","value":0.25},
+            {"items":1,"name":"diaspora","value":0.25},
+            {"items":1,"name":"highlife","value":0.1667},
+            {"items":1,"name":"Migration","value":0.3333},
+            {"items":1,"name":"Oral tradition","value":0.1667},
+            {"items":1,"name":"photography","value":0.25},
+            {"items":1,"name":"pilgrimage","value":0.25},
+            {"items":1,"name":"Popular music","value":0.1667},
+            {"items":1,"name":"Other subjects","value":0.6667}
           ],
+          "items": 3,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"radio","value":2},
-            {"name":"Afrobeat","value":1},
-            {"name":"capoeira","value":1},
-            {"name":"Education","value":1},
-            {"name":"Islam","value":1},
-            {"name":"Language policy","value":1},
-            {"name":"sound recording","value":1},
-            {"name":"urban farming","value":1}
+            {"items":2,"name":"radio","value":0.625},
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"Education","value":0.5},
+            {"items":1,"name":"Islam","value":0.25},
+            {"items":1,"name":"Language policy","value":0.25},
+            {"items":1,"name":"sound recording","value":0.25},
+            {"items":1,"name":"urban farming","value":0.125},
+            {"items":1,"name":"Other subjects","value":0.25}
           ],
+          "items": 3,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Christianity","value":1},
-            {"name":"Collective memory","value":1},
-            {"name":"healing","value":1},
-            {"name":"restitution","value":1}
+            {"items":1,"name":"capoeira","value":0.25},
+            {"items":1,"name":"Christianity","value":0.25},
+            {"items":1,"name":"Collective memory","value":1},
+            {"items":1,"name":"healing","value":0.25},
+            {"items":1,"name":"restitution","value":0.25}
           ],
+          "items": 2,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"capoeira","value":1},
-            {"name":"radio","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"Afrobeat","value":0.125},
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"radio","value":0.125},
+            {"items":1,"name":"urban farming","value":0.125}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Archives","value":2},
-            {"name":"Kinship","value":1},
-            {"name":"Music","value":1}
+            {"items":2,"name":"Archives","value":1},
+            {"items":1,"name":"Kinship","value":0.5},
+            {"items":1,"name":"Music","value":0.5}
           ],
+          "items": 2,
           "name": "Swahili"
         }
       ],
+      "items": 10,
       "name": "Video"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"Candomblé","value":1},
-            {"name":"diaspora","value":1},
-            {"name":"Education","value":1},
-            {"name":"highlife","value":1},
-            {"name":"Kinship","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"photography","value":1}
+            {"items":1,"name":"Afrobeat","value":0.1667},
+            {"items":1,"name":"Candomblé","value":0.25},
+            {"items":1,"name":"diaspora","value":0.25},
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"highlife","value":0.1667},
+            {"items":1,"name":"Kinship","value":0.25},
+            {"items":1,"name":"Oral tradition","value":0.1667},
+            {"items":1,"name":"photography","value":0.1667},
+            {"items":2,"name":"Other subjects","value":0.3333}
           ],
+          "items": 3,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"Candomblé","value":1},
-            {"name":"Collective memory","value":1},
-            {"name":"Gender","value":1},
-            {"name":"Islam","value":1},
-            {"name":"mobile phones","value":1}
+            {"items":1,"name":"Candomblé","value":0.125},
+            {"items":1,"name":"Collective memory","value":0.125},
+            {"items":1,"name":"Gender","value":0.5},
+            {"items":1,"name":"Islam","value":0.125},
+            {"items":1,"name":"mobile phones","value":0.125}
           ],
+          "items": 2,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Gender","value":1},
-            {"name":"restitution","value":1}
+            {"items":1,"name":"Gender","value":0.5},
+            {"items":1,"name":"restitution","value":1}
           ],
+          "items": 2,
           "name": "English"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Gender","value":1},
-            {"name":"griot","value":1},
-            {"name":"healing","value":1},
-            {"name":"Popular music","value":1},
-            {"name":"sound recording","value":1}
+            {"items":1,"name":"capoeira","value":0.125},
+            {"items":1,"name":"Gender","value":0.125},
+            {"items":1,"name":"griot","value":0.125},
+            {"items":1,"name":"healing","value":0.5},
+            {"items":1,"name":"Popular music","value":0.125},
+            {"items":1,"name":"sound recording","value":1}
           ],
+          "items": 3,
           "name": "French"
         },
         {
           "children": [
-            {"name":"Afrobeat","value":1},
-            {"name":"capoeira","value":1},
-            {"name":"Gender","value":1},
-            {"name":"Migration","value":1},
-            {"name":"restitution","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Afrobeat","value":0.25},
+            {"items":1,"name":"capoeira","value":0.25},
+            {"items":1,"name":"Gender","value":0.5},
+            {"items":1,"name":"Migration","value":0.5},
+            {"items":1,"name":"restitution","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 2,
           "name": "Swahili"
         }
       ],
+      "items": 11,
       "name": "Sound recording"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Candomblé","value":1},
-            {"name":"Christianity","value":1},
-            {"name":"Collective memory","value":1},
-            {"name":"Colonialism","value":1},
-            {"name":"Islam","value":1},
-            {"name":"Migration","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"Candomblé","value":0.125},
+            {"items":1,"name":"Christianity","value":0.25},
+            {"items":1,"name":"Collective memory","value":0.125},
+            {"items":1,"name":"Colonialism","value":0.5},
+            {"items":1,"name":"Islam","value":0.125},
+            {"items":1,"name":"Migration","value":0.25},
+            {"items":1,"name":"mobile phones","value":0.125},
+            {"items":1,"name":"urban farming","value":0.5}
           ],
+          "items": 3,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Christianity","value":1},
-            {"name":"Language policy","value":1},
-            {"name":"Migration","value":1},
-            {"name":"Religion","value":1}
+            {"items":1,"name":"Christianity","value":0.25},
+            {"items":1,"name":"Language policy","value":1},
+            {"items":1,"name":"Migration","value":0.25},
+            {"items":1,"name":"Religion","value":1}
           ],
+          "items": 3,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"photography","value":2},
-            {"name":"Language policy","value":1},
-            {"name":"Oral tradition","value":1},
-            {"name":"sound recording","value":1}
+            {"items":2,"name":"photography","value":0.75},
+            {"items":1,"name":"Language policy","value":0.25},
+            {"items":1,"name":"Oral tradition","value":0.25},
+            {"items":1,"name":"sound recording","value":0.25}
           ],
+          "items": 2,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"photography","value":1}
+            {"items":1,"name":"photography","value":0.5}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"Collective memory","value":1},
-            {"name":"urban farming","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Collective memory","value":0.3333},
+            {"items":1,"name":"urban farming","value":0.3333},
+            {"items":1,"name":"Urbanization","value":0.3333}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"healing","value":1}
+            {"items":1,"name":"healing","value":0.5}
           ],
+          "items": 1,
           "name": "French"
         }
       ],
+      "items": 9,
       "name": "Interview"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Kinship","value":1}
+            {"items":1,"name":"Kinship","value":1}
           ],
+          "items": 1,
           "name": "Portuguese"
         }
       ],
+      "items": 1,
       "name": "Journal article"
     }
   ],

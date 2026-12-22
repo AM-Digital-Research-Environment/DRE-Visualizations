@@ -16,25 +16,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":2450,"title":"Acervo APMESTRENO001"},
-        {"id":2451,"title":"Acervo APMESTRENO002"},
-        {"id":2452,"title":"Acervo APMESTRENO003"},
-        {"id":2453,"title":"Acervo APMESTRENO004"},
-        {"id":2454,"title":"Acervo APMESTRENO005"},
-        {"id":2455,"title":"Acervo APMESTRENO006"},
-        {"id":2456,"title":"Acervo APMESTRENO007"},
-        {"id":2457,"title":"Acervo TRABNEGRBA001"},
-        {"id":2458,"title":"Acervo TRABNEGRBA002"},
-        {"id":2459,"title":"Acervo TRABNEGRBA003"},
-        {"id":2460,"title":"Acervo TRABNEGRBA004"},
-        {"id":2461,"title":"Acervo TRABNEGRBA005"},
-        {"id":2462,"title":"Acervo ORIXAFGM001"},
-        {"id":2463,"title":"Acervo ORIXAFGM002"},
-        {"id":2464,"title":"Acervo ORIXAFGM003"},
-        {"id":2465,"title":"Acervo ORIXAFGM004"},
-        {"id":2466,"title":"Acervo OTHERPREFIX001"}
-      ],
+      "itemIds": [2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -42,13 +24,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"},
-        {"id":1042,"title":"Song family (43)"},
-        {"id":1049,"title":"Healing migration (50)"},
-        {"id":1056,"title":"Language road (57)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1028,1042,1049,1056,1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -56,9 +32,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -66,9 +40,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1101,"title":"Family mosque (102)"}
-      ],
+      "itemIds": [1101],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -103,6 +75,7 @@
       {"itemId":614,"lat":-6.1659,"lon":39.2026,"name":"Zanzibar"}
     ]
   },
+  "itemTitles": {"1010":"Family radio (11)","1028":"School festival ritual (29)","1042":"Song family (43)","1049":"Healing migration (50)","1056":"Language road (57)","1082":"Festival market market school (83)","1092":"City song language (93)","1101":"Family mosque (102)","1104":"Festival family road river (105)","1116":"Church archive (117)","2450":"Acervo APMESTRENO001","2451":"Acervo APMESTRENO002","2452":"Acervo APMESTRENO003","2453":"Acervo APMESTRENO004","2454":"Acervo APMESTRENO005","2455":"Acervo APMESTRENO006","2456":"Acervo APMESTRENO007","2457":"Acervo TRABNEGRBA001","2458":"Acervo TRABNEGRBA002","2459":"Acervo TRABNEGRBA003","2460":"Acervo TRABNEGRBA004","2461":"Acervo TRABNEGRBA005","2462":"Acervo ORIXAFGM001","2463":"Acervo ORIXAFGM002","2464":"Acervo ORIXAFGM003","2465":"Acervo ORIXAFGM004","2466":"Acervo OTHERPREFIX001"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":19},
     {"itemId":811,"name":"French","value":2},
@@ -114,30 +87,7 @@
   "locations": [
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1092,"title":"City song language (93)"},
-        {"id":1101,"title":"Family mosque (102)"},
-        {"id":1104,"title":"Festival family road river (105)"},
-        {"id":2450,"title":"Acervo APMESTRENO001"},
-        {"id":2451,"title":"Acervo APMESTRENO002"},
-        {"id":2452,"title":"Acervo APMESTRENO003"},
-        {"id":2453,"title":"Acervo APMESTRENO004"},
-        {"id":2454,"title":"Acervo APMESTRENO005"},
-        {"id":2455,"title":"Acervo APMESTRENO006"},
-        {"id":2456,"title":"Acervo APMESTRENO007"},
-        {"id":2457,"title":"Acervo TRABNEGRBA001"},
-        {"id":2458,"title":"Acervo TRABNEGRBA002"},
-        {"id":2459,"title":"Acervo TRABNEGRBA003"},
-        {"id":2460,"title":"Acervo TRABNEGRBA004"},
-        {"id":2461,"title":"Acervo TRABNEGRBA005"},
-        {"id":2462,"title":"Acervo ORIXAFGM001"},
-        {"id":2463,"title":"Acervo ORIXAFGM002"},
-        {"id":2464,"title":"Acervo ORIXAFGM003"},
-        {"id":2465,"title":"Acervo ORIXAFGM004"},
-        {"id":2466,"title":"Acervo OTHERPREFIX001"}
-      ],
+      "itemIds": [1010,1082,1092,1101,1104,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -145,10 +95,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1092,"title":"City song language (93)"}
-      ],
+      "itemIds": [1082,1092],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -156,9 +103,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"}
-      ],
+      "itemIds": [1010],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -166,9 +111,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -176,9 +119,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1028],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -186,9 +127,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1028,"title":"School festival ritual (29)"}
-      ],
+      "itemIds": [1028],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -196,9 +135,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1049,"title":"Healing migration (50)"}
-      ],
+      "itemIds": [1049],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -206,9 +143,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -216,9 +151,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -226,9 +159,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

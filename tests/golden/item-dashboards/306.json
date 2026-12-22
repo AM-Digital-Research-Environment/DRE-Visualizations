@@ -109,16 +109,7 @@
   "currentLocations": [
     {
       "itemId": 608,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"},
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2600,2601,2602,2603,2604,2605,2606,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -126,9 +117,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1055],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -136,9 +125,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -146,9 +133,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -156,9 +141,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1054,"title":"Family migration voices voices (55)"}
-      ],
+      "itemIds": [1054],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -166,9 +149,7 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -218,6 +199,7 @@
       [6,3,5]
     ]
   },
+  "itemTitles": {"1008":"Market river river (9)","1016":"Voices city (17)","1039":"Ritual archive ritual (40)","1054":"Family migration voices voices (55)","1055":"Drum voices (56)","1067":"Drum voices ritual (68)","1070":"Migration healing river (71)","1090":"City archive (91)","2600":"Gramophone side 1","2601":"Gramophone side 2","2602":"Gramophone side 3","2603":"Gramophone side 4","2604":"Gramophone side 5","2605":"Gramophone side 6","2606":"Gramophone side 7","2607":"Gramophone side 8"},
   "languageTimeline": {
     "series": [
       {
@@ -263,13 +245,7 @@
   "locations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"}
-      ],
+      "itemIds": [2600,2601,2602,2603,2604],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -277,11 +253,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1016,1039,1055],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -289,11 +261,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -301,10 +269,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1090,"title":"City archive (91)"}
-      ],
+      "itemIds": [1016,1090],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -312,9 +277,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -322,9 +285,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1067,"title":"Drum voices ritual (68)"}
-      ],
+      "itemIds": [1067],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -332,9 +293,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -342,9 +301,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -378,16 +335,16 @@
   ],
   "sankey": {
     "links": [
-      {"source":"Nkosi, Sipho","target":"Digital Return of Sound Archives","value":5},
-      {"source":"Digital Return of Sound Archives","target":"Field notes","value":4},
-      {"source":"Dlamini, Thandiwe","target":"Digital Return of Sound Archives","value":4},
-      {"source":"Digital Return of Sound Archives","target":"Video","value":7},
-      {"source":"Ferreira, Luíza","target":"Digital Return of Sound Archives","value":2},
-      {"source":"Njoroge, Peter","target":"Digital Return of Sound Archives","value":3},
+      {"source":"Nkosi, Sipho","target":"Digital Return of Sound Archives","value":3},
+      {"source":"Digital Return of Sound Archives","target":"Field notes","value":2},
+      {"source":"Dlamini, Thandiwe","target":"Digital Return of Sound Archives","value":3},
+      {"source":"Ferreira, Luíza","target":"Digital Return of Sound Archives","value":1},
+      {"source":"Njoroge, Peter","target":"Digital Return of Sound Archives","value":2},
+      {"source":"Digital Return of Sound Archives","target":"Video","value":3},
       {"source":"Digital Return of Sound Archives","target":"Interview","value":2},
       {"source":"Hoffmann, Felix","target":"Digital Return of Sound Archives","value":4},
-      {"source":"Digital Return of Sound Archives","target":"Sound recording","value":14},
       {"source":"Bakari, Amina","target":"Digital Return of Sound Archives","value":1},
+      {"source":"Digital Return of Sound Archives","target":"Sound recording","value":11},
       {"source":"Digital Return of Sound Archives","target":"Photograph","value":2},
       {"source":"Diallo, Fatoumata","target":"Digital Return of Sound Archives","value":1},
       {"source":"Bayreuth Academy Working Group","target":"Digital Return of Sound Archives","value":1},
@@ -399,13 +356,13 @@
       {"name":"Digital Return of Sound Archives"},
       {"name":"Field notes"},
       {"name":"Dlamini, Thandiwe"},
-      {"name":"Video"},
       {"name":"Ferreira, Luíza"},
       {"name":"Njoroge, Peter"},
+      {"name":"Video"},
       {"name":"Interview"},
       {"name":"Hoffmann, Felix"},
-      {"name":"Sound recording"},
       {"name":"Bakari, Amina"},
+      {"name":"Sound recording"},
       {"name":"Photograph"},
       {"name":"Diallo, Fatoumata"},
       {"name":"Bayreuth Academy Working Group"},
@@ -509,149 +466,170 @@
       "children": [
         {
           "children": [
-            {"name":"griot","value":1},
-            {"name":"Islam","value":1},
-            {"name":"Language policy","value":1},
-            {"name":"Migration","value":1}
+            {"items":1,"name":"griot","value":0.25},
+            {"items":1,"name":"Islam","value":0.25},
+            {"items":1,"name":"Language policy","value":0.25},
+            {"items":1,"name":"Migration","value":0.25}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"Collective memory","value":1},
-            {"name":"Colonialism","value":1}
+            {"items":1,"name":"Collective memory","value":0.25},
+            {"items":1,"name":"Colonialism","value":0.25}
           ],
+          "items": 1,
           "name": "Yoruba"
         }
       ],
+      "items": 2,
       "name": "Field notes"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Collective memory","value":1},
-            {"name":"Colonialism","value":1}
+            {"items":1,"name":"Collective memory","value":0.25},
+            {"items":1,"name":"Colonialism","value":0.25}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Collective memory","value":1},
-            {"name":"Music","value":1}
+            {"items":1,"name":"capoeira","value":0.3333},
+            {"items":1,"name":"Collective memory","value":0.3333},
+            {"items":1,"name":"Music","value":0.3333}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"Christianity","value":1}
+            {"items":1,"name":"Christianity","value":1}
           ],
+          "items": 1,
           "name": "Mooré"
         }
       ],
+      "items": 3,
       "name": "Video"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"diaspora","value":1},
-            {"name":"Migration","value":1},
-            {"name":"Music","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"diaspora","value":0.125},
+            {"items":1,"name":"Migration","value":0.125},
+            {"items":1,"name":"Music","value":0.125},
+            {"items":1,"name":"urban farming","value":0.125}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Music","value":2},
-            {"name":"diaspora","value":1},
-            {"name":"Migration","value":1},
-            {"name":"mobile phones","value":1},
-            {"name":"urban farming","value":1}
+            {"items":2,"name":"Music","value":0.375},
+            {"items":1,"name":"diaspora","value":0.125},
+            {"items":1,"name":"Migration","value":0.125},
+            {"items":1,"name":"mobile phones","value":0.25},
+            {"items":1,"name":"urban farming","value":0.125}
           ],
+          "items": 2,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"Migration","value":1},
-            {"name":"radio","value":1}
+            {"items":1,"name":"Migration","value":0.25},
+            {"items":1,"name":"radio","value":0.25}
           ],
+          "items": 1,
           "name": "Mooré"
         },
         {
           "children": [
-            {"name":"Migration","value":1},
-            {"name":"radio","value":1}
+            {"items":1,"name":"Migration","value":0.25},
+            {"items":1,"name":"radio","value":0.25}
           ],
+          "items": 1,
           "name": "French"
         }
       ],
+      "items": 3,
       "name": "Interview"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Popular music","value":2},
-            {"name":"Afrobeat","value":1},
-            {"name":"Education","value":1},
-            {"name":"radio","value":1}
+            {"items":2,"name":"Popular music","value":2},
+            {"items":1,"name":"Afrobeat","value":1},
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"radio","value":0.25}
           ],
+          "items": 4,
           "name": "Swahili"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"radio","value":1}
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"radio","value":0.25}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"Colonialism","value":1}
+            {"items":1,"name":"Colonialism","value":1}
           ],
+          "items": 1,
           "name": "Portuguese"
         },
         {
           "children": [
-            {"name":"healing","value":1},
-            {"name":"pilgrimage","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"healing","value":0.3333},
+            {"items":1,"name":"pilgrimage","value":0.3333},
+            {"items":1,"name":"urban farming","value":0.3333}
           ],
+          "items": 1,
           "name": "English"
         },
         {
           "children": [
-            {"name":"highlife","value":3},
-            {"name":"Afrobeat","value":1},
-            {"name":"Popular music","value":1}
+            {"items":3,"name":"highlife","value":3},
+            {"items":1,"name":"Afrobeat","value":1},
+            {"items":1,"name":"Popular music","value":1}
           ],
+          "items": 5,
           "name": "Yoruba"
         }
       ],
+      "items": 11,
       "name": "Sound recording"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"healing","value":1},
-            {"name":"Music","value":1},
-            {"name":"Popular music","value":1},
-            {"name":"urban farming","value":1}
+            {"items":1,"name":"healing","value":0.25},
+            {"items":1,"name":"Music","value":0.25},
+            {"items":1,"name":"Popular music","value":0.25},
+            {"items":1,"name":"urban farming","value":0.25}
           ],
+          "items": 1,
           "name": "Hausa"
         },
         {
           "children": [
-            {"name":"mobile phones","value":1},
-            {"name":"Music","value":1}
+            {"items":1,"name":"mobile phones","value":0.25},
+            {"items":1,"name":"Music","value":0.25}
           ],
+          "items": 1,
           "name": "Swahili"
         }
       ],
+      "items": 2,
       "name": "Photograph"
     }
   ],

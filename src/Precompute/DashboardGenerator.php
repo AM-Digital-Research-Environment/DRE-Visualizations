@@ -175,8 +175,35 @@ abstract class DashboardGenerator
 
     protected function save(int|string $id, array $dashboard): void
     {
+        $dashboard = self::shareItemTitles($dashboard);
         $this->writeJson($this->outputDir . '/' . $id . '.json', $dashboard);
         $this->fileCount++;
+    }
+
+    /**
+     * The map popups list the items of each place, and one item is often listed
+     * under several (its origin and where it is held, two cities, a country).
+     * Rows keep ids and the titles go in one table, so each is sent once.
+     */
+    private static function shareItemTitles(array $dashboard): array
+    {
+        $titles = [];
+        foreach (['locations', 'currentLocations', 'publicationCountries'] as $key) {
+            foreach ($dashboard[$key] ?? [] as $i => $row) {
+                $ids = [];
+                foreach ($row['items'] ?? [] as $item) {
+                    $ids[] = $item['id'];
+                    $titles[$item['id']] = $item['title'];
+                }
+                unset($dashboard[$key][$i]['items']);
+                $dashboard[$key][$i]['itemIds'] = $ids;
+            }
+        }
+        if ($titles) {
+            // An object even if the ids happen to run from 0.
+            $dashboard['itemTitles'] = (object) $titles;
+        }
+        return $dashboard;
     }
 
     protected function saveIndex(string $file, array $index): void

@@ -125,6 +125,83 @@ test.describe('lifecycle', () => {
     expect(errors).toEqual([]);
   });
 
+  test('compare: switching the type keeps the keyboard on the button pressed', async ({ page }) => {
+    await stubData(page, fullData);
+    await openSurface(page, 'compare');
+    const people = page.getByRole('button', { name: 'People', exact: true });
+    await people.focus();
+    await page.keyboard.press('Enter');
+    await expect(people).toHaveAttribute('aria-pressed', 'true');
+    await expect(people).toBeFocused();
+    await expect(page.getByRole('combobox').first()).toHaveAttribute('placeholder', 'Search for a person\u2026');
+  });
+
+  test('printing builds the charts nobody scrolled to', async ({ page }) => {
+    await stubData(page, (path) => (path.endsWith('/test.json')
+      ? { ...DASHBOARD, locations: undefined, contributors: DASHBOARD.types, projects: DASHBOARD.types,
+        stackedTimeline: { years: [2019, 2020], series: [{ name: 'Book', data: [1, 1] }] } }
+      : fullData(path)));
+    // A window one line high: every panel but the first is out of reach.
+    await page.setViewportSize({ width: 900, height: 40 });
+    await openSurface(page, 'dashboard');
+    const drawn = () => page.evaluate(() => {
+      const charts = [...document.querySelectorAll('[data-chart]')];
+      return [charts.length, charts.filter((el) => el.querySelector('canvas')).length];
+    });
+    const [charts, before] = await drawn();
+    expect(before).toBeLessThan(charts);
+    // Synchronous: the page is laid out for paper as soon as the event returns.
+    const blank = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      return [...document.querySelectorAll('[data-chart]')].filter((el) => !el.querySelector('canvas')).map((el) => el.dataset.chart);
+    });
+    expect(blank).toEqual([]);
+  });
+
+  test('a click on a place opens the place, not the line that ends there', async ({ page }) => {
+    const places = [{ name: 'Salvador', lat: -12.98, lon: -38.5, value: 2, itemId: 7, items: [{ id: 1, title: 'Drum' }] }];
+    const held = [{ name: 'Bayreuth', lat: 49.94, lon: 11.58, value: 2, itemId: 8, items: [{ id: 1, title: 'Drum' }] }];
+    await stubData(page, (path) => (path.endsWith('/test.json') ? {
+      ...DASHBOARD, locations: places, currentLocations: held,
+      geoFlows: { links: [{ from: 'Salvador', fromLat: -12.98, fromLon: -38.5, to: 'Bayreuth', toLat: 49.94, toLon: 11.58, value: 2 }] },
+    } : fullData(path)));
+    await openSurface(page, 'dashboard');
+    const map = page.locator('[data-chart="locations"]');
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => window.RV._allMaps[0]?.map.getLayer('flow-lines'));
+    // A whole pixel near the place where its bubble and the end of the line are
+    // both drawn, or null. A click lands on whole pixels, and the line is thin:
+    // at the place's own fractional position the click fell just beside it.
+    const overlap = (lngLat) => page.evaluate((point) => {
+      const { map: m } = window.RV._allMaps[0];
+      if (!m.loaded() || m.isMoving()) return null;
+      const box = m.getCanvas().getBoundingClientRect();
+      const { x, y } = m.project(point);
+      const bubbles = ['points', 'cur-points', 'current-dots'].filter((id) => m.getLayer(id));
+      const drawn = (at, layers) => m.queryRenderedFeatures(at, { layers }).length > 0;
+      for (let dx = -6; dx <= 6; dx++) {
+        for (let dy = -6; dy <= 6; dy++) {
+          const at = [Math.round(box.left + x) + dx - box.left, Math.round(box.top + y) + dy - box.top];
+          if (drawn(at, ['flow-lines']) && drawn(at, bubbles)) return { x: at[0], y: at[1] };
+        }
+      }
+      return null;
+    }, lngLat);
+    const canvas = map.locator('.maplibregl-canvas');
+    const popup = page.locator('.maplibregl-popup');
+    for (const [name, lngLat] of [['Salvador', [-38.5, -12.98]], ['Bayreuth', [11.58, 49.94]]]) {
+      let position = null;
+      await expect.poll(async () => { position = await overlap(lngLat); return position; }, 'the place and the end of the line overlap').not.toBeNull();
+      // On the element, not at page coordinates: panels still being built above
+      // the map can move it between the reading and the click.
+      await canvas.click({ position });
+      await expect(popup).toHaveCount(1);
+      await expect(popup.locator('strong')).toHaveText(name);
+      await page.locator('.maplibregl-popup-close-button').click();
+      await expect(popup).toHaveCount(0);
+    }
+  });
+
   test('real ECharts, MapLibre and d3 renderers are disposed, and a detached theme switch is safe', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -517,6 +594,171 @@ test.describe('content map', () => {
   });
 });
 
+test.describe('photo gallery', () => {
+  test('the grid is read across its rows, and its cards do not overlap', async ({ page }) => {
+    // Without it, cards below the fold wait 12 px low for their entrance.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openSurface(page, 'photo-gallery');
+    await expect(page.locator('.photo-card-img.is-loaded')).toHaveCount(12);
+    const boxes = () => page.locator('.photo-card').evaluateAll((cards) => cards.map((card) => {
+      const { left, top, bottom } = card.getBoundingClientRect();
+      return { left, top, bottom, title: card.querySelector('.photo-card-title').textContent };
+    }));
+    // Rounded to the grid's 8 px rows, the gap under each card is its margin.
+    await expect.poll(async () => {
+      const cards = await boxes();
+      const columns = new Set(cards.map((card) => card.left)).size;
+      return cards.every((card, i) => i < columns || Math.abs(card.top - cards[i - columns].bottom - 16) < 1);
+    }).toBe(true);
+    const cards = await boxes();
+    const columns = new Set(cards.map((card) => card.left)).size;
+    expect(cards.map((card) => card.title)).toEqual(Array.from({ length: 12 }, (_, i) => `Photo ${i + 1}`));
+    expect(cards.slice(0, columns).map((card) => card.top)).toEqual(Array(columns).fill(cards[0].top));
+  });
+
+  test('a photo shows its thumbnail when the original cannot be shown', async ({ page }) => {
+    await openSurface(page, 'photo-gallery');
+    const image = page.locator('.photo-lightbox-figure img');
+    const width = () => image.evaluate((img) => img.naturalWidth);
+    await page.getByRole('button', { name: 'Photo 4' }).click();
+    await expect.poll(width).toBe(1500);
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(page.locator('.photo-lightbox-title')).toHaveText('Photo 5');
+    await expect.poll(width).toBe(300);
+  });
+
+  test('photos taken at one place open together from the map', async ({ page }) => {
+    await openSurface(page, 'photo-gallery');
+    await page.getByRole('tab', { name: 'Map' }).click();
+    await page.waitForFunction(() => window.RV._allMaps[0]?.map.getLayer('clusters'));
+    const at = await page.evaluate(async () => {
+      const { map } = window.RV._allMaps[0];
+      map.jumpTo({ center: [-38.5, -12.97], zoom: 11 });
+      await new Promise((resolve) => map.once('idle', resolve));
+      const box = map.getCanvas().getBoundingClientRect();
+      const point = map.project([-38.5, -12.97]);
+      return { x: box.left + point.x, y: box.top + point.y };
+    });
+    await page.mouse.click(at.x, at.y);
+    await expect(page.locator('.photo-lightbox')).toBeVisible();
+    await expect(page.locator('.photo-lightbox-fields')).toContainText('1 / 3');
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('.photo-lightbox-title')).toHaveText('Photo 3');
+  });
+});
+
+test.describe('entity network', () => {
+  test('the summary follows the filters and keeps the keyboard', async ({ page }) => {
+    await stubData(page, goldenData);
+    await openSurface(page, 'discursive-communities');
+    const search = page.getByRole('combobox', { name: 'Search entities' });
+    const sidebar = page.locator('.deg-sidebar');
+    await search.fill('university of lagos');
+    await search.press('Enter');
+    await expect(sidebar.locator('.deg-detail-title')).toContainText('University of Lagos');
+    // The list is closed: Enter picks nothing more.
+    await search.fill('');
+    await search.press('Enter');
+    await expect(sidebar.locator('.deg-detail-title')).toContainText('University of Lagos');
+
+    const total = async () => Number(/of (\d+)/.exec(await sidebar.locator('.deg-detail-subhead').textContent())[1]);
+    const before = await total();
+    await page.getByRole('button', { name: 'Person', exact: true }).click();
+    expect(await total()).toBeLessThan(before);
+    await page.getByLabel('Shared items').selectOption({ index: 1 });
+    const strong = await sidebar.locator('.deg-neighbor-w').allTextContents();
+    expect(strong.every((count) => Number(count) >= 3)).toBe(true);
+
+    await sidebar.locator('.deg-neighbor').first().press('Enter');
+    await expect(sidebar.locator('.deg-detail-title')).toBeFocused();
+    // Subjects and tags share a colour, so tags are outlined.
+    await expect(page.getByRole('button', { name: 'Tag', exact: true }).locator('.deg-swatch--ring')).toHaveCount(1);
+  });
+
+  test('the wheel scrolls the page past the map and zooms it in fullscreen', async ({ page }) => {
+    await stubData(page, goldenData);
+    await openSurface(page, 'discursive-communities');
+    const canvas = page.locator('.deg-canvas');
+    await expect(canvas).toHaveClass(/maplibregl-map/);
+    await canvas.hover();
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await expect(page.locator('.maplibregl-cooperative-gesture-screen')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Fullscreen', exact: true }).click();
+    await expect(page.locator('.maplibregl-cooperative-gesture-screen')).toHaveCount(0);
+  });
+});
+
+test('Spatial Exploration: a popup leaves with its view, and clearing a choice keeps focus', async ({ page }) => {
+  await stubData(page, goldenData);
+  await openSurface(page, 'spatial-exploration');
+  await page.waitForFunction(() => window.RV._allMaps[0]?.map.getLayer('rv-spatial-labels'));
+  await page.locator('.rv-spatial-top .rv-spatial-item').first().click();
+  await expect(page.locator('.maplibregl-popup')).toHaveCount(1);
+  const entry = page.locator('.rv-spatial-list .rv-spatial-item').first();
+  await entry.click();
+  await expect(page.locator('.maplibregl-popup')).toHaveCount(0);
+  await page.locator('.rv-spatial-chip').click();
+  await expect(entry).toBeFocused();
+  // With both kinds of bubble off, no name is left behind.
+  await page.getByRole('button', { name: 'Comes from here' }).click();
+  await page.getByRole('button', { name: 'Held here today' }).click();
+  const labels = () => page.evaluate(() => window.RV._allMaps[0].map.queryRenderedFeatures({ layers: ['rv-spatial-labels'] }).length);
+  await expect.poll(labels).toBe(0);
+});
+
+test.describe('semantic map', () => {
+  // Two records far from the other 200.
+  const FAR = {
+    ...SEMANTIC,
+    items: [...Array.from({ length: 200 }, (_, i) => ({ ...SEMANTIC.items[i % 24], id: i + 1, title: `Record ${i + 1}` })),
+      { ...SEMANTIC.items[0], id: 900, x: 90, y: 0, title: 'Émigré letters' }, { ...SEMANTIC.items[0], id: 901, x: 0, y: -90, title: 'Another' }],
+  };
+  const window100 = (page) => page.locator('.semantic-map-chart').evaluate((el) => window.echarts.getInstanceByDom(el).getOption().dataZoom.map((zoom) => Math.round(zoom.end - zoom.start)));
+
+  test('it opens on the bulk of its records, and the search reaches the others', async ({ page }) => {
+    await stubData(page, (path) => (path.endsWith('embeddings/map.json') ? FAR : undefined));
+    await openSurface(page, 'semantic');
+    expect((await window100(page)).every((share) => share < 30)).toBe(true);
+    await expect(page.locator('.semantic-map-note')).toContainText('Show everything again');
+    // Colouring by group keeps the window.
+    const before = await window100(page);
+    await page.getByRole('button', { name: 'Group of similar records' }).click();
+    expect(await window100(page)).toEqual(before);
+
+    const search = page.getByLabel('Find a record on the map');
+    await search.fill('emigre');
+    await page.getByRole('button', { name: 'Émigré letters' }).click();
+    await expect(search).toBeFocused();
+    await expect(page.locator('.semantic-map-found').getByRole('link', { name: 'Émigré letters' })).toHaveAttribute('href', '/s/test/item/900');
+    await expect.poll(() => window100(page)).toEqual([100, 100]);
+    await search.fill('record');
+    await expect(page.locator('.semantic-map-search__results')).toBeVisible();
+    await page.locator('h1').click();
+    await expect(page.locator('.semantic-map-search__results')).toBeHidden();
+  });
+
+  test('on a phone one finger scrolls the page past it', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await stubData(page, (path) => (path.endsWith('embeddings/map.json') ? FAR : undefined));
+    await openSurface(page, 'semantic');
+    const chart = page.locator('.semantic-map-chart');
+    await chart.scrollIntoViewIfNeeded();
+    const box = await chart.boundingBox();
+    const cdp = await context.newCDPSession(page);
+    const start = await page.evaluate(() => window.scrollY);
+    const before = await window100(page);
+    const finger = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: box.x + 150, y }] });
+    await finger('touchStart', box.y + 220);
+    for (let up = 15; up <= 180; up += 15) await finger('touchMove', box.y + 220 - up);
+    await finger('touchEnd');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(start + 100);
+    expect(await window100(page)).toEqual(before);
+    await context.close();
+  });
+});
+
 test.describe('a French page', () => {
   for (const name of FIXTURES.filter((fixture) => FIXTURE_DATA[fixture] === 'golden')) {
     test(`${name}: renders the English snapshot in French with no error`, async ({ page }) => {
@@ -589,7 +831,8 @@ test.describe('every block boots', () => {
     await openSurface(page, 'semantic');
     await page.getByRole('button', { name: 'Group of similar records' }).click();
     const names = () => page.locator('.semantic-map-chart').evaluate((el) => [...new Set(
-      window.echarts.getInstanceByDom(el).getOption().series.map((series) => series.name))]);
+      window.echarts.getInstanceByDom(el).getOption().series
+        .filter((series) => series.id !== 'rv-semantic-selected').map((series) => series.name))]);
     // Two subjects in the legend; a repeated name gets its group number; a
     // cluster with no subject keeps the numbered fallback.
     await expect.poll(names).toEqual(['Music · Ghana', 'Music · Ghana (Group 2)', 'Group 3']);
@@ -651,6 +894,9 @@ test.describe('interaction contract', () => {
   for (const name of FIXTURES.filter((fixture) => FIXTURE_DATA[fixture] !== 'item')) {
     for (const theme of ['light', 'dark']) {
       test(`${name} (${theme}): no serious or critical axe violations`, async ({ page }) => {
+        // Reduced motion: a card caught halfway through its fade-in measures as
+        // low contrast, and one still waiting to fade in is not measured at all.
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await stubData(page, dataFor(name));
         await openSurface(page, name, { theme });
         if (name === 'compare') {
@@ -792,6 +1038,34 @@ test.describe('interaction contract', () => {
     await page.locator('#zoom-panel [data-action="zoom-out"]').click();
     await page.locator('#zoom-panel [data-action="zoom-reset"]').click();
     expect(await page.evaluate(() => window.__zoomCalls)).toEqual([1.5, 1 / 1.5, 'reset']);
+  });
+
+  test('an ECharts network leaves a plain scroll to the page and zooms with Ctrl or its buttons', async ({ page }) => {
+    const names = ['Music', 'Dance', 'Ritual', 'Radio'];
+    await stubData(page, (path) => (path.endsWith('/test.json') ? {
+      totalItems: 3,
+      chord: { nodes: names.map((name, i) => ({ name, value: 9 - i })), links: names.slice(1).map((name) => ({ source: 'Music', target: name, value: 2 })) },
+    } : fullData(path)));
+    await openSurface(page, 'dashboard');
+    const panel = page.locator('.chart-panel', { has: page.locator('[data-chart="chord"]') });
+    await panel.locator('canvas').first().waitFor();
+    await page.evaluate(() => { document.body.style.minHeight = '3000px'; });
+    const zoom = () => page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector('[data-chart="chord"]')).getOption().series[0].zoom);
+    const start = await zoom();
+    await panel.locator('[data-chart]').hover();
+    await page.mouse.wheel(0, 120);
+    await expect(panel.locator('.rv-graph-wheel-hint')).toHaveClass(/rv-graph-wheel-hint-on/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    expect(await zoom()).toBe(start);
+    await panel.locator('[data-action="zoom-in"]').click();
+    expect(await zoom()).toBeCloseTo(start * 1.5);
+    await panel.locator('[data-action="zoom-reset"]').click();
+    expect(await zoom()).toBe(start);
+    await panel.locator('[data-chart]').hover();
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -120);
+    await page.keyboard.up('Control');
+    expect(await zoom()).toBeGreaterThan(start);
   });
 
   test('a block expands whole with its controls; Escape leaves the innermost surface first', async ({ page }) => {

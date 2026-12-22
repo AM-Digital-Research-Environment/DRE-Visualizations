@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace DreVisualizations\Controller\Site;
 
 use DreVisualizations\Service\CanonicalSite;
+use DreVisualizations\Precompute\DashboardLayouts;
 use DreVisualizations\Site\BlockRegistry;
 use DreVisualizations\Site\PublishedData;
 use Laminas\Mvc\Controller\AbstractActionController;
@@ -52,23 +53,6 @@ class EmbedController extends AbstractActionController
     }
 
     /**
-     * Chart keys a dashboard layout renders, from the build-generated
-     * config/dashboard-layouts.json (source: asset/js/dashboard-layouts.js).
-     *
-     * @return string[]
-     */
-    public static function layoutCharts(string $layout): array
-    {
-        static $layouts = null;
-        if ($layouts === null) {
-            $data = json_decode((string) @file_get_contents(dirname(__DIR__, 3) . '/config/dashboard-layouts.json'), true);
-            $layouts = is_array($data['layouts'] ?? null) ? $data['layouts'] : [];
-        }
-        $charts = $layouts[$layout] ?? [];
-        return is_array($charts) ? array_values(array_filter($charts, 'is_string')) : [];
-    }
-
-    /**
      * Snippet gallery: lists every embeddable block with a live preview and a
      * copy-paste `<iframe>` + auto-resize snippet. Dashboard blocks also expose
      * their individual charts (enumerated client-side from RV.LAYOUTS so the menu
@@ -85,7 +69,11 @@ class EmbedController extends AbstractActionController
         $this->layout()->setVariable('isGallery', true);
 
         $view = new ViewModel([
-            'blocks' => self::blocks(),
+            // As in blockAction(): a block without its data would preview a 404.
+            'blocks' => array_filter(self::blocks(), static function (string $slug): bool {
+                $data = BlockRegistry::get($slug)['data'];
+                return $data === null || PublishedData::has($data);
+            }, ARRAY_FILTER_USE_KEY),
             'siteSlug' => $site->slug(),
         ]);
         $view->setTemplate('dre-visualizations/embed/index');
@@ -119,7 +107,7 @@ class EmbedController extends AbstractActionController
         // (rendered by dashboard.js from a chart-key layout) support it.
         $viz = (string) $this->params()->fromRoute('viz', '');
         if ($viz !== '' && ($info['kind'] !== 'dashboard'
-            || !in_array($viz, self::layoutCharts((string) ($info['layout'] ?? '')), true))) {
+            || !in_array($viz, DashboardLayouts::charts((string) ($info['layout'] ?? '')), true))) {
             return $this->notFound();
         }
 

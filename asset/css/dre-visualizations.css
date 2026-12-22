@@ -164,45 +164,6 @@ body {
     margin-bottom: var(--rv-space-4);
 }
 
-.semantic-map-mode {
-    display: inline-flex;
-    width: fit-content;
-    padding: var(--rv-space-1);
-    border: 1px solid var(--rv-border);
-    border-radius: var(--rv-radius-full);
-    background: var(--rv-bg-sunken);
-}
-
-button.semantic-map-mode__button {
-    min-height: var(--rv-control-md);
-    padding: var(--rv-space-2) var(--rv-space-4);
-    border: 0;
-    border-radius: var(--rv-radius-full);
-    background: transparent;
-    box-shadow: none;
-    color: var(--rv-text-color);
-    font: inherit;
-    font-size: var(--rv-text-sm);
-    font-weight: 700;
-    cursor: pointer;
-    transition: background var(--rv-transition-fast), color var(--rv-transition-fast), box-shadow var(--rv-transition-fast);
-}
-
-button.semantic-map-mode__button:hover {
-    color: var(--rv-text-strong);
-}
-
-button.semantic-map-mode__button.is-active {
-    background: var(--rv-bg-raised);
-    box-shadow: var(--rv-shadow-sm);
-    color: var(--rv-accent);
-}
-
-button.semantic-map-mode__button:focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: var(--rv-focus-ring);
-}
-
 .semantic-map-search {
     position: relative;
 }
@@ -260,24 +221,6 @@ button.semantic-map-mode__button:focus-visible {
     border-radius: var(--rv-radius-sm);
 }
 
-.semantic-map-search__result a {
-    padding: var(--rv-space-2) var(--rv-space-3);
-    color: var(--rv-text-strong);
-    font-size: var(--rv-text-sm);
-    font-weight: 650;
-    text-decoration: none;
-}
-
-.semantic-map-search__result:has(a:hover),
-.semantic-map-search__result:has(a:focus-visible) {
-    background: var(--rv-bg-sunken);
-}
-
-.semantic-map-search__result a:focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: var(--rv-focus-ring);
-}
-
 .semantic-map-search__type {
     padding-right: var(--rv-space-3);
     color: var(--rv-text-color);
@@ -291,8 +234,8 @@ button.semantic-map-mode__button:focus-visible {
     font-size: var(--rv-text-sm);
 }
 
-/* The full-text map's search selects an article on the map instead of opening
-   it, so its results are buttons, dressed as the semantic map's result links. */
+/* Results that select something on the map they belong to: buttons, not links. */
+button.semantic-map-search__pick,
 button.photo-content-search__pick {
     min-height: 0;
     margin: 0;
@@ -300,6 +243,7 @@ button.photo-content-search__pick {
     border: 0;
     border-radius: var(--rv-radius-sm);
     background: none;
+    box-shadow: none;
     color: var(--rv-text-strong);
     font: inherit;
     font-size: var(--rv-text-sm);
@@ -313,9 +257,33 @@ button.photo-content-search__pick {
     background: var(--rv-bg-sunken);
 }
 
+button.semantic-map-search__pick:focus-visible,
 button.photo-content-search__pick:focus-visible {
     outline: 2px solid transparent;
     box-shadow: var(--rv-focus-ring);
+}
+
+/* The record the search marked on the map, and the link to its page. */
+.semantic-map-found {
+    margin: 0 0 var(--rv-space-2);
+    color: var(--rv-text-strong);
+    font-size: var(--rv-text-sm);
+}
+
+.semantic-map-found:empty {
+    display: none;
+}
+
+/* One finger scrolls the page past the map, two zoom it (point-map.js); in
+   fullscreen there is nothing to scroll and one finger moves the map. */
+@media (pointer: coarse) {
+    .semantic-map-chart {
+        touch-action: pan-y;
+    }
+
+    .rv-fullscreen .semantic-map-chart {
+        touch-action: none;
+    }
 }
 
 /* How the full-text map is made: secondary to the intro above it. */
@@ -787,15 +755,6 @@ button.photo-content-words__suggestion:disabled {
         align-items: stretch;
     }
 
-    .semantic-map-mode {
-        width: 100%;
-    }
-
-    button.semantic-map-mode__button {
-        flex: 1;
-        padding-inline: var(--rv-space-2);
-    }
-
     .chart-container.semantic-map-chart {
         height: 29rem;
         min-height: 24rem;
@@ -1061,6 +1020,9 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
 }
 
 .rv-kg-tip-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rv-space-1);
     font-weight: 600;
 }
 
@@ -1106,7 +1068,11 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
 }
 
 .rv-kg-card-type {
+    display: flex;
+    align-items: center;
+    gap: var(--rv-space-1);
     margin: 0 0 var(--rv-space-2);
+    color: var(--rv-text-color);
     font-size: var(--rv-text-2xs);
     font-weight: 600;
     text-transform: uppercase;
@@ -1191,9 +1157,18 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
 }
 
 .rv-kg-legend-off {
+    border-style: dashed;
     color: var(--rv-text-color);
-    opacity: 0.55;
     text-decoration: line-through;
+}
+
+.rv-kg-legend-off .rv-kg-legend-swatch {
+    opacity: 0.35;
+}
+
+/* `.rv-kg-card-type` has a display of its own. */
+.rv-kg-card-type[hidden] {
+    display: none;
 }
 
 .rv-kg-legend-swatch {
@@ -1561,7 +1536,18 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
     color: var(--rv-heading-color);
     margin: 0;
     overflow-wrap: break-word;
-    word-break: break-word;
+}
+
+/* On a phone the title takes a line of its own and the actions wrap beneath
+   it: beside up to seven buttons it had room for a syllable or two a line. */
+@media (max-width: 599px) {
+    .rv-chart-heading {
+        flex-wrap: wrap;
+    }
+
+    .rv-chart-heading > h3 {
+        flex: 1 1 100%;
+    }
 }
 
 /* Chart actions remain visually aligned with the title, but live in a named
@@ -1571,6 +1557,12 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
     display: flex;
     gap: var(--rv-space-1);
     flex-shrink: 0;
+}
+
+@media (max-width: 599px) {
+    .rv-chart-heading > .rv-chart-toolbar {
+        margin-left: 0;
+    }
 }
 
 /* Dashboard toolbar buttons share the dense-toolbar height with the knowledge
@@ -1688,22 +1680,32 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
     opacity: 0.45;
 }
 
-/* Segmented switches: the word-cloud language toggle (shown only when the
-   precomputed input carries more than one language) and the network "Colour
-   by" switch (shown only when the precompute recorded affiliations), and the
-   switch of a tabbed dashboard panel (Journals, Publishers, Book series). Drawn
-   like DRE Search's list/grid view toggle, the theme's own segmented control:
-   one outlined group on the panel surface, with the current choice marked by
-   an accent underline rather than a filled chip. The button-qualified
-   selectors keep the theme's global button mixin out. */
+/* Segmented switches, one style for every "one of these" choice: what a word
+   cloud, a network, a map or a photo block shows, the kind of record to compare
+   or to filter by. Drawn like DRE Search's list/grid view toggle, the theme's
+   own segmented control: one outlined group on the panel surface, with the
+   current choice marked by an accent underline rather than a filled chip.
+   The lines between the segments are the group's own background showing
+   through a 1px gap, so they stay right when a long group wraps on a phone;
+   the segments then grow to fill the row. The button-qualified selectors keep
+   the theme's global button mixin out. */
 .rv-word-langs,
 .rv-colour-mode-options,
-.rv-chart-tabs {
+.rv-chart-tabs,
+.semantic-map-mode,
+.photo-view-toggle,
+.compare-type-switcher,
+.rv-spatial-tabs,
+.deg-mode-options {
     display: flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    gap: 1px;
     width: fit-content;
     max-width: 100%;
     border: 1px solid var(--rv-border-strong);
     border-radius: var(--rv-radius-md);
+    background: var(--rv-border);
     overflow: hidden;
 }
 
@@ -1713,17 +1715,23 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
 
 button.rv-word-lang,
 button.rv-colour-mode-btn,
-button.rv-chart-tab {
+button.rv-chart-tab,
+button.semantic-map-mode__button,
+button.photo-view-btn,
+button.compare-type-btn,
+button.rv-spatial-tab,
+button.deg-mode-btn {
     display: inline-flex;
+    flex: 1 0 auto;
     align-items: center;
     justify-content: center;
+    gap: var(--rv-space-2);
     min-height: calc(var(--rv-control-sm) - 2px);
     margin: 0;
     padding: var(--rv-space-1) var(--rv-space-3);
     border: 0;
-    border-inline-end: 1px solid var(--rv-border);
     border-radius: 0;
-    background: transparent;
+    background: var(--rv-bg);
     box-shadow: none;
     color: var(--rv-text-color);
     font: inherit;
@@ -1732,25 +1740,58 @@ button.rv-chart-tab {
     transition: background var(--rv-transition-fast), color var(--rv-transition-fast);
 }
 
-button.rv-word-lang:last-child,
-button.rv-colour-mode-btn:last-child,
-button.rv-chart-tab:last-child {
-    border-inline-end: 0;
+/* The switch a whole block turns on, rather than one chart, stands taller. */
+button.semantic-map-mode__button,
+button.photo-view-btn,
+button.compare-type-btn {
+    min-height: var(--rv-control-md);
+    padding-inline: var(--rv-space-4);
+}
+
+@media (max-width: 767px) {
+    .semantic-map-mode,
+    .photo-view-toggle,
+    .compare-type-switcher {
+        width: 100%;
+    }
+}
+
+@media (pointer: coarse) {
+    button.semantic-map-mode__button,
+    button.photo-view-btn,
+    button.compare-type-btn {
+        min-height: var(--rv-control-lg);
+    }
 }
 
 button.rv-word-lang:hover,
 button.rv-colour-mode-btn:hover,
 button.rv-chart-tab:hover,
+button.semantic-map-mode__button:hover,
+button.photo-view-btn:hover,
+button.compare-type-btn:hover,
+button.rv-spatial-tab:hover,
+button.deg-mode-btn:hover,
 button.rv-word-lang[aria-pressed="true"],
 button.rv-colour-mode-btn[aria-pressed="true"],
-button.rv-chart-tab[aria-pressed="true"] {
+button.rv-chart-tab[aria-pressed="true"],
+button.semantic-map-mode__button.is-active,
+button.photo-view-btn.is-active,
+button.compare-type-btn.is-active,
+button.rv-spatial-tab.is-active,
+button.deg-mode-btn.is-on {
     background: var(--rv-bg-sunken);
     color: var(--rv-text-strong);
 }
 
 button.rv-word-lang[aria-pressed="true"],
 button.rv-colour-mode-btn[aria-pressed="true"],
-button.rv-chart-tab[aria-pressed="true"] {
+button.rv-chart-tab[aria-pressed="true"],
+button.semantic-map-mode__button.is-active,
+button.photo-view-btn.is-active,
+button.compare-type-btn.is-active,
+button.rv-spatial-tab.is-active,
+button.deg-mode-btn.is-on {
     box-shadow: inset 0 -2px var(--rv-accent);
     font-weight: 700;
     cursor: default;
@@ -1758,9 +1799,23 @@ button.rv-chart-tab[aria-pressed="true"] {
 
 button.rv-word-lang:focus-visible,
 button.rv-colour-mode-btn:focus-visible,
-button.rv-chart-tab:focus-visible {
+button.rv-chart-tab:focus-visible,
+button.semantic-map-mode__button:focus-visible,
+button.photo-view-btn:focus-visible,
+button.compare-type-btn:focus-visible,
+button.rv-spatial-tab:focus-visible,
+button.deg-mode-btn:focus-visible {
     outline: 2px solid var(--rv-focus-color);
     outline-offset: -2px;
+}
+
+/* A kind of record already in use on the other side of the comparison. */
+button.compare-type-btn:disabled,
+button.compare-type-btn:disabled:hover {
+    background: var(--rv-bg);
+    color: var(--rv-text-color);
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 /* A tabbed panel's switch (dashboard.js tabsHtml) sits under its title, above
@@ -2496,7 +2551,6 @@ button.rv-chart-tab:focus-visible {
 .rv-popup-meta {
     font-size: var(--rv-text-xs);
     color: var(--rv-text-color);
-    opacity: 0.85;
 }
 
 .rv-popup-role {
@@ -2506,7 +2560,6 @@ button.rv-chart-tab:focus-visible {
 .rv-popup-sub {
     margin-top: 2px;
     color: var(--rv-text-color);
-    opacity: 0.8;
     font-size: var(--rv-text-xs);
 }
 
@@ -2574,7 +2627,11 @@ button.rv-chart-tab:focus-visible {
 }
 
 .rv-cluster-legend__item.is-off {
-    opacity: 0.45;
+    color: var(--rv-text-color);
+}
+
+.rv-cluster-legend__item.is-off .rv-cluster-legend__dot {
+    opacity: 0.35;
 }
 
 .rv-cluster-legend__item.is-off .rv-cluster-legend__label {
@@ -2800,59 +2857,10 @@ button.rv-chart-tab:focus-visible {
     font-style: italic;
 }
 
-/* Compare: in-page entity-type switcher (Compare any-entity block) — a row of
-   icon + label pills; the active type is a filled accent pill. */
+/* Compare: in-page entity-type switcher (Compare any-entity block), icon and
+   label (the segmented style is with the others above). */
 .compare-type-switcher {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--rv-space-2);
     margin-bottom: var(--rv-space-5);
-}
-
-.compare-type-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--rv-space-2);
-    padding: var(--rv-space-2) var(--rv-space-3);
-    font-size: var(--rv-text-xs);
-    font-weight: 500;
-    line-height: var(--rv-leading-tight);
-    color: var(--rv-text-strong);
-    background: var(--rv-bg);
-    border: 1px solid var(--rv-border);
-    border-radius: var(--rv-radius);
-    cursor: pointer;
-    transition: background var(--rv-transition-fast), color var(--rv-transition-fast), border-color var(--rv-transition-fast);
-    appearance: none;
-    -webkit-appearance: none;
-}
-
-.compare-type-btn:hover {
-    background: var(--rv-bg-raised);
-    border-color: var(--rv-border-strong);
-    color: var(--rv-heading-color);
-}
-
-.compare-type-btn:disabled {
-    cursor: not-allowed;
-    opacity: 0.45;
-}
-
-.compare-type-btn:disabled:hover {
-    background: var(--rv-bg);
-    border-color: var(--rv-border);
-    color: var(--rv-text-strong);
-}
-
-.compare-type-btn:focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: var(--rv-focus-ring);
-}
-
-.compare-type-btn.is-active {
-    background: var(--rv-accent);
-    border-color: var(--rv-accent);
-    color: var(--rv-accent-contrast);
 }
 
 .compare-type-icon {
@@ -3294,67 +3302,6 @@ button.rv-chart-tab:focus-visible {
     margin-bottom: 14px;
 }
 
-/* Segmented view switch — a sunken track that holds pill-shaped tabs, with the
-   active view floating on an accent pill. These are <button>s, so a host theme
-   that skins every <button> (e.g. Lively: fill + lift + glow on :hover) would
-   otherwise hijack them; the interactive rules below are scoped through
-   .photo-view-toggle (4+ selectors) so they out-rank any such rule and the
-   control keeps its own quiet, intentional look — colour transitions only, never
-   a lift. (The DRE theme no longer skins bare <button>s as of theme v2.13.0, so
-   under DRE this scoping is simply defensive.) */
-.photo-view-toggle {
-    display: inline-flex;
-    /* Five views (a journal with a full-text map) outrun a phone's width. */
-    flex-wrap: wrap;
-    max-width: 100%;
-    gap: 2px;
-    padding: 3px;
-    background: var(--rv-bg-sunken);
-    border: 1px solid var(--rv-border-light);
-    border-radius: var(--rv-radius-full);
-}
-
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn {
-    margin: 0;
-    border: 0;
-    border-radius: var(--rv-radius-full);
-    background: transparent;
-    box-shadow: none;
-    color: var(--rv-text-color);
-    padding: 6px var(--rv-space-4);
-    font-size: var(--rv-text-xs);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: var(--rv-tracking-normal);
-    cursor: pointer;
-    transition: background-color var(--rv-transition-base), color var(--rv-transition-base);
-}
-
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn:hover:not(.is-active),
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn:focus-visible:not(.is-active) {
-    background: color-mix(in oklab, var(--rv-accent) 12%, transparent);
-    color: var(--rv-text-strong);
-    box-shadow: none;
-    transform: none;
-}
-
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn.is-active {
-    background: var(--rv-accent);
-    color: var(--rv-accent-contrast);
-    box-shadow: var(--rv-shadow-sm);
-    transform: none;
-}
-
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn:active {
-    transform: none;
-    box-shadow: none;
-}
-
-.photo-browse-toolbar .photo-view-toggle .photo-view-btn:focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: var(--rv-focus-ring);
-}
-
 .photo-browse-count {
     color: var(--rv-text-color);
     font-size: var(--rv-text-xs);
@@ -3372,19 +3319,22 @@ button.rv-chart-tab:focus-visible {
     display: none;
 }
 
-/* --- Masonry (responsive round-robin columns, built by the engine) --- */
+/* --- Masonry: a grid of thin rows. Each card has its column and spans as many
+   rows as it is tall, all three set by the engine, which knows the row height
+   and the gap (MASONRY_ROW, MASONRY_GAP). The cards stay in reading order. --- */
 .photo-masonry {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--rv-space-4);
+    display: grid;
+    grid-template-columns: repeat(var(--rv-masonry-columns, 2), minmax(0, 1fr));
+    grid-auto-flow: dense;
+    grid-auto-rows: 8px;
+    column-gap: var(--rv-space-4);
 }
 
-.photo-masonry-col {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--rv-space-4);
+.photo-masonry > .photo-card {
+    grid-row: span var(--rv-masonry-span, 30);
+    grid-column: var(--rv-masonry-column, auto);
+    width: auto;
+    margin-bottom: 16px;
 }
 
 /* Carded tile shared by masonry + timeline. */
@@ -3795,6 +3745,7 @@ body.photo-lightbox-open {
     height: 48px;
 }
 
+.photo-lightbox-nav[hidden] { display: none; }
 .photo-lightbox-prev { left: 18px; }
 .photo-lightbox-next { right: 18px; }
 
@@ -3991,8 +3942,10 @@ body.photo-lightbox-open {
     top: 10px;
     right: var(--rv-space-3);
     z-index: 2;
-    width: 2rem;
-    height: 2rem;
+    width: var(--rv-control-lg);
+    height: var(--rv-control-lg);
+    margin: 0;
+    padding: 0;
     border: 0;
     border-radius: 50%;
     background: var(--rv-bg-sunken);
@@ -4261,7 +4214,9 @@ body.photo-lightbox-open {
 
 /* Type-filter chips — a multi-toggle group whose colour dot doubles as the
    graph legend. The OFF state mirrors the module's other category toggle, the
-   cluster-map legend (.rv-cluster-legend__item.is-off): dimmed + struck out. */
+   cluster-map legend (.rv-cluster-legend__item.is-off): struck out, the dot
+   faint. The words keep their contrast, since they are what one reads to turn
+   the type back on. */
 .deg-chips { display: flex; flex-wrap: wrap; gap: var(--rv-space-2); }
 .deg-chip {
     display: inline-flex;
@@ -4281,7 +4236,8 @@ body.photo-lightbox-open {
 }
 .deg-chip:hover { background: var(--rv-bg-raised); border-color: var(--rv-accent); }
 .deg-chip:focus-visible { outline: 2px solid transparent; box-shadow: var(--rv-focus-ring); }
-.deg-chip:not(.deg-chip-on) { opacity: 0.45; }
+.deg-chip:not(.deg-chip-on) { border-style: dashed; }
+.deg-chip:not(.deg-chip-on) .deg-swatch { opacity: 0.35; }
 .deg-chip:not(.deg-chip-on) span:not(.deg-swatch) { text-decoration: line-through; }
 
 /* Min-link <select> — compacted onto the shared row height. Reset the theme's
@@ -4314,7 +4270,7 @@ body.photo-lightbox-open {
 }
 .deg-weight-select:focus-visible { outline: 2px solid transparent; border-color: var(--rv-accent); box-shadow: var(--rv-focus-ring); }
 
-/* Text button (colour-mode toggle) */
+/* Text button */
 .deg-btn {
     display: inline-flex;
     align-items: center;
@@ -4333,7 +4289,6 @@ body.photo-lightbox-open {
 }
 .deg-btn:hover { background: var(--rv-primary-muted); color: var(--rv-primary-text); border-color: var(--rv-accent); }
 .deg-btn:focus-visible { outline: 2px solid var(--rv-focus-color); outline-offset: 2px; }
-.deg-btn.is-on { background: var(--rv-accent); color: var(--rv-accent-contrast); border-color: var(--rv-accent); }
 .deg-btn:disabled { opacity: 0.45; cursor: default; }
 .deg-btn:disabled:hover { background: transparent; color: var(--rv-text-color); border-color: var(--rv-border); }
 
@@ -4343,6 +4298,8 @@ body.photo-lightbox-open {
 
 /* Colour swatch dot (chips, legend, sidebar) */
 .deg-swatch { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; flex: 0 0 auto; }
+/* Tags, which share the subjects' colour: an outline, as on the map. */
+.deg-swatch--ring { box-sizing: border-box; border: 2px solid; }
 
 /* Stage: canvas + sidebar */
 .deg-stage {
@@ -4389,7 +4346,7 @@ body.photo-lightbox-open {
 .deg-side-hint { margin: var(--rv-space-3) 0 0; color: var(--rv-text-color); font-size: var(--rv-text-xs); line-height: var(--rv-leading-snug); }
 
 /* Sidebar — selected entity */
-.deg-detail-type { font-size: var(--rv-text-2xs); text-transform: uppercase; letter-spacing: var(--rv-tracking-wide); font-weight: 700; }
+.deg-detail-type { display: flex; align-items: center; gap: var(--rv-space-2); color: var(--rv-text-color); font-size: var(--rv-text-2xs); text-transform: uppercase; letter-spacing: var(--rv-tracking-wide); font-weight: 700; }
 .deg-detail-title {
     margin: var(--rv-space-1) 0 var(--rv-space-1);
     font-size: var(--rv-text-base);
@@ -4629,7 +4586,7 @@ body.photo-lightbox-open {
 }
 
 /* Legend chips — double as show/hide toggles for the origin / current layers
- * (off = dimmed + struck through, like .deg-chip and the cluster-map legend). */
+ * (off = struck through with a faint dot, like .deg-chip and the cluster-map legend). */
 .rv-spatial-legend { display: inline-flex; flex-wrap: wrap; gap: var(--rv-space-1); }
 .rv-spatial-legend-chip {
     display: inline-flex;
@@ -4649,7 +4606,8 @@ body.photo-lightbox-open {
 }
 .rv-spatial-legend-chip:hover { background: var(--rv-bg-raised); border-color: var(--rv-accent); }
 .rv-spatial-legend-chip:focus-visible { outline: 2px solid transparent; box-shadow: var(--rv-focus-ring); }
-.rv-spatial-legend-chip.is-off { opacity: 0.45; }
+.rv-spatial-legend-chip.is-off { border-style: dashed; }
+.rv-spatial-legend-chip.is-off .rv-spatial-swatch { opacity: 0.35; }
 .rv-spatial-legend-chip.is-off span:not(.rv-spatial-swatch) { text-decoration: line-through; }
 .rv-spatial-swatch { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 50%; flex: 0 0 auto; }
 
@@ -4663,24 +4621,6 @@ body.photo-lightbox-open {
     color: var(--rv-text-color);
     margin-bottom: var(--rv-space-2);
 }
-
-/* Entity-type tabs — single-select pills (active = filled accent) */
-.rv-spatial-tabs { display: flex; flex-wrap: wrap; gap: var(--rv-space-1); }
-.rv-spatial-tab {
-    margin: 0;
-    padding: var(--rv-space-1) var(--rv-space-2);
-    border: 1px solid var(--rv-border);
-    border-radius: var(--rv-radius-full);
-    background: var(--rv-bg);
-    color: var(--rv-text-color);
-    font-size: var(--rv-text-xs);
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--rv-transition-fast), color var(--rv-transition-fast), border-color var(--rv-transition-fast);
-}
-.rv-spatial-tab:hover { background: var(--rv-bg-raised); border-color: var(--rv-accent); }
-.rv-spatial-tab:focus-visible { outline: 2px solid transparent; box-shadow: var(--rv-focus-ring); }
-.rv-spatial-tab.is-active { background: var(--rv-accent); color: var(--rv-accent-contrast); border-color: var(--rv-accent); }
 
 /* Search field — reset the theme's global form skin (see toolbar note). */
 .rv-spatial-search {
@@ -4828,18 +4768,27 @@ body.photo-lightbox-open {
     .compare-type-btn:not(.is-active),
     .photo-view-btn:not(.is-active),
     .rv-word-lang:not(.is-active),
+    .rv-chart-tab[aria-pressed="false"],
     .rv-colour-mode-btn[aria-pressed="false"] {
         display: none !important;
     }
     .compare-type-btn.is-active,
     .photo-view-btn.is-active,
-    .rv-word-lang.is-active,
-    .rv-colour-mode-btn[aria-pressed="true"] {
+    button.rv-word-lang[aria-pressed="true"],
+    button.rv-chart-tab[aria-pressed="true"],
+    button.rv-colour-mode-btn[aria-pressed="true"] {
         display: inline !important;
+        padding: 0;
         border: 0;
+        box-shadow: none;
         background: none;
         color: inherit;
         font-weight: 700;
+    }
+    .rv-word-langs,
+    .rv-colour-mode-options,
+    .rv-chart-tabs {
+        border: 0;
     }
     /* stylelint-enable declaration-no-important */
     /* Paper has no viewport to scroll into: whatever had not arrived yet
@@ -4849,6 +4798,9 @@ body.photo-lightbox-open {
         transform: none;
         transition: none;
     }
+    /* The spans were measured on screen; on paper each row takes its tallest card. */
+    .photo-masonry { grid-auto-rows: auto; }
+    .photo-masonry > .photo-card { grid-row: auto; }
 }
 
 /* ==================================================================
@@ -4859,7 +4811,7 @@ body.photo-lightbox-open {
    segment told only by its fill or an inset shadow would look like
    its neighbours; the knowledge graph's hand-drawn range slider would
    lose its track and thumb. Toggled-off legend chips need nothing:
-   they are struck through and dimmed, and both survive.
+   they are struck through, and that survives.
    ================================================================== */
 @media (forced-colors: active) {
     /* The swatch's colour is the information: keep the data colour. */
@@ -4882,10 +4834,10 @@ body.photo-lightbox-open {
     button.rv-word-lang[aria-pressed="true"],
     button.rv-colour-mode-btn[aria-pressed="true"],
     button.rv-chart-tab[aria-pressed="true"],
-    .compare-type-btn.is-active,
-    .photo-browse-toolbar .photo-view-toggle .photo-view-btn.is-active,
-    .deg-btn.is-on,
-    .rv-spatial-tab.is-active,
+    button.compare-type-btn.is-active,
+    button.photo-view-btn.is-active,
+    button.deg-mode-btn.is-on,
+    button.rv-spatial-tab.is-active,
     .rv-spatial-item.is-active,
     .rv-spatial-item.is-active .rv-spatial-item-count,
     .photo-content-words__option.is-active,

@@ -21,6 +21,7 @@ export const CORE_SOURCES = [
   'js/core/base.js',
   'js/core/icons.js',
   'js/core/theme.js',
+  'js/core/categories.js',
   'js/core/data.js',
   'js/core/libs.js',
   'js/core/async.js',

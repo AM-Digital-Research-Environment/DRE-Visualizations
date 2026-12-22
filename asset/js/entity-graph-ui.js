@@ -42,7 +42,7 @@
      *     neighbours: (i) => number[],        // visible neighbours of i
      *     describe:  (i) => string,           // what a screen reader hears
      *     onFocus:   (i) => void,             // centre it, paint the focus ring
-     *     onActivate:(i) => void,             // select it
+     *     onActivate:(i) => string,           // select it; what to say about it
      *     onEscape:  () => boolean,           // true when it consumed the key
      *     onZoom:    (factor) => void,
      *     onFit:     () => void
@@ -85,7 +85,9 @@
             if (next != null) { moveTo(next); ev.preventDefault(); return; }
 
             if (ev.key === 'Enter' || ev.key === ' ') {
-                if (focusIdx != null) { spec.onActivate(focusIdx); ev.preventDefault(); }
+                // The details open in the sidebar, out of a screen reader's
+                // hearing: say what the key did.
+                if (focusIdx != null) { announce(spec.onActivate(focusIdx)); ev.preventDefault(); }
                 return;
             } else if (ev.key === '+' || ev.key === '=') {
                 spec.onZoom(1); ev.preventDefault(); return;
@@ -115,6 +117,30 @@
     }
 
     /* ------------------------------------------------------------------ */
+    /*  Pointer                                                            */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * The node a press is for: of those drawn near the point, the one whose
+     * edge is closest. Most nodes are only a few pixels wide, far less than a
+     * fingertip, so the caller queries a box around the point and this settles
+     * which of the nodes in it was meant.
+     *
+     * @param {{x: number, y: number}} point
+     * @param {Array<{i: number, x: number, y: number, r: number}>} nodes  on screen
+     * @param {number} reach  how far outside a node a press still counts, in pixels
+     * @returns {number|null} the node's index
+     */
+    function nearestNode(point, nodes, reach) {
+        var best = null, bestGap = reach;
+        nodes.forEach(function (n) {
+            var gap = Math.hypot(n.x - point.x, n.y - point.y) - n.r;
+            if (gap <= bestGap && (best === null || gap < bestGap)) { best = n.i; bestGap = gap; }
+        });
+        return best;
+    }
+
+    /* ------------------------------------------------------------------ */
     /*  Search: keyboard support for the results list                      */
     /* ------------------------------------------------------------------ */
 
@@ -125,7 +151,10 @@
      * the highlight moves.
      *
      * The caller renders the hits; this owns the highlight, the keys and the ARIA
-     * wiring. `spec.hits()` returns the currently rendered option elements.
+     * wiring. `spec.hits()` returns the currently rendered option elements, and
+     * `spec.onOpen()` searches again for what the box holds (an arrow key in a
+     * closed list). A closed list has no keys of its own: Enter must not pick an
+     * option the reader cannot see.
      *
      * @returns {{reset: Function, sync: Function}} `sync` after re-rendering hits
      */
@@ -168,9 +197,13 @@
         }
 
         input.addEventListener('keydown', function (ev) {
+            var arrow = ev.key === 'ArrowDown' || ev.key === 'ArrowUp';
+            if (results.hidden && arrow) spec.onOpen();
+            if (results.hidden) return;
             var hits = spec.hits();
-            if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+            if (arrow) {
                 if (!hits.length) return;
+                if (active < 0 && ev.key === 'ArrowUp') active = 0;   // up from the box: the last hit
                 active = (active + (ev.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
                 paint();
                 ev.preventDefault();
@@ -180,7 +213,7 @@
                 var pick = active >= 0 ? hits[active] : hits[0];
                 if (pick) { spec.onPick(pick); ev.preventDefault(); }
             } else if (ev.key === 'Escape') {
-                if (!results.hidden) { spec.onClose(); reset(); ev.stopPropagation(); }
+                spec.onClose(); reset(); ev.stopPropagation();
             }
         });
 
@@ -220,9 +253,8 @@
         all.value = '';
         sel.appendChild(all);
         clusters.forEach(function (c) {
-            var name = c.anchor
-                ? (c.anchor + ' (' + c.size + ')')
-                : (t('community', 'Group') + ' ' + (c.id + 1) + ' (' + c.size + ')');
+            var name = (c.anchor || t('community', 'Group') + ' ' + (c.id + 1))
+                + ' (' + ns.formatNumber(c.size) + ')';
             var o = el('option', null, ns.truncateLabel(name, 34));
             o.value = String(c.id);
             sel.appendChild(o);
@@ -300,7 +332,7 @@
      * the filters currently applied.
      *
      * @param {Object} spec {
-     *     groups: () => [{ name, color, rows: [{ label, url, meta }] }],
+     *     groups: () => [{ name, swatch: Node, rows: [{ label, url, meta }] }],
      *     total:  () => number
      * }
      */
@@ -318,10 +350,8 @@
             }
             groups.forEach(function (group) {
                 var head = el('h4', 'rv-kg-list-head');
-                var sw = el('span', 'deg-swatch');
-                sw.style.background = group.color;
-                head.appendChild(sw);
-                head.appendChild(el('span', null, group.name + ' (' + group.rows.length + ')'));
+                head.appendChild(group.swatch);
+                head.appendChild(el('span', null, group.name + ' (' + ns.formatNumber(group.rows.length) + ')'));
                 details.appendChild(head);
 
                 var ul = el('ul', 'rv-kg-list-items');
@@ -352,6 +382,7 @@
 
     ns.egUI = {
         attachKeyboard: attachKeyboard,
+        nearestNode: nearestNode,
         wireSearchKeys: wireSearchKeys,
         buildClusterSelect: buildClusterSelect,
         buildExportButtons: buildExportButtons,

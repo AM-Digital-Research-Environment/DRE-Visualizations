@@ -17,7 +17,7 @@
     var THEME = ns.THEME;
 
     function render(container, block, timeline, itemYear, projectName, siteBase, projectId) {
-        var years = Object.keys(timeline).sort();
+        var years = ns.fillYears(Object.keys(timeline).sort()).map(String);
         block.hidden = false;
         var text = (projectName || ns.t('thisProject', 'This project')) + ns.COLON
             + ns.t('itemsPerYear', 'items per year');
@@ -35,7 +35,7 @@
         var el = ns.el('div', 'sibling-sparkline-chart');
         ns.setChildren(container, [head, el]);
 
-        var data = years.map(function (y) { return timeline[y]; });
+        var data = years.map(function (y) { return timeline[y] || 0; });
         var marked = !!itemYear && timeline[itemYear] !== undefined;
         var markData = marked ? [{ xAxis: String(itemYear), yAxis: timeline[itemYear] }] : [];
         // The canvas says nothing to a screen reader: name it after the

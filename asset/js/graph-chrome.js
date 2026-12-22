@@ -122,12 +122,13 @@
      * @param {Object} graph a ForceGraph controller
      * @param {Object} spec {
      *     typeLabel: node → string,      // the small-caps line above the title
-     *     typeColor: node → colour,
+     *     typeColor: node → colour,      // its swatch; the words stay in ink
      *     metaRows:  node → [string],    // one <li> each, falsy entries dropped
      *     url:       node → href|null,
      *     openLabel: string
      * }
-     * @returns {{el: HTMLElement, show: Function}} `show` is the graph.onSelect hook
+     * @returns {{el: HTMLElement, show: Function}} `show` is the graph.onSelect
+     *     hook; the open card follows a light/dark switch by itself
      */
     function buildDetailCard(graph, spec) {
         spec = spec || {};
@@ -136,10 +137,22 @@
 
         var close = ns.iconButton(CLOSE_ICON, t('close', 'Close'), t('close', 'Close'));
         close.classList.add('rv-kg-card-close');
-        close.addEventListener('click', function () { graph.select(null); });
+        close.addEventListener('click', function () {
+            graph.select(null);
+            // The button has just hidden itself: hand focus back to the graph.
+            var canvas = card.parentNode && card.parentNode.querySelector('canvas');
+            if (canvas) canvas.focus({ preventScroll: true });
+        });
 
         var title = el('h4', 'rv-kg-card-title');
+        // The type's colour is a swatch beside its name, as in the legend: several
+        // entity colours are too light to set small text in.
         var type = el('p', 'rv-kg-card-type');
+        var typeSwatch = el('span', 'rv-kg-legend-swatch');
+        var typeName = el('span');
+        type.appendChild(typeSwatch);
+        type.appendChild(typeName);
+        var shown = null;
         var meta = el('ul', 'rv-kg-card-meta');
         var rels = el('p', 'rv-kg-card-rels');
         var link = el('a', 'rv-kg-card-link');
@@ -151,7 +164,12 @@
         card.appendChild(rels);
         card.appendChild(link);
 
+        function recolour() {
+            if (shown && spec.typeColor) typeSwatch.style.background = spec.typeColor(shown);
+        }
+
         function show(node) {
+            shown = node || null;
             if (!node) {
                 card.hidden = true;
                 return;
@@ -159,9 +177,9 @@
             title.textContent = node.name;
 
             var typeText = spec.typeLabel ? spec.typeLabel(node) : '';
-            type.textContent = typeText || '';
+            typeName.textContent = typeText || '';
             type.hidden = !typeText;
-            if (typeText && spec.typeColor) type.style.color = spec.typeColor(node);
+            recolour();
 
             ns.setChildren(meta, (spec.metaRows ? spec.metaRows(node) : [])
                 .filter(Boolean)
@@ -192,6 +210,8 @@
             }
             card.hidden = false;
         }
+
+        graph.onTheme(recolour);
 
         return { el: card, show: show };
     }

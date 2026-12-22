@@ -59,10 +59,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1073,"title":"Archive mosque (74)"},
-        {"id":1107,"title":"Song healing memory road (108)"}
-      ],
+      "itemIds": [1073,1107],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -70,9 +67,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -80,15 +75,14 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
       "value": 1
     }
   ],
+  "itemTitles": {"1023":"Ritual festival school migration (24)","1029":"School festival language (30)","1044":"School harvest city family (45)","1047":"Market ritual ritual (48)","1073":"Archive mosque (74)","1091":"Voices language market ritual (92)","1102":"Road drum memory river (103)","1107":"Song healing memory road (108)","2204":"Episode 5: Knowledge city"},
   "languages": [
     {"itemId":810,"name":"English","value":6},
     {"itemId":811,"name":"French","value":4},
@@ -101,10 +95,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"},
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1044,1091],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -112,10 +103,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2204,"title":"Episode 5: Knowledge city"},
-        {"id":1102,"title":"Road drum memory river (103)"}
-      ],
+      "itemIds": [2204,1102],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -123,9 +111,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1044,"title":"School harvest city family (45)"}
-      ],
+      "itemIds": [1044],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -133,9 +119,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1047,"title":"Market ritual ritual (48)"}
-      ],
+      "itemIds": [1047],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -143,9 +127,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1091,"title":"Voices language market ritual (92)"}
-      ],
+      "itemIds": [1091],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -153,9 +135,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1029,"title":"School festival language (30)"}
-      ],
+      "itemIds": [1029],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -163,9 +143,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

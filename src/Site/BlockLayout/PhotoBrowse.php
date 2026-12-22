@@ -90,23 +90,23 @@ class PhotoBrowse extends AbstractDreBlockLayout
         return $this->field($view,
                 $view->translate('Featured collection'),
                 $view->translate('Optional. Pick a curated collection to apply its item set, sub-collection filter, journal-issue grouping and views automatically. Leave as “None” to configure a plain gallery below.'),
-                $view->formSelect($featured))
+                $featured, 'formSelect')
             . $this->field($view,
                 $view->translate('Project'),
                 $view->translate('A research project whose images to display, from all of its collections. Ignored when a Featured collection is selected above.'),
-                $view->formSelect($project))
+                $project, 'formSelect')
             . $this->field($view,
                 $view->translate('Item set'),
                 $view->translate('The image-heavy item set to display as a photo gallery. Ignored when a Featured collection or a Project is selected above.'),
-                $view->formSelect($itemSet))
+                $itemSet, 'formSelect')
             . $this->field($view,
                 $view->translate('Gallery title'),
                 $view->translate('Optional heading shown above the gallery.'),
-                $view->formText($heading))
+                $heading, 'formText')
             . $this->field($view,
                 $view->translate('Default view'),
                 $view->translate('Which browser opens first. Timeline needs dated items; Map needs coordinates (and is off for journal-issue collections). Each is hidden automatically when it does not apply.'),
-                $view->formSelect($defaultView));
+                $defaultView, 'formSelect');
     }
 
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
@@ -259,15 +259,18 @@ class PhotoBrowse extends AbstractDreBlockLayout
         return $opts;
     }
 
-    /** Build the `field` markup Omeka's page editor expects. */
-    private function field(PhpRenderer $view, string $label, string $description, string $input): string
+    /** Build the `field` markup Omeka's page editor expects, its label tied to its input. */
+    private function field(PhpRenderer $view, string $label, string $description, Element $element, string $helper): string
     {
+        // The editor replaces __blockIndex__ in the whole block, ids included.
+        $id = 'dre-' . trim((string) preg_replace('/[^A-Za-z0-9_]+/', '-', (string) $element->getName()), '-');
+        $element->setAttribute('id', $id);
         return '<div class="field">'
             . '<div class="field-meta">'
-            . '<label>' . $view->escapeHtml($label) . '</label>'
+            . '<label for="' . $view->escapeHtmlAttr($id) . '">' . $view->escapeHtml($label) . '</label>'
             . '<div class="field-description">' . $view->escapeHtml($description) . '</div>'
             . '</div>'
-            . '<div class="inputs">' . $input . '</div>'
+            . '<div class="inputs">' . $view->$helper($element) . '</div>'
             . '</div>';
     }
 

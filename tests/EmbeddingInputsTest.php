@@ -28,7 +28,7 @@ function inputsRelease(array &$web, string $tag, string $publishedAt, string $re
         'published_at' => $publishedAt, 'assets' => $assets];
 }
 
-$root = sys_get_temp_dir() . '/dre-embedding-inputs-' . bin2hex(random_bytes(4));
+$root = temporaryDirectory('dre-embedding-inputs-');
 $web = [];
 $clock = 1_000_000;
 $fetch = static function (string $url) use (&$web): ?string {
@@ -93,6 +93,13 @@ $clock += EmbeddingInputs::CHECK_EVERY;
 check($inputs->refresh($scope) === 'error', 'a failed download is an error');
 $status = $inputs->status($scope);
 check(str_contains((string) $status['error'], 'similar.php') && $status['tag'] === 'semantic-inputs-8', 'the error is recorded and the build kept');
+// A file GitHub lists as too large is refused before it is downloaded.
+$huge = inputsRelease($web, 'semantic-inputs-11', '2026-10-20T00:00:00Z', 'r1');
+$huge['assets'][0]['size'] = 65 * 1024 * 1024;
+$web[INPUTS_API] = json_encode([$huge]);
+$clock += EmbeddingInputs::CHECK_EVERY;
+check($inputs->refresh($scope) === 'error' && str_contains((string) $inputs->status($scope)['error'], 'too large'),
+    'an oversized file is refused from its listing');
 unset($web[INPUTS_API]);
 $clock += EmbeddingInputs::CHECK_EVERY;
 check($inputs->refresh($scope) === 'error', 'an unreachable GitHub is an error, not a crash');

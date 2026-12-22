@@ -56,10 +56,10 @@ try {
 } catch (error) {
   failures.push(`package-lock.json check failed: ${error.message}`);
 }
-// Omeka S 4.2.1 is the only core CI and the golden suites run against.
+// Omeka S 4.2.1 is the oldest core CI runs against (ci.yml also runs 4.3.0).
 const constraint = /^omeka_version_constraint\s*=\s*"([^"]+)"/m.exec(moduleIni)?.[1];
 if (constraint !== '^4.2.1') {
-  failures.push(`module.ini omeka_version_constraint ${constraint || '(missing)'} != "^4.2.1" (the core CI tests)`);
+  failures.push(`module.ini omeka_version_constraint ${constraint || '(missing)'} != "^4.2.1" (the oldest core CI tests)`);
 }
 if ((linkMatch && linkMatch[1]) !== CANONICAL) failures.push(`module_link must be ${CANONICAL}`);
 if (packageJson.repository?.url !== `git+${CANONICAL}.git`) {

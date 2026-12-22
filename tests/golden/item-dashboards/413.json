@@ -40,9 +40,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1096,"title":"Ritual radio (97)"}
-      ],
+      "itemIds": [1096],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -50,9 +48,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":2506,"title":"ILAM article 7"}
-      ],
+      "itemIds": [2506],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -60,9 +56,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1035,"title":"Language ritual mosque market (36)"}
-      ],
+      "itemIds": [1035],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -70,9 +64,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1114,"title":"Market harvest harvest memory (115)"}
-      ],
+      "itemIds": [1114],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -80,15 +72,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1011":"Ritual healing radio (12)","1035":"Language ritual mosque market (36)","1043":"Mosque healing (44)","1064":"Healing language ritual (65)","1070":"Migration healing river (71)","1096":"Ritual radio (97)","1114":"Market harvest harvest memory (115)","2506":"ILAM article 7"},
   "languages": [
     {"itemId":811,"name":"French","value":5},
     {"itemId":810,"name":"English","value":3},
@@ -101,11 +92,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1070,"title":"Migration healing river (71)"},
-        {"id":1011,"title":"Ritual healing radio (12)"}
-      ],
+      "itemIds": [1043,1070,1011],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -113,10 +100,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"},
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1043,1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -124,9 +108,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",

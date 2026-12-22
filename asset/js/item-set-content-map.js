@@ -93,7 +93,7 @@
         return key === null ? '' : String(key);
     }
 
-    function option(points, mode, selection) {
+    function option(points, mode, selection, chart) {
         var series = categories(points, mode).map(function (category) {
             return {
                 name: category.name,
@@ -153,10 +153,7 @@
             grid: { left: 18, right: 18, top: 18, bottom: 72 },
             xAxis: { type: 'value', show: false, scale: true },
             yAxis: { type: 'value', show: false, scale: true },
-            dataZoom: [
-                { type: 'inside', xAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true },
-                { type: 'inside', yAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true }
-            ],
+            dataZoom: ns.pointMap.dataZoom(points, chart),
             series: series
         };
     }
@@ -192,52 +189,6 @@
             : [heading, source, node('p', 'photo-content-detail__hint', ns.t('contentNoNeighbours', 'No other article on the map is close to this one.'))]);
     }
 
-    function searchControl(points, onSelect) {
-        var wrap = node('div', 'semantic-map-search');
-        var label = node('label', 'semantic-map-search__label', ns.t('contentSearch', 'Find an article on the map'));
-        var input = node('input', 'semantic-map-search__input');
-        input.type = 'search';
-        input.placeholder = ns.t('semanticSearchPlaceholder', 'Search by title…');
-        input.autocomplete = 'off';
-        label.appendChild(input);
-        wrap.appendChild(label);
-        var results = node('ul', 'semantic-map-search__results');
-        results.hidden = true;
-        wrap.appendChild(results);
-
-        input.addEventListener('input', function () {
-            var query = ns.fold(input.value.trim());
-            ns.setChildren(results);
-            if (query.length < 2) {
-                results.hidden = true;
-                return;
-            }
-            var matches = points.filter(function (point) {
-                return ns.fold(point.photo.title || '').indexOf(query) !== -1;
-            }).slice(0, 8);
-            if (!matches.length) {
-                results.appendChild(node('li', 'semantic-map-search__empty', ns.t('contentNoSearchResults', 'No article on the map matches that search.')));
-            } else {
-                matches.forEach(function (point) {
-                    var li = node('li', 'semantic-map-search__result');
-                    var button = node('button', 'photo-content-search__pick', point.photo.title || ns.t('untitled', 'Untitled'));
-                    button.type = 'button';
-                    button.addEventListener('click', function () {
-                        results.hidden = true;
-                        input.value = '';
-                        onSelect(point);
-                    });
-                    li.appendChild(button);
-                    var meta = metaLine(point.photo);
-                    if (meta) li.appendChild(node('span', 'semantic-map-search__type', meta));
-                    results.appendChild(li);
-                });
-            }
-            results.hidden = false;
-        });
-        return wrap;
-    }
-
     function modeControl(initial, onChange) {
         var group = node('div', 'semantic-map-mode');
         group.setAttribute('role', 'group');
@@ -263,7 +214,6 @@
         return group;
     }
 
-    /** The map's text alternative: every article on it, by group, as links. */
     /**
      * The CSV download: every article by group, with its title and year. The
      * coordinates carry no units, so the generic "x | y" rows said nothing.
@@ -283,6 +233,7 @@
         return rows;
     }
 
+    /** The map's text alternative: every article on it, by group, as links. */
     function recordList(points) {
         var details = node('details', 'rv-data-table semantic-map-list');
         var summary = node('summary', 'rv-data-table-toggle', ns.t('contentRecordList', 'List of the articles on the map, by group'));
@@ -443,8 +394,6 @@
         var chartHeading = node('h3', '', ns.t('contentMapTitle', 'Articles by content'));
         var chartEl = node('div', 'chart-container semantic-map-chart');
         var chartLabel = ns.t('contentMapAria', 'Map of the articles by the content of their full text. Articles about similar things appear close to each other.');
-        chartEl.setAttribute('role', 'img');
-        chartEl.setAttribute('aria-label', chartLabel);
         var status = node('p', 'semantic-map-status',
             ns.plural(points.length, 'contentArticle', 'article', 'articles', true)
             + ' · ' + ns.plural(data.groups || 0, 'contentGroupCount', 'group', 'groups', true));
@@ -453,7 +402,7 @@
             furniture: ns.formatNumber(excluded.furniture || 0),
             short: ns.formatNumber(excluded.short || 0),
             shared: ns.formatNumber(excluded.sharedText || 0)
-        }) + ' ' + ns.t('semanticZoomHint', 'To zoom, use the buttons above the map or hold Ctrl and scroll. Drag to move around.'));
+        }) + ' ' + ns.pointMap.hint(points));
         var detail = node('div', 'photo-content-detail');
         detail.setAttribute('aria-live', 'polite');
 
@@ -476,14 +425,20 @@
         var selection = null;
         var chart = null;
 
+        // Only once there is a picture: a role of img hides what is inside it,
+        // and while loading or after a failure that is a message and a button.
         function restoreLabel() {
             chartEl.setAttribute('role', 'img');
             chartEl.setAttribute('aria-label', chartLabel);
         }
 
-        function draw(replace) {
+        /** `recoloured`: the categories changed, so the legend starts over. */
+        function draw(replace, recoloured) {
             if (!chart) return;
-            chart.setOption(option(points, mode, selection), replace ? true : { replaceMerge: ['series', 'legend'] });
+            // Read first: without series the chart forgets its window.
+            var next = option(points, mode, selection, chart);
+            if (recoloured) chart.setOption({ legend: { selected: {} }, series: [] }, { replaceMerge: ['series'] });
+            chart.setOption(next, replace ? true : { replaceMerge: ['series', 'legend'] });
             restoreLabel();
         }
 
@@ -494,21 +449,30 @@
             } : null;
             renderDetail(detail, selection);
             draw(false);
+            if (chart && point) ns.pointMap.reveal(chart, point);
         }
 
         toolbar.appendChild(modeControl(mode, function (next) {
             if (next === mode) return;
             mode = next;
-            if (chart) chart.setOption({ legend: { selected: {} }, series: [] }, { replaceMerge: ['series'] });
-            draw(false);
+            draw(false, true);
         }));
-        toolbar.appendChild(searchControl(points, select));
+        toolbar.appendChild(ns.pointMap.search({
+            label: ns.t('contentSearch', 'Find an article on the map'),
+            empty: ns.t('contentNoSearchResults', 'No article on the map matches that search.'),
+            items: points,
+            title: function (point) { return point.photo.title || ns.t('untitled', 'Untitled'); },
+            meta: function (point) { return metaLine(point.photo); },
+            onPick: select
+        }));
         renderDetail(detail, null);
         panel.appendChild(recordList(points));
         if (selectId && points.byId[selectId]) select(points.byId[selectId]);
 
         function load() {
+            ns.setChildren(chartEl, [ns.loadingIndicator(ns.t('loadingMap', 'Loading the map…'))]);
             ns.ensureLibs({ echarts: true }).then(function () {
+                ns.setChildren(chartEl);
                 chart = ns.initChart(chartEl);
                 chart._noDecal = true;
                 chart._noDataTable = true;   // the article list is this map's alternative
@@ -516,6 +480,8 @@
                 chart.csvRows = function () { return articleRows(points); };
                 slot._chart = chart;
                 draw(true);
+                if (selection) ns.pointMap.reveal(chart, selection.point);
+                ns.pointMap.followFullscreen(chart);
                 chart.on('click', function (params) {
                     var point = points.byId[params.data && params.data.id];
                     if (point) select(point);

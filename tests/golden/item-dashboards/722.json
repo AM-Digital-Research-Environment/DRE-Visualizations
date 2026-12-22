@@ -33,10 +33,7 @@
   "currentLocations": [
     {
       "itemId": 505,
-      "items": [
-        {"id":1055,"title":"Drum voices (56)"},
-        {"id":1075,"title":"Road festival voices (76)"}
-      ],
+      "itemIds": [1055,1075],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -44,9 +41,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1024],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -54,9 +49,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"}
-      ],
+      "itemIds": [1016],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -64,9 +57,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -74,15 +65,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1016":"Voices city (17)","1024":"Migration city voices (25)","1033":"Market road road (34)","1039":"Ritual archive ritual (40)","1042":"Song family (43)","1055":"Drum voices (56)","1064":"Healing language ritual (65)","1075":"Road festival voices (76)"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":4},
     {"itemId":815,"name":"Hausa","value":3},
@@ -94,11 +84,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1016,1039,1055],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -106,10 +92,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1016,"title":"Voices city (17)"},
-        {"id":1033,"title":"Market road road (34)"}
-      ],
+      "itemIds": [1016,1033],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -117,9 +100,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1024],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -127,9 +108,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -137,9 +116,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -147,9 +124,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

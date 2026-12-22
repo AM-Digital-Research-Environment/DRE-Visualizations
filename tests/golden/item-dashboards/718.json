@@ -31,9 +31,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"}
-      ],
+      "itemIds": [1002],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -41,9 +39,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -51,9 +47,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1073,"title":"Archive mosque (74)"}
-      ],
+      "itemIds": [1073],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -61,15 +55,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1097,"title":"Drum song memory family (98)"}
-      ],
+      "itemIds": [1097],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1010":"Family radio (11)","1026":"Migration festival song harvest (27)","1029":"School festival language (30)","1048":"Drum migration market drum (49)","1073":"Archive mosque (74)","1097":"Drum song memory family (98)","1105":"Drum radio (106)"},
   "languages": [
     {"itemId":815,"name":"Hausa","value":4},
     {"itemId":812,"name":"Portuguese","value":3},
@@ -81,9 +74,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"}
-      ],
+      "itemIds": [1010],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -91,9 +82,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -101,9 +90,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1029,"title":"School festival language (30)"}
-      ],
+      "itemIds": [1029],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -111,9 +98,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1048],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -121,9 +106,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1048],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -131,9 +114,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -141,9 +122,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1010,"title":"Family radio (11)"}
-      ],
+      "itemIds": [1010],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

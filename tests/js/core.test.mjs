@@ -149,6 +149,21 @@ test('a rebuilt chart is named again, not left to ECharts’ generic summary', (
     'the rebuild meets an unnamed container, so ns.labelChart names it and sets the description');
 });
 
+test('a chart built after the fill patterns were switched on starts with them', () => {
+  const window = { RV: {} };
+  vm.runInNewContext(read('charts.js'), { window, document: {}, requestAnimationFrame: () => {} });
+  const ns = window.RV;
+  const built = (flags) => {
+    const options = [];
+    ns.buildChart(() => ({ setOption: (o) => options.push(plain(o)), ...flags }));
+    return options;
+  };
+  assert.deepEqual(built(), []);
+  ns._decalEnabled = true;
+  assert.deepEqual(built(), [{ aria: { enabled: true, decal: { show: true } } }]);
+  assert.deepEqual(built({ _noDecal: true }), [], 'a network opts out');
+});
+
 test('charts resizing in the same frame are all resized, not only the first callback\'s', () => {
   let observer = null;
   const frames = [];
@@ -193,12 +208,12 @@ test('a failed countries download is forgotten, so "Try again" fetches it afresh
 });
 
 /** core/base.js and core/embed.js on a fake DOM, with timers held for the test to run. */
-function embedCore() {
+function embedCore(clipboard = { writeText: () => Promise.resolve() }) {
   const document = fakeDocument();
   const timers = [];
   const window = { RV: {}, location: { origin: 'https://example.test' } };
   const context = {
-    window, document, Intl, navigator: { clipboard: { writeText: () => Promise.resolve() } },
+    window, document, Intl, navigator: { clipboard },
     setTimeout: (fn) => timers.push(fn), clearTimeout() {},
   };
   vm.createContext(context);
@@ -220,6 +235,22 @@ test('after "Copied", a labelled embed button keeps its visible text as its name
   assert.equal(labelled.hasAttribute('aria-label'), false, 'no aria-label overrides the visible "Embed this"');
   assert.equal(labelled.querySelector('.rv-embed-label').textContent, 'Embed this');
   assert.equal(iconOnly.getAttribute('aria-label'), 'Copy the code to put this on another website');
+});
+
+test('a refused copy says so instead of "Copied"', async () => {
+  const { ns, document } = embedCore({ writeText: () => Promise.reject(new Error('denied')) });
+  const said = [];
+  ns.announce = (message) => said.push(message);
+  const create = document.createElement.bind(document);
+  document.createElement = (tag) => Object.assign(create(tag), { select() {} });
+  document.execCommand = () => false;
+  const button = ns.makeEmbedButton({ src: '/e', title: 'Map', label: 'Embed this' });
+  button.click();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(said, ['The code could not be copied.']);
+  assert.equal(button.querySelector('.rv-embed-label').textContent, 'Embed this');
+  document.execCommand = () => true;
+  await ns.copyToClipboard('x');   // the fallback worked: resolves
 });
 
 test('links join onto any site base the router gives: /s/<slug>, a host root, another host', () => {

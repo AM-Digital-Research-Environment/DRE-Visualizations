@@ -45,9 +45,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -55,9 +53,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1093],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -65,15 +61,14 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1013],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
       "value": 1
     }
   ],
+  "itemTitles": {"1013":"Road harvest (14)","1047":"Market ritual ritual (48)","1058":"River harvest (59)","1068":"City market (69)","1070":"Migration healing river (71)","1084":"School family radio healing (85)","1093":"Road mosque ritual (94)","1104":"Festival family road river (105)","1118":"Radio church language (119)","2200":"Episode 1: Projets africa studies music"},
   "languages": [
     {"itemId":810,"name":"English","value":5},
     {"itemId":816,"name":"Mooré","value":4},
@@ -86,11 +81,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"},
-        {"id":1070,"title":"Migration healing river (71)"},
-        {"id":2200,"title":"Episode 1: Projets africa studies music"}
-      ],
+      "itemIds": [1013,1070,2200],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -98,10 +89,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1047,"title":"Market ritual ritual (48)"},
-        {"id":1118,"title":"Radio church language (119)"}
-      ],
+      "itemIds": [1047,1118],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -109,10 +97,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1068,"title":"City market (69)"},
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1068,1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -120,9 +105,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -130,9 +113,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1058,"title":"River harvest (59)"}
-      ],
+      "itemIds": [1058],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -140,9 +121,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1093],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -150,9 +129,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1104,"title":"Festival family road river (105)"}
-      ],
+      "itemIds": [1104],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

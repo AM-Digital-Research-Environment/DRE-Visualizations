@@ -7,7 +7,7 @@ or stat card.
 
 ## What this is
 
-DRE Visualizations, the Omeka S 4.2.1 module (PHP 8.4 and 8.5; production
+DRE Visualizations, the Omeka S 4.2.1–4.3 module (PHP 8.4 and 8.5; production
 runs 8.5) that draws the dashboards, maps and graphs of AMIRA, the Africa
 Multiple research-data platform. Default branch `main`. A pure-PHP precompute
 under `src/Precompute/` (`DataLoader` → `Runner` → the `*Generator` classes,
@@ -37,10 +37,11 @@ python -m unittest discover -s tools/fulltext/tests -v
 
 `npm run check` does **not** run PHP. CI's `php` job runs `php -l`,
 `scripts/test-php.php` (every `tests/*Test.php`), the module contract, the
-integration suites against Omeka S 4.2.1 and PHPStan; the `omeka-boot` job
+integration suites against Omeka S 4.2.1 and 4.3.0 and PHPStan; the `omeka-boot` job
 installs the release archive into Omeka on MySQL. With a local PHP, the exact
-commands are in `.github/workflows/ci.yml`. Omeka S 4.2.1:
-`https://github.com/omeka/omeka-s/releases/download/v4.2.1/omeka-s-4.2.1.zip`.
+commands are in `.github/workflows/ci.yml`. Omeka S:
+`https://github.com/omeka/omeka-s/releases/download/v4.3.0/omeka-s-4.3.0.zip`
+(and the same path with 4.2.1).
 
 ## Gotchas
 

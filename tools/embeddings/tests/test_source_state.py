@@ -26,6 +26,17 @@ class SourceStateTests(unittest.TestCase):
         }
         self.assertEqual(state_module.capture(SITE, answers.get), STATE)
 
+    def test_installing_a_build_is_not_a_reason_for_another(self) -> None:
+        scope = {"siteId": 1, "revision": "r1", "profile": "p"}
+        before = {SITE + "/dre-data/source.json": scope,
+                  SITE + "/dre-data/current.json": {"sourceChange": "c1", "contentChange": "c1"}}
+        after = {SITE + "/dre-data/source.json": scope,
+                 SITE + "/dre-data/current.json": {"sourceChange": "c2", "contentChange": "c1"}}
+        built = state_module.capture(SITE, before.get)
+        self.assertFalse(state_module.decide(state_module.capture(SITE, after.get), built, "p")[0])
+        edited = {**after, SITE + "/dre-data/current.json": {"sourceChange": "c3", "contentChange": "c3"}}
+        self.assertTrue(state_module.decide(state_module.capture(SITE, edited.get), built, "p")[0])
+
     def test_capture_tolerates_a_withdrawn_snapshot(self) -> None:
         answers = {SITE + "/dre-data/source.json": {"siteId": 1, "revision": "r2", "profile": "p"}}
         self.assertIsNone(state_module.capture(SITE, answers.get)["sourceChange"])

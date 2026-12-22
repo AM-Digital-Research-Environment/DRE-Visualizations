@@ -11,16 +11,7 @@
   "currentLocations": [
     {
       "itemId": 608,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"},
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2600,2601,2602,2603,2604,2605,2606,2607],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -38,6 +29,7 @@
       {"itemId":606,"lat":-1.2921,"lon":36.8219,"name":"Nairobi"}
     ]
   },
+  "itemTitles": {"1034":"Radio memory (35)","1039":"Ritual archive ritual (40)","1066":"Migration river festival (67)","2406":"Field photograph 7","2415":"Field photograph 16","2600":"Gramophone side 1","2601":"Gramophone side 2","2602":"Gramophone side 3","2603":"Gramophone side 4","2604":"Gramophone side 5","2605":"Gramophone side 6","2606":"Gramophone side 7","2607":"Gramophone side 8"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":5},
     {"itemId":814,"name":"Swahili","value":3},
@@ -49,13 +41,7 @@
   "locations": [
     {
       "itemId": 608,
-      "items": [
-        {"id":1034,"title":"Radio memory (35)"},
-        {"id":1039,"title":"Ritual archive ritual (40)"},
-        {"id":1066,"title":"Migration river festival (67)"},
-        {"id":2406,"title":"Field photograph 7"},
-        {"id":2415,"title":"Field photograph 16"}
-      ],
+      "itemIds": [1034,1039,1066,2406,2415],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -63,13 +49,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2600,"title":"Gramophone side 1"},
-        {"id":2601,"title":"Gramophone side 2"},
-        {"id":2602,"title":"Gramophone side 3"},
-        {"id":2603,"title":"Gramophone side 4"},
-        {"id":2604,"title":"Gramophone side 5"}
-      ],
+      "itemIds": [2600,2601,2602,2603,2604],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -77,11 +57,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":2605,"title":"Gramophone side 6"},
-        {"id":2606,"title":"Gramophone side 7"},
-        {"id":2607,"title":"Gramophone side 8"}
-      ],
+      "itemIds": [2605,2606,2607],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -89,9 +65,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1039,"title":"Ritual archive ritual (40)"}
-      ],
+      "itemIds": [1039],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -99,9 +73,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1066,"title":"Migration river festival (67)"}
-      ],
+      "itemIds": [1066],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",

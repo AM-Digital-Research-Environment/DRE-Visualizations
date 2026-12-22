@@ -542,14 +542,28 @@ trait GeoChartsTrait
         return $names;
     }
 
-    /** Map each location id to its country name via point-in-polygon. */
-    public function buildCountryIndex(array $geo, array $features): array
+    /**
+     * Map each location id to the name of its country's outline. The place's own
+     * hierarchy (Zanzibar → Tanzania) is asked first: the outlines are drawn at
+     * 1:110m, which leaves islands and much of the coast outside every country.
+     * Coordinates decide for a place whose hierarchy names no outlined country.
+     *
+     * @param array<string,string> $countryNames lower-cased name or alias => outline name (loadCountryNames)
+     */
+    public function buildCountryIndex(array $geo, array $features, array $links = [], array $items = [], array $countryNames = []): array
     {
         $index = [];
         if (!$features) {
             return $index;
         }
         foreach ($geo as $locId => $g) {
+            foreach (array_reverse($this->placeChain($locId, $links, $items)) as $placeId) {
+                $outline = $countryNames[mb_strtolower(trim((string) ($items[$placeId]['title'] ?? '')))] ?? null;
+                if ($outline !== null) {
+                    $index[$locId] = $outline;
+                    continue 2;
+                }
+            }
             $lon = $g['lon'] ?? null;
             $lat = $g['lat'] ?? null;
             if ($lon === null || $lat === null) {

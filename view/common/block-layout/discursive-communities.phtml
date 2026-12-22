@@ -16,7 +16,7 @@
 // Site-page block (Module.php does not run on page controllers): load the graph
 // stack — MapLibre (already vendored for the module's maps), dashboard-core.js
 // (theme tokens only; it pulls in no heavy library), and the entity-graph
-// controller. The 'graph' mode skips the ECharts chart-builder prelude.
+// controller, as the block's asset plan lists them (no ECharts, no chart builders).
 // Single source of truth: DreVisualizations\View\Helper\DashboardAssets.
 $this->dashboardAssets(['plan' => $plan]);
 

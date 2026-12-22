@@ -33,6 +33,9 @@ class Module extends AbstractModule
 
     private ?SnapshotInvalidation $invalidation = null;
 
+    /** @var array<string,string> What a rejected configuration form held, for the page that shows it again. */
+    private array $rejectedConfig = [];
+
     public function getConfig()
     {
         return include __DIR__ . '/config/module.config.php';
@@ -129,8 +132,10 @@ class Module extends AbstractModule
         foreach (array_diff(self::SETTINGS, [self::SETTING_GITHUB_TOKEN]) as $key) {
             $values[$key] = (string) $settings->get($key, '');
         }
+        // After a rejected submission Omeka draws the form again: keep what was typed.
+        $values = array_intersect_key($this->rejectedConfig, $values) + $values;
         $workflow = Precompute\EmbeddingWorkflow::fromServices($services);
-        $form =new ConfigForm($services->get(CanonicalSite::class)->publicSiteOptions(), $values, $workflow->hasToken());
+        $form = new ConfigForm($services->get(CanonicalSite::class)->publicSiteOptions(), $values, $workflow->hasToken());
         $site = $services->get(CanonicalSite::class)->publicSite();
         return $renderer->render('dre-visualizations/config-form', [
             'form' => $form,
@@ -146,6 +151,9 @@ class Module extends AbstractModule
     {
         $services = $this->getServiceLocator();
         $post = $controller->getRequest()->getPost()->toArray();
+        // getConfigForm() takes only the plain settings from this: a pasted
+        // token is never sent back to the page.
+        $this->rejectedConfig = array_map('strval', array_filter($post, 'is_scalar'));
         $siteId = is_scalar($post[self::SETTING_SITE_ID] ?? null) ? (int) $post[self::SETTING_SITE_ID] : 0;
         if (!$services->get(CanonicalSite::class)->isPublicSite($siteId)) {
             $controller->messenger()->addError('Select a public canonical site.'); // @translate
@@ -154,8 +162,12 @@ class Module extends AbstractModule
         $values = ConfigValues::fromPost($post);
         if (is_string($values)) {
             $controller->messenger()->addError($values);
+            if (trim($this->rejectedConfig[self::SETTING_GITHUB_TOKEN] ?? '') !== '') {
+                $controller->messenger()->addWarning('Paste the GitHub token again: it was not saved.'); // @translate
+            }
             return false;
         }
+        $this->rejectedConfig = [];
 
         $settings = $services->get('Omeka\Settings');
         // A different site means a different public corpus: stop serving the old one.

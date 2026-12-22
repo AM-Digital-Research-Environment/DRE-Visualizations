@@ -66,7 +66,8 @@
             el._rvPointerTracked = true;
             el.addEventListener('pointerdown', function (e) { el._rvPointer = e.pointerType; }, { capture: true, passive: true });
         }
-        if (ns.prefersReducedMotion()) chart.setOption({ animation: false });
+        // ns._still: a print is waiting for this chart (dashboard.js buildForPrint).
+        if (ns.prefersReducedMotion() || ns._still) chart.setOption({ animation: false });
         var label = ns.labelChart(el);
         // ECharts writes its own generic aria-label ("This is a chart…") on the
         // container once a builder enables `aria`; a description replaces it.
@@ -137,6 +138,7 @@
     ns.buildChart = function (build) {
         var chart = build();
         if (chart && typeof chart.setOption === 'function' && typeof chart._rvRebuild !== 'function') {
+            chart._rvReplaced = true;
             chart._rvRebuild = function () {
                 // The rebuild re-inits the same container, which still carries
                 // the name ns.labelChart gave it; labelChart would then skip it,
@@ -147,6 +149,12 @@
                 if (!chart.isDisposed()) chart.dispose();
                 ns.buildChart(build);
             };
+        }
+        // The fill patterns are one switch for the page: a chart that is built
+        // after it was thrown (below the fold, a tab, a light/dark switch)
+        // starts with them.
+        if (chart && ns._decalEnabled && !chart._noDecal && typeof chart.setOption === 'function') {
+            chart.setOption({ aria: { enabled: true, decal: { show: true } } });
         }
         return chart;
     };
@@ -356,7 +364,9 @@
         // _reapplyThemeStyles then overrides the stale colours getOption() pinned.
         ns._allCharts.forEach(function (c) {
             try {
-                c.setTheme(ns._echartsTheme);
+                // An instance about to be replaced needs no new theme: setTheme
+                // would lay the whole chart out once more to throw it away.
+                if (!c._rvReplaced) c.setTheme(ns._echartsTheme);
                 if (typeof c._rvRebuild === 'function') {
                     c._rvRebuild();
                     // A dashboard rebuild disposes this instance and builds a
@@ -391,13 +401,63 @@
     /*  Builder helpers                                                    */
     /* ------------------------------------------------------------------ */
 
-    /** Build a dataZoom config (slider + scroll) for timeline-type charts. */
+    /**
+     * Build a dataZoom config (slider + Ctrl + scroll) for timeline-type
+     * charts. A plain scroll belongs to the page: these charts are as wide as
+     * the text, so one that took it would stop the reader at every timeline.
+     */
     ns.buildDataZoom = function (count) {
         if (count <= 15) return [];
         return [
             { type: 'slider', start: 0, end: 100, bottom: 8, height: 22 },
-            { type: 'inside' }
+            { type: 'inside', zoomOnMouseWheel: 'ctrl' }
         ];
+    };
+
+    /**
+     * Zoom for an ECharts graph (`roam: true`, series 0): the panel's zoom
+     * buttons (core/toolbar.js, through `zoomBy` and `resetView`), and a wheel
+     * that leaves a plain scroll to the page. ECharts has no such setting for a
+     * graph, so the event is stopped on its way down to it, unless Ctrl or ⌘ is
+     * held or the panel fills the screen, where there is no page to scroll.
+     *
+     * @param {HTMLElement} el   the chart container
+     * @param {Object} chart     the ECharts instance
+     * @param {number} [zoom]    the zoom the chart opens at (default 1)
+     */
+    ns.zoomableGraph = function (el, chart, zoom) {
+        chart.zoomBy = function (factor) {
+            chart.dispatchAction({
+                type: 'graphRoam', seriesIndex: 0, zoom: factor,
+                originX: el.clientWidth / 2, originY: el.clientHeight / 2
+            });
+        };
+        chart.resetView = function () { chart.setOption({ series: [{ zoom: zoom || 1, center: null }] }); };
+
+        // Said once over the chart, as the maps and the canvas graphs say it.
+        // Hidden from assistive technology: it answers a mouse gesture, and
+        // the zoom buttons work without one.
+        var mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+        var hint = ns.el('div', 'rv-graph-wheel-hint');
+        hint.appendChild(ns.el('span', null, mac
+            ? ns.t('graphGestureMac', 'Use ⌘ + scroll to zoom the graph')
+            : ns.t('graphGestureWindows', 'Use Ctrl + scroll to zoom the graph')));
+        hint.setAttribute('aria-hidden', 'true');
+        el.appendChild(hint);
+        // ECharts empties the container for each instance, the hint with it;
+        // the listener stays and speaks through the current one.
+        el._rvWheelHint = hint;
+        if (el._rvWheelGate) return;
+        el._rvWheelGate = true;
+        var timer = 0;
+        el.addEventListener('wheel', function (e) {
+            var on = !e.ctrlKey && !e.metaKey && !el.closest('.rv-fullscreen');
+            if (on) e.stopPropagation();
+            // A sideways swipe is not an attempt to zoom.
+            el._rvWheelHint.classList.toggle('rv-graph-wheel-hint-on', on && Math.abs(e.deltaY) > Math.abs(e.deltaX));
+            clearTimeout(timer);
+            timer = setTimeout(function () { el._rvWheelHint.classList.remove('rv-graph-wheel-hint-on'); }, 1400);
+        }, { capture: true, passive: true });
     };
 
     /**

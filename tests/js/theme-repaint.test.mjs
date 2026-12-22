@@ -92,6 +92,7 @@ test('the item location map repaints its legend dots with the markers', async ()
     getMapAttributionOptions: () => ({}),
     trackMap: (map, rebuild) => tracked.push(rebuild),
     attachPanelFullscreen() {},
+    loadingIndicator: () => document.createElement('div'),
     ensureLibs: () => Promise.resolve(),
   });
   const host = document.body.appendChild(document.createElement('div'));

@@ -13,6 +13,54 @@
 
     ns.charts = ns.charts || {};
 
+    /* -- Shared by the two bubble layers -- */
+
+    /**
+     * The radius of a bubble, as an expression on `property`. Square-root
+     * scale, so its AREA follows its items, as on the co-author map. It ends at
+     * the largest place on the map, not at a fixed 200, past which a place of
+     * 3,000 items was drawn no larger than one of 200; a cluster of several
+     * goes on growing, more slowly, up to every item on the map.
+     */
+    function bubbleRadius(property, lists) {
+        var top = 4, all = 0;
+        lists.forEach(function (rows) {
+            var sum = 0;
+            rows.forEach(function (row) { sum += Number(row.value) || 0; top = Math.max(top, Number(row.value) || 0); });
+            all = Math.max(all, sum);
+        });
+        var scale = ['interpolate', ['linear'], ['sqrt', ['get', property]], 1, 6, Math.sqrt(top), 26];
+        return all > top ? scale.concat([Math.sqrt(all), 38]) : scale;
+    }
+
+    /**
+     * A clustered GeoJSON source of places. A cluster adds up its places'
+     * items (`items`), the figure its bubble shows: the bubbles count items,
+     * and a cluster that counted places read as "3" over three hundred items.
+     */
+    function placesSource(features) {
+        return {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: features },
+            cluster: true, clusterMaxZoom: 8, clusterRadius: 40,
+            clusterProperties: { items: ['+', ['get', 'value']] }
+        };
+    }
+
+    /** The point feature of one row; `row` finds it again on a click, where a name may not be unique. */
+    function placeFeature(loc, row) {
+        return {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
+            properties: { name: loc.name, value: Number(loc.value) || 0, itemId: loc.itemId, row: row }
+        };
+    }
+
+    /** A cluster's figure, grouped as the page's language groups it. */
+    function clusterLabel() {
+        return ['number-format', ['get', 'items'], { locale: ns.locale, 'max-fraction-digits': 0 }];
+    }
+
     /* -- Map popup builder -- */
 
     function buildMapPopup(props, locItems, page, perPage, siteBase) {
@@ -81,28 +129,20 @@
 
         map.on('load', function () {
 
-            var features = data.map(function (loc) {
-                return {
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
-                    properties: { name: loc.name, value: loc.value, itemId: loc.itemId }
-                };
-            });
+            var features = data.map(placeFeature);
+            // One scale for both layers and their clusters.
+            var lists = [data, (allData && allData.currentLocations) || []];
+            var pointRadius = bubbleRadius('value', lists);
+            var clusterRadius = ['max', 14, bubbleRadius('items', lists)];   // room for its figure
 
-            map.addSource('locations', {
-                type: 'geojson',
-                data: { type: 'FeatureCollection', features: features },
-                cluster: true,
-                clusterMaxZoom: 8,
-                clusterRadius: 40,
-            });
+            map.addSource('locations', placesSource(features));
 
             map.addLayer({
                 id: 'clusters', type: 'circle', source: 'locations',
                 filter: ['has', 'point_count'],
                 paint: {
-                    'circle-color': ['step', ['get', 'point_count'], COLORS[0], 10, COLORS[1], 30, COLORS[5]],
-                    'circle-radius': ['step', ['get', 'point_count'], 18, 10, 24, 30, 32],
+                    'circle-color': COLORS[0],
+                    'circle-radius': clusterRadius,
                     'circle-stroke-width': 2, 'circle-stroke-color': THEME.border,
                 }
             });
@@ -110,9 +150,9 @@
             map.addLayer({
                 id: 'cluster-count', type: 'symbol', source: 'locations',
                 filter: ['has', 'point_count'],
-                layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': '{point_count_abbreviated}', 'text-size': 12 },
-                // White count with a soft dark halo so it reads on every cluster
-                // brand colour (Uni-Grün through Gold) in both themes.
+                layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': clusterLabel(), 'text-size': 12 },
+                // White count with a soft dark halo so it reads on the cluster
+                // colour in both themes.
                 paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,0.45)', 'text-halo-width': 1 }
             });
 
@@ -121,7 +161,7 @@
                 filter: ['!', ['has', 'point_count']],
                 paint: {
                     'circle-color': THEME.accent,
-                    'circle-radius': ['interpolate', ['linear'], ['get', 'value'], 1, 7, 50, 18, 200, 28],
+                    'circle-radius': pointRadius,
                     'circle-stroke-width': 2, 'circle-stroke-color': THEME.border, 'circle-opacity': 0.85,
                 }
             });
@@ -133,11 +173,6 @@
                 paint: { 'text-color': THEME.text, 'text-halo-color': THEME.border, 'text-halo-width': 1.5 }
             });
 
-            var locationItems = {};
-            data.forEach(function (loc) {
-                if (loc.items && loc.items.length) locationItems[loc.name] = loc.items;
-            });
-
             // --- Current-location layer (orange) ---
             // Where items are *held now* (dcterms:provenance) — Locations AND
             // Institutions, both geocoded. Its own clustered layer, so it shows on
@@ -145,30 +180,16 @@
             var currentData = (allData && allData.currentLocations) || [];
             var hasCurrent = currentData.length > 0;
             var currentColor = COLORS[2];
-            var currentItems = {};
 
             if (hasCurrent) {
-                var curFeatures = currentData.map(function (loc) {
-                    if (loc.items && loc.items.length) currentItems[loc.name] = loc.items;
-                    return {
-                        type: 'Feature',
-                        geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
-                        properties: { name: loc.name, value: loc.value, itemId: loc.itemId }
-                    };
-                });
-
-                map.addSource('currentLocations', {
-                    type: 'geojson',
-                    data: { type: 'FeatureCollection', features: curFeatures },
-                    cluster: true, clusterMaxZoom: 8, clusterRadius: 40,
-                });
+                map.addSource('currentLocations', placesSource(currentData.map(placeFeature)));
 
                 map.addLayer({
                     id: 'cur-clusters', type: 'circle', source: 'currentLocations',
                     filter: ['has', 'point_count'],
                     paint: {
                         'circle-color': currentColor,
-                        'circle-radius': ['step', ['get', 'point_count'], 16, 10, 22, 30, 30],
+                        'circle-radius': clusterRadius,
                         'circle-stroke-width': 2, 'circle-stroke-color': THEME.border,
                     }
                 });
@@ -176,7 +197,7 @@
                 map.addLayer({
                     id: 'cur-cluster-count', type: 'symbol', source: 'currentLocations',
                     filter: ['has', 'point_count'],
-                    layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': '{point_count_abbreviated}', 'text-size': 12 },
+                    layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': clusterLabel(), 'text-size': 12 },
                     paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,0.45)', 'text-halo-width': 1 }
                 });
 
@@ -185,7 +206,7 @@
                     filter: ['!', ['has', 'point_count']],
                     paint: {
                         'circle-color': currentColor,
-                        'circle-radius': ['interpolate', ['linear'], ['get', 'value'], 1, 7, 50, 16, 200, 26],
+                        'circle-radius': pointRadius,
                         'circle-stroke-width': 2, 'circle-stroke-color': THEME.border, 'circle-opacity': 0.85,
                     }
                 });
@@ -310,11 +331,23 @@
 
             map.on('click', 'points', function (e) {
                 var props = e.features[0].properties;
-                showListPopup(e.lngLat, props, locationItems[props.name] || []);
+                showListPopup(e.lngLat, props, ns.rowItems(data[props.row], allData));
             });
+
+            // Every layer above the lines and the shaded countries. A line ends
+            // in the middle of a bubble, and MapLibre tells every layer under
+            // the pointer: without this a click there opened the place's list
+            // and then the line's popup in its stead.
+            var bubbleLayers = ['clusters', 'points', 'cur-clusters', 'cur-points', 'current-dots'];
+            function onBubble(e, more) {
+                return map.queryRenderedFeatures(e.point, {
+                    layers: bubbleLayers.concat(more || []).filter(function (id) { return map.getLayer(id); })
+                }).length > 0;
+            }
 
             if (hasFlows) {
                 map.on('click', 'flow-lines', function (e) {
+                    if (onBubble(e)) return;
                     var p = e.features[0].properties;
                     showPopup(e.lngLat,
                         '<div class="rv-popup-content"><strong>' + esc(p.from || '')
@@ -352,7 +385,7 @@
             if (hasCurrent) {
                 map.on('click', 'cur-points', function (e) {
                     var props = e.features[0].properties;
-                    showListPopup(e.lngLat, props, currentItems[props.name] || []);
+                    showListPopup(e.lngLat, props, ns.rowItems(currentData[props.row], allData));
                 });
 
                 map.on('click', 'cur-clusters', function (e) {
@@ -385,7 +418,8 @@
             var countryRamp = shading ? shading.ramp() : null;
             var countryBreaks = shading ? shading.breaks(maxCountry) : null;
 
-            if (shading) {
+            if (shading) shadeCountries();
+            function shadeCountries() {
                 shading.load().then(function (geo) {
                     if (!map || !map.getStyle || map.getSource('pub-countries')) return;
                     var fill = shading.fill(countryRamp, countryBreaks);
@@ -442,16 +476,12 @@
                     }
 
                     // A click on a country lists its publications — unless a
-                    // bubble above it took the click.
-                    var bubbleLayers = ['clusters', 'points', 'cur-clusters', 'cur-points', 'flow-lines', 'current-dots'];
+                    // bubble or a line above it took the click.
                     function onCountry(e) {
-                        var over = map.queryRenderedFeatures(e.point, {
-                            layers: bubbleLayers.filter(function (id) { return map.getLayer(id); })
-                        });
-                        if (over.length || !e.features || !e.features.length) return;
+                        if (onBubble(e, ['flow-lines']) || !e.features || !e.features.length) return;
                         var row = countryByName[e.features[0].properties.key];
                         if (!row) return;
-                        showListPopup(e.lngLat, { name: row.country, value: row.count }, row.items || []);
+                        showListPopup(e.lngLat, { name: row.country, value: row.count }, ns.rowItems(row, allData));
                     }
                     ['country-fill', 'country-dots'].forEach(function (layerId) {
                         if (!map.getLayer(layerId)) return;
@@ -464,6 +494,7 @@
                     });
                 }).catch(function (err) {
                     if (window.console) console.error('Country shading failed:', err);
+                    ns.countryError(el, shadeCountries);
                 });
             }
 
@@ -525,12 +556,15 @@
             center: [data.lon, data.lat],
             zoom: 4,
             attributionControl: ns.getMapAttributionOptions(),
-            scrollZoom: false,
+            // Ctrl + scroll zooms and two fingers pan, as on every other map: one
+            // finger over this one used to pan it instead of scrolling the page.
+            cooperativeGestures: true,
         });
         if (!map) return;
         map.addControl(ns.navControl(), 'top-right');
-        new maplibregl.Marker({ color: THEME.accent })
-            .setLngLat([data.lon, data.lat])
+        var pin = new maplibregl.Marker({ color: THEME.accent });
+        ns.nameMarker(pin, data.name);
+        pin.setLngLat([data.lon, data.lat])
             .addTo(map)
             .setPopup(ns.mapPopup({ offset: 12 }).setHTML('<strong>' + esc(data.name || '') + '</strong>'));
         ns.trackMap(map, create);

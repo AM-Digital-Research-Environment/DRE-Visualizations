@@ -142,6 +142,12 @@ class MaintenanceController extends AbstractActionController
 
         $job = $this->jobDispatcher()->dispatch(PrecomputeDashboards::class);
 
+        // Omeka keeps the job log from editors: a link would end in a refusal.
+        if (!$this->userIsAllowed('Omeka\Controller\Admin\Job', 'log')) {
+            $this->messenger()->addSuccess('Dashboard regeneration queued. Reload this page in a few minutes to see when it is done.'); // @translate
+            return $this->backToIndex();
+        }
+
         // Straight to the log, which the job writes as it runs.
         $jobUrl = $this->url()->fromRoute('admin/id', ['controller' => 'job', 'action' => 'log', 'id' => $job->getId()]);
         $message = new Message(

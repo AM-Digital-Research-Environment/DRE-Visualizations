@@ -40,10 +40,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1082,1024],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -51,9 +48,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1038,"title":"Migration radio harvest (39)"}
-      ],
+      "itemIds": [1038],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -61,15 +56,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1099,"title":"Festival road mosque voices (100)"}
-      ],
+      "itemIds": [1099],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1024":"Migration city voices (25)","1033":"Market road road (34)","1038":"Migration radio harvest (39)","1047":"Market ritual ritual (48)","1059":"Mosque voices (60)","1082":"Festival market market school (83)","1088":"Drum family church city (89)","1099":"Festival road mosque voices (100)","2208":"Episode 9: Archive city"},
   "languages": [
     {"itemId":811,"name":"French","value":4},
     {"itemId":815,"name":"Hausa","value":4},
@@ -80,10 +74,7 @@
   "locations": [
     {
       "itemId": 610,
-      "items": [
-        {"id":1059,"title":"Mosque voices (60)"},
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1059,1024],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -91,9 +82,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -101,9 +90,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1047,"title":"Market ritual ritual (48)"}
-      ],
+      "itemIds": [1047],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -111,9 +98,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1033,"title":"Market road road (34)"}
-      ],
+      "itemIds": [1033],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -121,9 +106,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -131,9 +114,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":2208,"title":"Episode 9: Archive city"}
-      ],
+      "itemIds": [2208],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -141,9 +122,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -151,9 +130,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

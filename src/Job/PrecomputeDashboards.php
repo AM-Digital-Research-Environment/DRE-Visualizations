@@ -227,14 +227,14 @@ class PrecomputeDashboards extends AbstractJob
         // the installed build, which the Runner still ignores unless it matches.
         $embeddings = EmbeddingInputs::forStore($dataDir, EmbeddingInputs::httpFetcher($services->get('Omeka\HttpClient')));
         $store = new SnapshotStore($dataDir);
-        $revision = $store->reading(fn (): ?string => $store->readRevision());
-        if ($revision !== null) {
-            $scope = ['revision' => $revision] + $sourceScope;
-            $result = $embeddings->refresh($scope, $checkEvery);
-            $status = $embeddings->status($scope);
-            $logger->info(sprintf('DreVisualizations: semantic inputs %s (%s)%s', $status['tag'] ?? 'none', $result,
-                $result === 'error' ? ': ' . $status['error'] : ''));
-        }
+        // Creates the revision on a first publication, which would otherwise look
+        // for no inputs and come out without a semantic map.
+        $revision = $store->locked(fn (): string => $store->revision());
+        $scope = ['revision' => $revision] + $sourceScope;
+        $result = $embeddings->refresh($scope, $checkEvery);
+        $status = $embeddings->status($scope);
+        $logger->info(sprintf('DreVisualizations: semantic inputs %s (%s)%s', $status['tag'] ?? 'none', $result,
+            $result === 'error' ? ': ' . $status['error'] : ''));
         $publisher = new SnapshotPublisher($dataDir, $siteId, $moduleVersion);
         $semantic = 'none';
         $manifest = $publisher->publish(static function (string $generationDir, string $revision, callable $loaded) use (

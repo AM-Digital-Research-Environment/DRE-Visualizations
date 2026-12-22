@@ -1,7 +1,9 @@
 <?php
 /**
- * Shared semantic-space site block. The committed map input is public-data only
- * and lives outside the installation-generated snapshot.
+ * Semantic map page block ("Records by similarity"): every public record placed
+ * by what its description is about. The browser reads the snapshot's
+ * embeddings/map.json, which the precompute writes from the semantic inputs the
+ * module downloads, public records only (asset/js/semantic-map.js).
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation $block

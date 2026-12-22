@@ -13,10 +13,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1005,1025],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -24,9 +21,7 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1036,"title":"Radio road mosque healing (37)"}
-      ],
+      "itemIds": [1036],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
@@ -46,6 +41,7 @@
       {"itemId":500,"lat":49.9456,"lon":11.5713,"name":"University of Bayreuth"}
     ]
   },
+  "itemTitles": {"1005":"Memory market drum (6)","1025":"Healing river ritual (26)","1036":"Radio road mosque healing (37)","1048":"Drum migration market drum (49)","1050":"Memory memory (51)","1100":"Church drum (101)"},
   "languages": [
     {"itemId":815,"name":"Hausa","value":2},
     {"itemId":812,"name":"Portuguese","value":2},
@@ -55,14 +51,7 @@
   "locations": [
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1036,"title":"Radio road mosque healing (37)"},
-        {"id":1048,"title":"Drum migration market drum (49)"},
-        {"id":1050,"title":"Memory memory (51)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1005,1025,1036,1048,1050,1100],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -70,10 +59,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"},
-        {"id":1100,"title":"Church drum (101)"}
-      ],
+      "itemIds": [1050,1100],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -81,9 +67,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1048,"title":"Drum migration market drum (49)"}
-      ],
+      "itemIds": [1048],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -91,9 +75,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"}
-      ],
+      "itemIds": [1005],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

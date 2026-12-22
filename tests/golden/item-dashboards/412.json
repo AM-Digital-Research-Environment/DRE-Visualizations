@@ -6,8 +6,8 @@
   "coAuthors": [
     {"itemId":410,"name":"Oliveira, Rafael","value":4},
     {"itemId":423,"name":"Njoroge, Peter","value":3},
-    {"itemId":413,"name":"Nkosi, Sipho","value":3},
     {"itemId":401,"name":"Bakari, Amina","value":2},
+    {"itemId":413,"name":"Nkosi, Sipho","value":2},
     {"itemId":403,"name":"Santos, Ana Clara","value":2},
     {"itemId":416,"name":"Achieng, Grace","value":1},
     {"itemId":400,"name":"Adeyemi, Folake","value":1},
@@ -63,10 +63,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1046,"title":"School river (47)"},
-        {"id":1073,"title":"Archive mosque (74)"}
-      ],
+      "itemIds": [1046,1073],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -74,9 +71,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"}
-      ],
+      "itemIds": [1012],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -84,15 +79,14 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
       "value": 1
     }
   ],
+  "itemTitles": {"1012":"Healing church (13)","1034":"Radio memory (35)","1042":"Song family (43)","1043":"Mosque healing (44)","1046":"School river (47)","1050":"Memory memory (51)","1070":"Migration healing river (71)","1073":"Archive mosque (74)","2401":"Field photograph 2","2410":"Field photograph 11","2412":"Field photograph 13"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":5},
     {"itemId":810,"name":"English","value":3},
@@ -104,11 +98,7 @@
   "locations": [
     {
       "itemId": 602,
-      "items": [
-        {"id":1046,"title":"School river (47)"},
-        {"id":1070,"title":"Migration healing river (71)"},
-        {"id":1043,"title":"Mosque healing (44)"}
-      ],
+      "itemIds": [1046,1070,1043],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -116,9 +106,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":2410,"title":"Field photograph 11"}
-      ],
+      "itemIds": [2410],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -126,9 +114,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -136,9 +122,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":2401,"title":"Field photograph 2"}
-      ],
+      "itemIds": [2401],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -146,9 +130,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -156,9 +138,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":2412,"title":"Field photograph 13"}
-      ],
+      "itemIds": [2412],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -166,9 +146,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -176,9 +154,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1034,"title":"Radio memory (35)"}
-      ],
+      "itemIds": [1034],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -186,9 +162,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1043,"title":"Mosque healing (44)"}
-      ],
+      "itemIds": [1043],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -196,9 +170,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",

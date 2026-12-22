@@ -21,7 +21,9 @@ use Omeka\Api\Request;
  *
  * Writes that demonstrably belong only to another site (such as a separate
  * bibliography site on the same Omeka instance) are ignored so they neither
- * withdraw nor rebuild the canonical site's snapshot. Whenever membership
+ * withdraw nor rebuild the canonical site's snapshot. The exception is a stale
+ * snapshot, which may still show a record that has since left the canonical
+ * site: hiding any record then withdraws it. Whenever membership
  * cannot be determined (missing settings, unrecognised ids or database errors),
  * the listener fails closed and treats the write as affecting the canonical site.
  *
@@ -45,9 +47,10 @@ final class SnapshotInvalidation
     private \WeakMap $writes;
 
     /**
-     * API requests proved off-site in `.pre` (mapped to the canonical site id).
-     * Re-checked in `.post` for creations/updates that could have attached the
-     * record to the canonical site (e.g. via `o:assign_new_items`).
+     * API requests proved off-site in `.pre` => [canonical site id, visibility
+     * before the write]. Re-checked in `.post` for creations/updates that could
+     * have attached the record to the canonical site (e.g. via
+     * `o:assign_new_items`), and for what they hid.
      */
     private \WeakMap $skipped;
 
@@ -68,24 +71,34 @@ final class SnapshotInvalidation
         } elseif (str_ends_with((string) $event->getName(), '.pre')) {
             $siteId = self::canonicalSiteId($event);
             if ($siteId !== null && self::isOffSitePre($event, $request, $siteId)) {
-                $this->skipped[$request] = $siteId;
+                // Membership is read from the database as it is now, but a stale
+                // snapshot was read earlier: the record may have been on the site
+                // then, and still be shown. Only a fresh one is known not to.
+                $fresh = $store->reading(fn (): bool => $store->isFresh());
+                $this->skipped[$request] = ['site' => $siteId,
+                    'before' => $fresh ? [] : $this->visibilityBefore($event, $request)];
                 return;
             }
+            // Queued now and not in `.post`, which never fires when the write
+            // throws, although beginWrite() has marked the snapshot stale by then.
+            // The queue is one shutdown function, so it still runs after the write.
+            self::queueRefresh($event);
             $lock = $store->beginWrite();
             $this->writes[$request] = ['lock' => $lock, 'before' => $this->visibilityBefore($event, $request)];
             return;
         } else {
             if (isset($this->skipped[$request])) {
-                $siteId = $this->skipped[$request];
+                ['site' => $siteId, 'before' => $before] = $this->skipped[$request];
                 unset($this->skipped[$request]);
-                if (!self::postEnteredSite($event, $request, $siteId)) {
+                $hidden = self::hiddenBy($event, $before);
+                if ($hidden !== []) {
+                    $store->withdraw(automatic: true, hidden: $hidden);
+                } elseif (self::postEnteredSite($event, $request, $siteId)) {
+                    $store->markChanged();
+                } else {
                     return;
                 }
-                $store->markChanged();
-                $target = $event->getTarget();
-                if (is_object($target) && method_exists($target, 'getServiceLocator')) {
-                    AutomaticRefresh::queue($target->getServiceLocator());
-                }
+                self::queueRefresh($event);
                 return;
             }
             $write = $this->writes[$request] ?? null;
@@ -95,25 +108,36 @@ final class SnapshotInvalidation
                 // earlier state to compare, so an update may have hidden anything.
                 $this->isVisibilityUpdate($request) ? $store->withdraw(automatic: true) : $store->markChanged();
             } else {
-                $before = $write['before'];
-                $response = $event->getParam('response');
-                // Which resources it hid, so the semantic map can keep the rest
-                // until a new build; null (unknown) withdraws it altogether, as
-                // does an update whose result cannot be read.
-                if ($before === null || $before === []) {
-                    $hidden = $before;
-                } elseif (is_object($response) && method_exists($response, 'getContent')) {
-                    $hidden = VisibilityState::privatisedIds($before, VisibilityState::fromEntities($response->getContent()));
-                } else {
-                    $hidden = null;
-                }
+                $hidden = self::hiddenBy($event, $write['before']);
                 $store->endWrite($write['lock'], $hidden === null || $hidden !== [], $hidden);
             }
         }
+        self::queueRefresh($event);
+    }
+
+    private static function queueRefresh(EventInterface $event): void
+    {
         $target = $event->getTarget();
         if (is_object($target) && method_exists($target, 'getServiceLocator')) {
             AutomaticRefresh::queue($target->getServiceLocator());
         }
+    }
+
+    /**
+     * Which resources a write hid, so the semantic map can keep the rest until
+     * a new build; null (unknown) withdraws it altogether, as does an update
+     * whose result cannot be read.
+     *
+     * @param array<int,array<string,mixed>>|null $before
+     * @return list<int>|null
+     */
+    private static function hiddenBy(EventInterface $event, ?array $before): ?array
+    {
+        if ($before === null || $before === []) return $before;
+        $response = $event->getParam('response');
+        return is_object($response) && method_exists($response, 'getContent')
+            ? VisibilityState::privatisedIds($before, VisibilityState::fromEntities($response->getContent()))
+            : null;
     }
 
     /** Withdraw the published snapshot until someone regenerates, if there is one to withdraw. */

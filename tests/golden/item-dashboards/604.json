@@ -25,23 +25,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1002,"title":"Festival harvest mosque school (3)"},
-        {"id":1003,"title":"Migration harvest (4)"},
-        {"id":1024,"title":"Migration city voices (25)"},
-        {"id":1082,"title":"Festival market market school (83)"},
-        {"id":1089,"title":"River migration healing (90)"},
-        {"id":1093,"title":"Road mosque ritual (94)"},
-        {"id":2500,"title":"ILAM article 1"},
-        {"id":2501,"title":"ILAM article 2"},
-        {"id":2502,"title":"ILAM article 3"},
-        {"id":2503,"title":"ILAM article 4"},
-        {"id":2504,"title":"ILAM article 5"},
-        {"id":2505,"title":"ILAM article 6"},
-        {"id":2506,"title":"ILAM article 7"},
-        {"id":2507,"title":"ILAM article 8"},
-        {"id":2508,"title":"ILAM article 9"}
-      ],
+      "itemIds": [1002,1003,1024,1082,1089,1093,2500,2501,2502,2503,2504,2505,2506,2507,2508],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -49,9 +33,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -59,9 +41,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1023,"title":"Ritual festival school migration (24)"}
-      ],
+      "itemIds": [1023],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -69,9 +49,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1042,"title":"Song family (43)"}
-      ],
+      "itemIds": [1042],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -79,9 +57,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1087,"title":"Harvest city (88)"}
-      ],
+      "itemIds": [1087],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -116,6 +92,7 @@
       {"itemId":601,"lat":7.3775,"lon":3.947,"name":"Ibadan"}
     ]
   },
+  "itemTitles": {"1002":"Festival harvest mosque school (3)","1003":"Migration harvest (4)","1017":"Radio city family (18)","1020":"Migration ritual memory (21)","1023":"Ritual festival school migration (24)","1024":"Migration city voices (25)","1026":"Migration festival song harvest (27)","1042":"Song family (43)","1082":"Festival market market school (83)","1087":"Harvest city (88)","1088":"Drum family church city (89)","1089":"River migration healing (90)","1093":"Road mosque ritual (94)","2500":"ILAM article 1","2501":"ILAM article 2","2502":"ILAM article 3","2503":"ILAM article 4","2504":"ILAM article 5","2505":"ILAM article 6","2506":"ILAM article 7","2507":"ILAM article 8","2508":"ILAM article 9"},
   "languages": [
     {"itemId":811,"name":"French","value":4},
     {"itemId":815,"name":"Hausa","value":3},
@@ -127,15 +104,7 @@
   "locations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1020,"title":"Migration ritual memory (21)"},
-        {"id":1023,"title":"Ritual festival school migration (24)"},
-        {"id":1026,"title":"Migration festival song harvest (27)"},
-        {"id":1042,"title":"Song family (43)"},
-        {"id":1087,"title":"Harvest city (88)"},
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1017,1020,1023,1026,1042,1087,1088],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -143,10 +112,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"},
-        {"id":1024,"title":"Migration city voices (25)"}
-      ],
+      "itemIds": [1017,1024],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -154,9 +120,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -164,9 +128,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1088,"title":"Drum family church city (89)"}
-      ],
+      "itemIds": [1088],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -174,9 +136,7 @@
     },
     {
       "itemId": 603,
-      "items": [
-        {"id":1026,"title":"Migration festival song harvest (27)"}
-      ],
+      "itemIds": [1026],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -184,9 +144,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -194,9 +152,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1093,"title":"Road mosque ritual (94)"}
-      ],
+      "itemIds": [1093],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -204,9 +160,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1020,"title":"Migration ritual memory (21)"}
-      ],
+      "itemIds": [1020],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -214,9 +168,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1089,"title":"River migration healing (90)"}
-      ],
+      "itemIds": [1089],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -224,9 +176,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

@@ -40,10 +40,7 @@
   "currentLocations": [
     {
       "itemId": 604,
-      "items": [
-        {"id":2500,"title":"ILAM article 1"},
-        {"id":2505,"title":"ILAM article 6"}
-      ],
+      "itemIds": [2500,2505],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -51,9 +48,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -61,15 +56,14 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1066":"Migration river festival (67)","1083":"School migration church archive (84)","1116":"Church archive (117)","2403":"Field photograph 4","2409":"Field photograph 10","2500":"ILAM article 1","2505":"ILAM article 6"},
   "languages": [
     {"itemId":812,"name":"Portuguese","value":3},
     {"itemId":810,"name":"English","value":2},
@@ -79,10 +73,7 @@
   "locations": [
     {
       "itemId": 614,
-      "items": [
-        {"id":1066,"title":"Migration river festival (67)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1066,1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -90,9 +81,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":2409,"title":"Field photograph 10"}
-      ],
+      "itemIds": [2409],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -100,9 +89,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -110,9 +97,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -120,9 +105,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":2403,"title":"Field photograph 4"}
-      ],
+      "itemIds": [2403],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -130,9 +113,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":1066,"title":"Migration river festival (67)"}
-      ],
+      "itemIds": [1066],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -140,9 +121,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1083,"title":"School migration church archive (84)"}
-      ],
+      "itemIds": [1083],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace DreVisualizations\Precompute\Aggregators;
 
+use DreVisualizations\Precompute\Terms;
+
 /**
  * Shared, low-level helpers used across the chart builders: list sorting,
  * reverse-link lookups, and the weighted-PageRank / Louvain primitives the
@@ -13,6 +15,8 @@ namespace DreVisualizations\Precompute\Aggregators;
  */
 trait SupportTrait
 {
+    abstract private function projectTemplateId(): int;
+
     /** Sort an associative count map by value descending, then key ascending. */
     private function sortCounts(array &$counts): void
     {
@@ -140,6 +144,63 @@ trait SupportTrait
             $pr[$u] = $v / $total;
         }
         return $pr;
+    }
+
+    /**
+     * The project an item belongs to: the first dcterms:isPartOf link to one.
+     * (A publication's isPartOf is its journal or book.) Every chart that files
+     * an item under a single project asks here, so an item in two projects sits
+     * under the same one in all of them.
+     */
+    private function projectOf(int $iid, array $links, array $items): ?int
+    {
+        foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
+            if ($term === Terms::IS_PART_OF && ($items[$vrid]['template_id'] ?? null) === $this->projectTemplateId()) {
+                return $vrid;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Which nodes of a two-sided graph to draw (people and their institutions or
+     * projects) so that none is drawn without a link. Ranking each side on its
+     * own left dots with nothing attached: a busy person whose institutions were
+     * all cut, an institution whose people were. The top hubs are taken first,
+     * then each hub's best-ranked member, then members in rank order; a hub left
+     * with no member is dropped.
+     *
+     * @param array<int,list<int>> $hubsOf member id => the hubs it is linked to
+     * @param list<int> $members member ids, best first
+     * @param list<int> $hubs hub ids, best first
+     * @return array{0:list<int>,1:list<int>} shown members and hubs, best first
+     */
+    private function linkedSides(array $hubsOf, array $members, array $hubs, int $maxMembers, int $maxHubs): array
+    {
+        $top = array_flip(array_slice($hubs, 0, $maxHubs));
+        $linked = array_values(array_filter($members,
+            static fn (int $id): bool => array_intersect_key($top, array_flip($hubsOf[$id] ?? [])) !== []));
+        $best = [];
+        foreach ($linked as $id) {
+            foreach ($hubsOf[$id] as $hub) {
+                if (isset($top[$hub])) $best[$hub] ??= $id;
+            }
+        }
+        $shown = [];
+        foreach (array_keys($top) as $hub) {
+            if (count($shown) >= $maxMembers) break;
+            if (isset($best[$hub])) $shown[$best[$hub]] = true;
+        }
+        foreach ($linked as $id) {
+            if (count($shown) >= $maxMembers) break;
+            $shown[$id] = true;
+        }
+        $reached = [];
+        foreach (array_keys($shown) as $id) $reached += array_flip($hubsOf[$id]);
+        return [
+            array_values(array_filter($linked, static fn (int $id): bool => isset($shown[$id]))),
+            array_values(array_filter(array_keys($top), static fn (int $hub): bool => isset($reached[$hub]))),
+        ];
     }
 
     /**

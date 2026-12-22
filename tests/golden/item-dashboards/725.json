@@ -32,15 +32,14 @@
   "currentLocations": [
     {
       "itemId": 500,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1017":"Radio city family (18)","1041":"Road song festival (42)","1047":"Market ritual ritual (48)","1050":"Memory memory (51)","1064":"Healing language ritual (65)","1090":"City archive (91)","2400":"Field photograph 1","2404":"Field photograph 5","2413":"Field photograph 14","2414":"Field photograph 15","2415":"Field photograph 16","2419":"Field photograph 20"},
   "languages": [
     {"itemId":813,"name":"Yoruba","value":4},
     {"itemId":811,"name":"French","value":3},
@@ -53,10 +52,7 @@
   "locations": [
     {
       "itemId": 603,
-      "items": [
-        {"id":1047,"title":"Market ritual ritual (48)"},
-        {"id":2414,"title":"Field photograph 15"}
-      ],
+      "itemIds": [1047,2414],
       "lat": 11.1771,
       "lon": -4.2979,
       "name": "Bobo-Dioulasso",
@@ -64,10 +60,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"},
-        {"id":1090,"title":"City archive (91)"}
-      ],
+      "itemIds": [1050,1090],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -75,10 +68,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":2413,"title":"Field photograph 14"},
-        {"id":2419,"title":"Field photograph 20"}
-      ],
+      "itemIds": [2413,2419],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -86,9 +76,7 @@
     },
     {
       "itemId": 613,
-      "items": [
-        {"id":2400,"title":"Field photograph 1"}
-      ],
+      "itemIds": [2400],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -96,9 +84,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -106,9 +92,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -116,9 +100,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1050,"title":"Memory memory (51)"}
-      ],
+      "itemIds": [1050],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -126,9 +108,7 @@
     },
     {
       "itemId": 608,
-      "items": [
-        {"id":2415,"title":"Field photograph 16"}
-      ],
+      "itemIds": [2415],
       "lat": 6.6885,
       "lon": -1.6244,
       "name": "Kumasi",
@@ -136,9 +116,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1064,"title":"Healing language ritual (65)"}
-      ],
+      "itemIds": [1064],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -146,9 +124,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -156,9 +132,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":2404,"title":"Field photograph 5"}
-      ],
+      "itemIds": [2404],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

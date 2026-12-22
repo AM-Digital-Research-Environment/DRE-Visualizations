@@ -7,8 +7,8 @@
  * year/date/place/lat/lon — and, for featured collections, creator and journal
  * volume/issue/pages). No precompute, no chart builders.
  *
- *   - masonry: a responsive round-robin column layout of carded tiles (cover +
- *     title + date/place chips). Cards reserve their box (muted frame, 4:3
+ *   - masonry: responsive columns of carded tiles (cover + title + date/place
+ *     chips), read and tabbed through row by row. Cards reserve their box (muted frame, 4:3
  *     placeholder that settles to the image's natural ratio on load) and fade
  *     the image in, so nothing flashes or reflows as lazy images stream in;
  *     they also reveal-on-scroll via ns.revealOnScroll.
@@ -49,10 +49,6 @@
         chevronRight: '<path d="m9 18 6-6-6-6"/>',
         close: ns.ICONS.close
     };
-
-    /* ------------------------------------------------------------------ */
-    /*  Lazy MapLibre loader (shared across every gallery on the page)     */
-    /* ------------------------------------------------------------------ */
 
     /* ------------------------------------------------------------------ */
     /*  Per-container setup                                                 */
@@ -107,6 +103,9 @@
         var dataEl = container.querySelector('script.photo-data');
         var stage = container.querySelector('.photo-browse-stage');
         if (!dataEl || !stage) return;
+        // The country outlines and the basemap's fonts are found from the Omeka
+        // base path, which no dashboard has set on this page.
+        if (!ns.basePath) ns.basePath = stage.getAttribute('data-base-path') || '';
         // The stage's status node and busy state (core/async.js).
         var state = ns.asyncState(stage);
         var photos;
@@ -227,12 +226,14 @@
     }
 
     function clearLoading(stage) {
-        var l = stage.querySelector('.rv-loading');
-        if (l) l.remove();
+        // The stage's own, not one a view shows while its library loads.
+        Array.prototype.slice.call(stage.children).forEach(function (child) {
+            if (child.classList.contains('rv-loading')) child.remove();
+        });
     }
 
     /* ------------------------------------------------------------------ */
-    /*  Masonry view (responsive round-robin columns)                      */
+    /*  Masonry view (responsive columns, in reading order)                */
     /* ------------------------------------------------------------------ */
 
     function columnsForWidth(w) {
@@ -246,8 +247,8 @@
         var view = document.createElement('div');
         view.className = 'photo-view photo-masonry';
 
-        // Build the card nodes ONCE. Re-layout only moves them between columns,
-        // so loaded images are never re-fetched (no re-flash) on resize.
+        // Build the card nodes ONCE; a resize only changes where they sit, so
+        // loaded images are never re-fetched (no re-flash).
         var cards;
         if (grouping === 'issue') {
             cards = buildIssueCards(photos, toc);
@@ -255,33 +256,47 @@
             cards = photos.map(function (p, i) { return makeCard(p, i, lightbox); });
         }
 
+        // One list of cards, each given its column: Tab and a screen reader then
+        // go across the rows, as the eye does. (Column elements would have made
+        // them go down one column after the other.) The grid's rows are thin
+        // lines, and a card spans as many as it is tall.
+        cards.forEach(function (card) { view.appendChild(card); });
+
         var currentCols = 0;
         function layout() {
             var w = view.clientWidth || (stage && stage.clientWidth) || window.innerWidth || 1024;
             var n = columnsForWidth(w);
             if (n === currentCols) return;
             currentCols = n;
-            view.textContent = '';
-            var cols = [];
-            for (var i = 0; i < n; i++) {
-                var col = document.createElement('div');
-                col.className = 'photo-masonry-col';
-                view.appendChild(col);
-                cols.push(col);
-            }
-            cards.forEach(function (card, i) { cols[i % n].appendChild(card); });
+            view.style.setProperty('--rv-masonry-columns', String(n));
+            cards.forEach(function (card, i) { card.style.setProperty('--rv-masonry-column', String(i % n + 1)); });
+        }
+        function span(card) {
+            // The parts, not the card: it is stretched over the rows it spans.
+            var height = 2;   // its border
+            for (var i = 0; i < card.children.length; i++) height += card.children[i].offsetHeight;
+            if (height > 2) card.style.setProperty('--rv-masonry-span', String(masonrySpan(height)));
         }
         layout();
 
-        if ('ResizeObserver' in window) {
-            // Observe the stage (always in the DOM) so the first callback fixes
-            // the column count once the view is mounted and measurable.
-            var ro = new ResizeObserver(function () { layout(); });
-            ro.observe(stage || view);
-        } else {
-            window.addEventListener('resize', layout);
-        }
+        // The stage (always in the DOM) fixes the number of columns; a card's
+        // parts change height with it, and when an image settles to its ratio.
+        new ResizeObserver(layout).observe(stage || view);
+        var sizes = new ResizeObserver(function (entries) {
+            entries.forEach(function (entry) { span(entry.target.parentNode); });
+        });
+        cards.forEach(function (card) {
+            Array.prototype.forEach.call(card.children, function (part) { sizes.observe(part); });
+        });
         return view;
+    }
+
+    var MASONRY_ROW = 8;    // .photo-masonry grid-auto-rows, in pixels
+    var MASONRY_GAP = 16;   // its cards' bottom margin
+
+    /** The grid rows a card of this height takes, the gap under it included. */
+    function masonrySpan(height) {
+        return Math.ceil((height + MASONRY_GAP) / MASONRY_ROW);
     }
 
     /** A clickable carded tile (cover + title + date/place chips) for masonry. */
@@ -721,7 +736,17 @@
         });
         var fc = { type: 'FeatureCollection', features: geo };
 
+        function placeKey(i) { return photos[i].lon + ',' + photos[i].lat; }
+
+        /** The photos of one place: most were taken at a place others were, too. */
+        function openPlace(i) {
+            var same = geo.map(function (f) { return f.properties.idx; })
+                .filter(function (other) { return placeKey(other) === placeKey(i); });
+            lightbox.open(same[0], same);
+        }
+
         function load() {
+            ns.setChildren(mapEl, [ns.loadingIndicator(ns.t('loadingMap', 'Loading the map…'))]);
             // The photoBrowse plan publishes the vendored MapLibre URLs in
             // window.RV_LIBS; the shared loader imports MapLibre once a page.
             ns.ensureLibs({ maplibre: true }).then(function () {
@@ -811,14 +836,23 @@
             map.on('click', 'clusters', function (e) {
                 var f = map.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0];
                 if (!f) return;
-                map.getSource('photos').getClusterExpansionZoom(f.properties.cluster_id)
-                    .then(function (zoom) {
+                var source = map.getSource('photos');
+                source.getClusterLeaves(f.properties.cluster_id, f.properties.point_count, 0).then(function (leaves) {
+                    var first = leaves[0].properties.idx;
+                    // Photos of one place never come apart, however far one zooms:
+                    // show them. Any other cluster opens up on the map.
+                    if (leaves.every(function (leaf) { return placeKey(leaf.properties.idx) === placeKey(first); })) {
+                        openPlace(first);
+                        return null;
+                    }
+                    return source.getClusterExpansionZoom(f.properties.cluster_id).then(function (zoom) {
                         map.easeTo({ center: f.geometry.coordinates, zoom: zoom });
-                    }).catch(function () {});
+                    });
+                }).catch(function (error) { console.error('DreVisualizations photo map:', error); });
             });
             map.on('click', 'points', function (e) {
                 var f = e.features && e.features[0];
-                if (f) lightbox.open(f.properties.idx);
+                if (f) openPlace(f.properties.idx);
             });
             ['clusters', 'points'].forEach(function (layer) {
                 map.on('mouseenter', layer, function () { map.getCanvas().style.cursor = 'pointer'; });
@@ -865,7 +899,10 @@
         var fieldsEl = box.querySelector('.photo-lightbox-fields');
         var linkEl = box.querySelector('.photo-lightbox-link');
         var closeBtn = box.querySelector('.photo-lightbox-close');
-        var idx = 0;
+        var navBtns = box.querySelectorAll('.photo-lightbox-nav');
+        var everything = photos.map(function (_p, i) { return i; });
+        var set = everything;   // the photos the arrows go through
+        var idx = 0;            // the current one's place in it
         var pushed = false;   // a history entry is parked while the lightbox is open
         var opener = null;    // element to restore focus to on close (a11y)
 
@@ -879,9 +916,24 @@
             fieldsEl.appendChild(dd);
         }
 
+        var current = null;
+        /**
+         * The thumbnail at once, then the original in its place when it has
+         * arrived: an original can take seconds, and some (a TIFF, a PDF) are
+         * not something a browser can show at all, so the thumbnail stays.
+         */
+        function showImage(p) {
+            current = p;
+            img.src = p.thumb || p.full;
+            if (!p.full || !p.thumb || p.full === p.thumb) return;
+            var original = new Image();
+            original.addEventListener('load', function () { if (current === p) img.src = p.full; });
+            original.src = p.full;
+        }
+
         function render() {
-            var p = photos[idx];
-            img.src = p.full || p.thumb;
+            var p = photos[set[idx]];
+            showImage(p);
             img.alt = p.title || '';
             titleEl.textContent = p.title || '';
             if (p.title) {
@@ -894,13 +946,19 @@
             fieldsEl.textContent = '';
             field(ns.t('date', 'Date'), p.date || (p.year ? String(p.year) : ''));
             field(ns.t('place', 'Place'), p.place || '');
-            field(ns.t('photoPosition', 'Photo'), (idx + 1) + ' / ' + photos.length);
+            field(ns.t('photoPosition', 'Photo'), ns.formatNumber(idx + 1) + ' / ' + ns.formatNumber(set.length));
             linkEl.href = p.url || '#';
         }
 
-        function open(i) {
+        /**
+         * @param {number} i        the photo to show, by its place in `photos`
+         * @param {number[]} [only] the photos the arrows go through (default: all)
+         */
+        function open(i, only) {
             opener = document.activeElement;
-            idx = (i + photos.length) % photos.length;
+            set = only || everything;
+            idx = Math.max(0, set.indexOf(i));
+            Array.prototype.forEach.call(navBtns, function (btn) { btn.hidden = set.length < 2; });
             render();
             box.hidden = false;
             document.body.classList.add('photo-lightbox-open');
@@ -932,7 +990,7 @@
             opener = null;
         }
         function step(d) {
-            idx = (idx + d + photos.length) % photos.length;
+            idx = (idx + d + set.length) % set.length;
             render();
         }
 

@@ -8,7 +8,6 @@
     {"itemId":415,"name":"Balogun, Tunde","value":2},
     {"itemId":419,"name":"Hoffmann, Felix","value":2},
     {"itemId":404,"name":"Müller, Katharina","value":2},
-    {"itemId":405,"name":"Okonkwo, Chinedu","value":2},
     {"itemId":410,"name":"Oliveira, Rafael","value":2},
     {"itemId":422,"name":"Abubakar, Hauwa","value":1},
     {"itemId":400,"name":"Adeyemi, Folake","value":1},
@@ -18,6 +17,7 @@
     {"itemId":418,"name":"Ferreira, Luíza","value":1},
     {"itemId":406,"name":"Mwangi, Wanjiru","value":1},
     {"itemId":423,"name":"Njoroge, Peter","value":1},
+    {"itemId":405,"name":"Okonkwo, Chinedu","value":1},
     {"itemId":407,"name":"Sawadogo, Mariam","value":1},
     {"itemId":412,"name":"Traoré, Aïssata","value":1}
   ],
@@ -78,11 +78,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"},
-        {"id":1112,"title":"Archive mosque song (113)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1084,1112,1111],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -90,11 +86,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1069,"title":"City song language mosque (70)"}
-      ],
+      "itemIds": [1025,1040,1069],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -102,9 +94,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -112,9 +102,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1105,"title":"Drum radio (106)"}
-      ],
+      "itemIds": [1105],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -122,9 +110,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1063,"title":"Voices road church (64)"}
-      ],
+      "itemIds": [1063],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -132,15 +118,14 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1071,"title":"Language voices (72)"}
-      ],
+      "itemIds": [1071],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
       "value": 1
     }
   ],
+  "itemTitles": {"1006":"Mosque memory archive (7)","1025":"Healing river ritual (26)","1040":"Migration harvest drum healing (41)","1063":"Voices road church (64)","1069":"City song language mosque (70)","1071":"Language voices (72)","1072":"Language language (73)","1082":"Festival market market school (83)","1084":"School family radio healing (85)","1105":"Drum radio (106)","1111":"Language language radio (112)","1112":"Archive mosque song (113)"},
   "languages": [
     {"itemId":810,"name":"English","value":4},
     {"itemId":814,"name":"Swahili","value":4},
@@ -153,11 +138,7 @@
   "locations": [
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"},
-        {"id":1069,"title":"City song language mosque (70)"},
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1040,1069,1082],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -165,10 +146,7 @@
     },
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1006,1111],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -176,10 +154,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"},
-        {"id":1006,"title":"Mosque memory archive (7)"}
-      ],
+      "itemIds": [1112,1006],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -187,10 +162,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1112,"title":"Archive mosque song (113)"},
-        {"id":1111,"title":"Language language radio (112)"}
-      ],
+      "itemIds": [1112,1111],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -198,9 +170,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -208,9 +178,7 @@
     },
     {
       "itemId": 609,
-      "items": [
-        {"id":1072,"title":"Language language (73)"}
-      ],
+      "itemIds": [1072],
       "lat": 14.15,
       "lon": -16.07,
       "name": "Kaolack",
@@ -218,9 +186,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -228,9 +194,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1082,"title":"Festival market market school (83)"}
-      ],
+      "itemIds": [1082],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",

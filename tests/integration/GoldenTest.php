@@ -56,10 +56,12 @@ declare(strict_types=1);
 require rtrim($argv[1] ?? (string) getenv('OMEKA_ROOT'), '/\\') . '/vendor/autoload.php';
 require dirname(__DIR__) . '/bootstrap.php';
 require __DIR__ . '/fixtures/GoldenCorpus.php';
+require dirname(__DIR__) . '/lib/dashboard-invariants.php';
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use DreVisualizations\Precompute\AmiraProfile;
+use DreVisualizations\Precompute\DashboardLayouts;
 use DreVisualizations\Precompute\GeneratorPaths;
 use DreVisualizations\Precompute\Runner;
 use DreVisualizations\Precompute\ScopedInput;
@@ -475,8 +477,8 @@ try {
     $required = [
         'network-explorer.json', 'communities/entity-graph.json', 'featured-collections/index.json',
         'embeddings/map.json',
-        'item-dashboards/collection-overview.json', 'item-dashboards/publications.json',
-        'item-dashboards/podcasts.json', 'item-dashboards/youtube.json',
+        'item-dashboards/collection-overview.json', 'item-dashboards/collection-dashboard.json',
+        'item-dashboards/publications.json', 'item-dashboards/podcasts.json', 'item-dashboards/youtube.json',
         'item-dashboards/spatial-exploration.json', 'item-dashboards/whats-new.json',
         'item-dashboards/beeswarm-all-sections.json', 'item-dashboards/projects-index.json',
         'item-dashboards/people-index.json', 'item-dashboards/institutions-index.json',
@@ -507,8 +509,23 @@ try {
     verify($missing === [], 'Every generator produced its artifacts' . ($missing ? ' — missing: ' . implode(', ', $missing) : ''));
     $decode = static fn (string $path): array => json_decode($actual[$path], true, 512, JSON_THROW_ON_ERROR);
     $overview = $decode('item-dashboards/collection-overview.json');
-    $absent = array_values(array_diff(['clusterPartners', 'sectionUniversity', 'sectionsBar', 'boxplot', 'choropleth', 'geoFlows', 'timeChord', 'sankey', 'sunburst', 'chord', 'heatmap', 'stats'], array_keys($overview)));
+    $absent = array_values(array_diff([...DashboardLayouts::charts('collectionOverview'), 'stats', 'totalItems'], array_keys($overview)));
     verify($absent === [], 'Collection overview carries every curated chart' . ($absent ? ' — missing: ' . implode(', ', $absent) : ''));
+    $extra = array_values(array_intersect(['locations', 'currentLocations', 'geoFlows', 'itemTitles', 'sankey', 'sunburst', 'chord', 'boxplot'], array_keys($overview)));
+    verify($extra === [], 'Collection overview carries nothing its layout does not draw' . ($extra ? ' — found: ' . implode(', ', $extra) : ''));
+    $full = $decode('item-dashboards/collection-dashboard.json');
+    $absent = array_values(array_diff(['boxplot', 'choropleth', 'geoFlows', 'locations', 'itemTitles', 'timeChord', 'sankey', 'sunburst', 'chord', 'heatmap', 'stats'], array_keys($full)));
+    verify($absent === [], 'Collection dashboard carries the full set' . ($absent ? ' — missing: ' . implode(', ', $absent) : ''));
+    $wrong = [];
+    foreach (array_keys($actual) as $path) {
+        if (!str_starts_with($path, 'item-dashboards/')) continue;
+        foreach (dashboardViolations($decode($path)) as $violation) $wrong[] = basename($path) . ': ' . $violation;
+    }
+    foreach ($decode('network-explorer.json') as $key => $graph) {
+        foreach (unlinkedNodes($key, $graph) as $violation) $wrong[] = 'network-explorer.json: ' . $violation;
+    }
+    verify($wrong === [], 'No chart counts more items than there are, and no network node is alone'
+        . ($wrong ? ' — ' . count($wrong) . ' found: ' . implode('; ', array_slice($wrong, 0, 8)) : ''));
     $explorer = array_keys($decode('network-explorer.json')); // canonical: keys sorted
     verify($explorer === ['affiliations', 'collaboration', 'contributors', 'institutions'], 'Network explorer carries all four graphs (has: ' . implode(', ', $explorer) . ')');
     $publications = $decode('item-dashboards/publications.json');

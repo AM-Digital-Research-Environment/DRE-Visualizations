@@ -52,10 +52,7 @@
   "currentLocations": [
     {
       "itemId": 503,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"},
-        {"id":1040,"title":"Migration harvest drum healing (41)"}
-      ],
+      "itemIds": [1025,1040],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -63,9 +60,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -73,9 +68,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -114,6 +107,7 @@
       [2,3,1]
     ]
   },
+  "itemTitles": {"1025":"Healing river ritual (26)","1040":"Migration harvest drum healing (41)","1056":"Language road (57)","1084":"School family radio healing (85)"},
   "languageTimeline": {
     "series": [
       {
@@ -145,9 +139,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -155,9 +147,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -165,9 +155,7 @@
     },
     {
       "itemId": 618,
-      "items": [
-        {"id":1040,"title":"Migration harvest drum healing (41)"}
-      ],
+      "itemIds": [1040],
       "lat": 14.667,
       "lon": -17.398,
       "name": "Gorée",
@@ -175,9 +163,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -185,9 +171,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -219,28 +203,28 @@
   "sankey": {
     "links": [
       {"source":"Kiprop, David","target":"Pilot Study on Language Policy","value":3},
-      {"source":"Pilot Study on Language Policy","target":"Sound recording","value":3},
       {"source":"Müller, Katharina","target":"Pilot Study on Language Policy","value":2},
       {"source":"Balogun, Tunde","target":"Pilot Study on Language Policy","value":1},
-      {"source":"Weber, Lena","target":"Pilot Study on Language Policy","value":3},
-      {"source":"Pilot Study on Language Policy","target":"Field notes","value":3},
+      {"source":"Pilot Study on Language Policy","target":"Sound recording","value":1},
+      {"source":"Weber, Lena","target":"Pilot Study on Language Policy","value":2},
+      {"source":"Pilot Study on Language Policy","target":"Field notes","value":2},
       {"source":"Pilot Study on Language Policy","target":"Interview","value":2},
       {"source":"Ouédraogo, Issa","target":"Pilot Study on Language Policy","value":1},
-      {"source":"Pilot Study on Language Policy","target":"Video","value":3},
-      {"source":"Ferreira, Luíza","target":"Pilot Study on Language Policy","value":1}
+      {"source":"Ferreira, Luíza","target":"Pilot Study on Language Policy","value":1},
+      {"source":"Pilot Study on Language Policy","target":"Video","value":1}
     ],
     "nodes": [
       {"name":"Kiprop, David"},
-      {"name":"Pilot Study on Language Policy"},
-      {"name":"Sound recording"},
       {"name":"Müller, Katharina"},
       {"name":"Balogun, Tunde"},
+      {"name":"Pilot Study on Language Policy"},
+      {"name":"Sound recording"},
       {"name":"Weber, Lena"},
       {"name":"Field notes"},
       {"name":"Interview"},
       {"name":"Ouédraogo, Issa"},
-      {"name":"Video"},
-      {"name":"Ferreira, Luíza"}
+      {"name":"Ferreira, Luíza"},
+      {"name":"Video"}
     ]
   },
   "stackedTimeline": {
@@ -316,68 +300,79 @@
       "children": [
         {
           "children": [
-            {"name":"Colonialism","value":1},
-            {"name":"Religion","value":1},
-            {"name":"restitution","value":1},
-            {"name":"Urbanization","value":1}
+            {"items":1,"name":"Colonialism","value":0.25},
+            {"items":1,"name":"Religion","value":0.25},
+            {"items":1,"name":"restitution","value":0.25},
+            {"items":1,"name":"Urbanization","value":0.25}
           ],
+          "items": 1,
           "name": "Swahili"
         }
       ],
+      "items": 1,
       "name": "Sound recording"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Education","value":1}
+            {"items":1,"name":"Education","value":0.25}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Education","value":1}
+            {"items":1,"name":"Education","value":0.25}
           ],
+          "items": 1,
           "name": "French"
         },
         {
           "children": [
-            {"name":"capoeira","value":1},
-            {"name":"Education","value":1}
+            {"items":1,"name":"capoeira","value":0.5},
+            {"items":1,"name":"Education","value":0.5}
           ],
+          "items": 1,
           "name": "English"
         }
       ],
+      "items": 2,
       "name": "Field notes"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Education","value":1}
+            {"items":1,"name":"Education","value":0.25}
           ],
+          "items": 1,
           "name": "Yoruba"
         },
         {
           "children": [
-            {"name":"Education","value":1},
-            {"name":"griot","value":1}
+            {"items":1,"name":"Education","value":0.25},
+            {"items":1,"name":"griot","value":1}
           ],
+          "items": 2,
           "name": "French"
         }
       ],
+      "items": 2,
       "name": "Interview"
     },
     {
       "children": [
         {
           "children": [
-            {"name":"Christianity","value":1},
-            {"name":"Religion","value":1}
+            {"items":1,"name":"Christianity","value":0.5},
+            {"items":1,"name":"Religion","value":0.5}
           ],
+          "items": 1,
           "name": "Mooré"
         }
       ],
+      "items": 1,
       "name": "Video"
     }
   ],

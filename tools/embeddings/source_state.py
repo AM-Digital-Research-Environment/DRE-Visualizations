@@ -57,11 +57,15 @@ def capture(site_url: str, fetcher: Callable[[str], Any] = fetch_json) -> dict:
     if not isinstance(source, dict) or not source.get("revision"):
         raise ValueError("The site did not report its publication scope (dre-data/source.json).")
     current = fetcher(site_url + "/dre-data/current.json")
+    current = current if isinstance(current, dict) else {}
     return {
         "siteId": source.get("siteId"),
         "revision": source.get("revision"),
         "profile": source.get("profile"),
-        "sourceChange": current.get("sourceChange") if isinstance(current, dict) else None,
+        # The records' own change token. sourceChange also moves when the site
+        # installs a build, so comparing it made every build cause the next one;
+        # it is read only from a snapshot older than contentChange.
+        "sourceChange": current.get("contentChange", current.get("sourceChange")),
     }
 
 

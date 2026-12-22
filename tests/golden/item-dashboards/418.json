@@ -62,10 +62,7 @@
   "currentLocations": [
     {
       "itemId": 600,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"},
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1113,1084],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -73,9 +70,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1013],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -83,9 +78,7 @@
     },
     {
       "itemId": 504,
-      "items": [
-        {"id":1078,"title":"Festival river language song (79)"}
-      ],
+      "itemIds": [1078],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -93,9 +86,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1114,"title":"Market harvest harvest memory (115)"}
-      ],
+      "itemIds": [1114],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -103,15 +94,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1008":"Market river river (9)","1013":"Road harvest (14)","1021":"Road radio harvest (22)","1041":"Road song festival (42)","1078":"Festival river language song (79)","1084":"School family radio healing (85)","1108":"Festival language river harvest (109)","1113":"Voices church family song (114)","1114":"Market harvest harvest memory (115)"},
   "languages": [
     {"itemId":810,"name":"English","value":4},
     {"itemId":811,"name":"French","value":4},
@@ -122,9 +112,7 @@
   "locations": [
     {
       "itemId": 613,
-      "items": [
-        {"id":1108,"title":"Festival language river harvest (109)"}
-      ],
+      "itemIds": [1108],
       "lat": 7.18,
       "lon": 1.99,
       "name": "Abomey",
@@ -132,9 +120,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1041,"title":"Road song festival (42)"}
-      ],
+      "itemIds": [1041],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -142,9 +128,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1084,"title":"School family radio healing (85)"}
-      ],
+      "itemIds": [1084],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -152,9 +136,7 @@
     },
     {
       "itemId": 601,
-      "items": [
-        {"id":1021,"title":"Road radio harvest (22)"}
-      ],
+      "itemIds": [1021],
       "lat": 7.3775,
       "lon": 3.947,
       "name": "Ibadan",
@@ -162,9 +144,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -172,9 +152,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1013,"title":"Road harvest (14)"}
-      ],
+      "itemIds": [1013],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",

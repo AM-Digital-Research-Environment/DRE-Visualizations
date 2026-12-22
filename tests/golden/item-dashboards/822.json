@@ -24,11 +24,7 @@
   "currentLocations": [
     {
       "itemId": 504,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1035,"title":"Language ritual mosque market (36)"},
-        {"id":1078,"title":"Festival river language song (79)"}
-      ],
+      "itemIds": [1022,1035,1078],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Rhodes University",
@@ -36,10 +32,7 @@
     },
     {
       "itemId": 607,
-      "items": [
-        {"id":1056,"title":"Language road (57)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1056,1116],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Salvador",
@@ -47,10 +40,7 @@
     },
     {
       "itemId": 503,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1005,1025],
       "lat": -12.9777,
       "lon": -38.5016,
       "name": "Universidade Federal da Bahia",
@@ -58,9 +48,7 @@
     },
     {
       "itemId": 600,
-      "items": [
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1113],
       "lat": 6.5244,
       "lon": 3.3792,
       "name": "Lagos",
@@ -68,9 +56,7 @@
     },
     {
       "itemId": 505,
-      "items": [
-        {"id":1055,"title":"Drum voices (56)"}
-      ],
+      "itemIds": [1055],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Moi University",
@@ -78,9 +64,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1012,"title":"Healing church (13)"}
-      ],
+      "itemIds": [1012],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",
@@ -88,15 +72,14 @@
     },
     {
       "itemId": 500,
-      "items": [
-        {"id":1008,"title":"Market river river (9)"}
-      ],
+      "itemIds": [1008],
       "lat": 49.9456,
       "lon": 11.5713,
       "name": "University of Bayreuth",
       "value": 1
     }
   ],
+  "itemTitles": {"1005":"Memory market drum (6)","1006":"Mosque memory archive (7)","1008":"Market river river (9)","1012":"Healing church (13)","1015":"City family (16)","1017":"Radio city family (18)","1022":"Ritual radio (23)","1025":"Healing river ritual (26)","1035":"Language ritual mosque market (36)","1055":"Drum voices (56)","1056":"Language road (57)","1070":"Migration healing river (71)","1078":"Festival river language song (79)","1113":"Voices church family song (114)","1116":"Church archive (117)"},
   "languages": [
     {"itemId":814,"name":"Swahili","value":4},
     {"itemId":811,"name":"French","value":3},
@@ -109,11 +92,7 @@
   "locations": [
     {
       "itemId": 615,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1055,"title":"Drum voices (56)"},
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1006,1055,1056],
       "lat": -6.7924,
       "lon": 39.2083,
       "name": "Dar es Salaam",
@@ -121,11 +100,7 @@
     },
     {
       "itemId": 602,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1005,1022,1070],
       "lat": 12.3714,
       "lon": -1.5197,
       "name": "Ouagadougou",
@@ -133,10 +108,7 @@
     },
     {
       "itemId": 616,
-      "items": [
-        {"id":1006,"title":"Mosque memory archive (7)"},
-        {"id":1113,"title":"Voices church family song (114)"}
-      ],
+      "itemIds": [1006,1113],
       "lat": 0.3476,
       "lon": 32.5825,
       "name": "Kampala",
@@ -144,10 +116,7 @@
     },
     {
       "itemId": 611,
-      "items": [
-        {"id":1005,"title":"Memory market drum (6)"},
-        {"id":1025,"title":"Healing river ritual (26)"}
-      ],
+      "itemIds": [1005,1025],
       "lat": -4.4419,
       "lon": 15.2663,
       "name": "Kinshasa",
@@ -155,10 +124,7 @@
     },
     {
       "itemId": 614,
-      "items": [
-        {"id":1022,"title":"Ritual radio (23)"},
-        {"id":1116,"title":"Church archive (117)"}
-      ],
+      "itemIds": [1022,1116],
       "lat": -6.1659,
       "lon": 39.2026,
       "name": "Zanzibar",
@@ -166,9 +132,7 @@
     },
     {
       "itemId": 612,
-      "items": [
-        {"id":1070,"title":"Migration healing river (71)"}
-      ],
+      "itemIds": [1070],
       "lat": 9.03,
       "lon": 38.74,
       "name": "Addis Ababa",
@@ -176,9 +140,7 @@
     },
     {
       "itemId": 610,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": 12.6392,
       "lon": -8.0029,
       "name": "Bamako",
@@ -186,9 +148,7 @@
     },
     {
       "itemId": 605,
-      "items": [
-        {"id":1015,"title":"City family (16)"}
-      ],
+      "itemIds": [1015],
       "lat": 0.5143,
       "lon": 35.2698,
       "name": "Eldoret",
@@ -196,9 +156,7 @@
     },
     {
       "itemId": 604,
-      "items": [
-        {"id":1017,"title":"Radio city family (18)"}
-      ],
+      "itemIds": [1017],
       "lat": -33.3106,
       "lon": 26.5256,
       "name": "Makhanda",
@@ -206,9 +164,7 @@
     },
     {
       "itemId": 606,
-      "items": [
-        {"id":1056,"title":"Language road (57)"}
-      ],
+      "itemIds": [1056],
       "lat": -1.2921,
       "lon": 36.8219,
       "name": "Nairobi",

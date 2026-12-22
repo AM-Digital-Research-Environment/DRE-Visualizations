@@ -651,6 +651,36 @@
         featureMatch: featureMatch
     };
 
+    /**
+     * Say under a map that its countries could not be shaded, with a "Try
+     * again" that runs `retry`. The basemap and any bubbles still stand, so the
+     * message goes beside them; without it the map just looks as if no country
+     * had anything. loadCountries forgets a failed download, so a retry fetches
+     * the outlines again.
+     */
+    ns.countryError = function (el, retry) {
+        var stale = el._rvCountryError;
+        if (stale) stale.remove();
+        var message = ns.t('countriesLoadError', 'The countries could not be shaded on this map.');
+        var notice = ns.errorNotice(message, function () {
+            notice.remove();
+            el._rvCountryError = null;
+            retry();
+        });
+        el._rvCountryError = notice;
+        if (el.parentNode) el.parentNode.insertBefore(notice, el.nextSibling);
+        ns.announce(message);
+    };
+
+    /**
+     * Name a MapLibre pin after its place, before it joins the map: each is a
+     * button that opens a popup, and MapLibre calls every one "Map marker".
+     */
+    ns.nameMarker = function (marker, name) {
+        if (name) marker.getElement().setAttribute('aria-label', String(name));
+        return marker;
+    };
+
     /* ------------------------------------------------------------------ */
     /*  Interaction helpers                                                */
     /* ------------------------------------------------------------------ */

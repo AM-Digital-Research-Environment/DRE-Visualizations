@@ -124,7 +124,6 @@ const ANNOTATIONS = {
   'asset/js/dashboard-charts.bundle.js': 'GENERATED: the chart builders, concatenated',
   'asset/js/dashboard-charts.bundle.min.js': 'GENERATED: its minified copy, what Omeka serves (+ .map)',
   'asset/js/dashboard-collab-network.js': 'Institution collaboration network',
-  'asset/js/dashboard-compare-unify.js': 'Compare: shared category → colour mapping',
   'asset/js/dashboard-compare.js': 'Compare controller (any entity type)',
   'asset/js/dashboard-core.js': 'GENERATED from core/: THEME, COLORS, helpers (window.RV)',
   'asset/js/dashboard-core.min.js': 'GENERATED: its minified copy, what Omeka serves (+ .map)',

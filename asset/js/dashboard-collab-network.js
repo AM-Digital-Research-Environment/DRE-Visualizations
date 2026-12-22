@@ -103,6 +103,8 @@
             }, placement)]
         });
 
+        ns.zoomableGraph(el, chart, placement.zoom);
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.data.itemId);
         });
