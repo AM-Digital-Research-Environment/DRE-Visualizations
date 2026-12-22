@@ -4,8 +4,8 @@
 
 Security fixes are made on the current `2.x` release line. The module supports
 Omeka S `4.2.1` and later `4.x` releases on PHP `8.4` and `8.5`; CI tests both
-PHP versions, including a boot of the release archive in a real Omeka S on the
-MySQL version production runs. Older module releases and unsupported PHP or
+PHP versions on Omeka S `4.2.1` and `4.3.0`, including a boot of the release
+archive in a real Omeka S on the MySQL version production runs. Older module releases and unsupported PHP or
 Omeka versions should be upgraded before a report is evaluated.
 
 ## Reporting a vulnerability

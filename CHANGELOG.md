@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Tested on Omeka S 4.3.0.** CI runs the PHP suites and the Omeka boot test on 4.3.0 as well as 4.2.1. The module needed no change for it. After upgrading Omeka, check that the new global "Server URL" setting is the public `https://` address: absolute URLs, the copied embed codes among them, are built from it.
+
 ## [2.67.0] - 2026-12-22
 
 ### Added

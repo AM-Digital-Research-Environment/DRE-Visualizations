@@ -103,6 +103,10 @@ $services = $application->getServiceManager();
 $services->get('Omeka\Acl')->allow();
 
 if ($phase === 'omeka') {
+    // The installer ends by opening a session. Omeka S 4.3's laminas-session no
+    // longer skips that once output has been sent, so hold this phase's lines
+    // back; PHP flushes them when the process ends, on a failure too.
+    ob_start();
     $expected = trim((string) getenv('EXPECTED_OMEKA_VERSION'));
     if ($expected !== '') verify(\Omeka\Module::VERSION === $expected, "Omeka S $expected booted");
     $series = trim((string) getenv('EXPECTED_PHP_SERIES'));
