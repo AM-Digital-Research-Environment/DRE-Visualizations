@@ -211,7 +211,7 @@ switch ($phase) {
             Module::SETTING_GITHUB_TOKEN => 'typed-token',
         ]);
         verify($configurable->handleConfigForm($form) === false, 'An invalid basemap URL is rejected');
-        $html = $configurable->getConfigForm($services->get('ViewRenderer'));
+        $html = html_entity_decode($configurable->getConfigForm($services->get('ViewRenderer')), ENT_QUOTES | ENT_HTML5);
         verify(str_contains($html, 'ftp://typed.example/style.json'), 'The rejected form shows the typed URL again');
         verify(!str_contains($html, 'typed-token'), 'A typed token is never sent back');
 
