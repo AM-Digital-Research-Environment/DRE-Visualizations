@@ -7,8 +7,8 @@
  * Resolution happens client-side from the item's precomputed context and the
  * project's dashboard timeline; the block stays hidden when not applicable.
  *
- * CDN + core (window.RV) are injected by Module.php on item pages, exactly as
- * for the Knowledge Graph block.
+ * The block's asset plan loads the core (window.RV) and its controller; ECharts,
+ * vendored with the module, is fetched only when there is a line to draw.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\ItemRepresentation $resource
