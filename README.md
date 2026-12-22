@@ -455,6 +455,9 @@ DreVisualizations/
 │   │   ├── knowledge-graph.js                       # Knowledge Graph controller
 │   │   ├── knowledge-graph.min.js
 │   │   ├── knowledge-graph.min.js.map
+│   │   ├── point-map.js
+│   │   ├── point-map.min.js
+│   │   ├── point-map.min.js.map
 │   │   ├── semantic-map.js                          # Semantic Map controller
 │   │   ├── semantic-map.min.js
 │   │   ├── semantic-map.min.js.map
@@ -550,6 +553,7 @@ DreVisualizations/
 │   │   ├── CollectionGalleryGenerator.php
 │   │   ├── CorpusSnapshot.php                       # Validates and freezes the generator input
 │   │   ├── DashboardGenerator.php
+│   │   ├── DashboardLayouts.php
 │   │   ├── DataLoader.php                           # Public, site-scoped rows via Omeka\Connection
 │   │   ├── DataSelection.php
 │   │   ├── EmbeddingInputs.php                      # Downloads the semantic-inputs releases into the store
@@ -602,7 +606,7 @@ DreVisualizations/
 │           ├── ProjectExplorerUrlFactory.php
 │           ├── ServesSite.php
 │           └── ServesSiteFactory.php
-├── tests/                                           # 282 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 285 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)

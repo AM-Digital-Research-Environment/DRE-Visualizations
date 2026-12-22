@@ -23,7 +23,7 @@ msgstr ""
 msgid ": "
 msgstr ""
 
-#: src/Precompute/Aggregators/HierarchyChartsTrait.php:132
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:148
 msgid "(unassigned)"
 msgstr ""
 
@@ -71,15 +71,19 @@ msgstr ""
 msgid "{n} minutes per episode on average"
 msgstr ""
 
+#: config/client-strings.json:graphSelected
+msgid "{name} selected. Its details are now shown."
+msgstr ""
+
 #: config/client-strings.json:contentShareOfDecade
 msgid "{share}% of the decade"
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:479
+#: src/Precompute/OverviewDashboardGenerator.php:487
 msgid "{sources} counted by country of origin."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:441
+#: src/Precompute/OverviewDashboardGenerator.php:449
 msgid "{sources} each count as one type."
 msgstr ""
 
@@ -111,7 +115,7 @@ msgstr ""
 msgid "%1$s, downloaded %2$s. Records were made private since, so the semantic map shows this build without them until the next one."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:192
+#: src/Controller/Admin/MaintenanceController.php:198
 msgid "%s already shows the Visualisations block on item pages."
 msgstr ""
 
@@ -146,7 +150,11 @@ msgid "60 min +"
 msgstr ""
 
 #: src/Site/BlockRegistry.php:65
-msgid "A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
+msgid "A curated overview for the home page: the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
+msgstr ""
+
+#: config/client-strings.json:semanticOpensZoomed
+msgid "A few dots lie far from the others, outside the view the map opens on: “Show everything again” brings them in."
 msgstr ""
 
 #: config/client-strings.json:kgCanvasLabel
@@ -177,11 +185,11 @@ msgstr ""
 msgid "Add a word…"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:149
+#: view/dre-visualizations/admin/maintenance/index.phtml:153
 msgid "Add the Visualisations block to item pages"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:187
+#: src/Controller/Admin/MaintenanceController.php:193
 msgid "Added the Visualisations block to the item pages of %s."
 msgstr ""
 
@@ -278,7 +286,7 @@ msgstr ""
 msgid "Any"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:181
+#: view/dre-visualizations/embed/index.phtml:184
 msgid "Any visualisation on this site can be placed on another website. Copy the snippet under the one you want and paste it into your page. It loads live from here, so it stays up to date, matches the look of this site, and adjusts its height to fit. Where a page holds several charts, you can also embed a single one."
 msgstr ""
 
@@ -342,11 +350,11 @@ msgstr ""
 msgid "Authors and editors"
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:399
+#: src/Precompute/EntityDashboardGenerator.php:402
 msgid "Authors and editors are linked when they appear on the same publication. Circle size follows how well connected a person is, and circle colour marks groups who publish together more often than with others. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:187
+#: src/Precompute/MediaDashboardGenerator.php:189
 msgid "Authors and editors are linked when they appear on the same publication. The chart shows everyone with at least one collaborator. Circle size follows how well connected a person is across the network. Circle colour marks groups who publish together more often than with others, or, if you switch the colouring, whether a person belongs to the Africa Multiple cluster or a partner institution. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship."
 msgstr ""
 
@@ -375,7 +383,7 @@ msgid "Bibliographic analytics across all publications (articles, books, chapter
 msgstr ""
 
 #: config/client-strings.json:chartLabel.topSeries
-#: src/Precompute/MediaDashboardGenerator.php:166
+#: src/Precompute/MediaDashboardGenerator.php:168
 msgid "Book series"
 msgstr ""
 
@@ -387,7 +395,7 @@ msgstr ""
 msgid "Browse the collection"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:119
+#: view/dre-visualizations/admin/maintenance/index.phtml:123
 #: view/dre-visualizations/config-form.phtml:91
 msgid "Build semantic embeddings → Run workflow"
 msgstr ""
@@ -494,8 +502,8 @@ msgid "Collaboration group"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.collabNetwork
-#: src/Precompute/EntityDashboardGenerator.php:391
-#: src/Precompute/MediaDashboardGenerator.php:169
+#: src/Precompute/EntityDashboardGenerator.php:394
+#: src/Precompute/MediaDashboardGenerator.php:171
 msgid "Collaboration network"
 msgstr ""
 
@@ -598,7 +606,7 @@ msgstr ""
 msgid "Comparison ready."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:174
+#: src/Controller/Admin/MaintenanceController.php:180
 msgid "Configure a canonical public site in the DRE Visualizations module settings before placing the block."
 msgstr ""
 
@@ -659,12 +667,12 @@ msgid "Contributor roles"
 msgstr ""
 
 #: config/client-strings.json:copied
-#: view/dre-visualizations/embed/index.phtml:225
+#: view/dre-visualizations/embed/index.phtml:231
 msgid "Copied"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:203
-#: view/dre-visualizations/embed/index.phtml:224
+#: view/dre-visualizations/embed/index.phtml:209
+#: view/dre-visualizations/embed/index.phtml:230
 msgid "Copy"
 msgstr ""
 
@@ -688,7 +696,7 @@ msgstr ""
 msgid "Countries and their number of articles"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:181
+#: src/Precompute/MediaDashboardGenerator.php:183
 msgid "Countries are shaded by the number of publications that appeared there: an article counts for the country its journal comes from, a book or chapter for the country of its place of publication. The bubbles mark those places of publication, sized by the number of publications issued there. Click a country or a bubble to list its publications."
 msgstr ""
 
@@ -712,8 +720,12 @@ msgstr ""
 msgid "Dark basemap style URL"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:148
+#: src/Controller/Admin/MaintenanceController.php:154
 msgid "Dashboard regeneration queued — rebuilds every precomputed visualisation (entities, overviews, communities). Track progress: %1$sjob #%2$d%3$s"
+msgstr ""
+
+#: src/Controller/Admin/MaintenanceController.php:147
+msgid "Dashboard regeneration queued. Reload this page in a few minutes to see when it is done."
 msgstr ""
 
 #: config/client-strings.json:dataTable
@@ -753,7 +765,7 @@ msgstr ""
 msgid "DRE Visualizations: maintenance"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:206
+#: src/Precompute/MediaDashboardGenerator.php:208
 msgid "Each circle is an institution that authors and editors of these publications are affiliated with, sized by the number of those people. The colour shows whether it is {hub}, where most of them work, an Africa Multiple Research Centre, another cluster partner or another institution. A line joins {hub} to every institution it shares publications with, thicker for more of them. A publication counts only when two different people on it bring the two institutions, so one person with two affiliations is not a collaboration. Affiliations are the ones recorded today, not those at the time of publication, and people without a recorded affiliation are not on the map. Click a circle to list its people."
 msgstr ""
 
@@ -765,7 +777,7 @@ msgstr ""
 msgid "Each dot is a project. Its position marks the start year; its size shows the number of research items."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:191
+#: src/Precompute/MediaDashboardGenerator.php:193
 msgid "Each dot is a publication. Publications about similar topics appear close to each other, even when they are in different languages. Colours show the type of publication. Pale dots are publications with little or no abstract, so their position is less reliable. Click a dot to open the publication. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
@@ -773,7 +785,7 @@ msgstr ""
 msgid "Each dot is a record. Records about similar topics appear close to each other, even when they are in different languages. Click a dot to open the record. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:285
+#: src/Precompute/MediaDashboardGenerator.php:287
 msgid "Each dot is a video. Videos about similar topics appear close to each other, even when they are in different languages. Colours show the playlist. Pale dots are videos with little or no description, so their position is less reliable. Click a dot to open the video. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
@@ -781,7 +793,7 @@ msgstr ""
 msgid "Each dot is an article, placed by the words of its full text rather than by its title or keywords. Articles that discuss similar things sit close together, whatever their decade. Only the distance between dots matters: the axes have no meaning, and the groups are found by the computer, not chosen by an editor."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:413
+#: src/Precompute/MediaDashboardGenerator.php:415
 msgid "Each dot is an episode. Episodes about similar topics appear close to each other, even when they are in different languages. Colours show the series. Pale dots are episodes with little or no summary, so their position is less reliable. Click a dot to open the episode. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
@@ -794,7 +806,7 @@ msgstr ""
 msgid "editor"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:180
+#: view/dre-visualizations/embed/index.phtml:183
 msgid "Embed a visualisation"
 msgstr ""
 
@@ -802,11 +814,11 @@ msgstr ""
 msgid "Embed this"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:156
+#: view/dre-visualizations/admin/maintenance/index.phtml:160
 msgid "Embed visualisations"
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:216
+#: view/dre-visualizations/embed/index.phtml:222
 msgid "Embeds use the light theme by default. Add <code>?theme=dark</code> to the address for the dark theme, or <code>?primary=2b6cb0</code> to set your own accent colour."
 msgstr ""
 
@@ -839,7 +851,7 @@ msgid "Entity network ready."
 msgstr ""
 
 #: config/client-strings.json:chartLabel.duration
-#: src/Precompute/MediaDashboardGenerator.php:390
+#: src/Precompute/MediaDashboardGenerator.php:392
 msgid "Episode length"
 msgstr ""
 
@@ -851,29 +863,29 @@ msgstr ""
 msgid "Episodes"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:398
+#: src/Precompute/MediaDashboardGenerator.php:400
 msgid "Episodes by country"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.series
-#: src/Precompute/MediaDashboardGenerator.php:392
+#: src/Precompute/MediaDashboardGenerator.php:394
 msgid "Episodes by series"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:399
+#: src/Precompute/MediaDashboardGenerator.php:401
 msgid "Episodes by similarity"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:391
+#: src/Precompute/MediaDashboardGenerator.php:393
 msgid "Episodes by year"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:412
+#: src/Precompute/MediaDashboardGenerator.php:414
 msgid "Episodes counted by the country of the places they are associated with."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.series
-#: src/Precompute/MediaDashboardGenerator.php:406
+#: src/Precompute/MediaDashboardGenerator.php:408
 msgid "Episodes counted by the series they belong to."
 msgstr ""
 
@@ -885,11 +897,11 @@ msgstr ""
 msgid "Every place the research items refer to, shown as a bubble sized by the number of items that mention it. Places are split between where items come from and where they are held today. Use the legend to show or hide either layer, pick a project or person on the left to see only its places, choose a country to zoom in, or click a bubble to open that place’s page."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:444
+#: src/Precompute/OverviewDashboardGenerator.php:452
 msgid "Everything in the collection by year, split by resource type."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:456
+#: src/Precompute/OverviewDashboardGenerator.php:464
 msgid "Everything in the collection, counted by year."
 msgstr ""
 
@@ -978,7 +990,7 @@ msgid "Fullscreen"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.funders
-#: src/Precompute/MediaDashboardGenerator.php:168
+#: src/Precompute/MediaDashboardGenerator.php:170
 msgid "Funders"
 msgstr ""
 
@@ -1073,7 +1085,7 @@ msgstr ""
 msgid "Groups with the most items"
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:44
+#: src/Site/BlockLayout/FeaturedCollections.php:45
 msgid "Heading"
 msgstr ""
 
@@ -1121,7 +1133,7 @@ msgstr ""
 msgid "How long each project in this research section ran."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:404
+#: src/Precompute/MediaDashboardGenerator.php:406
 msgid "How long the episodes run, grouped into length bands."
 msgstr ""
 
@@ -1133,7 +1145,7 @@ msgstr ""
 msgid "How often words occur in the articles of each year, per 10,000 words. Compare up to six: type a word and press Enter, or add one of the frequent words."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:281
+#: src/Precompute/MediaDashboardGenerator.php:283
 msgid "How the mix of languages in the uploads shifts over time."
 msgstr ""
 
@@ -1141,7 +1153,7 @@ msgstr ""
 msgid "How the most common subjects rise and fall over the years."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:410
+#: src/Precompute/MediaDashboardGenerator.php:412
 msgid "How the most frequent subjects change from one year of episodes to the next."
 msgstr ""
 
@@ -1211,7 +1223,7 @@ msgstr ""
 msgid "Institutions with the most items"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:216
+#: src/Controller/Admin/MaintenanceController.php:222
 msgid "Invalid form submission. Please reload the page and try again."
 msgstr ""
 
@@ -1229,7 +1241,7 @@ msgid "Item {id}"
 msgstr ""
 
 #: config/client-strings.json:chartDescription.heatmap
-#: src/Precompute/OverviewDashboardGenerator.php:452
+#: src/Precompute/OverviewDashboardGenerator.php:460
 msgid "Item counts for every combination of resource type and language."
 msgstr ""
 
@@ -1237,15 +1249,15 @@ msgstr ""
 msgid "item in total"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:130
+#: view/dre-visualizations/admin/maintenance/index.phtml:134
 msgid "Item pages are configured without the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:129
+#: view/dre-visualizations/admin/maintenance/index.phtml:133
 msgid "Item pages show the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:131
+#: view/dre-visualizations/admin/maintenance/index.phtml:135
 msgid "Item pages use the default blocks, which include the Visualisations."
 msgstr ""
 
@@ -1332,7 +1344,7 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.topJournals
 #: config/client-strings.json:stat.journals
-#: src/Precompute/MediaDashboardGenerator.php:165
+#: src/Precompute/MediaDashboardGenerator.php:167
 msgid "Journals"
 msgstr ""
 
@@ -1344,16 +1356,16 @@ msgstr ""
 msgid "Kept online from the last build (%s), without the records made private since. A new build replaces it."
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:392
-#: src/Precompute/MediaDashboardGenerator.php:172
+#: src/Precompute/EntityDashboardGenerator.php:395
+#: src/Precompute/MediaDashboardGenerator.php:174
 msgid "Keywords"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:171
+#: src/Precompute/MediaDashboardGenerator.php:173
 msgid "Keywords that appear together"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:188
+#: src/Precompute/MediaDashboardGenerator.php:190
 msgid "Keywords that are often assigned to the same publication."
 msgstr ""
 
@@ -1483,6 +1495,10 @@ msgstr ""
 msgid "Little description"
 msgstr ""
 
+#: config/client-strings.json:loadingMap
+msgid "Loading the map…"
+msgstr ""
+
 #: config/client-strings.json:loading
 #: view/common/block-layout/partials/async-surface.phtml:32
 msgid "Loading…"
@@ -1539,6 +1555,10 @@ msgstr ""
 
 #: config/client-strings.json:spatialMappedPlaceOther
 msgid "mapped places"
+msgstr ""
+
+#: config/client-strings.json:semanticFound
+msgid "Marked on the map"
 msgstr ""
 
 #: config/client-strings.json:semanticSimilarity
@@ -1686,7 +1706,7 @@ msgstr ""
 msgid "No other article on the map is close to this one."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:389
+#: src/Precompute/OverviewDashboardGenerator.php:397
 msgid "No playlist"
 msgstr ""
 
@@ -1695,7 +1715,7 @@ msgstr ""
 msgid "No records match that search."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:377
+#: src/Precompute/OverviewDashboardGenerator.php:385
 msgid "No research section"
 msgstr ""
 
@@ -1703,13 +1723,17 @@ msgstr ""
 msgid "No section"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:345
-#: src/Precompute/OverviewDashboardGenerator.php:395
+#: src/Precompute/MediaDashboardGenerator.php:347
+#: src/Precompute/OverviewDashboardGenerator.php:403
 msgid "No series"
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:383
+#: src/Precompute/OverviewDashboardGenerator.php:391
 msgid "No type"
+msgstr ""
+
+#: view/dre-visualizations/embed/index.phtml:189
+msgid "No visualisation is published yet."
 msgstr ""
 
 #: view/common/block-layout/partials/dashboard-async.phtml:50
@@ -1725,7 +1749,7 @@ msgstr ""
 msgid "Not counted: {words}. A word is counted only when it occurs in at least {min} articles."
 msgstr ""
 
-#: src/Controller/Site/EmbedController.php:177
+#: src/Controller/Site/EmbedController.php:165
 msgid "Not found"
 msgstr ""
 
@@ -1733,7 +1757,7 @@ msgstr ""
 msgid "Not in a group"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:248
+#: src/Precompute/MediaDashboardGenerator.php:250
 msgid "Not in a playlist"
 msgstr ""
 
@@ -1793,6 +1817,10 @@ msgstr ""
 msgid "On this site:"
 msgstr ""
 
+#: view/dre-visualizations/admin/maintenance/index.phtml:120
+msgid "Only a global administrator can add one."
+msgstr ""
+
 #: src/Form/ConfigForm.php:31
 msgid "Only public items assigned to this public site enter generated JSON. Regeneration fails closed until a site is selected."
 msgstr ""
@@ -1813,7 +1841,7 @@ msgstr ""
 msgid "Open its page →"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:117
+#: view/dre-visualizations/admin/maintenance/index.phtml:118
 msgid "Open the configuration"
 msgstr ""
 
@@ -1857,7 +1885,7 @@ msgstr ""
 msgid "Optional gallery title"
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:46
+#: src/Site/BlockLayout/FeaturedCollections.php:47
 msgid "Optional heading shown above the collection grid. The collections themselves come from the module registry."
 msgstr ""
 
@@ -1877,7 +1905,7 @@ msgstr ""
 msgid "Optional HTTPS or same-origin MapLibre style JSON. The light style is used as a fallback when blank."
 msgstr ""
 
-#: src/Site/BlockLayout/FeaturedCollections.php:40
+#: src/Site/BlockLayout/FeaturedCollections.php:41
 msgid "Optional section heading"
 msgstr ""
 
@@ -1889,7 +1917,7 @@ msgstr ""
 msgid "Optional. Pick a curated collection to apply its item set, sub-collection filter, journal-issue grouping and views automatically. Leave as “None” to configure a plain gallery below."
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:227
+#: view/dre-visualizations/embed/index.phtml:233
 msgid "Or embed a single chart"
 msgstr ""
 
@@ -1909,7 +1937,7 @@ msgstr ""
 #: config/client-strings.json:affiliationNone
 #: config/client-strings.json:otherSection
 #: src/Precompute/MediaDashboardGenerator.php:110
-#: src/Precompute/OverviewDashboardGenerator.php:179
+#: src/Precompute/OverviewDashboardGenerator.php:182
 msgid "Other"
 msgstr ""
 
@@ -1919,6 +1947,10 @@ msgstr ""
 
 #: config/client-strings.json:coAuthorMapOther
 msgid "Other institution"
+msgstr ""
+
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:66
+msgid "Other subjects"
 msgstr ""
 
 #: config/client-strings.json:pages
@@ -1946,6 +1978,10 @@ msgstr ""
 
 #: config/client-strings.json:affiliationPartner
 msgid "Partner institution"
+msgstr ""
+
+#: Module.php:166
+msgid "Paste the GitHub token again: it was not saved."
 msgstr ""
 
 #: config/client-strings.json:stat.peerReviewed
@@ -1987,7 +2023,7 @@ msgstr ""
 msgid "People are linked to the research projects they contributed items to."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:284
+#: src/Precompute/MediaDashboardGenerator.php:286
 msgid "People are linked when they appear in the same video, and colour marks groups who appear together often. The picture fills out as more speaker credits are added."
 msgstr ""
 
@@ -1995,7 +2031,7 @@ msgstr ""
 msgid "People are linked when they appear on the same research item. Colour marks groups who work together often."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:407
+#: src/Precompute/MediaDashboardGenerator.php:409
 msgid "People are linked when they feature on the same episode, and colour marks groups who appear together often. A recurring host or guest sits at the centre of many links."
 msgstr ""
 
@@ -2017,7 +2053,7 @@ msgid "People with the most items"
 msgstr ""
 
 #: config/client-strings.json:degDescription
-msgid "People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to pan and scroll to zoom; hover over an entity to pick out its links, or click it for a summary and a link to its page."
+msgid "People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to move around. To zoom, use the + and − buttons or hold Ctrl and scroll. Hover over an entity to pick out its links, or click it for a summary and a link to its page."
 msgstr ""
 
 #: config/client-strings.json:whatsNewPeriod
@@ -2080,7 +2116,7 @@ msgstr ""
 msgid "Places of origin and current locations"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:397
+#: src/Precompute/MediaDashboardGenerator.php:399
 msgid "Places the episodes are about"
 msgstr ""
 
@@ -2097,11 +2133,11 @@ msgid "podcast episodes"
 msgstr ""
 
 #: config/client-strings.json:stat.podcastEpisodes
-#: src/Precompute/OverviewDashboardGenerator.php:392
+#: src/Precompute/OverviewDashboardGenerator.php:400
 msgid "Podcast episodes"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:405
+#: src/Precompute/MediaDashboardGenerator.php:407
 msgid "Podcast episodes published each year."
 msgstr ""
 
@@ -2123,7 +2159,7 @@ msgstr ""
 msgid "Press Enter to select."
 msgstr ""
 
-#: view/dre-visualizations/embed/index.phtml:226
+#: view/dre-visualizations/embed/index.phtml:232
 msgid "Preview"
 msgstr ""
 
@@ -2207,7 +2243,7 @@ msgid "Publication scope:"
 msgstr ""
 
 #: config/client-strings.json:stat.publicationTypes
-#: src/Precompute/MediaDashboardGenerator.php:162
+#: src/Precompute/MediaDashboardGenerator.php:164
 msgid "Publication types"
 msgstr ""
 
@@ -2226,22 +2262,22 @@ msgstr ""
 
 #: config/client-strings.json:publications
 #: config/client-strings.json:stat.publications
-#: src/Precompute/OverviewDashboardGenerator.php:380
+#: src/Precompute/OverviewDashboardGenerator.php:388
 #: src/Site/BlockRegistry.php:166
 #: src/Site/BlockRegistry.php:171
 msgid "Publications"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:175
+#: src/Precompute/MediaDashboardGenerator.php:177
 msgid "Publications by similarity"
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:390
-#: src/Precompute/MediaDashboardGenerator.php:163
+#: src/Precompute/EntityDashboardGenerator.php:393
+#: src/Precompute/MediaDashboardGenerator.php:165
 msgid "Publications by year and type"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:180
+#: src/Precompute/MediaDashboardGenerator.php:182
 msgid "Publications issued each year, split by type."
 msgstr ""
 
@@ -2274,13 +2310,13 @@ msgstr ""
 msgid "Published in collaboration with Rhodes University"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:163
+#: src/Controller/Admin/MaintenanceController.php:169
 msgid "Published visualisations withdrawn. They stay hidden until you regenerate."
 msgstr ""
 
 #: config/client-strings.json:chartLabel.topPublishers
 #: config/client-strings.json:stat.publishers
-#: src/Precompute/MediaDashboardGenerator.php:167
+#: src/Precompute/MediaDashboardGenerator.php:169
 msgid "Publishers"
 msgstr ""
 
@@ -2389,7 +2425,7 @@ msgid "research items"
 msgstr ""
 
 #: config/client-strings.json:stat.researchItems
-#: src/Precompute/OverviewDashboardGenerator.php:374
+#: src/Precompute/OverviewDashboardGenerator.php:382
 msgid "Research items"
 msgstr ""
 
@@ -2455,6 +2491,14 @@ msgstr ""
 msgid "Resource types ranked by the number of items they cover."
 msgstr ""
 
+#: config/client-strings.json:searchFoundOne
+msgid "result found"
+msgstr ""
+
+#: config/client-strings.json:searchFoundOther
+msgid "results found"
+msgstr ""
+
 #: config/client-strings.json:kgResumeLabel
 msgid "Resume the layout"
 msgstr ""
@@ -2463,7 +2507,7 @@ msgstr ""
 msgid "Row"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:145
+#: view/dre-visualizations/admin/maintenance/index.phtml:149
 msgid "Run this again after removing the block by mistake. It changes only the canonical site, leaves every other block where it is, and does nothing when the block is already present."
 msgstr ""
 
@@ -2542,7 +2586,7 @@ msgstr ""
 msgid "Select a project…"
 msgstr ""
 
-#: Module.php:151
+#: Module.php:159
 msgid "Select a public canonical site."
 msgstr ""
 
@@ -2556,6 +2600,10 @@ msgstr ""
 
 #: src/Site/BlockLayout/PhotoBrowse.php:75
 msgid "Select an item set…"
+msgstr ""
+
+#: config/client-strings.json:graphDeselected
+msgid "Selection cleared."
 msgstr ""
 
 #: view/dre-visualizations/config-form.phtml:41
@@ -2643,6 +2691,10 @@ msgstr ""
 msgid "Show only the records that have a distinctive amount in common with this one"
 msgstr ""
 
+#: config/client-strings.json:searchCapped
+msgid "Showing {shown} of {total}. Search to narrow the list."
+msgstr ""
+
 #: config/client-strings.json:dataTableTruncated
 msgid "Showing the first {count} rows. Download data (CSV) for all of them."
 msgstr ""
@@ -2697,11 +2749,11 @@ msgid "Spatial exploration (map of places)"
 msgstr ""
 
 #: config/client-strings.json:stat.speakers
-#: src/Precompute/MediaDashboardGenerator.php:275
+#: src/Precompute/MediaDashboardGenerator.php:277
 msgid "Speakers"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:389
+#: src/Precompute/MediaDashboardGenerator.php:391
 msgid "Speakers and hosts"
 msgstr ""
 
@@ -2764,7 +2816,7 @@ msgstr ""
 #: config/client-strings.json:compareChartSubjects
 #: config/client-strings.json:compareTypeSubjects
 #: config/client-strings.json:radarAxis.subjects
-#: src/Precompute/MediaDashboardGenerator.php:394
+#: src/Precompute/MediaDashboardGenerator.php:396
 msgid "Subjects"
 msgstr ""
 
@@ -2786,7 +2838,7 @@ msgid "Subjects of this group"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.subjectTrends
-#: src/Precompute/MediaDashboardGenerator.php:396
+#: src/Precompute/MediaDashboardGenerator.php:398
 msgid "Subjects over time"
 msgstr ""
 
@@ -2795,7 +2847,7 @@ msgid "Subjects that appear alongside"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.chord
-#: src/Precompute/MediaDashboardGenerator.php:395
+#: src/Precompute/MediaDashboardGenerator.php:397
 msgid "Subjects that appear together"
 msgstr ""
 
@@ -2803,11 +2855,11 @@ msgstr ""
 msgid "Subjects that appear together, year by year"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:409
+#: src/Precompute/MediaDashboardGenerator.php:411
 msgid "Subjects that are often assigned to the same episode."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:473
+#: src/Precompute/OverviewDashboardGenerator.php:481
 msgid "Subjects that are often assigned to the same item."
 msgstr ""
 
@@ -2859,15 +2911,15 @@ msgstr ""
 msgid "That is not a GitHub token. Paste the whole token, which starts with “github_pat_”."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:470
+#: src/Precompute/OverviewDashboardGenerator.php:478
 msgid "The {sources} carry no subjects."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:463
+#: src/Precompute/OverviewDashboardGenerator.php:471
 msgid "The {sources} record no language."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:480
+#: src/Precompute/OverviewDashboardGenerator.php:488
 msgid "The {sources} record no place of origin."
 msgstr ""
 
@@ -2879,16 +2931,16 @@ msgstr ""
 msgid "The authors credited on the most publications, whether they have a record here or appear as a name only."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:186
+#: src/Precompute/MediaDashboardGenerator.php:188
 msgid "The authors credited on the most publications."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.topSeries
-#: src/Precompute/MediaDashboardGenerator.php:183
+#: src/Precompute/MediaDashboardGenerator.php:185
 msgid "The book and working-paper series these publications belong to most often."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:158
+#: view/dre-visualizations/admin/maintenance/index.phtml:162
 msgid "The canonical site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code."
 msgstr ""
 
@@ -2904,6 +2956,10 @@ msgstr ""
 msgid "The countries the articles write about: the darker a country, the more articles name it. Choose a decade to see how the journal’s attention moved, and select a country to list its articles."
 msgstr ""
 
+#: config/client-strings.json:degConnectionsHidden
+msgid "The filters hide all of its connections."
+msgstr ""
+
 #: src/Site/BlockRegistry.php:53
 msgid "The full set of aggregate visualisations across the entire collection. For a curated, home-page-friendly subset use the \"Collection Overview\" block instead. No configuration needed."
 msgstr ""
@@ -2912,7 +2968,7 @@ msgstr ""
 msgid "The funding bodies credited on these publications."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:185
+#: src/Precompute/MediaDashboardGenerator.php:187
 msgid "The funding bodies credited on these publications. Click a bar to open a funder's page. On a touch screen, the first tap shows the count and a second tap opens the page."
 msgstr ""
 
@@ -2936,16 +2992,16 @@ msgstr ""
 msgid "The journals these publications appear in most often."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:182
+#: src/Precompute/MediaDashboardGenerator.php:184
 msgid "The journals these publications appear in most often. Click a bar to open the journal's page. On a touch screen, the first tap shows the count and a second tap opens the page."
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:400
-#: src/Precompute/MediaDashboardGenerator.php:189
+#: src/Precompute/EntityDashboardGenerator.php:403
+#: src/Precompute/MediaDashboardGenerator.php:191
 msgid "The keywords assigned to these publications most often."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:462
+#: src/Precompute/OverviewDashboardGenerator.php:470
 msgid "The languages recorded across the {sources}."
 msgstr ""
 
@@ -2953,15 +3009,15 @@ msgstr ""
 msgid "The languages recorded across the research items."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:280
+#: src/Precompute/MediaDashboardGenerator.php:282
 msgid "The languages spoken across the channel's videos."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:179
+#: src/Precompute/MediaDashboardGenerator.php:181
 msgid "The languages the publications are written in."
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:398
+#: src/Precompute/EntityDashboardGenerator.php:401
 msgid "The languages these publications are written in."
 msgstr ""
 
@@ -2985,11 +3041,11 @@ msgstr ""
 msgid "The map glyph URL must contain “{fontstack}” and “{range}”."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:178
+#: src/Precompute/MediaDashboardGenerator.php:180
 msgid "The mix of publication types: article, book, chapter, thesis, and so on."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:448
+#: src/Precompute/OverviewDashboardGenerator.php:456
 msgid "The mix of resource types across the whole collection."
 msgstr ""
 
@@ -2997,15 +3053,15 @@ msgstr ""
 msgid "The mix of resource types: audio, text, image, and so on."
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:484
+#: src/Precompute/OverviewDashboardGenerator.php:492
 msgid "The people and organisations credited most often across the collection."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:282
+#: src/Precompute/MediaDashboardGenerator.php:284
 msgid "The people credited as speakers in the videos."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:403
+#: src/Precompute/MediaDashboardGenerator.php:405
 msgid "The people credited as speakers, hosts or moderators across the episodes."
 msgstr ""
 
@@ -3017,20 +3073,20 @@ msgstr ""
 msgid "The people who appear alongside this person most often."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:411
+#: src/Precompute/MediaDashboardGenerator.php:413
 msgid "The places the episodes are associated with."
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:396
+#: src/Precompute/EntityDashboardGenerator.php:399
 msgid "The publications recorded here that appeared in this journal, counted by year and split by type."
 msgstr ""
 
-#: src/Precompute/EntityDashboardGenerator.php:397
+#: src/Precompute/EntityDashboardGenerator.php:400
 msgid "The publications recorded here that belong to this series, counted by year and split by type."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.topPublishers
-#: src/Precompute/MediaDashboardGenerator.php:184
+#: src/Precompute/MediaDashboardGenerator.php:186
 msgid "The publishers that issued the most of these publications."
 msgstr ""
 
@@ -3062,7 +3118,7 @@ msgstr ""
 msgid "The site’s last download attempt (%1$s) failed: %2$s"
 msgstr ""
 
-#: src/Precompute/OverviewDashboardGenerator.php:469
+#: src/Precompute/OverviewDashboardGenerator.php:477
 msgid "The subjects and tags used most often across the {sources}. Controlled subject headings and free-text tags are counted together."
 msgstr ""
 
@@ -3070,7 +3126,7 @@ msgstr ""
 msgid "The subjects and tags used most often. Controlled subject headings and free-text tags are counted together."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:408
+#: src/Precompute/MediaDashboardGenerator.php:410
 msgid "The subjects assigned to the podcast episodes by the editors."
 msgstr ""
 
@@ -3084,11 +3140,11 @@ msgstr ""
 msgid "The visualisation could not be loaded."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:138
+#: view/dre-visualizations/admin/maintenance/index.phtml:142
 msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once the canonical site saves its Resource pages settings, only the blocks listed there appear; other sites do not serve visualisations."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:402
+#: src/Precompute/MediaDashboardGenerator.php:404
 msgid "The words that come up most often across the episode transcripts, which are generated automatically from the audio. Audio cues, speaker names and everyday English and French words are left out."
 msgstr ""
 
@@ -3104,15 +3160,15 @@ msgstr ""
 msgid "The words that come up most often across the publication abstracts."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:190
+#: src/Precompute/MediaDashboardGenerator.php:192
 msgid "The words that come up most often across the publication abstracts. Words are reduced to their base form, and everyday words such as \"the\" and \"of\" are left out."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:197
+#: src/Precompute/MediaDashboardGenerator.php:199
 msgid "The words that come up most often in the full texts of the {open} publications whose text is openly available here, out of {total}. Each publication weighs the same, so a long book counts no more than a short article; a larger word is one these texts give more of their length to. Bibliographies, page furniture such as DOIs and licences, and everyday words are left out. Hover over a word to see how many texts use it. Open-access publications are over-represented."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:283
+#: src/Precompute/MediaDashboardGenerator.php:285
 msgid "The words that come up most often in the video captions. Everyday words and filler such as \"um\" are left out."
 msgstr ""
 
@@ -3221,6 +3277,10 @@ msgstr ""
 msgid "To zoom, use the buttons above the map or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
+#: config/client-strings.json:semanticZoomHintTouch
+msgid "To zoom, use the buttons above the map or two fingers. In fullscreen, drag with one finger to move around."
+msgstr ""
+
 #: config/client-strings.json:mapToggleAttribution
 msgid "Toggle attribution"
 msgstr ""
@@ -3306,11 +3366,11 @@ msgstr ""
 msgid "Videos by playlist"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:276
+#: src/Precompute/MediaDashboardGenerator.php:278
 msgid "Videos by similarity"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:274
+#: src/Precompute/MediaDashboardGenerator.php:276
 msgid "Videos by year"
 msgstr ""
 
@@ -3318,7 +3378,7 @@ msgstr ""
 msgid "Videos counted by the playlist they belong to."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:279
+#: src/Precompute/MediaDashboardGenerator.php:281
 msgid "Videos uploaded each year."
 msgstr ""
 
@@ -3351,7 +3411,7 @@ msgstr ""
 msgid "Visualisations"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:136
+#: view/dre-visualizations/admin/maintenance/index.phtml:140
 msgid "Visualisations on item pages"
 msgstr ""
 
@@ -3407,11 +3467,11 @@ msgid "Where research items come from and where they are held today, with lines 
 msgstr ""
 
 #: config/client-strings.json:chartLabel.coAuthorMap
-#: src/Precompute/MediaDashboardGenerator.php:170
+#: src/Precompute/MediaDashboardGenerator.php:172
 msgid "Where the co-authors are"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:164
+#: src/Precompute/MediaDashboardGenerator.php:166
 msgid "Where the publications appeared"
 msgstr ""
 
@@ -3432,7 +3492,7 @@ msgid "Which institutions work together"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.speakerNetwork
-#: src/Precompute/MediaDashboardGenerator.php:393
+#: src/Precompute/MediaDashboardGenerator.php:395
 msgid "Who appears together"
 msgstr ""
 
@@ -3456,7 +3516,7 @@ msgstr ""
 msgid "Withdraw published data"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:118
+#: view/dre-visualizations/admin/maintenance/index.phtml:122
 msgid "Without a token, start a build on GitHub:"
 msgstr ""
 
@@ -3465,17 +3525,17 @@ msgid "Words"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.abstractWordcloud
-#: src/Precompute/MediaDashboardGenerator.php:173
+#: src/Precompute/MediaDashboardGenerator.php:175
 msgid "Words in the abstracts"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.fulltextWordcloud
-#: src/Precompute/MediaDashboardGenerator.php:174
+#: src/Precompute/MediaDashboardGenerator.php:176
 msgid "Words in the full texts"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.transcriptWordcloud
-#: src/Precompute/MediaDashboardGenerator.php:388
+#: src/Precompute/MediaDashboardGenerator.php:390
 msgid "Words in the transcripts"
 msgstr ""
 
@@ -3515,7 +3575,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:181
+#: src/Controller/Admin/MaintenanceController.php:187
 msgid "You do not have permission to edit the canonical site."
 msgstr ""
 
@@ -3530,7 +3590,7 @@ msgstr ""
 
 #: config/client-strings.json:stat.youtubeVideos
 #: src/Precompute/OverviewDashboardGenerator.php:11
-#: src/Precompute/OverviewDashboardGenerator.php:386
+#: src/Precompute/OverviewDashboardGenerator.php:394
 msgid "YouTube videos"
 msgstr ""
 

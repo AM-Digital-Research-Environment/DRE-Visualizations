@@ -144,10 +144,6 @@ msgstr "50–60 min"
 msgid "60 min +"
 msgstr "60 min et plus"
 
-#: src/Site/BlockRegistry.php:65
-msgid "A curated overview for the home page: summary cards, the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
-msgstr "Une vue d’ensemble choisie pour la page d’accueil : chiffres clés, carte des Africa Multiple Research Centres (AMRC) et des partenaires, sections de recherche, répartition par section et université, chronologie des contenus, types de ressources, langues, sujets et carte des contenus par pays. Pour l’ensemble des visualisations, utilisez plutôt le bloc « Tableau de bord de la collection ». Aucune configuration nécessaire."
-
 #: config/client-strings.json:kgCanvasLabel
 msgid "A graph of everything this record is connected to. Use the arrow keys to move between connected entities and Enter to select one."
 msgstr "Graphe de tout ce à quoi cette notice est liée. Utilisez les flèches du clavier pour passer d’une entité liée à l’autre et Entrée pour en sélectionner une."
@@ -2015,10 +2011,6 @@ msgstr "Personnes classées par nombre de documents de recherche associés."
 msgid "People with the most items"
 msgstr "Personnes ayant le plus de contenus"
 
-#: config/client-strings.json:degDescription
-msgid "People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to pan and scroll to zoom; hover over an entity to pick out its links, or click it for a summary and a link to its page."
-msgstr "Personnes, organisations, lieux, sujets et mots-clés sont reliés ici lorsqu’ils sont enregistrés sur le même document de recherche. Plus deux d’entre eux apparaissent ensemble, plus ils sont proches : la carte se divise ainsi en groupes d’entités qui partagent un contexte de recherche. Faites glisser pour vous déplacer et défiler pour zoomer ; survolez une entité pour faire ressortir ses liens, ou cliquez dessus pour un résumé et un lien vers sa page."
-
 #: config/client-strings.json:whatsNewPeriod
 msgid "Period"
 msgstr "Période"
@@ -3546,3 +3538,54 @@ msgstr "Zoom arrière"
 #: config/client-strings.json:spatialZoomToCountry
 msgid "Zoom to country"
 msgstr "Zoomer sur un pays"
+
+msgid "A curated overview for the home page: the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
+msgstr "Une vue d’ensemble choisie pour la page d’accueil : carte des Africa Multiple Research Centres (AMRC) et des partenaires, sections de recherche, répartition par section et université, chronologie des contenus, types de ressources, langues, sujets et carte des contenus par pays. Pour l’ensemble des visualisations, utilisez plutôt le bloc « Tableau de bord de la collection ». Aucune configuration nécessaire."
+
+msgid "People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to move around. To zoom, use the + and − buttons or hold Ctrl and scroll. Hover over an entity to pick out its links, or click it for a summary and a link to its page."
+msgstr "Personnes, organisations, lieux, sujets et mots-clés sont reliés ici lorsqu’ils sont enregistrés sur le même document de recherche. Plus deux d’entre eux apparaissent ensemble, plus ils sont proches : la carte se divise ainsi en groupes d’entités qui partagent un contexte de recherche. Faites glisser pour vous déplacer. Pour zoomer, utilisez les boutons + et − ou faites défiler en maintenant Ctrl. Survolez une entité pour faire ressortir ses liens, ou cliquez dessus pour un résumé et un lien vers sa page."
+
+msgid "Dashboard regeneration queued. Reload this page in a few minutes to see when it is done."
+msgstr "Régénération des tableaux de bord mise en file d’attente. Rechargez cette page dans quelques minutes pour voir si elle est terminée."
+
+msgid "No visualisation is published yet."
+msgstr "Aucune visualisation n’est encore publiée."
+
+msgid "Only a global administrator can add one."
+msgstr "Seul un administrateur global peut en ajouter un."
+
+msgid "Other subjects"
+msgstr "Autres sujets"
+
+msgid "Paste the GitHub token again: it was not saved."
+msgstr "Collez à nouveau le jeton GitHub : il n’a pas été enregistré."
+
+msgid "{name} selected. Its details are now shown."
+msgstr "{name} : sélection effectuée. Ses détails sont maintenant affichés."
+
+msgid "Selection cleared."
+msgstr "Sélection effacée."
+
+msgid "The filters hide all of its connections."
+msgstr "Les filtres masquent toutes ses connexions."
+
+msgid "Showing {shown} of {total}. Search to narrow the list."
+msgstr "{shown} sur {total} affichés. Faites une recherche pour réduire la liste."
+
+msgid "result found"
+msgstr "résultat trouvé"
+
+msgid "results found"
+msgstr "résultats trouvés"
+
+msgid "Loading the map…"
+msgstr "Chargement de la carte…"
+
+msgid "Marked on the map"
+msgstr "Repéré sur la carte"
+
+msgid "To zoom, use the buttons above the map or two fingers. In fullscreen, drag with one finger to move around."
+msgstr "Pour zoomer, utilisez les boutons au-dessus de la carte ou deux doigts. En plein écran, faites glisser un doigt pour vous déplacer."
+
+msgid "A few dots lie far from the others, outside the view the map opens on: “Show everything again” brings them in."
+msgstr "Quelques points sont très éloignés des autres, hors de la vue initiale de la carte : « Tout afficher à nouveau » les fait apparaître."

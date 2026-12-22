@@ -29,7 +29,7 @@
 
     ns.LAYOUTS = {
         // Curated home-page overview (amira homepage parity). Reads the same
-        // collection-overview.json as the full `section` layout but shows only
+        // corpus as the full `section` layout but shows only
         // this trimmed, ordered subset. Summary stat cards render above the grid
         // automatically (data.stats), so they are not listed here.
         // contentSources leads: it is the one chart that shows every source
