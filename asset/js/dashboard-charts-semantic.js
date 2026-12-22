@@ -10,15 +10,26 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
 
     ns.charts = ns.charts || {};
 
-    ns.charts.buildSemanticScatter = function (el, data, siteBase) {
+    ns.charts.buildSemanticScatter = function (el, data, siteBase, dashboard) {
         var groups = data && Array.isArray(data.groups) ? data.groups : [];
         var points = data && Array.isArray(data.points) ? data.points : [];
         if (!groups.length || points.length < 3) return;
         var chart = ns.initChart(el);
+
+        // Groups that are the page's resource types take the colours its other
+        // charts give them; series and playlists take the palette in order.
+        // Groups past the largest few arrive already folded into "Other".
+        var types = ns.categoryScale('similarity', null, dashboard);
+        var other = ns.snapshotText('Other');
+        var typed = groups.every(function (name) { return name === other || types.has(name); });
+        function groupColor(name, index) {
+            if (typed) return name === other && !types.has(name) ? THEME.muted : types.color(name);
+            return ns.COLORS[index % ns.COLORS.length];
+        }
 
         var series = [];
         groups.forEach(function (name, index) {
@@ -31,7 +42,7 @@
                     large: true,
                     largeThreshold: 800,
                     symbolSize: 9,
-                    itemStyle: { color: COLORS[index % COLORS.length], opacity: faint ? 0.2 : 0.78 },
+                    itemStyle: { color: groupColor(name, index), opacity: faint ? 0.2 : 0.78 },
                     emphasis: { focus: 'series', scale: 1.5 },
                     data: rows.map(function (p) {
                         return { value: [p[1], p[2]], _itemId: p[0], title: p[5], group: name };

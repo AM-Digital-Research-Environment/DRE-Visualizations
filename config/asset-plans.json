@@ -69,7 +69,7 @@
     },
     "compare": {
       "after": "prelude",
-      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-compare-unify.min.js", "js/dashboard-compare.min.js"]
+      "scripts": ["@graphRenderer", "@chartBundle", "js/dashboard-compare.min.js"]
     },
     "network": {
       "after": "prelude",

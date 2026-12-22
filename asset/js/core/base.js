@@ -134,6 +134,62 @@
     };
 
     /**
+     * The items behind one row of a place list, as [{ id, title }]. A snapshot
+     * gives a row their ids (`itemIds`) and the titles once for the whole
+     * dashboard (`itemTitles`), because an item is held in one place and comes
+     * from several; an older one repeats `items` on every row.
+     */
+    ns.rowItems = function (row, dashboard) {
+        if (!row) return [];
+        if (!Array.isArray(row.itemIds)) return row.items || [];
+        var titles = (dashboard && dashboard.itemTitles) || {};
+        return row.itemIds.map(function (id) {
+            return { id: id, title: titles[id] == null ? '#' + id : String(titles[id]) };
+        });
+    };
+
+    // A gap longer than this stays closed: one record dated 1200, or 2190 for
+    // 1990 by a slip, would otherwise squeeze every other year into a sliver.
+    var MAX_YEAR_GAP = 100;
+
+    /**
+     * Every year from the first to the last, as strings in order, so a time
+     * axis shows a year without records as a gap instead of setting 1998
+     * beside 2011. Keys that are not all plain years come back as they are.
+     */
+    ns.fillYears = function (years) {
+        var keys = (years || []).map(String);
+        if (!keys.length || !keys.every(function (key) { return /^\d{4}$/.test(key); })) return keys;
+        var sorted = keys.map(Number).sort(function (a, b) { return a - b; });
+        var full = [];
+        sorted.forEach(function (year, i) {
+            var last = i ? sorted[i - 1] : year - 1;
+            if (year === last) return;
+            for (var y = year - last > MAX_YEAR_GAP ? year : last + 1; y <= year; y++) full.push(String(y).padStart(4, '0'));
+        });
+        return full;
+    };
+
+    /** `{ years, series: [{ name, data }] }` over ns.fillYears(years), zero in the added years. */
+    ns.fillYearSeries = function (data) {
+        var at = {};
+        data.years.forEach(function (year, i) { at[year] = i; });
+        var years = ns.fillYears(data.years);
+        return {
+            years: years,
+            series: data.series.map(function (s) {
+                return Object.assign({}, s, {
+                    data: years.map(function (year) {
+                        // The key back from "0987" is the number 987's.
+                        var i = at[year] === undefined ? at[Number(year)] : at[year];
+                        return (i === undefined ? 0 : s.data[i]) || 0;
+                    })
+                });
+            })
+        };
+    };
+
+    /**
      * A public item page URL. The id is URI-encoded, so the result is safe in
      * an href; inside HTML markup it still goes through ns.escapeHtml.
      */
