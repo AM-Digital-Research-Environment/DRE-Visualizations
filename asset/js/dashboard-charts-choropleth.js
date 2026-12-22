@@ -55,7 +55,8 @@
             var map = ns.initMap(el, { center: [10, 18], zoom: 1.3 });
             if (!map) return;
 
-            map.on('load', function () {
+            map.on('load', shade);
+            function shade() {
                 loadCountries().then(function (geo) {
                     if (!map || !map.getStyle) return;
                     var ramp = buildRamp();
@@ -139,8 +140,9 @@
                         'rv-choropleth-legend');
                 }).catch(function (err) {
                     if (window.console) console.error('Choropleth load failed:', err);
+                    ns.countryError(el, shade);
                 });
-            });
+            }
 
             ns.trackMap(map, create);
             return { resize: function () { map.resize(); } };

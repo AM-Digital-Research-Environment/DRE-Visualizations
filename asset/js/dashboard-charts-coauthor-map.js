@@ -200,6 +200,8 @@
                     if (r) show([r.lon, r.lat], popupContent(r));
                 });
                 map.on('click', 'coauthor-lines', function (e) {
+                    // A line ends inside a circle: there the click is the circle's.
+                    if (map.queryRenderedFeatures(e.point, { layers: ['coauthor-points'] }).length) return;
                     var r = rows[e.features[0].properties.index];
                     if (!r) return;
                     var box = ns.el('div', 'rv-popup-content');

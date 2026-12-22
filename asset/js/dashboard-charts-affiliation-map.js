@@ -44,8 +44,9 @@
                         html += '<br/><a class="rv-popup-meta" href="' + esc(ns.itemUrl(siteBase, org.itemId)) + '">'
                             + esc(ns.t('viewOrganisation', 'View organisation')) + ' →</a>';
                     }
-                    new maplibregl.Marker({ color: THEME.accent })
-                        .setLngLat([org.lon, org.lat])
+                    var pin = new maplibregl.Marker({ color: THEME.accent });
+                    ns.nameMarker(pin, org.name);
+                    pin.setLngLat([org.lon, org.lat])
                         .addTo(map)
                         .setPopup(ns.mapPopup({ offset: 12 }).setHTML(html));
                 });
