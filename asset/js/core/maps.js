@@ -26,7 +26,15 @@
         // tooltips and gesture hints come from the module's translated strings.
         options = Object.assign({ locale: ns.mapLocale() }, options);
         try {
-            return new maplibregl.Map(options);
+            var map = new maplibregl.Map(options);
+            // For printing (core/print.js): which maps there are, and drawn yet or not.
+            var entry = { map: map, ready: false };
+            ns._liveMaps.push(entry);
+            map.once('load', function () { entry.ready = true; });
+            map.on('remove', function () {
+                ns._liveMaps = ns._liveMaps.filter(function (other) { return other !== entry; });
+            });
+            return map;
         } catch (error) {
             console.warn('DreVisualizations: map unavailable', error);
             var container = typeof options.container === 'string'

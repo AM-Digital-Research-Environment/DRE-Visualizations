@@ -12,6 +12,7 @@
     var ns = window.RV = window.RV || {};
 
     ns._allCharts = [];   // tracked ECharts instances
+    ns._liveMaps = [];    // every MapLibre map on the page: { map, ready }
     ns._allMaps = [];     // tracked MapLibre maps: { map, rebuild, el }
     ns._allRenderers = []; // tracked custom renderers: { el, redraw, dispose }
 
@@ -66,7 +67,7 @@
             el._rvPointerTracked = true;
             el.addEventListener('pointerdown', function (e) { el._rvPointer = e.pointerType; }, { capture: true, passive: true });
         }
-        // ns._still: a print is waiting for this chart (dashboard.js buildForPrint).
+        // ns._still: a print is waiting for this chart (core/print.js).
         if (ns.prefersReducedMotion() || ns._still) chart.setOption({ animation: false });
         var label = ns.labelChart(el);
         // ECharts writes its own generic aria-label ("This is a chart…") on the

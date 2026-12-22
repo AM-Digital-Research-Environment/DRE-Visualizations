@@ -281,6 +281,8 @@
      * has something to show) never intersects, so a zero-size marker placed
      * just before it is watched instead, and removed once it fires.
      */
+    // Those still waiting, { target, start }: a print cannot (core/print.js).
+    ns._waitingMounts = [];
     ns.mountWhenVisible = function (el, run, rootMargin) {
         if (!('IntersectionObserver' in window)) { run(); return; }
         var target = el;
@@ -291,16 +293,16 @@
             target.style.display = 'block'; // a box at the block's place, zero tall
             el.parentNode.insertBefore(target, el);
         }
+        var mount = { target: target, start: function () {
+            io.disconnect();
+            ns._waitingMounts = ns._waitingMounts.filter(function (other) { return other !== mount; });
+            if (target !== el && target.parentNode) target.parentNode.removeChild(target);
+            run();
+        } };
         var io = new IntersectionObserver(function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-                if (entries[i].isIntersecting) {
-                    io.disconnect();
-                    if (target !== el && target.parentNode) target.parentNode.removeChild(target);
-                    run();
-                    break;
-                }
-            }
+            if (entries.some(function (entry) { return entry.isIntersecting; })) mount.start();
         }, { rootMargin: rootMargin || '600px 0px' });
+        ns._waitingMounts.push(mount);
         io.observe(target);
     };
 

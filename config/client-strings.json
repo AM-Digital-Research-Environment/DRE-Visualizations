@@ -492,6 +492,8 @@
     "placeOfPublication": "Place of publication",
     "previous": "Previous",
     "previousPage": "Previous page",
+    "printNotLoaded": "This part had not loaded when the page was printed. Scroll down to it before printing, or print with Ctrl+P (⌘P on a Mac).",
+    "printPreparing": "Loading the whole page for printing… Press the keys again to print it as it is.",
     "projectCollection": "Collection: {title} ({records})",
     "projectExplorerLink": "Compare it with other projects in the Project explorer",
     "projectIntro": "These charts draw on the {records} of this research project.",

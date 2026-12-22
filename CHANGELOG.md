@@ -13,6 +13,11 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Maps print.** They came out blank on paper and in a saved PDF. A map now prints as it stands on screen, with its pins, the colours of its legend and its credit.
+- **Ctrl+P (⌘P) prints every chart, map and photo.** The parts of a page the reader had not scrolled to printed as “Loading…”. They are loaded first now, and the print dialog opens when they are there, after 30 seconds at the latest; pressing the keys again prints at once. A print started from the browser’s menu cannot wait: it says which parts had not loaded, and how to print them.
+
 ## [2.68.1] - 2026-12-22
 
 When upgrading from a version before 2.68.0, follow the 2.68.0 notes: regenerate once after installing. From 2.68.0 there is nothing to do.

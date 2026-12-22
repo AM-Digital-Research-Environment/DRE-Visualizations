@@ -32,6 +32,7 @@ export const CORE_SOURCES = [
   'js/core/fullscreen.js',
   'js/core/graph-walk.js',
   'js/core/reveal.js',
+  'js/core/print.js',
   'js/core/startup.js',
 ];
 export const CORE_BUNDLE = 'js/dashboard-core.js';

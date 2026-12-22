@@ -313,13 +313,18 @@
         }, { rootMargin: '400px 0px' }) : null;
         if (observer) {
             container._rvPanelObserver = observer;
-            // On paper there is no nearing the viewport (buildForPrint below).
+            // On paper there is no nearing the viewport (ns.buildWaitingPanels below).
+            container._rvPendingPanels = function () {
+                return plan.keys.map(function (key) {
+                    return container.querySelector('[data-chart="' + key + '"]');
+                }).filter(function (el) {
+                    return el && !el._rvBuilt && el.clientWidth;   // not built, nor inside a closed section
+                });
+            };
             container._rvBuildPending = function () {
-                plan.keys.forEach(function (key) {
-                    var el = container.querySelector('[data-chart="' + key + '"]');
-                    if (!el || el._rvBuilt || !el.clientWidth) return;   // built, or inside a closed section
+                container._rvPendingPanels().forEach(function (el) {
                     observer.unobserve(el);
-                    build(key, el);
+                    build(el.getAttribute('data-chart'), el);
                 });
             };
             _waiting = _waiting.filter(function (other) { return other !== container && other.isConnected; }).concat([container]);
@@ -394,24 +399,14 @@
     ns.renderInto = renderDashboard;
 
     // Dashboards with panels that wait for the viewport. A print takes the page
-    // as it stands, so those the reader had not scrolled to came out blank.
+    // as it stands, so core/print.js builds those the reader had not scrolled to.
     var _waiting = [];
-    /**
-     * Build every waiting panel at once, without its entrance animation: the
-     * browser prints as soon as this returns, and gives no way to wait. ECharts
-     * draws within the call; a map needs its tiles and a word cloud lays its
-     * words out on a timer, so one that starts here may print empty the first
-     * time, and is there for the next.
-     */
-    function buildForPrint() {
-        ns._still = true;
-        try {
-            _waiting.forEach(function (container) { if (container.isConnected) container._rvBuildPending(); });
-        } finally {
-            ns._still = false;
-        }
-    }
-    if (window.addEventListener) window.addEventListener('beforeprint', buildForPrint);
+    ns.hasWaitingPanels = function () {
+        return _waiting.some(function (container) { return container.isConnected && container._rvPendingPanels().length > 0; });
+    };
+    ns.buildWaitingPanels = function () {
+        _waiting.forEach(function (container) { if (container.isConnected) container._rvBuildPending(); });
+    };
 
     /* ------------------------------------------------------------------ */
     /*  Async dashboard (precomputed JSON)                                 */

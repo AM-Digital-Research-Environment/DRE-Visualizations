@@ -4729,6 +4729,30 @@ body.photo-lightbox-open {
    that means nothing in print. Charts and maps print at their last
    rendered frame.
    ================================================================== */
+/* For the sheet only (core/print.js adds them while printing). */
+.rv-print-map,
+.rv-print-credit,
+.rv-print-note {
+    display: none;
+}
+
+/* Ctrl+P on a page still loading its charts: why the dialog takes a moment. */
+.rv-print-notice {
+    position: fixed;
+    z-index: var(--rv-z-stage);
+    inset-block-end: 1.5rem;
+    inset-inline: 1rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--rv-border);
+    border-radius: var(--rv-radius-sm);
+    background: var(--rv-bg-raised);
+    box-shadow: var(--rv-shadow);
+    color: var(--ink, #3c342d);
+}
+
 @media print {
     /* stylelint-disable declaration-no-important -- print hides the chrome whatever display its screen rules or inline styles give it. */
     .chart-panel,
@@ -4799,6 +4823,43 @@ body.photo-lightbox-open {
     }
     .chart-container canvas:not(.maplibregl-canvas) {
         height: auto !important;
+    }
+    /* A map prints as the picture core/print.js takes of it, with its credit. */
+    .rv-map-printed {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+    .rv-map-printed > :not(.rv-print-map, .rv-print-credit, .rv-print-note),
+    .rv-print-notice,
+    .rv-async-loading {
+        display: none !important;
+    }
+    .rv-print-map {
+        display: block;
+        position: relative;
+    }
+    .rv-print-map canvas {
+        display: block;
+        width: 100%;
+        height: auto !important;
+    }
+    .rv-print-credit,
+    .rv-print-note {
+        display: block;
+        margin: 0.25rem 0;
+        font-size: var(--rv-text-xs);
+    }
+    /* Browsers leave backgrounds out by default, and these are the key to the map. */
+    .rv-map-legend-dot,
+    .rv-map-legend-line,
+    .rv-map-legend-swatch,
+    .rv-kg-legend-swatch,
+    .rv-legend-dot,
+    .deg-swatch,
+    .rv-spatial-swatch,
+    .photo-content-words__swatch,
+    .rv-print-map .maplibregl-marker {
+        print-color-adjust: exact;
     }
     /* stylelint-enable declaration-no-important */
     /* Paper has no viewport to scroll into: whatever had not arrived yet

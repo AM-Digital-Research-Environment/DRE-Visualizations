@@ -1501,6 +1501,10 @@ msgstr ""
 msgid "Loading the map…"
 msgstr ""
 
+#: config/client-strings.json:printPreparing
+msgid "Loading the whole page for printing… Press the keys again to print it as it is."
+msgstr ""
+
 #: config/client-strings.json:loading
 #: view/common/block-layout/partials/async-surface.phtml:32
 msgid "Loading…"
@@ -3269,6 +3273,10 @@ msgstr ""
 
 #: config/client-strings.json:mapUnavailable
 msgid "This map needs WebGL, which this browser or device cannot provide."
+msgstr ""
+
+#: config/client-strings.json:printNotLoaded
+msgid "This part had not loaded when the page was printed. Scroll down to it before printing, or print with Ctrl+P (⌘P on a Mac)."
 msgstr ""
 
 #: config/client-strings.json:thisProject
