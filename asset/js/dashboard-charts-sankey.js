@@ -36,6 +36,7 @@
                 links: data.links
             }]
         });
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         return chart;
     };
 })();

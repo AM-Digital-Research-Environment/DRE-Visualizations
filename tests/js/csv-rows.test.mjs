@@ -26,6 +26,7 @@ function load(file, extra = {}) {
   const run = (name) => vm.runInContext(readFileSync(new URL(`../../asset/js/${name}`, import.meta.url), 'utf8'),
     context, { filename: name });
   run('core/base.js');
+  run('core/categories.js');
   run('core/toolbar.js');
   const ns = window.RV;
   const charts = [];
@@ -58,6 +59,7 @@ test('the Gantt chart lists each project with its start and end days, top to bot
   ]);
 });
 
+// Years are text: a number in a data table is grouped, and 2018 read as "2,018".
 test('the beeswarm lists each project by section with its start year and items', () => {
   const { ns } = load('dashboard-charts-beeswarm.js');
   const chart = ns.charts.buildBeeswarm({}, [
@@ -67,9 +69,9 @@ test('the beeswarm lists each project by section with its start year and items',
   ]);
   assert.deepEqual(plain(ns.chartCsvRows(chart)), [
     ['Section', 'Project', 'Start year', 'Items'],
-    ['Affiliations', 'A', 2018, 1],
-    ['Affiliations', 'B', 2021, 4],
-    ['Arts', 'C', 2019, 9],
+    ['Affiliations', 'A', '2018', 1],
+    ['Affiliations', 'B', '2021', 4],
+    ['Arts', 'C', '2019', 9],
   ]);
 });
 
@@ -95,9 +97,112 @@ test('the sunburst lists every ring segment with its whole path, a parent counti
   assert.deepEqual(plain(ns.chartCsvRows(ns.charts.buildSunburst({}, HIERARCHY))), HIERARCHY_ROWS);
 });
 
+test('a sunburst of shared-out slices lists whole items, not the size of the slice', () => {
+  const { ns } = load('dashboard-charts-sunburst.js');
+  const data = [{ name: 'Article', items: 2, value: 2, children: [
+    { name: 'English', items: 2, value: 1.5 }, { name: 'French', items: 1, value: 0.5 },
+  ] }];
+  const chart = ns.charts.buildSunburst({}, data);
+  assert.deepEqual(plain(ns.chartCsvRows(chart)).slice(1), [['Article', '', 2], ['Article', 'English', 2], ['Article', 'French', 1]]);
+  assert.equal(chart.option.tooltip.formatter({ name: 'French', value: 0.5, data: data[0].children[1] }), 'French: 1 item');
+});
+
 test('the treemap lists every box with its whole path', () => {
   const { ns } = load('dashboard-charts-treemap.js');
   assert.deepEqual(plain(ns.chartCsvRows(ns.charts.buildTreemap({}, HIERARCHY))), HIERARCHY_ROWS);
+});
+
+/** A chart container: its data key, and enough of an element for the zoom hint. */
+const panelFor = (document, key) => {
+  const el = document.createElement('div');
+  el.setAttribute('data-chart', key);
+  return el;
+};
+
+const LINKS = [{ source: 'Music', target: 'Dance', value: 3 }, { source: 'Dance', target: 'Ritual', value: 1 }];
+const NODES = [{ name: 'Music', value: 3 }, { name: 'Dance', value: 4 }, { name: 'Ritual', value: 1 }];
+const LINK_ROWS = [['Source', 'Target', 'Value'], ['Music', 'Dance', 3], ['Dance', 'Ritual', 1]];
+
+test('flows and networks list their connections by the names at each end', () => {
+  for (const [file, name] of [
+    ['dashboard-charts-sankey.js', 'buildSankey'],
+    ['dashboard-charts-chord.js', 'buildChord'],
+    ['dashboard-charts-contributor-network.js', 'buildContributorNetwork'],
+    ['dashboard-charts-contributor-network.js', 'buildAffiliationNetwork'],
+    ['dashboard-collab-network.js', 'buildCollabNetwork'],
+  ]) {
+    const { ns, document } = load(file);
+    Object.assign(ns, { zoomableGraph() {}, networkNodeSize: () => () => 10, entityColor: () => '#e' });
+    const chart = ns.charts[name](panelFor(document, 'x'), { nodes: NODES, links: LINKS });
+    assert.deepEqual(plain(ns.chartCsvRows(chart)), LINK_ROWS, name);
+  }
+});
+
+test('the yearly subject network lists every year, and a subject keeps its colour through them', () => {
+  const { ns, document } = load('dashboard-charts-chord.js');
+  ns.zoomableGraph = () => {};
+  vm.runInNewContext(readFileSync(new URL('../../asset/js/dashboard-charts-time-chord.js', import.meta.url), 'utf8'),
+    { window: { RV: ns }, echarts: {} });
+  const chart = ns.charts.buildTimeChord(panelFor(document, 'timeChord'), { years: [2019, 2020], buckets: [
+    { year: 2019, nodes: NODES.slice(0, 2), links: LINKS.slice(0, 1) },
+    { year: 2020, nodes: NODES.slice(1), links: LINKS.slice(1) },
+  ] });
+  assert.deepEqual(plain(ns.chartCsvRows(chart)), [
+    ['Year', 'Source', 'Target', 'Value'], ['2019', 'Music', 'Dance', 3], ['2020', 'Dance', 'Ritual', 1],
+  ]);
+  const colour = (year) => chart.option.options[year].series[0].data.find((n) => n.name === 'Dance').itemStyle.color;
+  assert.equal(colour(0), colour(1));
+});
+
+test('the box plot lists its five figures, and the profile an axis a row', () => {
+  const box = load('dashboard-charts-boxplot.js').ns;
+  assert.deepEqual(plain(box.chartCsvRows(box.charts.buildBoxplot({}, [{ name: 'Arts', values: [1, 5, 3, 2, 4] }]))),
+    [['Category', 'min', 'Q1', 'median', 'Q3', 'max'], ['Arts', 1, 2, 3, 4, 5]]);
+  const radar = load('dashboard-charts-radar.js').ns;
+  const indicator = [{ name: 'items', max: 9 }, { name: 'span', max: 9 }];
+  const rows = (series) => plain(radar.chartCsvRows(radar.charts.buildRadar({}, { indicator, series })));
+  assert.deepEqual(rows([{ value: [4, 2] }]), [['Category', 'Value'], ['Items', 4], ['Year span', 2]]);
+  assert.deepEqual(rows([{ name: 'Ada (A)', value: [4, 2] }, { name: 'Bo (B)', value: [1, 3] }]),
+    [['Category', 'Ada (A)', 'Bo (B)'], ['Items', 4, 1], ['Year span', 2, 3]]);
+});
+
+test('the generic rows name no series the chart does not name, and keep a year as text', () => {
+  const { ns } = load('core/base.js');
+  const rows = (series) => plain(ns.chartCsvRows({ getOption: () => ({ xAxis: [{ data: [2018, 2019] }], series }) }));
+  assert.deepEqual(rows([{ type: 'bar', name: 'series\u00000', data: [4, 5] }]), [['Category', 'Value'], ['2018', 4], ['2019', 5]]);
+  assert.deepEqual(rows([{ type: 'line', name: 'French', data: [4, 5] }]),
+    [['Series', 'Category', 'Value'], ['French', '2018', 4], ['French', '2019', 5]]);
+});
+
+test('a downloaded title cannot run as a spreadsheet formula, and numbers stay numbers', async () => {
+  let saved = null;
+  const { ns, document } = load('core/base.js', {
+    Blob: class { constructor(parts) { saved = parts.join(''); } },
+    URL: { createObjectURL: () => 'blob:', revokeObjectURL() {} }, setTimeout() {},
+  });
+  const create = document.createElement.bind(document);
+  document.createElement = (tag) => Object.assign(create(tag), { click() {} });
+  ns.downloadChartCsv({ csvRows: () => [['Title', 'Value'],
+    ['=HYPERLINK("http://x")', 1], ['+33 songs', -2], ['-3.5', 4], ['@home', 5], ['Plain', 6]] }, 'x');
+  assert.deepEqual(saved.replace('\ufeff', '').split('\r\n'), [
+    '"Title","Value"', `"'=HYPERLINK(""http://x"")","1"`, `"'+33 songs","-2"`, '"-3.5","4"', `"'@home","5"`, '"Plain","6"',
+  ]);
+});
+
+test('a tabbed panel saves under the tab that is open when it is saved', () => {
+  const { ns, document } = load('core/base.js');
+  const panel = document.createElement('div');
+  panel.appendChild(ns.el('h3', null, 'Journals and publishers'));
+  const tabs = ['Journals', 'Publishers'].map((label, i) => {
+    const tab = panel.appendChild(ns.el('button', 'rv-chart-tab', `${label} (12)`));
+    tab.setAttribute('data-label', label);
+    tab.setAttribute('aria-pressed', String(i === 0));
+    return tab;
+  });
+  assert.equal(ns.panelName(panel), 'Journals and publishers – Journals');
+  tabs[0].setAttribute('aria-pressed', 'false');
+  tabs[1].setAttribute('aria-pressed', 'true');
+  assert.equal(ns.panelName(panel), 'Journals and publishers – Publishers');
 });
 
 test('the semantic map lists its records by type and group, not their coordinates', async () => {
