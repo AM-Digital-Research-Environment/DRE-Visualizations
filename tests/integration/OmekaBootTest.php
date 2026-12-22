@@ -202,6 +202,19 @@ switch ($phase) {
         [$site, $items] = $fixture();
         verify(count($items) === 2, 'The seeded site and items read back through the API');
 
+        // A rejected configuration keeps what was typed, except the token.
+        $configurable = $services->get('ModuleManager')->getModule(MODULE_ID);
+        $form = $services->get('ControllerManager')->get('Omeka\Controller\Admin\Module');
+        $form->getRequest()->getPost()->fromArray([
+            Module::SETTING_SITE_ID => (string) $site->id(),
+            Module::SETTING_BASEMAP_LIGHT => 'ftp://typed.example/style.json',
+            Module::SETTING_GITHUB_TOKEN => 'typed-token',
+        ]);
+        verify($configurable->handleConfigForm($form) === false, 'An invalid basemap URL is rejected');
+        $html = $configurable->getConfigForm($services->get('ViewRenderer'));
+        verify(str_contains($html, 'ftp://typed.example/style.json'), 'The rejected form shows the typed URL again');
+        verify(!str_contains($html, 'typed-token'), 'A typed token is never sent back');
+
         // Routes, resolved the way a request is: the match, then the real
         // ModuleRouteListener, then the controller manager.
         $router = $services->get('Router');

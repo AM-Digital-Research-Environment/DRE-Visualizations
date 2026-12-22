@@ -30,7 +30,8 @@ class SimilarItems extends AbstractDreResourcePageBlockLayout
         $content = $this->contentNeighbours($view, $resource);
         // Only mount a loader for data the published snapshot holds, on a
         // site the data endpoint serves (see PublishedData).
-        $semantic = PublishedData::available($view, 'embeddings/similar.json')
+        // The loader reads the item's own context file, not the full list.
+        $semantic = PublishedData::available($view, 'item-contexts/' . $resource->id() . '.json')
             ? $this->renderTemplate($view, ['resource' => $resource])
             : '';
         return $content . $semantic;

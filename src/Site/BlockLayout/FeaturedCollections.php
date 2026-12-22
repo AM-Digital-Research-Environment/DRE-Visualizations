@@ -37,11 +37,12 @@ class FeaturedCollections extends AbstractDreBlockLayout
         $data = $block ? $block->data() : [];
 
         $heading = new Element\Text('o:block[__blockIndex__][o:data][heading]');
-        $heading->setAttribute('placeholder', $view->translate('Optional section heading'))
+        $heading->setAttribute('id', 'dre-featured-collections-__blockIndex__-heading')
+            ->setAttribute('placeholder', $view->translate('Optional section heading'))
             ->setValue($data['heading'] ?? '');
 
         return '<div class="field">'
-            . '<div class="field-meta"><label>' . $view->escapeHtml($view->translate('Heading')) . '</label>'
+            . '<div class="field-meta"><label for="dre-featured-collections-__blockIndex__-heading">' . $view->escapeHtml($view->translate('Heading')) . '</label>'
             . '<div class="field-description">'
             . $view->escapeHtml($view->translate('Optional heading shown above the collection grid. The collections themselves come from the module registry.'))
             . '</div></div>'

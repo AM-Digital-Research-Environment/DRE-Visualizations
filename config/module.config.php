@@ -269,7 +269,7 @@ return [
                 'label' => 'DRE Visualizations', // @translate
                 'route' => 'admin/dre-visualizations/maintenance',
                 'resource' => Controller\Admin\MaintenanceController::class,
-                'class' => 'o-icon-chart',
+                'class' => 'o-icon-view',
                 'pages' => [
                     [
                         'route' => 'admin/dre-visualizations/maintenance-regenerate',

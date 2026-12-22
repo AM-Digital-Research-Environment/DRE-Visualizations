@@ -230,6 +230,7 @@ final class EmbeddingInputs
         }
         $best = null;
         $bestAt = '';
+        $tooLarge = [];
         $downloads = 'https://github.com/' . self::REPOSITORY . '/releases/download/';
         foreach ($releases as $release) {
             $tag = is_array($release) ? ($release['tag_name'] ?? null) : null;
@@ -240,6 +241,7 @@ final class EmbeddingInputs
                 $url = is_array($asset) ? ($asset['browser_download_url'] ?? null) : null;
                 if (is_string($name) && is_string($url) && str_starts_with($url, $downloads . $tag . '/')
                     && in_array(substr($name, 0, -4), self::FILES, true) && str_ends_with($name, '.php')) {
+                    if ((int) ($asset['size'] ?? 0) > self::MAX_BYTES) $tooLarge[$tag] = $name;
                     $assets[substr($name, 0, -4)] = $url;
                 }
             }
@@ -250,6 +252,10 @@ final class EmbeddingInputs
                 $best = [$tag, $assets];
                 $bestAt = $at;
             }
+        }
+        // Said before the download: the HTTP client holds a whole body in memory.
+        if ($best !== null && isset($tooLarge[$best[0]])) {
+            throw new RuntimeException(sprintf('%s in %s is too large.', $tooLarge[$best[0]], $best[0]));
         }
         return $best;
     }

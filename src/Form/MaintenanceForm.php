@@ -18,7 +18,9 @@ class MaintenanceForm extends Form
             'name' => 'rv_maintenance_csrf',
             'type' => Csrf::class,
             'options' => [
-                'csrf_options' => ['timeout' => 600],
+                // Omeka's own admin forms last 12 hours (Form\Initializer\Csrf):
+                // a page left open over lunch must still work.
+                'csrf_options' => ['timeout' => 43200],
             ],
         ]);
     }

@@ -69,7 +69,11 @@ class EmbedController extends AbstractActionController
         $this->layout()->setVariable('isGallery', true);
 
         $view = new ViewModel([
-            'blocks' => self::blocks(),
+            // As in blockAction(): a block without its data would preview a 404.
+            'blocks' => array_filter(self::blocks(), static function (string $slug): bool {
+                $data = BlockRegistry::get($slug)['data'];
+                return $data === null || PublishedData::has($data);
+            }, ARRAY_FILTER_USE_KEY),
             'siteSlug' => $site->slug(),
         ]);
         $view->setTemplate('dre-visualizations/embed/index');

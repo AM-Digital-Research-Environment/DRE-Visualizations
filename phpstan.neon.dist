@@ -30,7 +30,7 @@ parameters:
         - identifier: method.notFound
           message: '#^Call to an undefined method Laminas\\View\\Renderer\\(PhpRenderer|RendererInterface)::(api|assetUrl|currentSite|dreFileUrl|dreServesSite|formSelect|formText|headLink|headScript|setting|translate|url)\(\)\.$#'
         - identifier: method.notFound
-          message: '#^Call to an undefined method (DreVisualizations\\Controller\\\w+\\\w+|Laminas\\Mvc\\Controller\\AbstractController)::(api|currentSite|getForm|jobDispatcher|messenger|settings|viewHelpers)\(\)\.$#'
+          message: '#^Call to an undefined method (DreVisualizations\\Controller\\\w+\\\w+|Laminas\\Mvc\\Controller\\AbstractController)::(api|currentSite|getForm|jobDispatcher|messenger|settings|userIsAllowed|viewHelpers)\(\)\.$#'
         - identifier: method.notFound
           message: '#^Call to an undefined method Laminas\\Stdlib\\(Request|Response)Interface::(getHeaders|getPost|isGet|isHead|isPost|setStatusCode)\(\)\.$#'
         # AbstractActionController documents indexAction() as returning a
