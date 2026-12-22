@@ -66,8 +66,10 @@ class DashboardAssets extends AbstractHelper
         if (!empty($plan['stylesheet'])) {
             // DRE-theme's tokens in a cascade layer first: they stand in only
             // where the theme is absent, since its unlayered tokens always win.
-            $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['tokenFallback']));
-            $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['stylesheet']));
+            // For every medium: Laminas links for `screen` by default, which
+            // left the stylesheet's print rules out of a printed page.
+            $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['tokenFallback']), 'all');
+            $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['stylesheet']), 'all');
         }
         if (!empty($plan['publish'])) {
             $libs = [];

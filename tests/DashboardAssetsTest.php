@@ -16,6 +16,8 @@ final class AssetsTestHead
     public array $files = [];
     public array $payloads = [];
     public array $stylesheets = [];
+    /** The media each link was made for; Laminas's own default is `screen`. */
+    public array $media = [];
     public function appendFile($src, $type = null, $attrs = []): self
     {
         if (!in_array($src, $this->files, true)) $this->files[] = $src;
@@ -26,8 +28,9 @@ final class AssetsTestHead
         $this->payloads[] = ['type' => $type, 'id' => $attrs['id'] ?? null, 'json' => json_decode($script, true)];
         return $this;
     }
-    public function appendStylesheet($href): self
+    public function appendStylesheet($href, $media = 'screen'): self
     {
+        $this->media[] = $media;
         if (!in_array($href, $this->stylesheets, true)) $this->stylesheets[] = $href;
         return $this;
     }
@@ -68,6 +71,7 @@ check(count(array_keys($view->head->files, 'js/dashboard-core.min.js', true)) ==
 check(count($view->head->payloads) === 1, 'a plan emitted twice publishes its library URLs once');
 check($view->head->stylesheets === ['css/dre-tokens-fallback.min.css', 'css/dre-visualizations.min.css'],
     'the token fallbacks, then the minified stylesheet, are each linked once');
+check(array_unique($view->head->media) === ['all'], 'both are linked for print as well as screen');
 
 // The usual order (prelude by the listener, then the block) is unchanged.
 $view = new AssetsTestView();

@@ -51,7 +51,8 @@ $isGallery = !empty($isGallery);
 // fonts are present before the module CSS (appended by the block) reads them.
 // assetUrl() with no module resolves against the current theme; on a non-DRE
 // theme that lacks css/style.css the module's token fallbacks still apply.
-$this->headLink()->prependStylesheet($this->assetUrl('css/style.css'));
+// For print too, as the module's own (DashboardAssets).
+$this->headLink()->prependStylesheet($this->assetUrl('css/style.css'), 'all');
 
 // Brand seed: `?primary=` (validated upstream) wins, else the site's admin-set
 // primary_color. The DRE theme derives every accent from --primary-base via
