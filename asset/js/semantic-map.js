@@ -1,7 +1,9 @@
 /**
- * Shared multilingual semantic map. Loads the committed public-data UMAP input,
- * draws it as an ECharts scatter, and provides keyboard-accessible title search.
- * Depends on dashboard-core.js; ECharts is lazy-loaded through ns.ensureLibs().
+ * Shared multilingual semantic map ("Records by similarity"). Loads the
+ * snapshot's embeddings/map.json, draws it as an ECharts scatter, and finds a
+ * record on it by title.
+ * Depends on dashboard-core.js and point-map.js; ECharts is lazy-loaded through
+ * ns.ensureLibs().
  */
 (function () {
     'use strict';
@@ -90,7 +92,21 @@
         }, []);
     }
 
-    function option(items, mode, labels) {
+    /** The record found through the search, drawn over the others. */
+    function selectedSeries(item) {
+        return {
+            id: 'rv-semantic-selected',
+            type: 'scatter',
+            symbol: 'diamond',
+            symbolSize: 20,
+            silent: true,
+            z: 4,
+            itemStyle: { color: ns.THEME.accent, borderColor: ns.THEME.surface, borderWidth: 2 },
+            data: item ? [[item.x, item.y]] : []
+        };
+    }
+
+    function option(items, mode, labels, chart) {
         return {
             animation: !ns.prefersReducedMotion(),
             animationDuration: 450,
@@ -120,11 +136,8 @@
             grid: { left: 18, right: 18, top: 18, bottom: 72 },
             xAxis: { type: 'value', show: false, scale: true },
             yAxis: { type: 'value', show: false, scale: true },
-            dataZoom: [
-                { type: 'inside', xAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true },
-                { type: 'inside', yAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true }
-            ],
-            series: seriesFor(items, mode, labels)
+            dataZoom: ns.pointMap.dataZoom(items, chart),
+            series: seriesFor(items, mode, labels).concat(selectedSeries(chart._semanticSelected))
         };
     }
 
@@ -173,54 +186,15 @@
                     });
                     button.classList.add('is-active');
                     button.setAttribute('aria-pressed', 'true');
+                    // Read first: without series the chart forgets its window.
+                    var next = option(items, mode, chart._semanticLabels, chart);
                     chart.setOption({ legend: { selected: {} }, series: [] }, { replaceMerge: ['series'] });
-                    chart.setOption(option(items, mode, chart._semanticLabels), { replaceMerge: ['series'] });
+                    chart.setOption(next, { replaceMerge: ['series'] });
                     chart._semanticRestoreLabel();
                 });
                 group.appendChild(button);
             });
         return group;
-    }
-
-    function searchControl(items, siteBase) {
-        var wrap = node('div', 'semantic-map-search');
-        var label = node('label', 'semantic-map-search__label', ns.t('semanticSearch', 'Find a record on the map'));
-        var input = node('input', 'semantic-map-search__input');
-        input.type = 'search';
-        input.placeholder = ns.t('semanticSearchPlaceholder', 'Search by title…');
-        input.autocomplete = 'off';
-        label.appendChild(input);
-        wrap.appendChild(label);
-        var results = node('ul', 'semantic-map-search__results');
-        results.hidden = true;
-        wrap.appendChild(results);
-
-        input.addEventListener('input', function () {
-            var query = input.value.trim().toLocaleLowerCase();
-            ns.setChildren(results);
-            if (query.length < 2) {
-                results.hidden = true;
-                return;
-            }
-            var matches = items.filter(function (item) {
-                return String(item.title || '').toLocaleLowerCase().indexOf(query) !== -1;
-            }).slice(0, 8);
-            if (!matches.length) {
-                results.appendChild(node('li', 'semantic-map-search__empty', ns.t('semanticNoSearchResults', 'No records match that search.')));
-            } else {
-                matches.forEach(function (item) {
-                    var li = node('li', 'semantic-map-search__result');
-                    var link = node('a', '', item.title || ns.fill(ns.t('itemNumber', 'Item {id}'), { id: item.id }));
-                    link.href = ns.itemUrl(siteBase, item.id);
-                    var type = node('span', 'semantic-map-search__type', item.typeLabel || item.type);
-                    li.appendChild(link);
-                    li.appendChild(type);
-                    results.appendChild(li);
-                });
-            }
-            results.hidden = false;
-        });
-        return wrap;
     }
 
     /**
@@ -288,9 +262,14 @@
         status.textContent = ns.plural(items.length, 'semanticRecord', 'record', 'records', true)
             + ' · ' + ns.formatNumber(lowSignal) + ' ' + ns.t('semanticLowSignalCount', 'with little description');
         var note = node('p', 'semantic-map-note', ns.t('semanticLowSignal', 'Pale dots are records with little or no description, so their position is less reliable.')
-            + ' ' + ns.t('semanticZoomHint', 'To zoom, use the buttons above the map or hold Ctrl and scroll. Drag to move around.'));
+            + ' ' + ns.pointMap.hint(items));
+        // The record found through the search: said when it changes, and the way
+        // to its page.
+        var found = node('p', 'semantic-map-found');
+        found.setAttribute('aria-live', 'polite');
 
         chartPanel.appendChild(chartHeading);
+        chartPanel.appendChild(found);
         chartPanel.appendChild(chartEl);
         chartPanel.appendChild(status);
         chartPanel.appendChild(note);
@@ -307,8 +286,9 @@
             chartEl.setAttribute('aria-label', chartLabel);
         };
         chart.csvRows = function () { return recordRows(items, chart._semanticLabels); };
-        chart.setOption(option(items, 'type', chart._semanticLabels));
+        chart.setOption(option(items, 'type', chart._semanticLabels, chart));
         chart._semanticRestoreLabel();
+        ns.pointMap.followFullscreen(chart);
         chart.on('click', function (params) {
             var id = Number(params.data && params.data.id);
             if (Number.isInteger(id) && id > 0 && ns.confirmOpen(chart, params)) {
@@ -316,11 +296,33 @@
             }
         });
         chart._rvRebuild = function () {
-            chart.setOption(option(items, chart._semanticMode || 'type', chart._semanticLabels), true);
+            chart.setOption(option(items, chart._semanticMode || 'type', chart._semanticLabels, chart), true);
             chart._semanticRestoreLabel();
         };
         toolbar.appendChild(modeControl(chart, items));
-        toolbar.appendChild(searchControl(items, container.getAttribute('data-site-base') || ''));
+        var titleOf = function (item) {
+            return item.title || ns.fill(ns.t('itemNumber', 'Item {id}'), { id: item.id });
+        };
+        toolbar.appendChild(ns.pointMap.search({
+            label: ns.t('semanticSearch', 'Find a record on the map'),
+            empty: ns.t('semanticNoSearchResults', 'No records match that search.'),
+            items: items,
+            title: titleOf,
+            meta: function (item) { return item.typeLabel || item.type; },
+            onPick: function (item) {
+                chart._semanticSelected = item;
+                chart.setOption({ series: [selectedSeries(item)] });
+                ns.pointMap.reveal(chart, item);
+                chart._semanticRestoreLabel();
+                var link = node('a', '', titleOf(item));
+                link.href = ns.itemUrl(container.getAttribute('data-site-base') || '', item.id);
+                ns.setChildren(found, [
+                    document.createTextNode(ns.t('semanticFound', 'Marked on the map') + ns.COLON),
+                    link,
+                    document.createTextNode(' · ' + (item.typeLabel || item.type))
+                ]);
+            }
+        }));
         // No panel fullscreen: the block expands whole, colour and search included.
         ns.attachToolbar(chartPanel, chart, { fullscreen: false });
         chartPanel.appendChild(recordList(items, container.getAttribute('data-site-base') || ''));

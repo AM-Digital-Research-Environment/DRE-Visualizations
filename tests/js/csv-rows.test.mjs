@@ -42,7 +42,7 @@ function load(file, extra = {}) {
     },
   });
   run(file);
-  return { ns, document, charts };
+  return { ns, document, charts, run };
 }
 
 test('the Gantt chart lists each project with its start and end days, top to bottom as drawn', () => {
@@ -101,7 +101,8 @@ test('the treemap lists every box with its whole path', () => {
 });
 
 test('the semantic map lists its records by type and group, not their coordinates', async () => {
-  const { ns, document, charts } = load('core/async.js');
+  const { ns, document, charts, run } = load('core/async.js');
+  run('point-map.js');
   Object.assign(ns, {
     mountWhenVisible: (el, mount) => mount(),
     asyncState: () => ({ loading() {}, ready() {}, error() {}, unavailable() {} }),
@@ -131,7 +132,9 @@ test('the semantic map lists its records by type and group, not their coordinate
 });
 
 test('the content map lists its articles by group, title and year, an AI-named group marked', async () => {
-  const { ns, document, charts } = load('item-set-content-map.js');
+  const { ns, document, charts, run } = load('core/async.js');
+  run('point-map.js');
+  run('item-set-content-map.js');
   Object.assign(ns, {
     ensureLibs: () => Promise.resolve(),
     attachToolbar() {}, announce() {}, itemUrl: (base, id) => `${base}/item/${id}`,
