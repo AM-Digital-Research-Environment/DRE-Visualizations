@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.68.0] - 2026-12-22
+
 **Regenerate after installing.** The published snapshot keeps being served, but the corrected counts below only appear once it has been rebuilt, and a page with the Collection Dashboard block shows nothing there until then: that block now has its own data file.
 
 ### Fixed
@@ -1464,7 +1466,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.67.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.0...HEAD
+[2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.67.0...v2.68.0
 [2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.64.0...v2.65.0
