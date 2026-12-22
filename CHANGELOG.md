@@ -13,9 +13,15 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+When upgrading from a version before 2.68.0, follow the 2.68.0 notes: regenerate once after installing. From 2.68.0 there is nothing to do.
+
 ### Fixed
 
 - **The print styles apply.** The module's stylesheets were linked for screens only, so on a printed or saved page the charts collapsed to nothing, their toolbars stayed and the lists of similar records ran together. Charts, maps excepted, are also scaled to the sheet, which cut off their right side. An embed links the theme's stylesheet for print too.
+
+### Changed
+
+- A browser test of the Spatial Exploration map no longer fails at random when it reads the map’s labels while the map is changing its data.
 
 ## [2.68.0] - 2026-12-22
 

@@ -714,7 +714,9 @@ test('Spatial Exploration: a popup leaves with its view, and clearing a choice k
   await page.getByRole('button', { name: 'Comes from here' }).click();
   await page.getByRole('button', { name: 'Held here today' }).click();
   const labels = () => page.evaluate(() => window.RV._allMaps[0].map.queryRenderedFeatures({ layers: ['rv-spatial-labels'] }).length);
-  await expect.poll(labels).toBe(0);
+  // MapLibre throws when its labels are read while the map's data is being
+  // swapped; expect.poll() would stop there, toPass() asks again.
+  await expect(async () => expect(await labels()).toBe(0)).toPass({ timeout: 15_000 });
 });
 
 test.describe('semantic map', () => {
