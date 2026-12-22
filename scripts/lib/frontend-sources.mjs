@@ -31,7 +31,6 @@ export const CORE_SOURCES = [
   'js/core/embed.js',
   'js/core/fullscreen.js',
   'js/core/graph-walk.js',
-  'js/core/point-map.js',
   'js/core/reveal.js',
   'js/core/startup.js',
 ];

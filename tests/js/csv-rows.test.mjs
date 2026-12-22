@@ -207,7 +207,8 @@ test('a tabbed panel saves under the tab that is open when it is saved', () => {
 
 test('the semantic map lists its records by type and group, not their coordinates', async () => {
   const { ns, document, charts, run } = load('core/async.js');
-  run('core/point-map.js');
+  run('point-map.js');
+  run('point-map-controls.js');
   Object.assign(ns, {
     mountWhenVisible: (el, mount) => mount(),
     asyncState: () => ({ loading() {}, ready() {}, error() {}, unavailable() {} }),
@@ -238,7 +239,8 @@ test('the semantic map lists its records by type and group, not their coordinate
 
 test('the content map lists its articles by group, title and year, an AI-named group marked', async () => {
   const { ns, document, charts, run } = load('core/async.js');
-  run('core/point-map.js');
+  run('point-map.js');
+  run('point-map-controls.js');
   run('item-set-content-map.js');
   Object.assign(ns, {
     ensureLibs: () => Promise.resolve(),

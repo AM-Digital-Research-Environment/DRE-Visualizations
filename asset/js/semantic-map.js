@@ -2,8 +2,8 @@
  * Shared multilingual semantic map ("Records by similarity"). Loads the
  * snapshot's embeddings/map.json, draws it as an ECharts scatter, and finds a
  * record on it by title.
- * Depends on dashboard-core.js (core/point-map.js); ECharts is lazy-loaded through
- * ns.ensureLibs().
+ * Depends on dashboard-core.js, point-map.js and point-map-controls.js; ECharts
+ * is lazy-loaded through ns.ensureLibs().
  */
 (function () {
     'use strict';

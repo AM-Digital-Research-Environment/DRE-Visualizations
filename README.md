@@ -359,7 +359,7 @@ DreVisualizations/
 │   │       └── countries.geojson                    # Natural Earth 110m boundaries (choropleth) — committed INPUT
 │   ├── fonts/                                       # 8 files — self-hosted MapLibre glyph ranges
 │   ├── js/
-│   │   ├── core/                                    # 16 files — the dashboard-core sources, in scripts/lib/frontend-sources.mjs order
+│   │   ├── core/                                    # 15 files — the dashboard-core sources, in scripts/lib/frontend-sources.mjs order
 │   │   ├── dashboard-charts-affiliation-map.js      # Geocoded affiliation markers
 │   │   ├── dashboard-charts-bar.js                  # Horizontal bar chart, paged 20 bars at a time
 │   │   ├── dashboard-charts-beeswarm.js             # Beeswarm scatter (projects by year)
@@ -452,6 +452,12 @@ DreVisualizations/
 │   │   ├── knowledge-graph.js                       # Knowledge Graph controller
 │   │   ├── knowledge-graph.min.js
 │   │   ├── knowledge-graph.min.js.map
+│   │   ├── point-map-controls.js
+│   │   ├── point-map-controls.min.js
+│   │   ├── point-map-controls.min.js.map
+│   │   ├── point-map.js
+│   │   ├── point-map.min.js
+│   │   ├── point-map.min.js.map
 │   │   ├── semantic-map.js                          # Semantic Map controller
 │   │   ├── semantic-map.min.js
 │   │   ├── semantic-map.min.js.map

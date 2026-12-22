@@ -1,125 +1,30 @@
 /**
- * What the "similar things sit close together" maps share: Records by
- * similarity (semantic-map.js), a collection's By content view
- * (item-set-content-map.js) and the dashboards' small one
- * (dashboard-charts-semantic.js, without the search). All are ECharts scatters
- * without meaningful axes, which a reader zooms, pans and searches by title.
- *
- *   - the opening window: the few points that lie far from all the others would
- *     squeeze the rest into a corner, so a map opens on the bulk of its points;
- *   - panning that lets a phone scroll the page;
- *   - the title search.
- *
- * Part of dashboard-core.js.
+ * The reader's controls on the two maps that stand on their own, Records by
+ * similarity (semantic-map.js) and a collection's By content view
+ * (item-set-content-map.js): the note on how to zoom, the title search, and
+ * bringing a chosen point into view. Extends ns.pointMap (point-map.js, loaded
+ * first).
  */
 (function () {
     'use strict';
 
     var ns = window.RV;
-    if (!ns) return;
+    if (!ns || !ns.pointMap) return;
 
     var el = ns.el;
+    var pointMap = ns.pointMap;
     var MAX_RESULTS = 8;
-
-    /* ------------------------------------------------------------------ */
-    /*  Window                                                             */
-    /* ------------------------------------------------------------------ */
-
-    /** The value `share` of the way through a sorted list, interpolated. */
-    function quantile(sorted, share) {
-        var at = (sorted.length - 1) * share;
-        var low = Math.floor(at);
-        var high = Math.min(low + 1, sorted.length - 1);
-        return sorted[low] + (sorted[high] - sorted[low]) * (at - low);
-    }
-
-    /**
-     * The range to open one axis on: the middle 98% of the values and a margin,
-     * or null (show everything) when leaving the rest out would hardly help.
-     *
-     * @param {number[]} values
-     * @returns {number[]|null} [from, to]
-     */
-    function openingRange(values) {
-        var sorted = values.filter(isFinite).sort(function (a, b) { return a - b; });
-        if (sorted.length < 2) return null;
-        var min = sorted[0];
-        var max = sorted[sorted.length - 1];
-        var low = quantile(sorted, 0.01);
-        var high = quantile(sorted, 0.99);
-        var margin = (high - low) * 0.06;
-        var from = Math.max(min, low - margin);
-        var to = Math.min(max, high + margin);
-        return to > from && to - from < (max - min) * 0.8 ? [from, to] : null;
-    }
-
-    function coarsePointer() {
-        return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    }
-
-    function isFullscreen(node) {
-        return !!(node && node.closest && node.closest('.rv-fullscreen'));
-    }
-
-    /**
-     * One finger scrolls the page past the map and two zoom it. In fullscreen
-     * there is no page to scroll, so one finger moves the map there. A mouse
-     * always drags it.
-     */
-    function dragMoves(chartEl) {
-        return !coarsePointer() || isFullscreen(chartEl);
-    }
-
-    /** The window a live chart is showing, as `dataZoom` start/end pairs. */
-    function currentZoom(chart) {
-        var option = null;
-        try { option = chart && chart.getOption(); } catch (e) { /* nothing drawn yet */ }
-        return (option && option.dataZoom) || [];
-    }
-
-    /**
-     * The `dataZoom` pair for a map of `points` ({x, y}). A chart already drawn
-     * keeps the window its reader moved to, whatever redraws it (a colour
-     * switch, a selection, the theme).
-     */
-    function dataZoom(points, chart) {
-        var chartEl = chart && chart.getDom ? chart.getDom() : null;
-        var drawn = currentZoom(chart);
-        return ['x', 'y'].map(function (axis, index) {
-            var zoom = {
-                type: 'inside',
-                filterMode: 'none',
-                zoomOnMouseWheel: 'ctrl',
-                moveOnMouseMove: dragMoves(chartEl),
-                // ECharts cancels a touch move even when it does not pan by it,
-                // which would hold the page still under the finger.
-                preventDefaultMouseMove: dragMoves(chartEl)
-            };
-            zoom[axis + 'AxisIndex'] = 0;
-            if (drawn[index] && drawn[index].start != null) {
-                zoom.start = drawn[index].start;
-                zoom.end = drawn[index].end;
-                return zoom;
-            }
-            var range = openingRange(points.map(function (point) { return point[axis]; }));
-            if (range) {
-                zoom.startValue = range[0];
-                zoom.endValue = range[1];
-            }
-            return zoom;
-        });
-    }
 
     /** Does the map open on part of its points? The note under it then says so. */
     function opensZoomed(points) {
         return ['x', 'y'].some(function (axis) {
-            return openingRange(points.map(function (point) { return point[axis]; })) !== null;
+            return pointMap.openingRange(points.map(function (point) { return point[axis]; })) !== null;
         });
     }
 
     /** Show everything when `point` lies outside the current window. */
     function reveal(chart, point) {
-        var zooms = currentZoom(chart);
+        var zooms = pointMap.currentZoom(chart);
         var outside = ['x', 'y'].some(function (axis, index) {
             var zoom = zooms[index];
             return !!zoom && zoom.startValue != null
@@ -131,25 +36,9 @@
         });
     }
 
-    /** Follow the surface into and out of fullscreen, where a finger may drag. */
-    function followFullscreen(chart) {
-        if (!coarsePointer()) return;
-        var chartEl = chart.getDom();
-        // The event does not bubble, but it can be caught on its way down.
-        document.addEventListener('rv-fullscreenchange', function onChange(ev) {
-            if (chart.isDisposed()) {
-                document.removeEventListener('rv-fullscreenchange', onChange, true);
-                return;
-            }
-            if (!ev.target.contains || !ev.target.contains(chartEl)) return;
-            var moves = { moveOnMouseMove: dragMoves(chartEl), preventDefaultMouseMove: dragMoves(chartEl) };
-            chart.setOption({ dataZoom: [moves, moves] });
-        }, true);
-    }
-
     /** How to zoom and move, for the pointer at hand, and where the rest is. */
     function hint(points) {
-        var text = coarsePointer()
+        var text = pointMap.coarsePointer()
             ? ns.t('semanticZoomHintTouch', 'To zoom, use the buttons above the map or two fingers. In fullscreen, drag with one finger to move around.')
             : ns.t('semanticZoomHint', 'To zoom, use the buttons above the map or hold Ctrl and scroll. Drag to move around.');
         return opensZoomed(points)
@@ -208,7 +97,7 @@
                 input.value = '';
                 // The button is hidden with its list. On a touch screen the box
                 // would bring the keyboard back over the map.
-                if (coarsePointer()) input.blur(); else input.focus({ preventScroll: true });
+                if (pointMap.coarsePointer()) input.blur(); else input.focus({ preventScroll: true });
                 spec.onPick(item);
             });
             li.appendChild(button);
@@ -260,12 +149,9 @@
         return wrap;
     }
 
-    ns.pointMap = {
-        openingRange: openingRange,
-        dataZoom: dataZoom,
+    Object.assign(pointMap, {
         reveal: reveal,
-        followFullscreen: followFullscreen,
         hint: hint,
         search: search
-    };
+    });
 })();
