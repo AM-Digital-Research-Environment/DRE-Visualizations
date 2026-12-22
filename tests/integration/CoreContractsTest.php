@@ -269,6 +269,34 @@ try {
     $siteEvents->trigger('api.update.pre', $adapter, ['request' => $offSite]);
     $siteEvents->trigger('api.update.post', $adapter, ['request' => $offSite, 'response' => new Omeka\Api\Response([])]);
     verify($request('current.json')->getStatusCode() === 200 && $fresh(), 'Updating another site leaves the canonical snapshot fresh');
+    // A record that left the canonical site is still in the snapshot until the
+    // refresh: hiding it then must withdraw, although the write is off-site now.
+    $db->insert('resource', ['id' => 4, 'is_public' => 1]);
+    $db->insert('item_site', ['item_id' => 4, 'site_id' => 1]);
+    $publish();
+    $detach = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(4);
+    $events->trigger('api.update.pre', $adapter, ['request' => $detach]);
+    $db->delete('item_site', ['item_id' => 4]);
+    $events->trigger('api.update.post', $adapter, ['request' => $detach, 'response' => new Omeka\Api\Response($offSiteItem(4, true, []))]);
+    verify($request('current.json')->getStatusCode() === 200 && !$fresh(), 'Removing an item from the canonical site leaves the snapshot served, stale');
+    $rename = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(2);
+    $events->trigger('api.update.pre', $adapter, ['request' => $rename]);
+    $events->trigger('api.update.post', $adapter, ['request' => $rename, 'response' => new Omeka\Api\Response($offSiteItem(2, true, [3]))]);
+    verify($request('current.json')->getStatusCode() === 200, 'An off-site write that hides nothing leaves a stale snapshot served');
+    $hide = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(4);
+    $events->trigger('api.update.pre', $adapter, ['request' => $hide]);
+    $events->trigger('api.update.post', $adapter, ['request' => $hide, 'response' => new Omeka\Api\Response($offSiteItem(4, false, []))]);
+    verify($request('current.json')->getStatusCode() === 404, 'Hiding an item that has left the canonical site withdraws the stale snapshot');
+    // A write that throws never reaches `.post`; the refresh its `.pre` made
+    // necessary must be queued all the same.
+    $publish();
+    $queued = new ReflectionProperty(DreVisualizations\Service\AutomaticRefresh::class, 'queued');
+    $queued->setValue(null, false);
+    $failed = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(1);
+    $events->trigger('api.update.pre', $adapter, ['request' => $failed]);
+    verify(!$fresh() && $queued->getValue() === true, 'A failed write that staled the snapshot still queues its refresh');
+    unset($failed);
+    $publish();
     // Privatising an item on the canonical site still withdraws immediately.
     $onUpdate = (new Omeka\Api\Request(Omeka\Api\Request::UPDATE, 'items'))->setId(1);
     $events->trigger('api.update.pre', $adapter, ['request' => $onUpdate]);
