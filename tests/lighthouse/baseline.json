@@ -1,7 +1,7 @@
 {
   "_": "Written by `npm run check:lighthouse -- --update` (scripts/check-lighthouse.mjs), never by hand.",
-  "lighthouse": "13.6.0",
-  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighthouse": "13.8.0",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
   "runs": 3,
   "pages": {
     "collection-overview": {
@@ -48,8 +48,8 @@
       "performance": 1,
       "accessibility": 1,
       "best-practices": 1,
-      "script": 61045,
-      "stylesheet": 16311,
+      "script": 68178,
+      "stylesheet": 16600,
       "image": 0,
       "font": 0,
       "requests": 12
