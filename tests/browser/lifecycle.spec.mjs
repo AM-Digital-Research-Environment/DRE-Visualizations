@@ -169,18 +169,32 @@ test.describe('lifecycle', () => {
     const map = page.locator('[data-chart="locations"]');
     await map.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => window.RV._allMaps[0]?.map.getLayer('flow-lines'));
-    const at = (lngLat) => page.evaluate((point) => {
+    // A whole pixel near the place where its bubble and the end of the line are
+    // both drawn, or null. A click lands on whole pixels, and the line is thin:
+    // at the place's own fractional position the click fell just beside it.
+    const overlap = (lngLat) => page.evaluate((point) => {
       const { map: m } = window.RV._allMaps[0];
-      const { x, y } = m.project(point);
+      if (!m.loaded() || m.isMoving()) return null;
       const box = m.getCanvas().getBoundingClientRect();
-      return { x: box.left + x, y: box.top + y,
-        line: !m.isMoving() && m.queryRenderedFeatures([x, y], { layers: ['flow-lines'] }).length > 0 };
+      const { x, y } = m.project(point);
+      const bubbles = ['points', 'cur-points', 'current-dots'].filter((id) => m.getLayer(id));
+      const drawn = (at, layers) => m.queryRenderedFeatures(at, { layers }).length > 0;
+      for (let dx = -6; dx <= 6; dx++) {
+        for (let dy = -6; dy <= 6; dy++) {
+          const at = [Math.round(box.left + x) + dx - box.left, Math.round(box.top + y) + dy - box.top];
+          if (drawn(at, ['flow-lines']) && drawn(at, bubbles)) return { x: at[0], y: at[1] };
+        }
+      }
+      return null;
     }, lngLat);
+    const canvas = map.locator('.maplibregl-canvas');
     const popup = page.locator('.maplibregl-popup');
     for (const [name, lngLat] of [['Salvador', [-38.5, -12.98]], ['Bayreuth', [11.58, 49.94]]]) {
-      await expect.poll(async () => (await at(lngLat)).line, 'the line does end under the click').toBe(true);
-      const { x, y } = await at(lngLat);
-      await page.mouse.click(x, y);
+      let position = null;
+      await expect.poll(async () => { position = await overlap(lngLat); return position; }, 'the place and the end of the line overlap').not.toBeNull();
+      // On the element, not at page coordinates: panels still being built above
+      // the map can move it between the reading and the click.
+      await canvas.click({ position });
       await expect(popup).toHaveCount(1);
       await expect(popup.locator('strong')).toHaveText(name);
       await page.locator('.maplibregl-popup-close-button').click();
