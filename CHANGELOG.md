@@ -13,7 +13,24 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**Regenerate after installing.** The published snapshot keeps being served, but the corrected counts below only appear once it has been rebuilt, and a page with the Collection Dashboard block shows nothing there until then: that block now has its own data file.
+
+### Fixed
+
+- **A record that leaves the site and is then made private is withdrawn.** Since 2.65.0 a write on another site leaves the canonical snapshot alone. While that snapshot was out of date, a record taken off the canonical site and then made private stayed on its public pages until the next refresh. A write that hides something now withdraws a snapshot that is out of date, whichever site it was made on.
+- **Charts count items, not links.** An item linked twice to the same partner, person or project was counted twice: in the collaboration network, the co-authors, the flow from people through projects to types (which also kept only the first three contributors of an item) and the inner rings of the sunburst. All count each item once, and no count exceeds the number of items. The places of a research section count an item in two of its projects once, an item in two projects sits under the same one in every chart, and "Authors and editors" counts people only.
+- **No dot without a link.** The affiliation and contributor networks chose their dots on each side separately and could draw some with nothing attached. They now start from the largest hubs and show who is linked to them.
+- **Coastal and island places get their country.** A place takes its country from its own place hierarchy first; the country outlines, too coarse for coasts and islands, are the fallback.
+- **The nightly semantic build runs only after an edit.** Installing a build looked like an edit to the next night's check, so the model ran every night and the site regenerated every morning. The snapshot's manifest now also carries `contentChange`, which only a write to the records moves, and the workflow compares that. The map's dots also moved with each of those builds; they now stay where they are while the texts behind them are the same, and a build equal to the last one is not published.
+- **The first regeneration of a new installation includes the semantic map**, when a build for it exists.
+- **Embed codes work on a site with its own host name.** They carried the address twice. The gallery now lists only what is published.
+- **Similar Items no longer requests a file that does not exist** on items without similar records.
+- **Administration.** A rejected configuration form keeps what was typed (a pasted GitHub token has to be pasted again); the maintenance page's buttons work for 12 hours instead of ten minutes; editors get no link to a job log or configuration page Omeka refuses them; the menu entry has an icon; and the block editor's labels belong to their fields.
+
 ### Changed
+
+- **A smaller home page.** The Collection Overview's data file carries only what that block draws, and the titles in map popups are sent once per dashboard instead of once per place.
+- The job log says when a prepared word list is too old to use, instead of dropping it silently.
 
 - **Tested on Omeka S 4.3.0.** CI runs the PHP suites and the Omeka boot test on 4.3.0 as well as 4.2.1. The module needed no change for it. After upgrading Omeka, check that the new global "Server URL" setting is the public `https://` address: absolute URLs, the copied embed codes among them, are built from it.
 
