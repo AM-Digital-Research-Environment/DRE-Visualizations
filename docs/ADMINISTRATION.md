@@ -10,6 +10,16 @@ Choose exactly one canonical public site. All static dashboard data is limited
 to public items currently assigned to that site. Regeneration is disabled until
 this setting is valid.
 
+### Translated sites
+
+To show the visualisations on a translation of that site, group the two in the
+Internationalisation module's settings. A public site in the canonical site's
+group is served the same snapshot, in its own language where the module has a
+catalogue (`language/<locale>.mo`; French ships). Nothing else is configured or
+regenerated for it, and its items are not what is counted: the data is always
+the canonical site's. Sites outside the group render no visualisation, and
+neither does a translation while the canonical site is private.
+
 ## Basemaps
 
 Leave the four basemap settings blank. Maps then draw from assets this module

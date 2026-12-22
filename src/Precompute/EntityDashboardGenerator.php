@@ -385,19 +385,19 @@ final class EntityDashboardGenerator extends DashboardGenerator
                 && ($v = $this->aggregators->buildCoAuthorNetwork($itemIds, $this->links, $this->literals, $this->items))) {
                 $dashboard['coAuthorNetwork'] = $v;
             }
-            $where = ($vinfo['class_term'] ?? '') === self::CLASS_JOURNAL
-                ? 'appeared in this journal' : 'belong to this series';
             $dashboard['builders'] = ['languages' => 'buildPieChart'];
             $dashboard['labels'] = [
-                'stackedTimeline' => 'Publications by year and type',
-                'coAuthorNetwork' => 'Collaboration network',
-                'subjects' => 'Keywords',
+                'stackedTimeline' => 'Publications by year and type', // @translate
+                'coAuthorNetwork' => 'Collaboration network', // @translate
+                'subjects' => 'Keywords', // @translate
             ];
             $dashboard['descriptions'] = [
-                'stackedTimeline' => 'The publications recorded here that ' . $where . ', counted by year and split by type.',
-                'languages' => 'The languages these publications are written in.',
-                'coAuthorNetwork' => 'Authors and editors are linked when they appear on the same publication. Circle size follows how well connected a person is, and circle colour marks groups who publish together more often than with others. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship.',
-                'subjects' => 'The keywords assigned to these publications most often.',
+                'stackedTimeline' => ($vinfo['class_term'] ?? '') === self::CLASS_JOURNAL
+                    ? 'The publications recorded here that appeared in this journal, counted by year and split by type.' // @translate
+                    : 'The publications recorded here that belong to this series, counted by year and split by type.', // @translate
+                'languages' => 'The languages these publications are written in.', // @translate
+                'coAuthorNetwork' => 'Authors and editors are linked when they appear on the same publication. Circle size follows how well connected a person is, and circle colour marks groups who publish together more often than with others. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship.', // @translate
+                'subjects' => 'The keywords assigned to these publications most often.', // @translate
             ];
             $dashboard['resourceType'] = 'venue';
             $this->save($vid, $dashboard);

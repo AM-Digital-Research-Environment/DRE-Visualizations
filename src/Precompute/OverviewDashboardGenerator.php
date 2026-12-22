@@ -5,6 +5,21 @@ namespace DreVisualizations\Precompute;
 
 final class OverviewDashboardGenerator extends DashboardGenerator
 {
+    /** The collection's sources as they are named within a sentence (describeOverview()). */
+    private const RESEARCH_ITEMS = 'research items'; // @translate
+    private const PUBLICATIONS = 'publications'; // @translate
+    private const VIDEOS = 'YouTube videos'; // @translate
+    private const EPISODES = 'podcast episodes'; // @translate
+
+    /** The entity types the spatial exploration filters by, in tab order. */
+    private const SPATIAL_TYPES = [
+        'Project', // @translate
+        'Section', // @translate
+        'Person', // @translate
+        'Organisation', // @translate
+        'Subject', // @translate
+    ];
+
     public function generate(): int
     {
         $this->generateCategoryOverviews();
@@ -161,7 +176,8 @@ final class OverviewDashboardGenerator extends DashboardGenerator
             }
         }
         if ($leftover) {
-            $pts = $this->aggregators->buildBeeswarm('Other', $leftover, $this->items, $this->childrenOf, $this->temporal);
+            $other = 'Other'; // @translate
+            $pts = $this->aggregators->buildBeeswarm($other, $leftover, $this->items, $this->childrenOf, $this->temporal);
             if ($pts) {
                 $beeswarm = array_merge($beeswarm, $pts);
             }
@@ -292,15 +308,15 @@ final class OverviewDashboardGenerator extends DashboardGenerator
         // The one chart that shows every content source side by side; the
         // section charts above can only ever count research items.
         $sources = [
-            'research items' => $researchItems,
-            'publications' => $publications,
-            'YouTube videos' => $youtube,
-            'podcast episodes' => $podcasts,
+            self::RESEARCH_ITEMS => $researchItems,
+            self::PUBLICATIONS => $publications,
+            self::VIDEOS => $youtube,
+            self::EPISODES => $podcasts,
         ];
         if ($v = $this->buildContentSourcesChart($sources, $sections)) {
             $dashboard['contentSources'] = $v;
         }
-        $dashboard['descriptions'] = $this->overviewDescriptions($sources);
+        $this->describeOverview($dashboard, $sources);
         // amira-style summary stat cards. Country count comes from the choropleth
         // just built above (one entry per distinct country of origin).
         $countries = is_array($dashboard['choropleth'] ?? null) ? count($dashboard['choropleth']) : 0;
@@ -354,14 +370,30 @@ final class OverviewDashboardGenerator extends DashboardGenerator
             return $out;
         };
         return $this->aggregators->buildContentSources([
-            ['name' => 'Research items', 'itemIds' => $sources['research items'],
-                'groupOf' => $sectionOf, 'fallback' => 'No research section'],
-            ['name' => 'Publications', 'itemIds' => $sources['publications'],
-                'groupOf' => $firstLink($sources['publications'], Terms::TYPE), 'fallback' => 'No type'],
-            ['name' => 'YouTube videos', 'itemIds' => $sources['YouTube videos'],
-                'groupOf' => $firstLink($sources['YouTube videos'], Terms::IS_PART_OF), 'fallback' => 'No playlist'],
-            ['name' => 'Podcast episodes', 'itemIds' => $sources['podcast episodes'],
-                'groupOf' => $firstLink($sources['podcast episodes'], Terms::IS_PART_OF), 'fallback' => 'No series'],
+            [
+                'name' => 'Research items', // @translate
+                'itemIds' => $sources[self::RESEARCH_ITEMS],
+                'groupOf' => $sectionOf,
+                'fallback' => 'No research section', // @translate
+            ],
+            [
+                'name' => 'Publications', // @translate
+                'itemIds' => $sources[self::PUBLICATIONS],
+                'groupOf' => $firstLink($sources[self::PUBLICATIONS], Terms::TYPE),
+                'fallback' => 'No type', // @translate
+            ],
+            [
+                'name' => 'YouTube videos', // @translate
+                'itemIds' => $sources[self::VIDEOS],
+                'groupOf' => $firstLink($sources[self::VIDEOS], Terms::IS_PART_OF),
+                'fallback' => 'No playlist', // @translate
+            ],
+            [
+                'name' => 'Podcast episodes', // @translate
+                'itemIds' => $sources[self::EPISODES],
+                'groupOf' => $firstLink($sources[self::EPISODES], Terms::IS_PART_OF),
+                'fallback' => 'No series', // @translate
+            ],
         ]);
     }
 
@@ -372,16 +404,12 @@ final class OverviewDashboardGenerator extends DashboardGenerator
      * them; and where a source records nothing for a chart (no place of origin,
      * no subjects), the subheader says so rather than let it look forgotten.
      *
+     * @param array<string, mixed> $dashboard
      * @param array<string,list<int>> $sources prose name => item ids
-     * @return array<string,string>
      */
-    private function overviewDescriptions(array $sources): array
+    private function describeOverview(array &$dashboard, array $sources): void
     {
         $sources = array_filter($sources);
-        $join = static function (array $names): string {
-            $last = array_pop($names);
-            return $names ? implode(', ', $names) . ' and ' . $last : (string) $last;
-        };
         // Split the sources into those with at least one item carrying a link
         // under $term (and, for places, one that resolves to a country) and the rest.
         $coverage = function (string $term, ?array $targets = null) use ($sources): array {
@@ -404,36 +432,57 @@ final class OverviewDashboardGenerator extends DashboardGenerator
             }
             return [$with, $without];
         };
-        $noneNote = static fn (array $without, string $what): string
-            => $without ? ' The ' . $join($without) . ' ' . $what . '.' : '';
+        // One sentence about some of the sources, or none when there are none.
+        $about = static fn (array $names, string $text): array
+            => $names ? [['text' => $text, 'params' => ['sources' => $names]]] : [];
 
-        $out = [];
-        $folded = array_values(array_diff(array_keys($sources), ['research items']));
-        $foldedNote = $folded ? ' ' . ucfirst($join($folded)) . ' each count as one type.' : '';
-        $out['stackedTimeline'] = 'Everything in the collection by year, split by resource type.' . $foldedNote;
-        $out['types'] = 'The mix of resource types across the whole collection.' . $foldedNote;
-        $out['heatmap'] = 'Item counts for every combination of resource type and language.' . $foldedNote;
-        $out['timeline'] = 'Everything in the collection, counted by year.';
+        $folded = $about(
+            array_values(array_diff(array_keys($sources), [self::RESEARCH_ITEMS])),
+            '{sources} each count as one type.' // @translate
+        );
+        Sentence::describe($dashboard, 'stackedTimeline', [
+            ['text' => 'Everything in the collection by year, split by resource type.'], // @translate
+            ...$folded,
+        ]);
+        Sentence::describe($dashboard, 'types', [
+            ['text' => 'The mix of resource types across the whole collection.'], // @translate
+            ...$folded,
+        ]);
+        Sentence::describe($dashboard, 'heatmap', [
+            ['text' => 'Item counts for every combination of resource type and language.'], // @translate
+            ...$folded,
+        ]);
+        Sentence::describe($dashboard, 'timeline', [
+            ['text' => 'Everything in the collection, counted by year.'], // @translate
+        ]);
 
         [$with, $without] = $coverage(Terms::LANGUAGE);
         if ($with) {
-            $out['languages'] = 'The languages recorded across the ' . $join($with) . '.'
-                . $noneNote($without, 'record no language');
+            Sentence::describe($dashboard, 'languages', [
+                ...$about($with, 'The languages recorded across the {sources}.'), // @translate
+                ...$about($without, 'The {sources} record no language.'), // @translate
+            ]);
         }
         [$with, $without] = $coverage(Terms::SUBJECT);
         if ($with) {
-            $out['subjects'] = 'The subjects and tags used most often across the ' . $join($with)
-                . '. Controlled subject headings and free-text tags are counted together.'
-                . $noneNote($without, 'carry no subjects');
-            $out['chord'] = 'Subjects that are often assigned to the same item.';
+            Sentence::describe($dashboard, 'subjects', [
+                ...$about($with, 'The subjects and tags used most often across the {sources}. Controlled subject headings and free-text tags are counted together.'), // @translate
+                ...$about($without, 'The {sources} carry no subjects.'), // @translate
+            ]);
+            Sentence::describe($dashboard, 'chord', [
+                ['text' => 'Subjects that are often assigned to the same item.'], // @translate
+            ]);
         }
         [$with, $without] = $coverage(Terms::SPATIAL, $this->countryIndex);
         if ($with) {
-            $out['choropleth'] = ucfirst($join($with)) . ' counted by country of origin.'
-                . $noneNote($without, 'record no place of origin');
+            Sentence::describe($dashboard, 'choropleth', [
+                ...$about($with, '{sources} counted by country of origin.'), // @translate
+                ...$about($without, 'The {sources} record no place of origin.'), // @translate
+            ]);
         }
-        $out['contributors'] = 'The people and organisations credited most often across the collection.';
-        return $out;
+        Sentence::describe($dashboard, 'contributors', [
+            ['text' => 'The people and organisations credited most often across the collection.'], // @translate
+        ]);
     }
 
     /** Overview cards whose label key is the card key itself (DRE Search's metric keys). */
@@ -655,7 +704,7 @@ final class OverviewDashboardGenerator extends DashboardGenerator
 
         $payload = [
             'meta' => ['locations' => count($spatial['locations'])],
-            'types' => ['Project', 'Section', 'Person', 'Organisation', 'Subject'],
+            'types' => self::SPATIAL_TYPES,
             'locations' => $spatial['locations'],
             'countries' => $spatial['countries'],
             'pickers' => $pickers,

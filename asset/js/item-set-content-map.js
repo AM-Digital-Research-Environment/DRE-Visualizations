@@ -376,7 +376,7 @@
                     formatter: function (params) {
                         var d = params.data;
                         return '<strong>' + echarts.format.encodeHTML(groups[d[1]].name) + '</strong><br>'
-                            + echarts.format.encodeHTML(decadeName(cols[d[0]]) + ': '
+                            + echarts.format.encodeHTML(decadeName(cols[d[0]]) + ns.COLON
                                 + ns.plural(d[2], 'contentArticle', 'article', 'articles', true) + ' · '
                                 + ns.fill(ns.t('contentShareOfDecade', '{share}% of the decade'), { share: Math.round(d[3] * 100) }));
                     }

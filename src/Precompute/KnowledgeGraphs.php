@@ -68,7 +68,29 @@ final class KnowledgeGraphs
     ];
 
     /** Priority order for direct relationships when capping. */
-    private const CAT_PRIORITY = ['Person', 'Contributor', 'Subject', 'Project', 'Publication venue', 'Collection', 'Location', 'Institution', 'Genre', 'Related item'];
+    private const CAT_PRIORITY = [
+        'Person', // @translate
+        'Contributor', // @translate
+        'Subject', // @translate
+        'Project', // @translate
+        'Publication venue', // @translate
+        'Collection', // @translate
+        'Location', // @translate
+        'Institution', // @translate
+        'Genre', // @translate
+        'Related item', // @translate
+    ];
+
+    // The categories of a centre without a class and of the items the later passes find.
+    private const CAT_ITEM = 'Item'; // @translate
+    private const CAT_LINKED = 'Linked Item'; // @translate
+    private const CAT_REFERENCING = 'Research Item'; // @translate
+    private const CAT_SHARED = 'Shared Item'; // @translate
+
+    // What the edges of the reverse passes say: dcterms:isPartOf's own label,
+    // and this module's word for any other property.
+    private const EDGE_PART_OF = 'Is Part Of';
+    private const EDGE_REFERENCES = 'references'; // @translate
 
     // Node budgets. Raised in v2.22 when the front end moved off the ECharts graph
     // series onto the d3-force canvas renderer: it lays out with Barnes–Hut plus a
@@ -231,7 +253,7 @@ final class KnowledgeGraphs
         }
         $adjacency ??= self::shareableAdjacency($links);
         $item = $items[$itemId];
-        $centerCat = ($item['class_label'] ?? '') !== '' ? (string) $item['class_label'] : 'Item';
+        $centerCat = ($item['class_label'] ?? '') !== '' ? (string) $item['class_label'] : self::CAT_ITEM;
 
         $nodes = [];
         $edges = [];
@@ -323,7 +345,7 @@ final class KnowledgeGraphs
                 $nodeOf[$rid] = $rnid;
                 $nodes[] = [
                     'id' => $rnid, 'name' => $items[$rid]['title'] ?? ('Item ' . $rid),
-                    'category' => $ensureCat($isSection ? 'Project' : 'Linked Item'),
+                    'category' => $ensureCat($isSection ? 'Project' : self::CAT_LINKED),
                     'symbolSize' => 22, 'itemId' => $rid,
                 ];
                 $reverseCount++;
@@ -331,7 +353,7 @@ final class KnowledgeGraphs
             $ekey = $rnid . "\0dcterms:isPartOf";
             if (!isset($edgeSeen[$ekey])) {
                 $edgeSeen[$ekey] = true;
-                $edges[] = ['source' => $rnid, 'target' => 'item_' . $itemId, 'name' => 'Is Part Of'];
+                $edges[] = ['source' => $rnid, 'target' => 'item_' . $itemId, 'name' => self::EDGE_PART_OF];
             }
         }
 
@@ -344,7 +366,7 @@ final class KnowledgeGraphs
                 }
             }
             if ($referencing) {
-                $refCat = $ensureCat('Research Item');
+                $refCat = $ensureCat(self::CAT_REFERENCING);
                 $refCount = 0;
                 foreach (array_keys($referencing) as $rid) {
                     if ($refCount >= self::MAX_REVERSE_ITEMS) {
@@ -359,7 +381,7 @@ final class KnowledgeGraphs
                         'id' => $rnid, 'name' => $items[$rid]['title'] ?? ('Item ' . $rid),
                         'category' => $refCat, 'symbolSize' => 16, 'itemId' => $rid,
                     ];
-                    $edges[] = ['source' => $rnid, 'target' => 'item_' . $itemId, 'name' => 'references'];
+                    $edges[] = ['source' => $rnid, 'target' => 'item_' . $itemId, 'name' => self::EDGE_REFERENCES];
                     $refCount++;
                 }
             }
@@ -432,7 +454,7 @@ final class KnowledgeGraphs
             if (!isset($nodeOf[$sid])) {
                 $nodeOf[$sid] = $snid;
                 if ($siCat === null) {
-                    $siCat = $ensureCat('Shared Item');
+                    $siCat = $ensureCat(self::CAT_SHARED);
                 }
                 $nodes[] = [
                     'id' => $snid, 'name' => $items[$sid]['title'] ?? ('Item ' . $sid),

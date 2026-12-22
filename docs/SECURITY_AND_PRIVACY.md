@@ -1,8 +1,11 @@
 # Security, privacy, and maps
 
 Generated data lives outside the Omeka document root. The public
-`/s/:site-slug/dre-data/` endpoint checks the canonical public site, publication
-revision and current generation, and responds with `Cache-Control: no-store`.
+`/s/:site-slug/dre-data/` endpoint checks that the site is the canonical public
+site, or a public site the Internationalisation module groups with it, then the
+publication revision and current generation, and responds with
+`Cache-Control: no-store`. A translation is served nothing while the canonical
+site is private.
 Retained old generations are private and cannot be requested through it.
 
 The loader filters public items, values, media and item sets in SQL. Relationship

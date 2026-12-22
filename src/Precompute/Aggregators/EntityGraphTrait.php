@@ -45,7 +45,13 @@ trait EntityGraphTrait
     // spelling — the Spatial Exploration picker and the site's own vocabulary
     // both say "Organisation". Both spellings resolve to the same palette slot
     // in dashboard-core.js, so the colour is unaffected.
-    private const ENTITY_TYPES = ['Person', 'Organisation', 'Location', 'Subject', 'Tag'];
+    private const ENTITY_TYPES = [
+        'Person', // @translate
+        'Organisation', // @translate
+        'Location', // @translate
+        'Subject', // @translate
+        'Tag', // @translate
+    ];
     private const ET_PERSON = 0;
     private const ET_ORG = 1;
     private const ET_LOCATION = 2;

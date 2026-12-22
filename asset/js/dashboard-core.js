@@ -31,7 +31,7 @@
     // as the Object.assign chains they replaced did. They are published on the
     // window globals the rest of the core reads at call time; DRE Search reads
     // RV_LIBS and RV_MAP_CONFIG from there too.
-    var PAGE_GLOBALS = { libs: 'RV_LIBS', i18n: 'RV_I18N', mapConfig: 'RV_MAP_CONFIG' };
+    var PAGE_GLOBALS = { libs: 'RV_LIBS', i18n: 'RV_I18N', snapshotText: 'RV_SNAPSHOT_TEXT', mapConfig: 'RV_MAP_CONFIG' };
     ns.readPageConfig = function () {
         var nodes = document.querySelectorAll
             ? document.querySelectorAll('script[type="application/json"][id^="rv-config-"]') : [];
@@ -60,6 +60,7 @@
     // when the document declares nothing (DESIGN-INTEGRATION.md "Numbers").
     ns.locale = document.documentElement.lang || 'en';
     ns.strings = window.RV_I18N || {};
+    ns.snapshotStrings = window.RV_SNAPSHOT_TEXT || {};
     ns.t = function (key, fallback) {
         return Object.prototype.hasOwnProperty.call(ns.strings, key) ? ns.strings[key] : fallback;
     };
@@ -72,6 +73,53 @@
         return String(template).replace(/\{(\w+)\}/g, function (whole, name) {
             return params && Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : whole;
         });
+    };
+
+    /**
+     * The translation of a text the snapshot carries in English: a chart
+     * title, an entity type, a fallback such as "No type". The snapshot is one
+     * file for every language, so the lookup is by the English itself, among
+     * the texts the precompute writes (scripts/lib/client-strings.mjs). A
+     * record's own title is not one of them, and an English page is sent no
+     * translations: both come back as they are.
+     */
+    ns.snapshotText = function (english) {
+        return Object.prototype.hasOwnProperty.call(ns.snapshotStrings, english)
+            ? ns.snapshotStrings[english] : english;
+    };
+
+    /**
+     * A name from the catalogue inside a sentence. "YouTube videos" opens with
+     * a capital in English wherever it stands; its translation is a heading's
+     * ("Vidéos YouTube"), whose capital goes unless it opens the English too.
+     * German keeps it, as it does on every noun.
+     */
+    function nameInSentence(english) {
+        var name = ns.snapshotText(english);
+        if (/^de\b/i.test(ns.locale) || english.indexOf(name.split(' ')[0]) !== -1) return name;
+        return name.charAt(0).toLocaleLowerCase(ns.locale) + name.slice(1);
+    }
+
+    /**
+     * A description the precompute composed from data. `parts` are its
+     * sentences, `{ text, params }` with the text a template (Precompute\Sentence);
+     * `english` is the whole, already put together. It is rebuilt only when
+     * every sentence has a translation, so a page never mixes two languages.
+     */
+    ns.snapshotSentence = function (parts, english) {
+        if (!Array.isArray(parts) || !parts.length || !parts.every(function (part) {
+            return part && Object.prototype.hasOwnProperty.call(ns.snapshotStrings, part.text);
+        })) return ns.snapshotText(english);
+        return parts.map(function (part) {
+            var values = {};
+            Object.keys(part.params || {}).forEach(function (name) {
+                var value = part.params[name];
+                values[name] = Array.isArray(value) ? ns.formatList(value.map(nameInSentence))
+                    : typeof value === 'number' ? ns.formatNumber(value) : value;
+            });
+            var sentence = ns.fill(ns.snapshotText(part.text), values);
+            return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+        }).join(' ');
     };
 
     /* ------------------------------------------------------------------ */
@@ -143,6 +191,22 @@
     ns.formatNumber = function (n) {
         var v = Number(n);
         return isFinite(v) ? new Intl.NumberFormat(ns.locale).format(v) : String(n == null ? '' : n);
+    };
+
+    /** What stands between a label and its value: French sets a no-break space before the colon. */
+    ns.COLON = ns.t('colon', ': ');
+
+    /** 12.5 as "12.5%", with the sign set as the page's language sets it. */
+    ns.formatPercent = function (value) {
+        var v = Number(value);
+        return isFinite(v)
+            ? new Intl.NumberFormat(ns.locale, { style: 'percent', maximumFractionDigits: 3 }).format(v / 100)
+            : String(value == null ? '' : value);
+    };
+
+    /** "a, b and c" in the page's language. */
+    ns.formatList = function (names) {
+        try { return new Intl.ListFormat(ns.locale, { type: 'conjunction' }).format(names); } catch (e) { return names.join(', '); }
     };
 
     /** Locale-consistent date formatting, with one safe fallback for bad input. */
@@ -927,6 +991,43 @@
     // server's no-store still keeps withdrawn data out of the browser's cache.
     ns._dataBodies = Object.create(null);
 
+    // Where a dashboard's charts keep names the precompute may have written
+    // itself ("No type", "Publication", "Other"): lists of rows or series with
+    // a `name`, and plain lists of labels. Named one by one, so a chart whose
+    // names are identifiers or link ends (networks, chords) is never touched.
+    var NAMED_ROWS = ['types', 'roles', 'contentSources', 'sunburst', 'treemap'];
+    var NAMED_SERIES = ['stackedTimeline', 'publishedHere'];
+    var LABEL_LISTS = [['heatmap', 'rows'], ['sectionUniversity', 'rows'], ['similarity', 'groups']];
+
+    /** Rows with an itemId are records, whose titles are data. */
+    function translateRows(rows) {
+        if (!Array.isArray(rows)) return;
+        rows.forEach(function (row) {
+            if (!row || typeof row !== 'object') return;
+            if (!row.itemId && typeof row.name === 'string') row.name = ns.snapshotText(row.name);
+            translateRows(row.children);
+        });
+    }
+
+    /**
+     * Translate, in place, the names the precompute wrote into a dashboard, so
+     * every chart, tooltip, CSV and data table built from it agrees. A no-op
+     * on a page that was sent no translations of snapshot text.
+     */
+    ns.translateDashboard = function (data) {
+        if (!data || !Object.keys(ns.snapshotStrings || {}).length) return data;
+        NAMED_ROWS.forEach(function (key) { translateRows(data[key]); });
+        NAMED_SERIES.forEach(function (key) { translateRows(data[key] && data[key].series); });
+        LABEL_LISTS.forEach(function (at) {
+            var chart = data[at[0]];
+            if (chart && Array.isArray(chart[at[1]])) chart[at[1]] = chart[at[1]].map(ns.snapshotText);
+        });
+        if (Array.isArray(data.beeswarm)) {
+            data.beeswarm.forEach(function (point) { point.category = ns.snapshotText(point.category); });
+        }
+        return data;
+    };
+
     /** Central JSON loader for every generated dashboard artifact. */
     ns.fetchDataJson = function (path, options) {
         options = options || {};
@@ -990,7 +1091,7 @@
             if (!payload || typeof payload !== 'object') {
                 throw new Error('Generated data has an invalid top-level value');
             }
-            return payload;
+            return /^item(?:-set)?-dashboards\//.test(path) ? ns.translateDashboard(payload) : payload;
         });
     };
 })();
@@ -1355,6 +1456,32 @@
     /*  ECharts instances                                                  */
     /* ------------------------------------------------------------------ */
 
+    var _chartLocale = null;
+    /**
+     * ECharts brings month and weekday names in English and Chinese only, and
+     * a time axis writes them. In any other language they come from the
+     * browser, in the page's locale; an English chart takes no options.
+     */
+    function chartOptions() {
+        var lang = ns.locale;
+        if (/^en\b/i.test(lang)) return undefined;
+        if (!_chartLocale || _chartLocale.lang !== lang) {
+            var names = function (count, date, options) {
+                options.timeZone = 'UTC';
+                return Array.from({ length: count }, function (_, i) { return ns.formatDate(date(i), options); });
+            };
+            var month = function (i) { return new Date(Date.UTC(2024, i, 1)); };
+            var day = function (i) { return new Date(Date.UTC(2024, 0, 7 + i)); }; // 7 January 2024 is a Sunday
+            _chartLocale = { lang: lang, options: { locale: { time: {
+                month: names(12, month, { month: 'long' }),
+                monthAbbr: names(12, month, { month: 'short' }),
+                dayOfWeek: names(7, day, { weekday: 'long' }),
+                dayOfWeekAbbr: names(7, day, { weekday: 'short' })
+            } } } };
+        }
+        return _chartLocale.options;
+    }
+
     /**
      * Init an ECharts instance using the current theme, tracking it for
      * re-theming and resizing. Every chart also gets:
@@ -1368,7 +1495,7 @@
         if (!ns._echartsTheme) ns.readTheme();
         var existing = window.echarts.getInstanceByDom && window.echarts.getInstanceByDom(el);
         if (existing) existing.dispose();
-        var chart = echarts.init(el, ns._echartsTheme);
+        var chart = echarts.init(el, ns._echartsTheme, chartOptions());
         ns._allCharts.push(chart);
         // The last pointer that pressed on the chart, for ns.confirmOpen: a tap
         // previews before it opens, a mouse click opens.
@@ -1397,7 +1524,7 @@
         var desc = panel && panel.querySelector('.chart-description');
         var name = heading ? (heading.textContent || '').trim() : '';
         if (!name) return '';
-        var label = name + (desc && desc.textContent ? ': ' + desc.textContent.trim() : '');
+        var label = name + (desc && desc.textContent ? ns.COLON + desc.textContent.trim() : '');
         el.setAttribute('role', 'img');
         el.setAttribute('aria-label', label);
         return label;
@@ -1931,7 +2058,7 @@
         var panel = el.closest && el.closest('.chart-panel');
         var heading = panel && panel.querySelector('h3');
         var title = heading && heading.textContent.trim();
-        if (title) map.getCanvas().setAttribute('aria-label', ns.t('mapTitle', 'Map') + ': ' + title);
+        if (title) map.getCanvas().setAttribute('aria-label', ns.t('mapTitle', 'Map') + ns.COLON + title);
         if (opts.nav !== false) map.addControl(ns.navControl(), 'top-right');
         if (opts.globe !== false && maplibregl.GlobeControl) {
             map.addControl(new maplibregl.GlobeControl(), 'top-right');
@@ -2717,7 +2844,7 @@
             bar = document.createElement('div');
             bar.className = 'rv-chart-toolbar';
             bar.setAttribute('role', 'toolbar');
-            bar.setAttribute('aria-label', panelTitle ? toolbarLabel + ': ' + panelTitle : toolbarLabel);
+            bar.setAttribute('aria-label', panelTitle ? toolbarLabel + ns.COLON + panelTitle : toolbarLabel);
             heading.appendChild(bar);
         }
         var rank = SLOTS.indexOf(slot);

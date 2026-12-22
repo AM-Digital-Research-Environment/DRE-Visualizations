@@ -8,6 +8,7 @@ use Omeka\Api\Representation\SitePageBlockRepresentation;
 use Omeka\Api\Representation\SitePageRepresentation;
 use Omeka\Api\Representation\SiteRepresentation;
 use DreVisualizations\Site\BlockRegistry;
+use DreVisualizations\Site\PublishedData;
 use DreVisualizations\FeaturedCollections\ContentMap;
 use DreVisualizations\FeaturedCollections\Registry;
 use DreVisualizations\Precompute\AmiraProfile;
@@ -111,8 +112,7 @@ class PhotoBrowse extends AbstractDreBlockLayout
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
-        $site = $view->currentSite();
-        if (!$site || !$site->isPublic() || $site->id() !== (int) $view->setting(\DreVisualizations\Module::SETTING_SITE_ID, 0)) return '';
+        if (!PublishedData::onServedSite($view)) return '';
         // A featured collection wins over a project, and a project over an
         // explicit item set.
         $entry = null;

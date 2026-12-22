@@ -24,7 +24,7 @@
                 confine: true,
                 formatter: function (p) {
                     return echarts.format.encodeHTML(data.rows[p.value[1]]) + ' \u00d7 '
-                        + echarts.format.encodeHTML(data.cols[p.value[0]]) + ': ' + p.value[2];
+                        + echarts.format.encodeHTML(data.cols[p.value[0]]) + ns.COLON + p.value[2];
                 }
             },
             aria: { enabled: true },

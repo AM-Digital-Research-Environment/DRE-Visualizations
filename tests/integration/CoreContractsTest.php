@@ -14,9 +14,28 @@ $store = new SnapshotStore($root);
 $site = new class {
     public int $siteId = 1;
     public bool $public = true;
+    public string $slug = 'amira';
     public function id() { return $this->siteId; }
+    public function slug() { return $this->slug; }
     public function isPublic() { return $this->public; }
 };
+// The canonical site (1, "amira") and its translation (3, "traduction"), as the
+// Internationalisation module groups them; site 2 belongs to no group.
+$siteDb = Doctrine\DBAL\DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+$siteDb->executeStatement('CREATE TABLE site (id INTEGER, title TEXT, slug TEXT, is_public INTEGER)');
+$siteDb->executeStatement("INSERT INTO site VALUES (1, 'AMIRA', 'amira', 1), (2, 'Other', 'other', 1), (3, 'AMIRA (fr)', 'traduction', 1)");
+$canonicalSite = new DreVisualizations\Service\CanonicalSite($siteDb, new class implements Omeka\Settings\SettingsInterface {
+    public function set($id, $value) {}
+    public function delete($id) {}
+    public function get($id, $default = null) {
+        $group = ['amira', 'traduction'];
+        return match ($id) {
+            DreVisualizations\Module::SETTING_SITE_ID => 1,
+            'internationalisation_site_groups' => ['amira' => $group, 'traduction' => $group],
+            default => $default,
+        };
+    }
+});
 $plugins = new Laminas\Mvc\Controller\PluginManager(new Laminas\ServiceManager\ServiceManager());
 $plugins->setService('currentSite', new class($site) extends AbstractPlugin {
     public function __construct(private object $site) {}
@@ -26,7 +45,7 @@ $plugins->setService('settings', new class extends AbstractPlugin {
     public function __invoke() { return $this; }
     public function get($key, $default = null) { return 1; }
 });
-$controller = new DataController();
+$controller = new DataController($canonicalSite);
 $controller->setPluginManager($plugins);
 $request = static function (string $path) use ($controller): Laminas\Http\Response {
     $event = new Laminas\Mvc\MvcEvent();
@@ -56,9 +75,11 @@ try {
     verify($response instanceof Laminas\Http\Response\Stream && $response->getBody() === '[]', 'Artifacts stream from the open file');
     $site->public = false;
     verify($request('current.json')->getStatusCode() === 404, 'Private site denied even for a privileged viewer');
-    $site->public = true; $site->siteId = 2;
+    $site->public = true; $site->siteId = 2; $site->slug = 'other';
     verify($request('current.json')->getStatusCode() === 404, 'Noncanonical site denied');
-    $site->siteId = 1;
+    $site->siteId = 3; $site->slug = 'traduction';
+    verify($request('current.json')->getStatusCode() === 200, 'A translation of the canonical site is served its snapshot');
+    $site->siteId = 1; $site->slug = 'amira';
     $shared = new Laminas\EventManager\SharedEventManager();
     (new DreVisualizations\Module())->attachListeners($shared);
     $fresh = static fn (): bool => $store->reading(fn () => $store->isFresh());
@@ -165,9 +186,9 @@ try {
     gc_collect_cycles();
     $publish();
     verify($request('current.json')->getStatusCode() === 200, 'An abandoned write does not keep blocking publication');
-    $head = (function () use ($plugins): Laminas\Http\Response {
+    $head = (function () use ($plugins, $canonicalSite): Laminas\Http\Response {
         // dispatch(), unlike indexAction(), installs this request on the controller.
-        $headController = new DataController();
+        $headController = new DataController($canonicalSite);
         $headController->setPluginManager($plugins);
         $event = new Laminas\Mvc\MvcEvent();
         $event->setRouteMatch(new Laminas\Router\RouteMatch(['action' => 'index', 'path' => 'current.json']));
@@ -263,12 +284,18 @@ try {
             };
         }
     });
-    $embedController = new DreVisualizations\Controller\Site\EmbedController();
+    $embedController = new DreVisualizations\Controller\Site\EmbedController($canonicalSite);
     $embedController->setPluginManager($embedPlugins);
-    $site->siteId = 2; $site->public = true;
+    $site->siteId = 2; $site->slug = 'other'; $site->public = true;
     $embedController->indexAction();
     verify($embedController->getResponse()->getStatusCode() === 404, 'Embed gallery returns 404 on a non-canonical site');
-    $embedController2 = new DreVisualizations\Controller\Site\EmbedController();
+    $embedController3 = new DreVisualizations\Controller\Site\EmbedController($canonicalSite);
+    $embedController3->setPluginManager($embedPlugins);
+    $site->siteId = 3; $site->slug = 'traduction';
+    $embedController3->indexAction();
+    verify($embedController3->getResponse()->getStatusCode() === 200, 'Embed gallery answers on a translation of the canonical site');
+    $site->slug = 'amira';
+    $embedController2 = new DreVisualizations\Controller\Site\EmbedController($canonicalSite);
     $embedController2->setPluginManager($embedPlugins);
     $site->siteId = 1; $site->public = false;
     $embedController2->indexAction();
@@ -277,18 +304,22 @@ try {
     // Module::addAssets() skips non-canonical sites.
     $calledAssets = false;
     $fakeView = new class($calledAssets) extends Laminas\View\Renderer\PhpRenderer {
+        public bool $served = false;
         public function __construct(private bool &$called) { parent::__construct(); }
         public function __call($method, $argv) {
             return match ($method) {
-                'currentSite' => new class { public function id() { return 2; } public function isPublic() { return true; } },
-                'setting' => 1,
+                'currentSite' => null,
+                'dreServesSite' => $this->served,
                 'dashboardAssets' => $this->called = true,
                 default => parent::__call($method, $argv),
             };
         }
     };
     (new DreVisualizations\Module())->addAssets(new Laminas\EventManager\Event('view.show.before', $fakeView));
-    verify(!$calledAssets, 'Module::addAssets skips non-canonical sites');
+    verify(!$calledAssets, 'Module::addAssets skips a site that is not served');
+    $fakeView->served = true;
+    (new DreVisualizations\Module())->addAssets(new Laminas\EventManager\Event('view.show.before', $fakeView));
+    verify($calledAssets, 'Module::addAssets loads the assets on a served site');
 } finally {
     if (is_dir($root)) {
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $entry) {

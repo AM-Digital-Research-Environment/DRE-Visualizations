@@ -96,7 +96,7 @@
                     // says instead how many texts use the word (`docs`).
                     formatter: function (p) {
                         var docs = p.data && p.data.docs;
-                        return echarts.format.encodeHTML(p.name) + ': ' + (docs
+                        return echarts.format.encodeHTML(p.name) + ns.COLON + (docs
                             ? ns.fill(ns.t('usedInTexts', 'used in {count} texts'), { count: docs })
                             : p.value);
                     }

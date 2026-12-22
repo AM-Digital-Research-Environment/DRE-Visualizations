@@ -32,7 +32,8 @@
    releasing the lock. Manifests of another `SnapshotPublisher::SCHEMA_VERSION`
    are not served. Browser requests fail closed; there is no legacy or
    permission-dependent API fallback, and blocks render nothing unless their
-   artifact is published for the canonical site (`Site\PublishedData`).
+   artifact is published and the page's site is the canonical one or one of its
+   translations (`Site\PublishedData`, `Service\CanonicalSite::serves()`).
 
 Generated groups include dashboards, communities, graphs, galleries, featured
 collections, item contexts, the network explorer and validated semantic inputs.
@@ -66,6 +67,27 @@ copies (which ship too). Playwright is a development dependency;
 no Node/Composer install is required on the Omeka host. Modules must not bundle
 Omeka's Laminas or PSR packages.
 
-Layout registrations use the dre prefix; aliases keep existing saved block IDs working. Gettext catalogs belong under language/.
+Layout registrations use the dre prefix; aliases keep existing saved block IDs working. Gettext catalogues belong under language/.
+
+## Languages
+
+There is one snapshot, in English, for every site it is served on. The browser
+translates what it shows:
+
+- interface strings by key (`ns.t`), from `Module::clientTranslations()`;
+- the texts the precompute writes into the snapshot by their English
+  (`ns.snapshotText`), from `Module::snapshotTranslations()`, which sends only
+  those that differ, so an English page is sent none. They are the literals
+  marked `// @translate` under src/Precompute, the profile's labels, and a short
+  list of vocabulary labels Omeka core translates
+  (scripts/lib/client-strings.mjs);
+- a description that quotes a count, a name or a list of sources by its parts
+  (`Precompute\Sentence`, `descriptionParts`, `ns.snapshotSentence`).
+
+`ns.translateDashboard` replaces the names in a dashboard once, as it is loaded,
+so a chart, its tooltip, its table and its CSV agree. Graphs keep the English
+name of an entity type beside the translated one, because colours go by it.
+Rows with an itemId are records and are never looked up. ECharts takes its month
+names from Intl (core/charts.js).
 
 Synthetic benchmark (PHP 8.5 container): 400/800/1,600 common-subject graphs took 0.138/0.217/0.410 seconds. A 4,000-node chain layout with all 260 iterations took 11.104 seconds and 8 MiB peak memory. These are fixtures, not production measurements; rerun with php scripts/benchmark-precompute.php. The numerical regression measured 0.2643% aggregate repulsion error against exact forces.

@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Added
+
+- **The visualisations on a translated site, in French.** A public site that the Internationalisation module groups with the canonical site is now served the canonical site's snapshot: every block, the data endpoint and the embed gallery answer there (`Service\CanonicalSite::serves()`). There is still one snapshot, with the canonical site's scope. A site outside that group stays blank, and without the module nothing changes. The module ships a complete French catalogue (`language/fr.mo`), its administration pages included. The titles, descriptions and category names the precompute writes in English are translated as the browser draws them, with English as the fallback, and charts write months, percentages and lists as the page's language does. Record titles, subjects, countries and template or vocabulary labels stay as they are recorded. **No regeneration is needed** and `SnapshotPublisher::SCHEMA_VERSION` is unchanged: the published snapshot keeps being served. The descriptions that quote a count, a name or a list of sources (the collection overview, the Publications map of co-authors and full-text word cloud) stay in English on a translated site until the next regeneration, which adds their parts (`descriptionParts`).
+
 ### Changed
 
 - The full-text map tool (`tools/fulltext/`, not part of the module) links

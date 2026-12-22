@@ -28,8 +28,8 @@ class SimilarItems extends AbstractDreResourcePageBlockLayout
     public function render(PhpRenderer $view, AbstractResourceEntityRepresentation $resource): string
     {
         $content = $this->contentNeighbours($view, $resource);
-        // Only mount a loader for data the published snapshot holds, on the
-        // canonical site the data endpoint serves (see PublishedData).
+        // Only mount a loader for data the published snapshot holds, on a
+        // site the data endpoint serves (see PublishedData).
         $semantic = PublishedData::available($view, 'embeddings/similar.json')
             ? $this->renderTemplate($view, ['resource' => $resource])
             : '';
@@ -39,7 +39,7 @@ class SimilarItems extends AbstractDreResourcePageBlockLayout
     /** "Closest in content", or '' when the item is on no full-text map. */
     private function contentNeighbours(PhpRenderer $view, AbstractResourceEntityRepresentation $resource): string
     {
-        if (!$resource instanceof ItemRepresentation || !PublishedData::onCanonicalSite($view)) return '';
+        if (!$resource instanceof ItemRepresentation || !PublishedData::onServedSite($view)) return '';
         foreach ($resource->itemSets() as $itemSet) {
             foreach (Registry::forItemSet($itemSet->id()) as $entry) {
                 // A sub-collection (identifier prefix) shares its item set's map, if any, with its siblings.

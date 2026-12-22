@@ -25,7 +25,8 @@
     /**
      * Categorical fill for a node's category index (re-read on a theme toggle).
      *
-     * Resolved through the category's NAME, not its index: the precompute appends
+     * Resolved through the category's English name (`key`; `name` is what the
+     * reader sees, in the page's language), not its index: the precompute appends
      * categories in per-item discovery order, so index 1 is Person on one item and
      * Project on the next. `ns.entityColor` pins each entity type to one slot, so a
      * person is the same hue on every item page and on every other network.
@@ -33,7 +34,7 @@
     function colorOfIn(categories) {
         return function (i) {
             var cat = categories[i];
-            return ns.entityColor(cat ? cat.name : '');
+            return ns.entityColor(cat ? cat.key : '');
         };
     }
 
@@ -55,7 +56,9 @@
     function build(container, data, siteBase, seed) {
         var kgData = ns.kgData;
         var kgUI = ns.kgUI;
-        var categories = data.categories || [];
+        var categories = (data.categories || []).map(function (cat) {
+            return { name: ns.snapshotText(cat.name), key: cat.name };
+        });
         var maxStrength = (data.stats || {}).maxStrength || 1;
         var colorOf = colorOfIn(categories);
 

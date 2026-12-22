@@ -82,6 +82,7 @@ return [
         ],
         'factories' => [
             'dreFileUrl' => View\Helper\FileUrlFactory::class,
+            'dreServesSite' => View\Helper\ServesSiteFactory::class,
             'dreProjectExplorerUrl' => View\Helper\ProjectExplorerUrlFactory::class,
         ],
     ],
@@ -93,10 +94,10 @@ return [
     'controllers' => [
         'factories' => [
             Controller\Admin\MaintenanceController::class => Controller\Admin\MaintenanceControllerFactory::class,
+            Controller\Site\EmbedController::class => Controller\Site\CanonicalSiteControllerFactory::class,
+            Controller\Site\DataController::class => Controller\Site\CanonicalSiteControllerFactory::class,
         ],
         'invokables' => [
-            Controller\Site\EmbedController::class => Controller\Site\EmbedController::class,
-            Controller\Site\DataController::class => Controller\Site\DataController::class,
             Controller\Site\BasemapController::class => Controller\Site\BasemapController::class,
         ],
     ],

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace DreVisualizations\Controller\Site;
 
-use DreVisualizations\Module;
+use DreVisualizations\Service\CanonicalSite;
 use DreVisualizations\Site\BlockRegistry;
 use DreVisualizations\Site\PublishedData;
 use Laminas\Mvc\Controller\AbstractActionController;
@@ -35,6 +35,8 @@ use Laminas\View\Model\ViewModel;
  */
 class EmbedController extends AbstractActionController
 {
+    public function __construct(private readonly CanonicalSite $canonicalSite) {}
+
     /**
      * Whitelist of embeddable page blocks: BlockRegistry::embeddable(), slug =>
      * label, template, kind ('dashboard' | 'widget'), itemId and layout for
@@ -75,8 +77,7 @@ class EmbedController extends AbstractActionController
     public function indexAction()
     {
         $site = $this->currentSite();
-        if (!$site || !$site->isPublic()
-            || $site->id() !== (int) $this->settings()->get(Module::SETTING_SITE_ID, 0)) {
+        if (!$this->canonicalSite->serves($site)) {
             return $this->notFound();
         }
 
@@ -105,13 +106,11 @@ class EmbedController extends AbstractActionController
         $info = $blocks[$slug];
 
         // The page blocks' guard (BlockRegistry 'data'): the data route answers
-        // only for the canonical public site, and only once the snapshot holds
+        // only for the canonical public site and its translations, and only once the snapshot holds
         // the block's artifact. Anything else would frame a spinner that ends in
         // an error, so it is a 404 instead.
-        $site = $this->currentSite();
         $data = BlockRegistry::get($slug)['data'];
-        if (!$site || !$site->isPublic()
-            || $site->id() !== (int) $this->settings()->get(Module::SETTING_SITE_ID, 0)
+        if (!$this->canonicalSite->serves($this->currentSite())
             || ($data !== null && !PublishedData::has($data))) {
             return $this->notFound();
         }
@@ -155,6 +154,7 @@ class EmbedController extends AbstractActionController
         $this->layout()->setVariable('embedTheme', $theme);
         $this->layout()->setVariable('embedPrimary', $primary);
         $this->layout()->setVariable('embedTitle', $title);
+        $this->layout()->setVariable('embedChart', $viz);
 
         $view = new ViewModel([
             'slug' => $slug,

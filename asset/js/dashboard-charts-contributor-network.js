@@ -26,6 +26,12 @@
         return ns.entityColor(name);
     }
 
+    var CATEGORY_NAMES = {
+        person: function () { return ns.t('rolePerson', 'person'); },
+        project: function () { return ns.t('roleProject', 'project'); },
+        institution: function () { return ns.t('roleInstitution', 'institution'); }
+    };
+
     /**
      * Generic bipartite force graph builder.
      * Used for both contributor networks (person↔project) and
@@ -40,9 +46,10 @@
         chart._noDecal = true;
         var n = data.nodes.length;
 
-        // Build categories array for legend.
+        // Build categories array for legend. The payload names a category by
+        // its English key, which also picks the colour.
         var cats = (data.categories || []).map(function (c) {
-            return { name: c, itemStyle: { color: categoryColor(c) } };
+            return { name: CATEGORY_NAMES[c] ? CATEGORY_NAMES[c]() : c, itemStyle: { color: categoryColor(c) } };
         });
 
         // A circle's area follows its count, against the largest in this
@@ -80,7 +87,7 @@
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
                             + echarts.format.encodeHTML(p.data.target)
-                            + ': ' + echarts.format.encodeHTML(ns.plural(p.data.value, 'item', 'item', 'items', true));
+                            + ns.COLON + echarts.format.encodeHTML(ns.plural(p.data.value, 'item', 'item', 'items', true));
                     }
                     return '';
                 }
@@ -152,7 +159,7 @@
             if (p.dataType === 'edge') {
                 return echarts.format.encodeHTML(p.data.source) + ' \u2192 '
                     + echarts.format.encodeHTML(p.data.target)
-                    + ': ' + echarts.format.encodeHTML(ns.plural(p.data.value, 'contribution', 'contribution', 'contributions', true));
+                    + ns.COLON + echarts.format.encodeHTML(ns.plural(p.data.value, 'contribution', 'contribution', 'contributions', true));
             }
             return '';
         });

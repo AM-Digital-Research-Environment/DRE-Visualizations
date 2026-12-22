@@ -95,6 +95,7 @@ jobs:
         run: |
           php scripts/check-module-contract.php "$RUNNER_TEMP/omeka-s"
           php tests/integration/CoreContractsTest.php "$RUNNER_TEMP/omeka-s"
+          php tests/integration/CanonicalSiteTest.php "$RUNNER_TEMP/omeka-s"
           php tests/integration/DatabaseTest.php "$RUNNER_TEMP/omeka-s"
           php tests/integration/LifecycleTest.php "$RUNNER_TEMP/omeka-s"
           php tests/integration/GoldenTest.php "$RUNNER_TEMP/omeka-s"

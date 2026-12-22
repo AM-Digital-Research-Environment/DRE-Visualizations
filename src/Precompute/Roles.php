@@ -60,8 +60,8 @@ final class Roles
     public static function roleLabel(string $term, string $label): string
     {
         return match ($term) {
-            'bibo:authorList' => 'author',
-            'bibo:editorList' => 'editor',
+            'bibo:authorList' => 'author', // @translate
+            'bibo:editorList' => 'editor', // @translate
             default => $label,
         };
     }

@@ -38,6 +38,7 @@ if (core) {
   steps.push(
     'php scripts/check-module-contract.php /omeka-s',
     'php tests/integration/CoreContractsTest.php /omeka-s',
+    'php tests/integration/CanonicalSiteTest.php /omeka-s',
     'php tests/integration/DatabaseTest.php /omeka-s',
     'php tests/integration/LifecycleTest.php /omeka-s',
     'php tests/integration/GoldenTest.php /omeka-s',

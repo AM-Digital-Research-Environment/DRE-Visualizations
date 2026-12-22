@@ -1,5 +1,7 @@
 /**
- * Collects every interface string the browser code can show, as key → English:
+ * Collects every English text a page may have to translate in the browser.
+ *
+ * collectClientStrings(): every interface string the browser code can show, as key → English:
  *
  *   - each literal `ns.t('key', 'English')` (and the local `t('key', '…')`
  *     wrappers some files define);
@@ -7,15 +9,20 @@
  *   - the chart registry's titles and descriptions, as `chartLabel.<key>` and
  *     `chartDescription.<key>`.
  *
- * The result is written to config/client-strings.json by `npm run build`.
- * Module::clientTranslations() passes every English string through Omeka's
- * translator, so a translation catalog covers the whole client without a
- * hand-maintained list drifting from the code.
+ * collectSnapshotStrings(): the texts the precompute writes into the snapshot,
+ * which is one file for every language. The browser looks them up by their
+ * English (ns.snapshotText).
+ *
+ * Both are written to config/client-strings.json by `npm run build`.
+ * Module::clientTranslations() and Module::snapshotTranslations() pass every
+ * English string through Omeka's translator, so a translation catalogue covers
+ * the whole client without a hand-maintained list drifting from the code.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import vm from 'node:vm';
 import { isGeneratedJs } from './frontend-sources.mjs';
+import { markedStrings, phpFilesIn } from './php-strings.mjs';
 
 const STRING = String.raw`'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"`;
 const T_CALL = new RegExp(String.raw`(?:\bns\.t|(?<![\w.])t)\(\s*'([\w.]+)'\s*,\s*(${STRING})\s*\)`, 'g');
@@ -62,4 +69,36 @@ export function collectClientStrings(root) {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, { english }]) => [key, english]));
   return { strings: sorted, conflicts };
+}
+
+/**
+ * Labels of the vocabularies Omeka installs (Dublin Core, BIBO, FOAF) that the
+ * graphs draw as an edge or a node type and Omeka core's own catalogue
+ * translates. They reach the snapshot from the database, so no source of this
+ * module holds them; they are looked up like its own texts but stay out of its
+ * template, where a second translation could contradict core's.
+ */
+const CORE_VOCABULARY = [
+  'Academic Article', 'Article', 'Audience', 'Book', 'Chapter', 'Creator', 'Dataset', 'Document', 'Edited Book',
+  'Event', 'Format', 'Group', 'Has Part', 'Image', 'Interview', 'Is Part Of', 'Is Referenced By', 'Journal',
+  'Language', 'Moving Image', 'Organization', 'Physical Object', 'Provenance', 'Publisher', 'References',
+  'Relation', 'Report', 'Series', 'Sound', 'Source', 'Spatial Coverage', 'Still Image', 'Temporal Coverage',
+  'Text', 'Thesis', 'funded by', 'list of authors', 'list of editors', 'member',
+];
+
+/** The texts of the snapshot: this module's own (`module`) and Omeka core's (`core`). */
+export function collectSnapshotStrings(root) {
+  const module = new Set();
+  for (const file of phpFilesIn(join(root, 'src', 'Precompute'))) {
+    for (const { text } of markedStrings(readFileSync(file, 'utf8'))) module.add(text);
+  }
+  // The labels the installation profile gives to what has no record of its own.
+  const profile = JSON.parse(readFileSync(join(root, 'config', 'amira-profile.json'), 'utf8'));
+  for (const label of Object.values(profile.syntheticTypes)) module.add(label);
+  for (const { section } of profile.externalCollections) module.add(section);
+  for (const { label } of profile.embeddingCorpora) module.add(label);
+  return {
+    module: [...module].sort((a, b) => a.localeCompare(b, 'en')),
+    core: CORE_VOCABULARY.filter((label) => !module.has(label)),
+  };
 }

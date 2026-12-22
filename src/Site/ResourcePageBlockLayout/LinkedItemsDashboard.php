@@ -24,7 +24,7 @@ class LinkedItemsDashboard extends AbstractDreResourcePageBlockLayout
         $dashboard = PublishedData::available($view, 'item-dashboards/' . $resource->id() . '.json', $this->dataDir);
         // A research project's images, from all of its collections
         // (photo-galleries/project-<item id>.json, written for projects only).
-        $gallery = PublishedData::onCanonicalSite($view)
+        $gallery = PublishedData::onServedSite($view)
             ? ContentMap::gallery('project-' . $resource->id(), $this->dataDir)
             : null;
         // A project whose collection is a featured one (ILAM) shows that

@@ -101,7 +101,7 @@
                     var row = params.data || {};
                     // In cluster mode, all the group's subjects: the legend shows two.
                     var subjects = row.subjects && row.subjects.length
-                        ? '<br>' + echarts.format.encodeHTML(ns.t('semanticClusterSubjects', 'Subjects of this group') + ': ' + row.subjects.join(' · '))
+                        ? '<br>' + echarts.format.encodeHTML(ns.t('semanticClusterSubjects', 'Subjects of this group') + ns.COLON + row.subjects.join(' · '))
                         : '';
                     return '<strong>' + echarts.format.encodeHTML(row.title || '') + '</strong><br>'
                         + echarts.format.encodeHTML(row.typeLabel || '') + subjects;
@@ -270,6 +270,8 @@
     function render(container, payload) {
         var items = payload && payload.items;
         if (!Array.isArray(items) || !items.length) throw new Error('Semantic map is empty');
+        // Records are grouped by `type`, the key; only its label is translated.
+        items.forEach(function (item) { item.typeLabel = ns.snapshotText(item.typeLabel); });
 
         var heading = node('h2', '', ns.t('semanticMapTitle', 'Records by similarity'));
         var intro = node('p', 'semantic-map-intro',

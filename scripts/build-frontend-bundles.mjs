@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import vm from 'node:vm';
 import { transformSync } from 'esbuild';
-import { collectClientStrings } from './lib/client-strings.mjs';
+import { collectClientStrings, collectSnapshotStrings } from './lib/client-strings.mjs';
 import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, STYLESHEET, TOKEN_FALLBACK_SOURCE, assetPlans, controllerSources, minifiedPath } from './lib/frontend-sources.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -76,8 +76,9 @@ if (conflicts.length) {
   process.exit(1);
 }
 const expectedStrings = JSON.stringify({
-  $comment: 'Generated from asset/js by npm run build (scripts/lib/client-strings.mjs). Do not edit.',
+  $comment: 'Generated from asset/js, src/Precompute and amira-profile.json by npm run build (scripts/lib/client-strings.mjs). Do not edit.',
   strings,
+  snapshot: collectSnapshotStrings(ROOT),
 }, null, 2) + '\n';
 
 /**

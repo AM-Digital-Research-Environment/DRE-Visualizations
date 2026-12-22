@@ -27,6 +27,7 @@ npm run build          # bundles, minified copies, layouts, client strings
 npm run check          # the CI contract: unit tests, lints, bundles, tokens, i18n, release metadata, tree, vendor, audit
 npm run test:browser   # Playwright on the block fixtures (Chromium, axe)
 npm run i18n:extract   # after adding, changing or removing a translatable string
+npm run build:mo       # after editing language/fr.po, which must stay complete
 npm run build:tree     # after adding, moving or removing a tracked file
 OMEKA_CORE=/abs/path/omeka-s npm run test:php   # PHP harnesses + integration suites, in Docker (-- --php 8.4)
 OMEKA_CORE=/abs/path/omeka-s npm run phpstan    # level 5, CI pins the same phar
@@ -93,6 +94,12 @@ commands are in `.github/workflows/ci.yml`. Omeka S 4.2.1:
 - **Interface strings** go through `ns.t()` / `$this->translate()` in British
   English ("visualisation"); `npm run i18n:check` fails on common American
   spellings. Identifiers, file names and the name "DRE Visualizations" stay.
+- **The snapshot is English, translated in the browser.** A text the precompute
+  writes needs `// @translate` at the end of its line; one composed from data goes
+  through `Precompute\Sentence`. Compare entity types and categories by their
+  English name, never by what is shown (CONTRIBUTING.md, "Snapshot texts").
+- **One text domain with Omeka core.** `language/fr.po` declares core's plural
+  rule; another `nplurals` throws on every French page.
 - **Where a check belongs.** Behaviour is tested (`tests/js/*.test.mjs`, the
   PHP harnesses with `tests/lib/assert.php`, the browser suite); the
   `scripts/check-*.mjs` scripts hold source policies only.

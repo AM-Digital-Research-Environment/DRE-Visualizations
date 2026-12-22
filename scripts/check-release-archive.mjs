@@ -33,8 +33,11 @@ const runtimeAssets = new Set(planAssets().map((path) => 'asset/' + path));
 const debugAssets = MINIFIED.flatMap((path) => [path, minifiedPath(path) + '.map']).map((path) => 'asset/' + path);
 for (const required of [...runtimeAssets, ...debugAssets,
   'config/asset-plans.json', 'config/dashboard-layouts.json', 'config/client-strings.json', 'config/module.ini', 'Module.php',
-  // The translation catalogue Omeka's translator is pointed at (module.config.php).
-  'language/template.pot',
+  // The compiled catalogues Omeka's translator loads (module.config.php), one for
+  // each translation, and the template a further language starts from.
+  'language/template.pot', 'language/fr.mo',
+  ...readdirSync(new URL('../language/', import.meta.url)).filter((name) => name.endsWith('.po'))
+    .map((name) => `language/${name.replace(/\.po$/, '.mo')}`),
   // The committed full-text maps the Photo Browsing block reads (FeaturedCollections\ContentMap).
   ...readdirSync(new URL('../config/fulltext-maps/', import.meta.url)).map((name) => `config/fulltext-maps/${name}`),
   // …and the word counts their Words view fetches.

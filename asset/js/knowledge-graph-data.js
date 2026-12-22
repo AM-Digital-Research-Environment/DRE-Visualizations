@@ -164,7 +164,7 @@
     function toLinkSpecs(edges, maxStrength) {
         return edges.map(function (e) {
             return {
-                source: e.source, target: e.target, name: e.name,
+                source: e.source, target: e.target, name: ns.snapshotText(e.name),
                 weak: !!e.isShared,
                 width: edgeWidth(e, maxStrength),
                 alpha: edgeOpacity(e, maxStrength),

@@ -28,7 +28,7 @@ parameters:
         # here; reportUnmatchedIgnoredErrors keeps the lists from outliving
         # their last caller.
         - identifier: method.notFound
-          message: '#^Call to an undefined method Laminas\\View\\Renderer\\(PhpRenderer|RendererInterface)::(api|assetUrl|currentSite|dreFileUrl|formSelect|formText|headLink|headScript|setting|translate|url)\(\)\.$#'
+          message: '#^Call to an undefined method Laminas\\View\\Renderer\\(PhpRenderer|RendererInterface)::(api|assetUrl|currentSite|dreFileUrl|dreServesSite|formSelect|formText|headLink|headScript|setting|translate|url)\(\)\.$#'
         - identifier: method.notFound
           message: '#^Call to an undefined method (DreVisualizations\\Controller\\\w+\\\w+|Laminas\\Mvc\\Controller\\AbstractController)::(api|currentSite|getForm|jobDispatcher|messenger|settings|viewHelpers)\(\)\.$#'
         - identifier: method.notFound

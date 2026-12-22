@@ -86,6 +86,23 @@ two different English texts fails the build. The copy is British English
 ("visualisation", "organisation"); `npm run i18n:check` fails on the common
 American spellings in any catalogue string.
 
+**Snapshot texts.** The snapshot is written once, in English, and read in every
+language. Mark each title, description, category or fallback the precompute
+writes with `// @translate` at the end of its line; the build adds it to the
+list the browser translates. Never compose such a text from data yourself: hand
+its parts to `Precompute\Sentence::describe()`, one template with
+`{placeholders}` for each sentence. A new place where a dashboard keeps such
+names goes into the lists in `asset/js/core/data.js` (`ns.translateDashboard`).
+
+**French.** `language/fr.po` must stay complete. After a change to a string, run
+`npm run build && npm run i18n:extract`, translate the entry in `fr.po`, then
+`npm run build:mo`, which writes the `fr.mo` Omeka loads; commit all of them.
+`npm run i18n:check` fails on a missing or fuzzy entry, a lost placeholder,
+French spacing and apostrophes, and a stale `.mo`. The terms are DRE-theme's
+`docs/GLOSSARY-FR.md`. The module, the theme and Omeka core share one text
+domain: a string they have in common has one translation, and the plural rule in
+the header must be core's, or every French page fails.
+
 Whenever you touch a class that extends an Omeka base — `Module.php`, a block
 layout, a controller, a job — remember that `php -l` cannot see a bad override:
 PHP compares a signature against its parent only when the class is *declared*, so

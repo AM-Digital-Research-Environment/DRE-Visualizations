@@ -37,7 +37,7 @@
                     // per-person map omits this field, so the block is skipped there.
                     if (org.members && org.members.length) {
                         html += '<br/><span class="rv-popup-meta">'
-                            + esc(ns.plural(org.members.length, 'member', 'Member', 'Members')) + ': '
+                            + esc(ns.plural(org.members.length, 'member', 'Member', 'Members')) + ns.COLON
                             + esc(org.members.join(', ')) + '</span>';
                     }
                     if (siteBase && org.itemId) {
