@@ -50,9 +50,12 @@
             setTimeout(function () { btn.textContent = copyLabel; btn.classList.remove('copied'); }, 2000);
         };
         var text = snippetFor(btn);
-        if (RV.copyToClipboard) { RV.copyToClipboard(text).then(done, done); }
-        else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); }
-        else { done(); }
+        // Never "Copied" over an unchanged clipboard: the code is on the page to select by hand.
+        RV.copyToClipboard(text).then(done, function () {
+            var failed = RV.t('copyFailed', 'The code could not be copied.');
+            btn.title = failed;
+            RV.announce(failed);
+        });
     });
 
     // Mirror the generated code in each whole-block card's <pre> (same builder,

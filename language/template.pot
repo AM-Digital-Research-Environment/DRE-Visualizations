@@ -688,6 +688,7 @@ msgstr ""
 msgid "Counted words"
 msgstr ""
 
+#: config/client-strings.json:contentCountryOther
 #: config/client-strings.json:spatialCountryOther
 msgid "countries"
 msgstr ""
@@ -708,6 +709,7 @@ msgstr ""
 msgid "Countries the articles write about"
 msgstr ""
 
+#: config/client-strings.json:contentCountryOne
 #: config/client-strings.json:spatialCountryOne
 msgid "country"
 msgstr ""
@@ -1935,6 +1937,7 @@ msgid "Orishas, from the Gregório de Mattos Foundation."
 msgstr ""
 
 #: config/client-strings.json:affiliationNone
+#: config/client-strings.json:otherCategories
 #: config/client-strings.json:otherSection
 #: src/Precompute/MediaDashboardGenerator.php:110
 #: src/Precompute/OverviewDashboardGenerator.php:182
@@ -2551,8 +2554,28 @@ msgstr ""
 msgid "Search entities…"
 msgstr ""
 
-#: config/client-strings.json:compareSearchFor
-msgid "Search for a {type}…"
+#: config/client-strings.json:compareSearchGenres
+msgid "Search for a genre…"
+msgstr ""
+
+#: config/client-strings.json:compareSearchLanguages
+msgid "Search for a language…"
+msgstr ""
+
+#: config/client-strings.json:compareSearchPeople
+msgid "Search for a person…"
+msgstr ""
+
+#: config/client-strings.json:compareSearchProjects
+msgid "Search for a project…"
+msgstr ""
+
+#: config/client-strings.json:compareSearchSubjects
+msgid "Search for a subject…"
+msgstr ""
+
+#: config/client-strings.json:compareSearchInstitutions
+msgid "Search for an institution…"
 msgstr ""
 
 #: config/client-strings.json:beeswarmSectionColumn
@@ -2948,8 +2971,16 @@ msgstr ""
 msgid "The changing mix of languages from year to year."
 msgstr ""
 
+#: config/client-strings.json:copyFailed
+msgid "The code could not be copied."
+msgstr ""
+
 #: config/client-strings.json:comparisonLoadError
 msgid "The comparison could not be loaded."
+msgstr ""
+
+#: config/client-strings.json:countriesLoadError
+msgid "The countries could not be shaded on this map."
 msgstr ""
 
 #: config/client-strings.json:contentPlacesIntro
@@ -3518,6 +3549,10 @@ msgstr ""
 
 #: view/dre-visualizations/admin/maintenance/index.phtml:122
 msgid "Without a token, start a build on GitHub:"
+msgstr ""
+
+#: config/client-strings.json:word
+msgid "Word"
 msgstr ""
 
 #: view/common/block-layout/photo-browse.phtml:167

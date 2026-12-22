@@ -50,7 +50,7 @@
         return _wordCloudOk;
     }
 
-    ns.charts.buildWordCloud = function (el, data, siteBase) {
+    ns.charts.buildWordCloud = function (el, data, siteBase, dashboard) {
         // Multilingual shape carries byLang; anything else is a flat list.
         var multi = !!(data && !Array.isArray(data) && data.byLang);
         var langs = multi
@@ -65,7 +65,7 @@
         }
         var entries = rawFor();
         if (!entries.length) return;
-        if (!isWordCloudAvailable()) return ns.charts.buildBarChart(el, rawFor(), siteBase);
+        if (!isWordCloudAvailable()) return ns.charts.buildBarChart(el, rawFor(), siteBase, dashboard);
 
         var chart = initChart(el);
         chart._noDecal = true;
@@ -113,7 +113,7 @@
                     sizeRange: [minFont, maxFont],
                     rotationRange: [-45, 45], rotationStep: 15, gridSize: grid,
                     drawOutOfBound: false, shrinkToFit: true,
-                    layoutAnimation: count <= 100 && !ns.prefersReducedMotion(),
+                    layoutAnimation: count <= 100 && !ns.prefersReducedMotion() && !ns._still,
                     left: 'center', top: 'center', width: '100%', height: '100%',
                     textStyle: {
                         fontFamily: ns.THEME.fontFamily,
@@ -139,6 +139,8 @@
         chart._rvRebuild = function () {
             render(sliderInput ? parseInt(sliderInput.value, 10) : defaultCount());
         };
+        // Every word of the language on screen, not only those the slider shows.
+        chart.csvRows = function () { return ns.entryCsvRows(entries, ns.t('word', 'Word')); };
         // entries is reassigned on a language switch, so hand over a getter: the
         // handler then reads the current language's list, never the first one.
         addClickHandler(chart, function () { return entries; }, siteBase);

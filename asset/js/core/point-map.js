@@ -1,15 +1,16 @@
 /**
- * What the two "similar things sit close together" maps share: Records by
- * similarity (semantic-map.js) and a collection's By content view
- * (item-set-content-map.js). Both are ECharts scatters without meaningful axes,
- * which a reader zooms, pans and searches by title.
+ * What the "similar things sit close together" maps share: Records by
+ * similarity (semantic-map.js), a collection's By content view
+ * (item-set-content-map.js) and the dashboards' small one
+ * (dashboard-charts-semantic.js, without the search). All are ECharts scatters
+ * without meaningful axes, which a reader zooms, pans and searches by title.
  *
  *   - the opening window: the few points that lie far from all the others would
  *     squeeze the rest into a corner, so a map opens on the bulk of its points;
  *   - panning that lets a phone scroll the page;
  *   - the title search.
  *
- * Depends on: dashboard-core.js (window.RV).
+ * Part of dashboard-core.js.
  */
 (function () {
     'use strict';

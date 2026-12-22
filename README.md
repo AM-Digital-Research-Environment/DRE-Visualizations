@@ -359,7 +359,7 @@ DreVisualizations/
 │   │       └── countries.geojson                    # Natural Earth 110m boundaries (choropleth) — committed INPUT
 │   ├── fonts/                                       # 8 files — self-hosted MapLibre glyph ranges
 │   ├── js/
-│   │   ├── core/                                    # 14 files — the dashboard-core sources, in scripts/lib/frontend-sources.mjs order
+│   │   ├── core/                                    # 16 files — the dashboard-core sources, in scripts/lib/frontend-sources.mjs order
 │   │   ├── dashboard-charts-affiliation-map.js      # Geocoded affiliation markers
 │   │   ├── dashboard-charts-bar.js                  # Horizontal bar chart, paged 20 bars at a time
 │   │   ├── dashboard-charts-beeswarm.js             # Beeswarm scatter (projects by year)
@@ -389,9 +389,6 @@ DreVisualizations/
 │   │   ├── dashboard-charts.bundle.min.js           # GENERATED: its minified copy, what Omeka serves (+ .map)
 │   │   ├── dashboard-charts.bundle.min.js.map
 │   │   ├── dashboard-collab-network.js              # Institution collaboration network
-│   │   ├── dashboard-compare-unify.js               # Compare: shared category → colour mapping
-│   │   ├── dashboard-compare-unify.min.js
-│   │   ├── dashboard-compare-unify.min.js.map
 │   │   ├── dashboard-compare.js                     # Compare controller (any entity type)
 │   │   ├── dashboard-compare.min.js
 │   │   ├── dashboard-compare.min.js.map
@@ -455,9 +452,6 @@ DreVisualizations/
 │   │   ├── knowledge-graph.js                       # Knowledge Graph controller
 │   │   ├── knowledge-graph.min.js
 │   │   ├── knowledge-graph.min.js.map
-│   │   ├── point-map.js
-│   │   ├── point-map.min.js
-│   │   ├── point-map.min.js.map
 │   │   ├── semantic-map.js                          # Semantic Map controller
 │   │   ├── semantic-map.min.js
 │   │   ├── semantic-map.min.js.map
@@ -606,7 +600,7 @@ DreVisualizations/
 │           ├── ProjectExplorerUrlFactory.php
 │           ├── ServesSite.php
 │           └── ServesSiteFactory.php
-├── tests/                                           # 285 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 287 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)

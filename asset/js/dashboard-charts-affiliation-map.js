@@ -31,7 +31,7 @@
             map.on('load', function () {
                 data.forEach(function (org) {
                     var html = '<strong>' + esc(org.name || '') + '</strong><br/>'
-                        + '<span class="rv-popup-role" style="color:' + esc(THEME.accent) + '">'
+                        + '<span class="rv-popup-role">'
                         + esc(ns.t('affiliation', 'Affiliation')) + '</span>';
                     // Project affiliation maps carry the affiliated members; the
                     // per-person map omits this field, so the block is skipped there.
@@ -44,8 +44,9 @@
                         html += '<br/><a class="rv-popup-meta" href="' + esc(ns.itemUrl(siteBase, org.itemId)) + '">'
                             + esc(ns.t('viewOrganisation', 'View organisation')) + ' →</a>';
                     }
-                    new maplibregl.Marker({ color: THEME.accent })
-                        .setLngLat([org.lon, org.lat])
+                    var pin = new maplibregl.Marker({ color: THEME.accent });
+                    ns.nameMarker(pin, org.name);
+                    pin.setLngLat([org.lon, org.lat])
                         .addTo(map)
                         .setPopup(ns.mapPopup({ offset: 12 }).setHTML(html));
                 });

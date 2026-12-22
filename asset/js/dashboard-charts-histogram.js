@@ -58,6 +58,9 @@
                 barMaxWidth: THEME.barMaxWidthWide
             }]
         });
+        chart.csvRows = function () {
+            return ns.entryCsvRows(names.map(function (name, i) { return { name: name, value: values[i] }; }));
+        };
         return chart;
     };
 })();

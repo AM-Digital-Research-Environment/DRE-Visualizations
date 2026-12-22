@@ -12,6 +12,11 @@
 
     var escapeHtml = ns.escapeHtml;
 
+    /** "2026-08-06" as the page's language writes a date; read in UTC, or the day before shows west of it. */
+    function formatDay(iso) {
+        return ns.formatDate(iso, { dateStyle: 'medium', timeZone: 'UTC' }) || String(iso || '');
+    }
+
     function render(container, data, siteBase) {
         ns.setChildren(container);
         var windows = data.windows;
@@ -21,7 +26,7 @@
         header.className = 'dashboard-header';
         header.innerHTML = '<h2>' + escapeHtml(ns.t('whatsNewTitle', "What's new")) + '</h2>'
             + '<span class="dashboard-total">'
-            + escapeHtml(ns.fill(ns.t('whatsNewUpTo', 'up to {date}'), { date: data.reference })) + '</span>';
+            + escapeHtml(ns.fill(ns.t('whatsNewUpTo', 'up to {date}'), { date: formatDay(data.reference) })) + '</span>';
         container.appendChild(header);
 
         // The period buttons are text pills, the same control as Compare's
@@ -90,7 +95,7 @@
                 card.className = 'whats-new-card';
                 card.href = ns.itemUrl(siteBase, it.id);
                 card.innerHTML = '<span class="whats-new-card-title">' + escapeHtml(it.title) + '</span>'
-                    + '<span class="whats-new-card-date">' + escapeHtml(it.created) + '</span>';
+                    + '<span class="whats-new-card-date">' + escapeHtml(formatDay(it.created)) + '</span>';
                 grid.appendChild(card);
             });
             if (!grid.children.length) {

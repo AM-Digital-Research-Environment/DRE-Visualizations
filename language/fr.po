@@ -2498,10 +2498,6 @@ msgstr "Rechercher des entités"
 msgid "Search entities…"
 msgstr "Rechercher des entités…"
 
-#: config/client-strings.json:compareSearchFor
-msgid "Search for a {type}…"
-msgstr "Rechercher : {type}…"
-
 #: config/client-strings.json:beeswarmSectionColumn
 #: config/client-strings.json:degSection
 #: src/Precompute/OverviewDashboardGenerator.php:17
@@ -3589,3 +3585,30 @@ msgstr "Pour zoomer, utilisez les boutons au-dessus de la carte ou deux doigts. 
 
 msgid "A few dots lie far from the others, outside the view the map opens on: “Show everything again” brings them in."
 msgstr "Quelques points sont très éloignés des autres, hors de la vue initiale de la carte : « Tout afficher à nouveau » les fait apparaître."
+
+msgid "Search for a project…"
+msgstr "Rechercher un projet…"
+
+msgid "Search for a person…"
+msgstr "Rechercher une personne…"
+
+msgid "Search for an institution…"
+msgstr "Rechercher une institution…"
+
+msgid "Search for a subject…"
+msgstr "Rechercher un sujet…"
+
+msgid "Search for a language…"
+msgstr "Rechercher une langue…"
+
+msgid "Search for a genre…"
+msgstr "Rechercher un genre…"
+
+msgid "The code could not be copied."
+msgstr "Le code n’a pas pu être copié."
+
+msgid "The countries could not be shaded on this map."
+msgstr "Les pays n’ont pas pu être colorés sur cette carte."
+
+msgid "Word"
+msgstr "Mot"

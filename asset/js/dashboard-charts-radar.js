@@ -43,12 +43,16 @@
 
         var multi = data.series.length > 1;
 
+        function seriesName(s, i) {
+            return s.name || (multi ? ns.fill(ns.t('radarSeries', 'Series {n}'), { n: i + 1 }) : ns.t('radarProfile', 'Profile'));
+        }
+
         chart.setOption({
             tooltip: { confine: true, trigger: 'item' },
             aria: { enabled: true },
             legend: multi ? {
                 bottom: 0,
-                data: data.series.map(function (s, i) { return s.name || ns.fill(ns.t('radarSeries', 'Series {n}'), { n: i + 1 }); }),
+                data: data.series.map(seriesName),
                 textStyle: { color: THEME.text, fontSize: THEME.fontSize }
             } : undefined,
             radar: {
@@ -69,7 +73,7 @@
                     var color = COLORS[i % COLORS.length];
                     return {
                         value: s.value,
-                        name: s.name || ns.t('radarProfile', 'Profile'),
+                        name: seriesName(s, i),
                         symbolSize: 4,
                         lineStyle: { color: color, width: 2 },
                         itemStyle: { color: color },
@@ -79,6 +83,13 @@
             }]
         });
 
+        // An axis a row, an entity a column.
+        chart.csvRows = function () {
+            return [[ns.t('category', 'Category')].concat(multi ? data.series.map(seriesName) : [ns.t('value', 'Value')])]
+                .concat(data.indicator.map(function (ind, i) {
+                    return [axisLabel(ind.name)].concat(data.series.map(function (s) { return s.value[i]; }));
+                }));
+        };
         return chart;
     };
 })();

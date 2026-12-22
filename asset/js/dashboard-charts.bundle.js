@@ -317,8 +317,8 @@
         var raw = (typeof data === 'object' && !Array.isArray(data)) ? data : null;
         if (!raw || !Object.keys(raw).length) return;
         var chart = initChart(el);
-        var years = Object.keys(raw).sort();
-        var values = years.map(function (y) { return raw[y]; });
+        var years = ns.fillYears(Object.keys(raw).sort());
+        var values = years.map(function (y) { return raw[y] || 0; });
 
         var zoom = buildDataZoom(years.length);
         chart.setOption({
@@ -342,6 +342,10 @@
                 barMaxWidth: THEME.barMaxWidthWide
             }]
         });
+        chart.csvRows = function () {
+            return [[ns.t('year', 'Year'), ns.t('radarAxis.items', 'Items')]]
+                .concat(years.map(function (y, i) { return [y, values[i]]; }));
+        };
         return chart;
     };
 })();
@@ -357,17 +361,22 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart;
     var toEntries = ns.toEntries, addClickHandler = ns.addClickHandler;
 
     ns.charts = ns.charts || {};
 
-    ns.charts.buildPieChart = function (el, data, siteBase) {
-        var entries = toEntries(data);
-        if (!entries.length) return;
+    ns.charts.buildPieChart = function (el, data, siteBase, dashboard) {
+        var all = toEntries(data).slice().sort(function (a, b) { return b.value - a.value; });
+        if (!all.length) return;
         var chart = initChart(el);
-        entries.sort(function (a, b) { return b.value - a.value; });
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
+        // The slices are told apart by colour alone, so those past the
+        // palette's end share one (core/categories.js).
+        var entries = ns.foldCategories(all, scale, function (tail) {
+            return { value: tail.reduce(function (sum, e) { return sum + e.value; }, 0) };
+        });
 
         chart.setOption({
             tooltip: { trigger: 'item', confine: true, formatter: '{b}: {c} ({d}%)' },
@@ -387,12 +396,14 @@
                 itemStyle: { borderRadius: 4, borderWidth: 2 },
                 label: { show: false },
                 emphasis: { label: { show: true, fontSize: THEME.fontSizeEmphasis, fontWeight: 'bold' } },
-                data: entries.map(function (e, i) {
-                    return { name: e.name, value: e.value, itemId: e.itemId, itemStyle: { color: COLORS[i % COLORS.length] } };
+                data: entries.map(function (e) {
+                    return { name: e.name, value: e.value, itemId: e.itemId, itemStyle: { color: scale.color(e.name) } };
                 })
             }]
         });
         addClickHandler(chart, entries, siteBase);
+        // Every category under its own name, those behind "Other" included.
+        chart.csvRows = function () { return ns.entryCsvRows(all); };
         return chart;
     };
 })();
@@ -415,7 +426,7 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
     var toEntries = ns.toEntries, addClickHandler = ns.addClickHandler;
 
@@ -444,12 +455,15 @@
         return btn;
     }
 
-    ns.charts.buildBarChart = function (el, data, siteBase) {
+    ns.charts.buildBarChart = function (el, data, siteBase, dashboard) {
         // Largest first; Array#sort is stable, so ties keep the precompute's
         // order (alphabetical).
         var all = toEntries(data).slice().sort(function (a, b) { return b.value - a.value; });
         if (!all.length) return;
         var chart = initChart(el);
+        // A bar has its name beside it, so past the palette's end the colours
+        // may start again (core/categories.js).
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
         var narrow = window.matchMedia && window.matchMedia('(max-width: 599px)').matches;
         var pageSize = narrow ? PAGE_SIZE_NARROW : PAGE_SIZE;
         // A full-width panel has room for long names (journal titles run past
@@ -490,8 +504,8 @@
                 },
                 series: [{
                     type: 'bar',
-                    data: shown.map(function (e, i) {
-                        return { value: e.value, itemId: e.itemId, itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [0, 3, 3, 0] } };
+                    data: shown.map(function (e) {
+                        return { value: e.value, itemId: e.itemId, itemStyle: { color: scale.cycled(e.name), borderRadius: [0, 3, 3, 0] } };
                     }),
                     barMaxWidth: THEME.barMaxWidth
                 }]
@@ -501,10 +515,7 @@
         render();
         addClickHandler(chart, function () { return shown; }, siteBase);
         // The whole list, for the CSV download and the data table (core/toolbar.js).
-        chart.csvRows = function () {
-            return [[ns.t('series', 'Series'), ns.t('category', 'Category'), ns.t('value', 'Value')]]
-                .concat(all.map(function (e) { return ['bar', e.name, e.value]; }));
-        };
+        chart.csvRows = function () { return ns.entryCsvRows(all); };
 
         // A single page needs no pager, and keeps the dashboard's
         // dispose-and-rebuild on a light/dark switch.
@@ -514,8 +525,8 @@
         }
         if (pages < 2 || !el.parentNode) return chart;
 
-        // A light/dark switch re-renders the page in place (COLORS and THEME are
-        // updated in place), so the pager and the reader's page survive it.
+        // A light/dark switch re-renders the page in place (ns.COLORS and THEME
+        // are updated in place), so the pager and the reader's page survive it.
         chart._rvRebuild = render;
 
         var status = ns.el('span', 'rv-bar-pager-status');
@@ -620,6 +631,9 @@
                 barMaxWidth: THEME.barMaxWidthWide
             }]
         });
+        chart.csvRows = function () {
+            return ns.entryCsvRows(names.map(function (name, i) { return { name: name, value: values[i] }; }));
+        };
         return chart;
     };
 })();
@@ -678,7 +692,7 @@
         return _wordCloudOk;
     }
 
-    ns.charts.buildWordCloud = function (el, data, siteBase) {
+    ns.charts.buildWordCloud = function (el, data, siteBase, dashboard) {
         // Multilingual shape carries byLang; anything else is a flat list.
         var multi = !!(data && !Array.isArray(data) && data.byLang);
         var langs = multi
@@ -693,7 +707,7 @@
         }
         var entries = rawFor();
         if (!entries.length) return;
-        if (!isWordCloudAvailable()) return ns.charts.buildBarChart(el, rawFor(), siteBase);
+        if (!isWordCloudAvailable()) return ns.charts.buildBarChart(el, rawFor(), siteBase, dashboard);
 
         var chart = initChart(el);
         chart._noDecal = true;
@@ -741,7 +755,7 @@
                     sizeRange: [minFont, maxFont],
                     rotationRange: [-45, 45], rotationStep: 15, gridSize: grid,
                     drawOutOfBound: false, shrinkToFit: true,
-                    layoutAnimation: count <= 100 && !ns.prefersReducedMotion(),
+                    layoutAnimation: count <= 100 && !ns.prefersReducedMotion() && !ns._still,
                     left: 'center', top: 'center', width: '100%', height: '100%',
                     textStyle: {
                         fontFamily: ns.THEME.fontFamily,
@@ -767,6 +781,8 @@
         chart._rvRebuild = function () {
             render(sliderInput ? parseInt(sliderInput.value, 10) : defaultCount());
         };
+        // Every word of the language on screen, not only those the slider shows.
+        chart.csvRows = function () { return ns.entryCsvRows(entries, ns.t('word', 'Word')); };
         // entries is reassigned on a language switch, so hand over a getter: the
         // handler then reads the current language's list, never the first one.
         addClickHandler(chart, function () { return entries; }, siteBase);
@@ -1106,14 +1122,45 @@
 
     var ns = window.RV;
     var THEME = ns.THEME, COLORS = ns.COLORS;
-    var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
+    var initChart = ns.initChart;
 
     ns.charts = ns.charts || {};
+
+    /** A subject's circle, in px. */
+    ns.chordNodeSize = function (n) { return Math.max(10, Math.min(40, n.value * 2)); };
+
+    /**
+     * The ring's box and its labels' width. The names radiate outwards from the
+     * ring, and ECharts fits the ring alone to the panel, so its longest names
+     * ran off the edge: here each side keeps the room its labels are cut to,
+     * with an ellipsis (the tooltip has the full name): what the longest
+     * needs, up to about a fifth of the panel's shorter side.
+     *
+     * @param {HTMLElement} el      the chart container
+     * @param {Array} nodes         every node it will draw
+     * @param {number} [footer]     px to leave free below (a play control)
+     */
+    ns.chordRing = function (el, nodes, footer) {
+        var side = Math.min(el.clientWidth || 600, (el.clientHeight || 350) - (footer || 0));
+        var longest = 0, largest = 0;
+        nodes.forEach(function (n) {
+            longest = Math.max(longest, String(n.name).length);
+            largest = Math.max(largest, ns.chordNodeSize(n));
+        });
+        // About 6.5px a character at this size; a circle sits between ring and label.
+        var room = Math.round(Math.min(longest * 6.5, Math.max(56, Math.min(130, side * 0.22))));
+        var margin = room + Math.round(largest / 2) + 8;
+        return {
+            box: { left: margin, right: margin, top: margin, bottom: margin + (footer || 0) },
+            label: { width: room, overflow: 'truncate', ellipsis: '…' }
+        };
+    };
 
     ns.charts.buildChord = function (el, data, siteBase) {
         if (!data || !data.nodes || !data.links || data.nodes.length < 2) return;
         var chart = initChart(el);
         chart._noDecal = true;
+        var ring = ns.chordRing(el, data.nodes);
 
         chart.setOption({
             tooltip: {
@@ -1128,14 +1175,13 @@
                 }
             },
             aria: { enabled: true },
-            series: [{
+            series: [Object.assign({
                 type: 'graph', layout: 'circular', circular: { rotateLabel: true },
                 data: data.nodes.map(function (n, i) {
                     return {
-                        name: n.name, symbolSize: Math.max(10, Math.min(40, n.value * 2)),
+                        name: n.name, symbolSize: ns.chordNodeSize(n),
                         itemStyle: { color: COLORS[i % COLORS.length] },
-                        itemId: n.itemId,
-                        label: { fontSize: THEME.fontSize - 1, formatter: function (p) { return truncateLabel(p.name, 20); } }
+                        itemId: n.itemId
                     };
                 }),
                 links: data.links.map(function (l) {
@@ -1144,11 +1190,14 @@
                         lineStyle: { width: Math.max(1, Math.min(6, l.value)), curveness: 0.3, opacity: 0.5 }
                     };
                 }),
-                roam: true, label: { show: true, position: 'right' },
+                roam: true,
+                label: Object.assign({ show: true, position: 'right', fontSize: THEME.fontSize - 1 }, ring.label),
                 emphasis: { focus: 'adjacency', lineStyle: { width: 4, opacity: 0.9 } }
-            }]
+            }, ring.box)]
         });
 
+        ns.zoomableGraph(el, chart);
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.data.itemId);
         });
@@ -1196,6 +1245,7 @@
                 links: data.links
             }]
         });
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         return chart;
     };
 })();
@@ -1216,16 +1266,30 @@
 
     ns.charts = ns.charts || {};
 
-    ns.charts.buildSunburst = function (el, data) {
+    ns.charts.buildSunburst = function (el, data, siteBase, dashboard) {
         if (!data || !data.length) return;
         var chart = initChart(el);
+        // The inner ring holds the types the other charts of the page colour;
+        // ECharts gives its nodes the series' colours in order, and shades the
+        // outer rings from them.
+        var scale = ns.categoryScale('sunburst', data, dashboard);
 
         chart.setOption({
-            tooltip: { confine: true },
+            tooltip: {
+                confine: true,
+                formatter: function (p) {
+                    var enc = echarts.format.encodeHTML;
+                    // A slice's size shares an item out among its languages and
+                    // subjects, so it can be a fraction; `items` counts whole ones.
+                    return enc(p.name || '') + ns.COLON
+                        + enc(ns.plural(ns.nodeItems(p.data, p.value), 'item', 'item', 'items', true));
+                }
+            },
             aria: { enabled: true, decal: { show: ns._decalEnabled } },
             series: [{
                 type: 'sunburst',
                 data: data,
+                color: data.map(function (node) { return scale.color(node.name); }),
                 radius: ['10%', '90%'],
                 sort: null,
                 emphasis: { focus: 'ancestor' },
@@ -1255,26 +1319,31 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart;
     var buildDataZoom = ns.buildDataZoom;
 
     ns.charts = ns.charts || {};
 
-    ns.charts.buildStackedTimeline = function (el, data) {
+    ns.charts.buildStackedTimeline = function (el, data, siteBase, dashboard) {
         if (!data || !data.years || !data.series) return;
         var chart = initChart(el);
 
-        var series = data.series.map(function (s, i) {
+        // Every year from first to last, and a colour per type that the pie of
+        // types shares; the types past the palette's end stack as "Other"
+        // (core/base.js, core/categories.js).
+        var full = ns.fillYearSeries(data);
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
+        var series = ns.foldCategories(full.series, scale, ns.sumSeries).map(function (s) {
             return {
                 name: s.name, type: 'bar', stack: 'total',
                 data: s.data,
-                itemStyle: { color: COLORS[i % COLORS.length] },
+                itemStyle: { color: scale.color(s.name) },
                 emphasis: { focus: 'series' }
             };
         });
 
-        var zoom = buildDataZoom(data.years.length);
+        var zoom = buildDataZoom(full.years.length);
         chart.setOption({
             // Only the types published that year, largest first.
             tooltip: { trigger: 'axis', confine: true, formatter: ns.axisTooltip },
@@ -1283,12 +1352,13 @@
             legend: { bottom: zoom.length ? 50 : 5, textStyle: { fontSize: THEME.fontSize }, type: 'scroll' },
             grid: { left: 50, right: 20, top: 20, bottom: zoom.length ? 110 : 55 },
             xAxis: {
-                type: 'category', data: data.years,
-                axisLabel: { rotate: data.years.length > 15 ? 45 : 0, fontSize: THEME.fontSize }
+                type: 'category', data: full.years,
+                axisLabel: { rotate: full.years.length > 15 ? 45 : 0, fontSize: THEME.fontSize }
             },
             yAxis: { type: 'value', minInterval: 1 },
             series: series
         });
+        chart.csvRows = function () { return ns.yearSeriesCsvRows(full); };
         return chart;
     };
 })();
@@ -1433,7 +1503,7 @@
             data.slice().sort(function (a, b) {
                 return catIdx[a.category] - catIdx[b.category] || a.value - b.value;
             }).forEach(function (d) {
-                rows.push([d.category, d.label, d.value, d.size]);
+                rows.push([d.category, d.label, String(d.value), d.size]);
             });
             return rows;
         };
@@ -1468,6 +1538,54 @@
     var esc = ns.escapeHtml;
 
     ns.charts = ns.charts || {};
+
+    /* -- Shared by the two bubble layers -- */
+
+    /**
+     * The radius of a bubble, as an expression on `property`. Square-root
+     * scale, so its AREA follows its items, as on the co-author map. It ends at
+     * the largest place on the map, not at a fixed 200, past which a place of
+     * 3,000 items was drawn no larger than one of 200; a cluster of several
+     * goes on growing, more slowly, up to every item on the map.
+     */
+    function bubbleRadius(property, lists) {
+        var top = 4, all = 0;
+        lists.forEach(function (rows) {
+            var sum = 0;
+            rows.forEach(function (row) { sum += Number(row.value) || 0; top = Math.max(top, Number(row.value) || 0); });
+            all = Math.max(all, sum);
+        });
+        var scale = ['interpolate', ['linear'], ['sqrt', ['get', property]], 1, 6, Math.sqrt(top), 26];
+        return all > top ? scale.concat([Math.sqrt(all), 38]) : scale;
+    }
+
+    /**
+     * A clustered GeoJSON source of places. A cluster adds up its places'
+     * items (`items`), the figure its bubble shows: the bubbles count items,
+     * and a cluster that counted places read as "3" over three hundred items.
+     */
+    function placesSource(features) {
+        return {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: features },
+            cluster: true, clusterMaxZoom: 8, clusterRadius: 40,
+            clusterProperties: { items: ['+', ['get', 'value']] }
+        };
+    }
+
+    /** The point feature of one row; `row` finds it again on a click, where a name may not be unique. */
+    function placeFeature(loc, row) {
+        return {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
+            properties: { name: loc.name, value: Number(loc.value) || 0, itemId: loc.itemId, row: row }
+        };
+    }
+
+    /** A cluster's figure, grouped as the page's language groups it. */
+    function clusterLabel() {
+        return ['number-format', ['get', 'items'], { locale: ns.locale, 'max-fraction-digits': 0 }];
+    }
 
     /* -- Map popup builder -- */
 
@@ -1537,28 +1655,20 @@
 
         map.on('load', function () {
 
-            var features = data.map(function (loc) {
-                return {
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
-                    properties: { name: loc.name, value: loc.value, itemId: loc.itemId }
-                };
-            });
+            var features = data.map(placeFeature);
+            // One scale for both layers and their clusters.
+            var lists = [data, (allData && allData.currentLocations) || []];
+            var pointRadius = bubbleRadius('value', lists);
+            var clusterRadius = ['max', 14, bubbleRadius('items', lists)];   // room for its figure
 
-            map.addSource('locations', {
-                type: 'geojson',
-                data: { type: 'FeatureCollection', features: features },
-                cluster: true,
-                clusterMaxZoom: 8,
-                clusterRadius: 40,
-            });
+            map.addSource('locations', placesSource(features));
 
             map.addLayer({
                 id: 'clusters', type: 'circle', source: 'locations',
                 filter: ['has', 'point_count'],
                 paint: {
-                    'circle-color': ['step', ['get', 'point_count'], COLORS[0], 10, COLORS[1], 30, COLORS[5]],
-                    'circle-radius': ['step', ['get', 'point_count'], 18, 10, 24, 30, 32],
+                    'circle-color': COLORS[0],
+                    'circle-radius': clusterRadius,
                     'circle-stroke-width': 2, 'circle-stroke-color': THEME.border,
                 }
             });
@@ -1566,9 +1676,9 @@
             map.addLayer({
                 id: 'cluster-count', type: 'symbol', source: 'locations',
                 filter: ['has', 'point_count'],
-                layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': '{point_count_abbreviated}', 'text-size': 12 },
-                // White count with a soft dark halo so it reads on every cluster
-                // brand colour (Uni-Grün through Gold) in both themes.
+                layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': clusterLabel(), 'text-size': 12 },
+                // White count with a soft dark halo so it reads on the cluster
+                // colour in both themes.
                 paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,0.45)', 'text-halo-width': 1 }
             });
 
@@ -1577,7 +1687,7 @@
                 filter: ['!', ['has', 'point_count']],
                 paint: {
                     'circle-color': THEME.accent,
-                    'circle-radius': ['interpolate', ['linear'], ['get', 'value'], 1, 7, 50, 18, 200, 28],
+                    'circle-radius': pointRadius,
                     'circle-stroke-width': 2, 'circle-stroke-color': THEME.border, 'circle-opacity': 0.85,
                 }
             });
@@ -1589,11 +1699,6 @@
                 paint: { 'text-color': THEME.text, 'text-halo-color': THEME.border, 'text-halo-width': 1.5 }
             });
 
-            var locationItems = {};
-            data.forEach(function (loc) {
-                if (loc.items && loc.items.length) locationItems[loc.name] = loc.items;
-            });
-
             // --- Current-location layer (orange) ---
             // Where items are *held now* (dcterms:provenance) — Locations AND
             // Institutions, both geocoded. Its own clustered layer, so it shows on
@@ -1601,30 +1706,16 @@
             var currentData = (allData && allData.currentLocations) || [];
             var hasCurrent = currentData.length > 0;
             var currentColor = COLORS[2];
-            var currentItems = {};
 
             if (hasCurrent) {
-                var curFeatures = currentData.map(function (loc) {
-                    if (loc.items && loc.items.length) currentItems[loc.name] = loc.items;
-                    return {
-                        type: 'Feature',
-                        geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
-                        properties: { name: loc.name, value: loc.value, itemId: loc.itemId }
-                    };
-                });
-
-                map.addSource('currentLocations', {
-                    type: 'geojson',
-                    data: { type: 'FeatureCollection', features: curFeatures },
-                    cluster: true, clusterMaxZoom: 8, clusterRadius: 40,
-                });
+                map.addSource('currentLocations', placesSource(currentData.map(placeFeature)));
 
                 map.addLayer({
                     id: 'cur-clusters', type: 'circle', source: 'currentLocations',
                     filter: ['has', 'point_count'],
                     paint: {
                         'circle-color': currentColor,
-                        'circle-radius': ['step', ['get', 'point_count'], 16, 10, 22, 30, 30],
+                        'circle-radius': clusterRadius,
                         'circle-stroke-width': 2, 'circle-stroke-color': THEME.border,
                     }
                 });
@@ -1632,7 +1723,7 @@
                 map.addLayer({
                     id: 'cur-cluster-count', type: 'symbol', source: 'currentLocations',
                     filter: ['has', 'point_count'],
-                    layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': '{point_count_abbreviated}', 'text-size': 12 },
+                    layout: { 'text-font': ns.MAP_LABEL_FONT, 'text-field': clusterLabel(), 'text-size': 12 },
                     paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,0.45)', 'text-halo-width': 1 }
                 });
 
@@ -1641,7 +1732,7 @@
                     filter: ['!', ['has', 'point_count']],
                     paint: {
                         'circle-color': currentColor,
-                        'circle-radius': ['interpolate', ['linear'], ['get', 'value'], 1, 7, 50, 16, 200, 26],
+                        'circle-radius': pointRadius,
                         'circle-stroke-width': 2, 'circle-stroke-color': THEME.border, 'circle-opacity': 0.85,
                     }
                 });
@@ -1766,11 +1857,23 @@
 
             map.on('click', 'points', function (e) {
                 var props = e.features[0].properties;
-                showListPopup(e.lngLat, props, locationItems[props.name] || []);
+                showListPopup(e.lngLat, props, ns.rowItems(data[props.row], allData));
             });
+
+            // Every layer above the lines and the shaded countries. A line ends
+            // in the middle of a bubble, and MapLibre tells every layer under
+            // the pointer: without this a click there opened the place's list
+            // and then the line's popup in its stead.
+            var bubbleLayers = ['clusters', 'points', 'cur-clusters', 'cur-points', 'current-dots'];
+            function onBubble(e, more) {
+                return map.queryRenderedFeatures(e.point, {
+                    layers: bubbleLayers.concat(more || []).filter(function (id) { return map.getLayer(id); })
+                }).length > 0;
+            }
 
             if (hasFlows) {
                 map.on('click', 'flow-lines', function (e) {
+                    if (onBubble(e)) return;
                     var p = e.features[0].properties;
                     showPopup(e.lngLat,
                         '<div class="rv-popup-content"><strong>' + esc(p.from || '')
@@ -1808,7 +1911,7 @@
             if (hasCurrent) {
                 map.on('click', 'cur-points', function (e) {
                     var props = e.features[0].properties;
-                    showListPopup(e.lngLat, props, currentItems[props.name] || []);
+                    showListPopup(e.lngLat, props, ns.rowItems(currentData[props.row], allData));
                 });
 
                 map.on('click', 'cur-clusters', function (e) {
@@ -1841,7 +1944,8 @@
             var countryRamp = shading ? shading.ramp() : null;
             var countryBreaks = shading ? shading.breaks(maxCountry) : null;
 
-            if (shading) {
+            if (shading) shadeCountries();
+            function shadeCountries() {
                 shading.load().then(function (geo) {
                     if (!map || !map.getStyle || map.getSource('pub-countries')) return;
                     var fill = shading.fill(countryRamp, countryBreaks);
@@ -1898,16 +2002,12 @@
                     }
 
                     // A click on a country lists its publications — unless a
-                    // bubble above it took the click.
-                    var bubbleLayers = ['clusters', 'points', 'cur-clusters', 'cur-points', 'flow-lines', 'current-dots'];
+                    // bubble or a line above it took the click.
                     function onCountry(e) {
-                        var over = map.queryRenderedFeatures(e.point, {
-                            layers: bubbleLayers.filter(function (id) { return map.getLayer(id); })
-                        });
-                        if (over.length || !e.features || !e.features.length) return;
+                        if (onBubble(e, ['flow-lines']) || !e.features || !e.features.length) return;
                         var row = countryByName[e.features[0].properties.key];
                         if (!row) return;
-                        showListPopup(e.lngLat, { name: row.country, value: row.count }, row.items || []);
+                        showListPopup(e.lngLat, { name: row.country, value: row.count }, ns.rowItems(row, allData));
                     }
                     ['country-fill', 'country-dots'].forEach(function (layerId) {
                         if (!map.getLayer(layerId)) return;
@@ -1920,6 +2020,7 @@
                     });
                 }).catch(function (err) {
                     if (window.console) console.error('Country shading failed:', err);
+                    ns.countryError(el, shadeCountries);
                 });
             }
 
@@ -1981,12 +2082,15 @@
             center: [data.lon, data.lat],
             zoom: 4,
             attributionControl: ns.getMapAttributionOptions(),
-            scrollZoom: false,
+            // Ctrl + scroll zooms and two fingers pan, as on every other map: one
+            // finger over this one used to pan it instead of scrolling the page.
+            cooperativeGestures: true,
         });
         if (!map) return;
         map.addControl(ns.navControl(), 'top-right');
-        new maplibregl.Marker({ color: THEME.accent })
-            .setLngLat([data.lon, data.lat])
+        var pin = new maplibregl.Marker({ color: THEME.accent });
+        ns.nameMarker(pin, data.name);
+        pin.setLngLat([data.lon, data.lat])
             .addTo(map)
             .setPopup(ns.mapPopup({ offset: 12 }).setHTML('<strong>' + esc(data.name || '') + '</strong>'));
         ns.trackMap(map, create);
@@ -2196,7 +2300,7 @@
             map.on('load', function () {
                 data.forEach(function (org) {
                     var html = '<strong>' + esc(org.name || '') + '</strong><br/>'
-                        + '<span class="rv-popup-role" style="color:' + esc(THEME.accent) + '">'
+                        + '<span class="rv-popup-role">'
                         + esc(ns.t('affiliation', 'Affiliation')) + '</span>';
                     // Project affiliation maps carry the affiliated members; the
                     // per-person map omits this field, so the block is skipped there.
@@ -2209,8 +2313,9 @@
                         html += '<br/><a class="rv-popup-meta" href="' + esc(ns.itemUrl(siteBase, org.itemId)) + '">'
                             + esc(ns.t('viewOrganisation', 'View organisation')) + ' →</a>';
                     }
-                    new maplibregl.Marker({ color: THEME.accent })
-                        .setLngLat([org.lon, org.lat])
+                    var pin = new maplibregl.Marker({ color: THEME.accent });
+                    ns.nameMarker(pin, org.name);
+                    pin.setLngLat([org.lon, org.lat])
                         .addTo(map)
                         .setPopup(ns.mapPopup({ offset: 12 }).setHTML(html));
                 });
@@ -2434,6 +2539,8 @@
                     if (r) show([r.lon, r.lat], popupContent(r));
                 });
                 map.on('click', 'coauthor-lines', function (e) {
+                    // A line ends inside a circle: there the click is the circle's.
+                    if (map.queryRenderedFeatures(e.point, { layers: ['coauthor-points'] }).length) return;
                     var r = rows[e.features[0].properties.index];
                     if (!r) return;
                     var box = ns.el('div', 'rv-popup-content');
@@ -2588,6 +2695,8 @@
             }, placement)]
         });
 
+        ns.zoomableGraph(el, chart, placement.zoom);
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) window.location.href = ns.itemUrl(siteBase, p.data.itemId);
         });
@@ -2738,6 +2847,8 @@
             }, placement)]
         });
 
+        ns.zoomableGraph(el, chart, placement.zoom);
+        chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) {
                 window.location.href = ns.itemUrl(siteBase, p.data.itemId);
@@ -2795,7 +2906,7 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
     var initChart = ns.initChart;
     var buildDataZoom = ns.buildDataZoom;
 
@@ -2805,10 +2916,15 @@
      * Shared stacked area builder.
      * Data format: { years: string[], series: [{ name, data: number[] }] }
      */
-    function buildStackedArea(el, data, stackKey) {
+    function buildStackedArea(el, data, stackKey, dashboard) {
         if (!data || !data.years || !data.series || data.years.length < 2) return;
         var chart = initChart(el);
-        var hasZoom = data.years.length > 15;
+        // Every year from first to last, and a colour per name that the other
+        // charts of the page share (core/base.js, core/categories.js).
+        var full = ns.fillYearSeries(data);
+        var scale = ns.categoryScale(el.getAttribute('data-chart'), data, dashboard);
+        var series = ns.foldCategories(full.series, scale, ns.sumSeries);
+        var hasZoom = full.years.length > 15;
         var bottomMargin = hasZoom ? 90 : 50;
 
         chart.setOption({
@@ -2828,16 +2944,17 @@
             grid: { left: 50, right: 30, top: 20, bottom: bottomMargin },
             xAxis: {
                 type: 'category',
-                data: data.years,
+                data: full.years,
                 boundaryGap: false,
                 axisLabel: { fontSize: THEME.fontSize }
             },
             yAxis: {
                 type: 'value',
+                minInterval: 1,   // counts: no 0.5 items on a small page
                 axisLabel: { fontSize: THEME.fontSize }
             },
-            dataZoom: buildDataZoom(data.years.length),
-            series: data.series.map(function (s, i) {
+            dataZoom: buildDataZoom(full.years.length),
+            series: series.map(function (s) {
                 return {
                     name: s.name,
                     type: 'line',
@@ -2847,23 +2964,24 @@
                     symbol: 'circle',
                     symbolSize: 4,
                     lineStyle: { width: 2 },
-                    itemStyle: { color: COLORS[i % COLORS.length] },
+                    itemStyle: { color: scale.color(s.name) },
                     data: s.data
                 };
             })
         });
 
+        chart.csvRows = function () { return ns.yearSeriesCsvRows(full); };
         return chart;
     }
 
     /** Subject Temporal Trends — top subjects by year. */
-    ns.charts.buildSubjectTrends = function (el, data) {
-        return buildStackedArea(el, data, 'subjects');
+    ns.charts.buildSubjectTrends = function (el, data, siteBase, dashboard) {
+        return buildStackedArea(el, data, 'subjects', dashboard);
     };
 
     /** Language × Time — language distribution by year. */
-    ns.charts.buildLanguageTimeline = function (el, data) {
-        return buildStackedArea(el, data, 'languages');
+    ns.charts.buildLanguageTimeline = function (el, data, siteBase, dashboard) {
+        return buildStackedArea(el, data, 'languages', dashboard);
     };
 })();
 ;
@@ -3053,7 +3171,8 @@
             var map = ns.initMap(el, { center: [10, 18], zoom: 1.3 });
             if (!map) return;
 
-            map.on('load', function () {
+            map.on('load', shade);
+            function shade() {
                 loadCountries().then(function (geo) {
                     if (!map || !map.getStyle) return;
                     var ramp = buildRamp();
@@ -3137,8 +3256,9 @@
                         'rv-choropleth-legend');
                 }).catch(function (err) {
                     if (window.console) console.error('Choropleth load failed:', err);
+                    ns.countryError(el, shade);
                 });
-            });
+            }
 
             ns.trackMap(map, create);
             return { resize: function () { map.resize(); } };
@@ -3194,12 +3314,16 @@
 
         var multi = data.series.length > 1;
 
+        function seriesName(s, i) {
+            return s.name || (multi ? ns.fill(ns.t('radarSeries', 'Series {n}'), { n: i + 1 }) : ns.t('radarProfile', 'Profile'));
+        }
+
         chart.setOption({
             tooltip: { confine: true, trigger: 'item' },
             aria: { enabled: true },
             legend: multi ? {
                 bottom: 0,
-                data: data.series.map(function (s, i) { return s.name || ns.fill(ns.t('radarSeries', 'Series {n}'), { n: i + 1 }); }),
+                data: data.series.map(seriesName),
                 textStyle: { color: THEME.text, fontSize: THEME.fontSize }
             } : undefined,
             radar: {
@@ -3220,7 +3344,7 @@
                     var color = COLORS[i % COLORS.length];
                     return {
                         value: s.value,
-                        name: s.name || ns.t('radarProfile', 'Profile'),
+                        name: seriesName(s, i),
                         symbolSize: 4,
                         lineStyle: { color: color, width: 2 },
                         itemStyle: { color: color },
@@ -3230,6 +3354,13 @@
             }]
         });
 
+        // An axis a row, an entity a column.
+        chart.csvRows = function () {
+            return [[ns.t('category', 'Category')].concat(multi ? data.series.map(seriesName) : [ns.t('value', 'Value')])]
+                .concat(data.indicator.map(function (ind, i) {
+                    return [axisLabel(ind.name)].concat(data.series.map(function (s) { return s.value[i]; }));
+                }));
+        };
         return chart;
     };
 })();
@@ -3578,8 +3709,12 @@
                 rows.push(el('strong', null, node.name));
                 var cat = categories[node.category];
                 if (cat) {
-                    var cs = el('span', 'rv-kg-tip-cat', cat.name);
-                    cs.style.color = colorOf(node.category);
+                    // Swatch and ink, not coloured text: see graph-chrome.js.
+                    var cs = el('span', 'rv-kg-tip-cat');
+                    var swatch = el('span', 'rv-kg-legend-swatch');
+                    swatch.style.background = colorOf(node.category);
+                    cs.appendChild(swatch);
+                    cs.appendChild(el('span', null, cat.name));
                     rows.push(cs);
                 }
                 if (d.value) rows.push(el('span', 'rv-kg-tip-meta', countLabel(d.value)));
@@ -3690,16 +3825,19 @@
             ]);
         });
 
+        // Names set upright need about 110px each.
+        var slanted = names.length > 4 || el.clientWidth < names.length * 110;
+
         function render() {
             chart.setOption({
                 tooltip: { confine: true, trigger: 'item' },
                 aria: { enabled: true },
-                grid: { left: 55, right: 18, bottom: names.length > 4 ? 90 : 50, top: 18 },
+                grid: { left: 55, right: 18, bottom: slanted ? 90 : 50, top: 18 },
                 xAxis: {
                     type: 'category', data: names, boundaryGap: true,
                     axisLabel: {
                         color: THEME.textMuted, fontSize: THEME.fontSize, interval: 0,
-                        rotate: names.length > 4 ? 30 : 0,
+                        rotate: slanted ? 30 : 0,
                         formatter: function (v) { return truncateLabel(v, 16); }
                     },
                     axisLine: { lineStyle: { color: THEME.grid } }
@@ -3734,6 +3872,12 @@
 
         render();
         chart._rvRebuild = render;
+        chart.csvRows = function () {
+            return [[
+                ns.t('category', 'Category'), ns.t('boxplotMin', 'min'), ns.t('boxplotQ1', 'Q1'),
+                ns.t('boxplotMedian', 'median'), ns.t('boxplotQ3', 'Q3'), ns.t('boxplotMax', 'max')
+            ]].concat(boxes.map(function (box, i) { return [names[i]].concat(box); }));
+        };
         return chart;
     };
 })();
@@ -3753,8 +3897,8 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
-    var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
+    var THEME = ns.THEME;
+    var initChart = ns.initChart;
 
     ns.charts = ns.charts || {};
 
@@ -3763,21 +3907,26 @@
         var chart = initChart(el);
         chart._noDecal = true;
 
+        // A subject keeps its colour from year to year: ranked over all of
+        // them, not by its place in one (core/categories.js).
+        var nodes = data.buckets.reduce(function (all, bucket) { return all.concat(bucket.nodes); }, []);
+        var scale = ns.categoryScale('timeChord', nodes);
+
+        // Room below for the year slider.
+        var ring = ns.chordRing(el, nodes, 60);
+
         function chordOption(bucket) {
             return {
-                series: [{
+                series: [Object.assign({
                     type: 'graph', layout: 'circular', circular: { rotateLabel: true },
                     roam: true,
-                    label: {
-                        show: true, position: 'right', fontSize: THEME.fontSize - 1,
-                        formatter: function (p) { return truncateLabel(p.name, 18); }
-                    },
+                    label: Object.assign({ show: true, position: 'right', fontSize: THEME.fontSize - 1 }, ring.label),
                     emphasis: { focus: 'adjacency', lineStyle: { width: 4, opacity: 0.9 } },
-                    data: bucket.nodes.map(function (n, i) {
+                    data: bucket.nodes.map(function (n) {
                         return {
                             name: n.name,
-                            symbolSize: Math.max(10, Math.min(40, n.value * 2)),
-                            itemStyle: { color: COLORS[i % COLORS.length] },
+                            symbolSize: ns.chordNodeSize(n),
+                            itemStyle: { color: scale.cycled(n.name) },
                             itemId: n.itemId
                         };
                     }),
@@ -3787,7 +3936,7 @@
                             lineStyle: { width: Math.max(1, Math.min(6, l.value)), curveness: 0.3, opacity: 0.5 }
                         };
                     })
-                }]
+                }, ring.box)]
             };
         }
 
@@ -3824,6 +3973,15 @@
         render();
         chart._rvRebuild = render; // re-resolve theme colours on light/dark toggle
 
+        ns.zoomableGraph(el, chart);
+        // Every year, not only the one on screen.
+        chart.csvRows = function () {
+            return data.buckets.reduce(function (rows, bucket) {
+                return rows.concat(ns.linkCsvRows(bucket.links).slice(1).map(function (row) {
+                    return [String(bucket.year)].concat(row);
+                }));
+            }, [[ns.t('year', 'Year')].concat(ns.linkCsvRows([])[0])]);
+        };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) {
                 window.location.href = ns.itemUrl(siteBase, p.data.itemId);
@@ -3847,15 +4005,26 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
+    var THEME = ns.THEME;
 
     ns.charts = ns.charts || {};
 
-    ns.charts.buildSemanticScatter = function (el, data, siteBase) {
+    ns.charts.buildSemanticScatter = function (el, data, siteBase, dashboard) {
         var groups = data && Array.isArray(data.groups) ? data.groups : [];
         var points = data && Array.isArray(data.points) ? data.points : [];
         if (!groups.length || points.length < 3) return;
         var chart = ns.initChart(el);
+
+        // Groups that are the page's resource types take the colours its other
+        // charts give them; series and playlists take the palette in order.
+        // Groups past the largest few arrive already folded into "Other".
+        var types = ns.categoryScale('similarity', null, dashboard);
+        var other = ns.snapshotText('Other');
+        var typed = groups.every(function (name) { return name === other || types.has(name); });
+        function groupColor(name, index) {
+            if (typed) return name === other && !types.has(name) ? THEME.muted : types.color(name);
+            return ns.COLORS[index % ns.COLORS.length];
+        }
 
         var series = [];
         groups.forEach(function (name, index) {
@@ -3868,7 +4037,7 @@
                     large: true,
                     largeThreshold: 800,
                     symbolSize: 9,
-                    itemStyle: { color: COLORS[index % COLORS.length], opacity: faint ? 0.2 : 0.78 },
+                    itemStyle: { color: groupColor(name, index), opacity: faint ? 0.2 : 0.78 },
                     emphasis: { focus: 'series', scale: 1.5 },
                     data: rows.map(function (p) {
                         return { value: [p[1], p[2]], _itemId: p[0], title: p[5], group: name };
@@ -3898,12 +4067,10 @@
             grid: { left: 12, right: 12, top: 12, bottom: 56 },
             xAxis: { type: 'value', show: false, scale: true },
             yAxis: { type: 'value', show: false, scale: true },
-            dataZoom: [
-                { type: 'inside', xAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true },
-                { type: 'inside', yAxisIndex: 0, filterMode: 'none', zoomOnMouseWheel: 'ctrl', moveOnMouseMove: true }
-            ],
+            dataZoom: ns.pointMap.dataZoom(points.map(function (p) { return { x: p[1], y: p[2] }; }), chart),
             series: series
         });
+        ns.pointMap.followFullscreen(chart);
         // The coordinates carry no units, so the table lists the records by
         // type instead of series/category/value rows of x | y pairs.
         chart.csvRows = function () {

@@ -49,12 +49,16 @@
         var xCategories = option.xAxis && option.xAxis[0] && option.xAxis[0].data || [];
         var yCategories = option.yAxis && option.yAxis[0] && option.yAxis[0].data || [];
         var categories = xCategories.length ? xCategories : yCategories;
-        var rows = [[
-            ns.t('series', 'Series'),
+        // A chart with one unnamed series has no series to tell apart; ECharts
+        // gives it a placeholder name with a null character in it.
+        var named = function (series) { return !!series.name && String(series.name).indexOf('\u0000') === -1; };
+        var list = option.series || [];
+        var withSeries = list.length > 1 || list.some(named);
+        var rows = [(withSeries ? [ns.t('series', 'Series')] : []).concat([
             ns.t('category', 'Category'),
             ns.t('value', 'Value')
-        ]];
-        (option.series || []).forEach(function (series) {
+        ])];
+        list.forEach(function (series) {
             (series.data || []).forEach(function (point, index) {
                 var raw = point && typeof point === 'object' && !Array.isArray(point)
                     ? point.value : point;
@@ -62,15 +66,49 @@
                     ? point.name : (categories[index] != null ? categories[index] : index + 1);
                 var value = Array.isArray(raw) ? raw.join(' | ') : raw;
                 if (value == null || typeof value === 'object') value = JSON.stringify(value == null ? '' : value);
-                rows.push([series.name || series.type || '', name, value]);
+                // The category as text: a year is not a count to group into "2,019".
+                rows.push((withSeries ? [named(series) ? series.name : ''] : []).concat([String(name), value]));
             });
         });
         return rows;
     };
 
+    /** Rows for a ranked or proportional chart: one named entry a row, with its value. */
+    ns.entryCsvRows = function (entries, nameLabel) {
+        return [[nameLabel || ns.t('category', 'Category'), ns.t('value', 'Value')]]
+            .concat(entries.map(function (e) { return [String(e.name == null ? '' : e.name), e.value]; }));
+    };
+
+    /** Rows for a stack over time: a row per year, a column per series. */
+    ns.yearSeriesCsvRows = function (data) {
+        return [[ns.t('year', 'Year')].concat(data.series.map(function (s) { return s.name; }))]
+            .concat(data.years.map(function (year, i) {
+                return [String(year)].concat(data.series.map(function (s) { return s.data[i] || 0; }));
+            }));
+    };
+
+    /**
+     * Rows for a network or a flow: one connection a row. Links name their
+     * ends, as in every node-link payload of the module.
+     */
+    ns.linkCsvRows = function (links) {
+        return [[ns.t('source', 'Source'), ns.t('target', 'Target'), ns.t('value', 'Value')]]
+            .concat((links || []).map(function (l) { return [l.source, l.target, l.value == null ? 1 : l.value]; }));
+    };
+
+    /**
+     * The whole items a hierarchy node stands for: its own `items` when the
+     * snapshot counts them apart from the size it is drawn at (`value`, which
+     * can then be a fraction), else that size.
+     */
+    ns.nodeItems = function (node, drawn) {
+        var items = node && node.items != null && isFinite(Number(node.items)) ? node.items : drawn;
+        return Math.round(Number(items) || 0);
+    };
+
     /**
      * Rows for a hierarchy chart (treemap, sunburst): every node, parents
-     * first, under one column per level, with its value. A parent without a
+     * first, under one column per level, with its items (ns.nodeItems). A parent without a
      * value of its own counts its children's, as the chart draws it. The
      * generic series walk above would list the top level only.
      *
@@ -89,9 +127,10 @@
                 body.push(row);
                 var below = walk(node.children, here);
                 var own = Number(Array.isArray(node.value) ? node.value[0] : node.value);
-                row[1] = isFinite(own) && node.value != null ? own : below;
+                var drawn = isFinite(own) && node.value != null ? own : below;
+                row[1] = ns.nodeItems(node, drawn);
                 depth = Math.max(depth, here.length);
-                sum += row[1];
+                sum += drawn;
             });
             return sum;
         }
@@ -114,6 +153,10 @@
         if (rows.length < 2) return;
         var csvCell = function (value) {
             var text = String(value == null ? '' : value);
+            // A spreadsheet runs a cell that opens with one of these as a
+            // formula, and a title is anyone's text: the apostrophe makes it
+            // text again. Numbers, negative ones too, stay numbers.
+            if (/^[=+\-@\t\r]/.test(text) && !(text.trim() !== '' && isFinite(Number(text)))) text = "'" + text;
             return '"' + text.replace(/"/g, '""') + '"';
         };
         var csv = '\ufeff' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
@@ -179,7 +222,8 @@
     /**
      * Mount the collapsed "Data table" disclosure at the foot of `panel`.
      * `rowsFn` returns the current rows (header first); with fewer than two
-     * there is nothing to tabulate and nothing is mounted.
+     * there is nothing to tabulate and nothing is mounted. `caption` is the
+     * table's name, or a function returning it when it can change.
      */
     ns.attachDataTable = function (panel, rowsFn, caption) {
         if (!panel || panel.querySelector('.rv-data-table')) return;
@@ -189,9 +233,22 @@
         details.appendChild(summary);
         details.addEventListener('toggle', function () {
             if (!details.open) return;
-            ns.setChildren(details, [summary, ns.buildDataTable(rowsFn() || [], caption)]);
+            ns.setChildren(details, [summary, ns.buildDataTable(rowsFn() || [], typeof caption === 'function' ? caption() : caption)]);
         });
         panel.appendChild(details);
+    };
+
+    /**
+     * What a panel shows right now, for the saved file and the data table: its
+     * heading and, on a tabbed panel, the tab that is open. Read when needed,
+     * never kept: a tab or a renamed heading would leave the old name behind.
+     */
+    ns.panelName = function (panel) {
+        var title = panel.querySelector('h3');
+        var name = title ? (title.textContent || '').trim() : '';
+        var tab = panel.querySelector('.rv-chart-tab[aria-pressed="true"]');
+        var label = tab && tab.getAttribute('data-label');
+        return label && label !== name ? (name ? name + ' – ' : '') + label : name;
     };
 
     /**
@@ -297,16 +354,17 @@
      *
      * Two kinds qualify: an ECharts chart whose `dataZoom` pans and zooms it
      * (the semantic scatters, `_zoomable`), where each step halves or doubles
-     * the visible window around its centre, and an adapter with its own
-     * `zoomBy(factor)` and `resetView()` (the d3-force networks).
+     * the visible window around its centre, and one with its own `zoomBy(factor)`
+     * and `resetView()` (the d3-force networks, the ECharts ones by ns.zoomableGraph).
      */
     function attachZoom(panel, chart) {
         if (panel.querySelector('.rv-chart-toolbar [data-action="zoom-in"]')) return;
+        var live = liveChart(chart);
         var actions = typeof chart.zoomBy === 'function' ? {
-            zoomIn: function () { chart.zoomBy(1.5); },
-            zoomOut: function () { chart.zoomBy(1 / 1.5); },
-            reset: function () { chart.resetView(); }
-        } : dataZoomActions(chart);
+            zoomIn: function () { live().zoomBy(1.5); },
+            zoomOut: function () { live().zoomBy(1 / 1.5); },
+            reset: function () { live().resetView(); }
+        } : dataZoomActions(live);
         var buttons = [
             ['zoom-in', ns.ICONS.zoomIn, ns.t('zoomIn', 'Zoom in'), actions.zoomIn],
             ['zoom-out', ns.ICONS.zoomOut, ns.t('zoomOut', 'Zoom out'), actions.zoomOut],
@@ -321,12 +379,19 @@
         ns.addToChartToolbar(panel, 'zoom', buttons);
     }
 
-    function dataZoomActions(chart) {
+    /**
+     * A light/dark switch or a tab replaces the ECharts instance in the same
+     * container, so a toolbar acts on whichever one is live when it is used.
+     */
+    function liveChart(chart) {
         var dom = typeof chart.getDom === 'function' ? chart.getDom() : null;
-        var live = function () {
+        return function () {
             var current = dom && window.echarts && echarts.getInstanceByDom(dom);
             return current && !current.isDisposed() ? current : chart;
         };
+    }
+
+    function dataZoomActions(live) {
         function step(factor) {
             var target = live();
             (target.getOption().dataZoom || []).forEach(function (zoom, index) {
@@ -351,13 +416,7 @@
 
     function attachExports(panel, chart) {
         if (panel.querySelector('.rv-chart-toolbar [data-action="save"]')) return;
-        // A dashboard rebuild (light/dark switch) replaces the ECharts instance
-        // in the same container; the buttons act on whichever one is live.
-        var dom = typeof chart.getDom === 'function' ? chart.getDom() : null;
-        var live = function () {
-            var current = dom && window.echarts && echarts.getInstanceByDom(dom);
-            return current && !current.isDisposed() ? current : chart;
-        };
+        var live = liveChart(chart);
         var showDecal = !chart._noDecal;
         var decalTitle = ns._decalEnabled
             ? ns.t('hidePatterns', 'Hide the fill patterns')
@@ -365,8 +424,7 @@
         var saveTitle = ns.t('saveImage', 'Save this chart as an image');
         var csvTitle = ns.t('downloadCsv', 'Download data (CSV)');
         var hasCsv = ns.chartCsvRows(chart).length > 1;
-        var title = panel.querySelector('h3');
-        var panelTitle = title ? (title.textContent || '').trim() : '';
+        var name = function () { return ns.panelName(panel); };
         var buttons = document.createElement('div');
         // eslint-disable-next-line no-unsanitized/property -- icon constants + escaped titles
         buttons.innerHTML = (showDecal
@@ -384,20 +442,19 @@
         var exports = Array.prototype.slice.call(buttons.children);
         ns.addToChartToolbar(panel, 'export', exports);
         if (hasCsv && !chart._noDataTable) {
-            ns.attachDataTable(panel, function () { return ns.chartCsvRows(live()); }, panelTitle);
+            ns.attachDataTable(panel, function () { return ns.chartCsvRows(live()); }, name);
         }
         exports.forEach(function (btn) { btn.addEventListener('click', onExport); });
         function onExport(e) {
             var btn = e.currentTarget;
-            var name = panelTitle || 'chart';
             if (btn.dataset.action === 'save') {
                 var url = live().getDataURL({ pixelRatio: 2, backgroundColor: ns.exportBg() });
                 var a = document.createElement('a');
                 a.href = url;
-                a.download = name.replace(/[\\/:*?"<>|]+/g, '-') + '.png';
+                a.download = (name() || 'chart').replace(/[\\/:*?"<>|]+/g, '-') + '.png';
                 a.click();
             } else if (btn.dataset.action === 'csv') {
-                ns.downloadChartCsv(live(), name);
+                ns.downloadChartCsv(live(), name() || 'chart');
             } else if (btn.dataset.action === 'decal') {
                 ns.toggleDecals();
             }

@@ -27,8 +27,21 @@ workflow publishes it as the notes of the GitHub release
 - **Similar Items no longer requests a file that does not exist** on items without similar records.
 - **Administration.** A rejected configuration form keeps what was typed (a pasted GitHub token has to be pasted again); the maintenance page's buttons work for 12 hours instead of ten minutes; editors get no link to a job log or configuration page Omeka refuses them; the menu entry has an icon; and the block editor's labels belong to their fields.
 
+- **A click on a map's place opens that place**, not the line that ends there. Photos taken at one place open together from the photo map.
+- **Data tables and CSV files.** Years read "2019", not "2,019". Networks, flows, keyword chords, box plots and profiles have a table and a CSV file too. A title that looks like a formula is neutralised in the CSV.
+- **Printing.** Charts further down the page no longer print blank, and a panel with tabs prints the open one. A map or word cloud not yet drawn when printing starts can still be missing.
+- **Readable in light mode.** The names of types stand in the text colour beside a coloured dot, and switched-off filters have enough contrast.
+- **Hidden means hidden.** Hiding a type in the knowledge graph also clears its selected node, and the Entity Network's summary lists only the connections its filters show.
+- **A failure says so.** When country shading or an item's location map cannot load, the panel shows a message and "Try again"; a code that could not be copied is no longer announced as copied.
+- **The page scrolls past every graph and similarity map**, with the wheel or one finger. Ctrl (Command on a Mac) and scroll, two fingers or the toolbar buttons zoom.
+- **Years without records keep their place** in time charts and in the sibling sparkline. A gap of more than 100 years stays closed.
+- On phones, chart titles take their own line and keyword labels are no longer cut off. Compare keeps the keyboard focus when the type changes, and its search ignores accents. Map pins are named after their places, What's New dates follow the page's language, and the lightbox shows the thumbnail when a browser cannot display the original.
+
 ### Changed
 
+- **One colour per category.** A resource type or language keeps its colour across a page's charts and on both sides of Compare. Categories beyond the available colours are drawn as "Other"; the data table still lists them all.
+- **The similarity maps open on the bulk of their records**, not on a few far-off dots, and a search on Records by similarity marks the record it finds. "Show everything again" brings in the rest.
+- Map clusters count items, not places, and the areas of the bubbles follow the counts. Tags in the Entity Network are drawn as rings, to tell them from subjects. The photo grid reads across its rows. Switchers share one style.
 - **A smaller home page.** The Collection Overview's data file carries only what that block draws, and the titles in map popups are sent once per dashboard instead of once per place.
 - The job log says when a prepared word list is too old to use, instead of dropping it silently.
 

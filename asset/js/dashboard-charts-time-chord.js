@@ -11,8 +11,8 @@
     'use strict';
 
     var ns = window.RV;
-    var THEME = ns.THEME, COLORS = ns.COLORS;
-    var initChart = ns.initChart, truncateLabel = ns.truncateLabel;
+    var THEME = ns.THEME;
+    var initChart = ns.initChart;
 
     ns.charts = ns.charts || {};
 
@@ -21,21 +21,26 @@
         var chart = initChart(el);
         chart._noDecal = true;
 
+        // A subject keeps its colour from year to year: ranked over all of
+        // them, not by its place in one (core/categories.js).
+        var nodes = data.buckets.reduce(function (all, bucket) { return all.concat(bucket.nodes); }, []);
+        var scale = ns.categoryScale('timeChord', nodes);
+
+        // Room below for the year slider.
+        var ring = ns.chordRing(el, nodes, 60);
+
         function chordOption(bucket) {
             return {
-                series: [{
+                series: [Object.assign({
                     type: 'graph', layout: 'circular', circular: { rotateLabel: true },
                     roam: true,
-                    label: {
-                        show: true, position: 'right', fontSize: THEME.fontSize - 1,
-                        formatter: function (p) { return truncateLabel(p.name, 18); }
-                    },
+                    label: Object.assign({ show: true, position: 'right', fontSize: THEME.fontSize - 1 }, ring.label),
                     emphasis: { focus: 'adjacency', lineStyle: { width: 4, opacity: 0.9 } },
-                    data: bucket.nodes.map(function (n, i) {
+                    data: bucket.nodes.map(function (n) {
                         return {
                             name: n.name,
-                            symbolSize: Math.max(10, Math.min(40, n.value * 2)),
-                            itemStyle: { color: COLORS[i % COLORS.length] },
+                            symbolSize: ns.chordNodeSize(n),
+                            itemStyle: { color: scale.cycled(n.name) },
                             itemId: n.itemId
                         };
                     }),
@@ -45,7 +50,7 @@
                             lineStyle: { width: Math.max(1, Math.min(6, l.value)), curveness: 0.3, opacity: 0.5 }
                         };
                     })
-                }]
+                }, ring.box)]
             };
         }
 
@@ -82,6 +87,15 @@
         render();
         chart._rvRebuild = render; // re-resolve theme colours on light/dark toggle
 
+        ns.zoomableGraph(el, chart);
+        // Every year, not only the one on screen.
+        chart.csvRows = function () {
+            return data.buckets.reduce(function (rows, bucket) {
+                return rows.concat(ns.linkCsvRows(bucket.links).slice(1).map(function (row) {
+                    return [String(bucket.year)].concat(row);
+                }));
+            }, [[ns.t('year', 'Year')].concat(ns.linkCsvRows([])[0])]);
+        };
         chart.on('click', function (p) {
             if (p.dataType === 'node' && p.data.itemId && siteBase && ns.confirmOpen(chart, p)) {
                 window.location.href = ns.itemUrl(siteBase, p.data.itemId);

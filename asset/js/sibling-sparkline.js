@@ -16,20 +16,8 @@
     // Updated in place by ns.readTheme(), so a rebuild reads the new tokens.
     var THEME = ns.THEME;
 
-    /**
-     * Every year from the first to the last: the axis has a place for each year
-     * it is given, so leaving out the ones without items would draw a gap of ten
-     * years as wide as one. (ns.fillYears does it for the dashboards.)
-     */
-    function fillYears(years) {
-        if (ns.fillYears) return ns.fillYears(years);
-        var out = [];
-        for (var y = Number(years[0]); y <= Number(years[years.length - 1]); y++) out.push(String(y));
-        return out;
-    }
-
     function render(container, block, timeline, itemYear, projectName, siteBase, projectId) {
-        var years = fillYears(Object.keys(timeline).sort()).map(String);
+        var years = ns.fillYears(Object.keys(timeline).sort()).map(String);
         block.hidden = false;
         var text = (projectName || ns.t('thisProject', 'This project')) + ns.COLON
             + ns.t('itemsPerYear', 'items per year');

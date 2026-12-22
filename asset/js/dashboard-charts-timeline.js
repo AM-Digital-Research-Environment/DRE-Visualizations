@@ -17,8 +17,8 @@
         var raw = (typeof data === 'object' && !Array.isArray(data)) ? data : null;
         if (!raw || !Object.keys(raw).length) return;
         var chart = initChart(el);
-        var years = Object.keys(raw).sort();
-        var values = years.map(function (y) { return raw[y]; });
+        var years = ns.fillYears(Object.keys(raw).sort());
+        var values = years.map(function (y) { return raw[y] || 0; });
 
         var zoom = buildDataZoom(years.length);
         chart.setOption({
@@ -42,6 +42,10 @@
                 barMaxWidth: THEME.barMaxWidthWide
             }]
         });
+        chart.csvRows = function () {
+            return [[ns.t('year', 'Year'), ns.t('radarAxis.items', 'Items')]]
+                .concat(years.map(function (y, i) { return [y, values[i]]; }));
+        };
         return chart;
     };
 })();

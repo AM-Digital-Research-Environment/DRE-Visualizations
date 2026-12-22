@@ -136,7 +136,7 @@
             data.slice().sort(function (a, b) {
                 return catIdx[a.category] - catIdx[b.category] || a.value - b.value;
             }).forEach(function (d) {
-                rows.push([d.category, d.label, d.value, d.size]);
+                rows.push([d.category, d.label, String(d.value), d.size]);
             });
             return rows;
         };

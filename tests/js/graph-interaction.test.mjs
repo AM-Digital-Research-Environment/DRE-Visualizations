@@ -2,7 +2,7 @@
  * How the graphs and the point maps answer a reader: the force graph's pointer,
  * wheel and category toggles (graph-force.js), the Entity Network's search box
  * and press target (entity-graph-ui.js), and what the similarity maps open on
- * and search (point-map.js). Each file runs in a node:vm sandbox on the fake DOM.
+ * and search (core/point-map.js). Each file runs in a node:vm sandbox on the fake DOM.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -205,7 +205,7 @@ test('an item location map that cannot load says so and offers another try', asy
 const spread = Array.from({ length: 200 }, (_, i) => i / 20);   // 0 … 9.95
 
 test('a map with a few far outliers opens on the others; any other on everything', () => {
-  const { ns } = sandbox(['point-map.js']);
+  const { ns } = sandbox(['core/point-map.js']);
   assert.equal(ns.pointMap.openingRange(spread), null);
   assert.equal(ns.pointMap.openingRange([5]), null);
   const [from, to] = ns.pointMap.openingRange([...spread, 80]);
@@ -224,7 +224,7 @@ test('a map with a few far outliers opens on the others; any other on everything
 });
 
 test('on a touch screen one finger scrolls the page past the map, except in fullscreen', () => {
-  const { ns, window, document } = sandbox(['point-map.js']);
+  const { ns, window, document } = sandbox(['core/point-map.js']);
   window.matchMedia = () => ({ matches: true });
   const surface = document.body.appendChild(document.createElement('div'));
   const chart = surface.appendChild(document.createElement('div'));
@@ -240,7 +240,7 @@ test('on a touch screen one finger scrolls the page past the map, except in full
 });
 
 test('choosing a point outside the window shows everything', () => {
-  const { ns } = sandbox(['point-map.js']);
+  const { ns } = sandbox(['core/point-map.js']);
   const actions = [];
   const chart = {
     getOption: () => ({ dataZoom: [{ startValue: 0, endValue: 10 }, { startValue: 0, endValue: 10 }] }),
@@ -254,7 +254,7 @@ test('choosing a point outside the window shows everything', () => {
 
 test('the title search ignores accents, says how many match and closes on Escape and on leaving', async () => {
   const said = [];
-  const { ns, document } = sandbox(['point-map.js'], { announce: (message) => said.push(message), formatNumber: String });
+  const { ns, document } = sandbox(['core/point-map.js'], { announce: (message) => said.push(message), formatNumber: String });
   const items = Array.from({ length: 11 }, (_, i) => ({ title: `Côte d’Ivoire ${i + 1}` }));
   const picked = [];
   const box = ns.pointMap.search({

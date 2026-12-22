@@ -140,6 +140,62 @@
     };
 
     /**
+     * The items behind one row of a place list, as [{ id, title }]. A snapshot
+     * gives a row their ids (`itemIds`) and the titles once for the whole
+     * dashboard (`itemTitles`), because an item is held in one place and comes
+     * from several; an older one repeats `items` on every row.
+     */
+    ns.rowItems = function (row, dashboard) {
+        if (!row) return [];
+        if (!Array.isArray(row.itemIds)) return row.items || [];
+        var titles = (dashboard && dashboard.itemTitles) || {};
+        return row.itemIds.map(function (id) {
+            return { id: id, title: titles[id] == null ? '#' + id : String(titles[id]) };
+        });
+    };
+
+    // A gap longer than this stays closed: one record dated 1200, or 2190 for
+    // 1990 by a slip, would otherwise squeeze every other year into a sliver.
+    var MAX_YEAR_GAP = 100;
+
+    /**
+     * Every year from the first to the last, as strings in order, so a time
+     * axis shows a year without records as a gap instead of setting 1998
+     * beside 2011. Keys that are not all plain years come back as they are.
+     */
+    ns.fillYears = function (years) {
+        var keys = (years || []).map(String);
+        if (!keys.length || !keys.every(function (key) { return /^\d{4}$/.test(key); })) return keys;
+        var sorted = keys.map(Number).sort(function (a, b) { return a - b; });
+        var full = [];
+        sorted.forEach(function (year, i) {
+            var last = i ? sorted[i - 1] : year - 1;
+            if (year === last) return;
+            for (var y = year - last > MAX_YEAR_GAP ? year : last + 1; y <= year; y++) full.push(String(y).padStart(4, '0'));
+        });
+        return full;
+    };
+
+    /** `{ years, series: [{ name, data }] }` over ns.fillYears(years), zero in the added years. */
+    ns.fillYearSeries = function (data) {
+        var at = {};
+        data.years.forEach(function (year, i) { at[year] = i; });
+        var years = ns.fillYears(data.years);
+        return {
+            years: years,
+            series: data.series.map(function (s) {
+                return Object.assign({}, s, {
+                    data: years.map(function (year) {
+                        // The key back from "0987" is the number 987's.
+                        var i = at[year] === undefined ? at[Number(year)] : at[year];
+                        return (i === undefined ? 0 : s.data[i]) || 0;
+                    })
+                });
+            })
+        };
+    };
+
+    /**
      * A public item page URL. The id is URI-encoded, so the result is safe in
      * an href; inside HTML markup it still goes through ns.escapeHtml.
      */
@@ -930,6 +986,151 @@
 })();
 ;
 
+/* ---- js/core/categories.js ---- */
+/**
+ * Dashboard core: one colour per category, keyed by the category's NAME.
+ *
+ * A builder that colours its slices or series by their position gives the same
+ * thing two colours as soon as two charts sort differently: "Book chapter" was
+ * one hue in the pie of publication types and another in the timeline under
+ * it, and French another on each side of a comparison. Here every chart of a
+ * page that counts the same kind of thing asks one scale, ranked from the
+ * whole dashboard, which name takes which palette colour.
+ *
+ * The palette holds as many categories as it has colours. A chart that tells
+ * its categories apart by colour alone (a pie, a stack) must not start again
+ * at the first one, so it draws the rest as a single muted "Other"
+ * (ns.foldCategories) and lists them in full in its table and CSV.
+ *
+ * Source file of the generated asset/js/dashboard-core.js (see base.js).
+ */
+(function () {
+    'use strict';
+
+    var ns = window.RV = window.RV || {};
+
+    // Data keys that count the same kind of thing. The first list a chart's key
+    // is found in ranks its categories; a key in none is ranked on its own.
+    var VOCABULARIES = [
+        ['types', 'topResourceTypes', 'stackedTimeline'],
+        ['languages', 'topLanguages', 'languageTimeline'],
+        ['subjects', 'topSubjects', 'subjectTrends', 'coSubjects']
+    ];
+    // Charts that take their colours from a vocabulary without ranking it: a
+    // sunburst counts an item once per language and subject.
+    var READS = { sunburst: 'types', similarity: 'types' };
+
+    /** name → total, for the shapes a categorical chart's data takes. */
+    function totalsOf(data) {
+        var totals = {};
+        function add(name, value) {
+            totals[name] = (Object.prototype.hasOwnProperty.call(totals, name) ? totals[name] : 0) + (Number(value) || 0);
+        }
+        if (data && Array.isArray(data.series)) {
+            data.series.forEach(function (s) {
+                add(s.name, (s.data || []).reduce(function (sum, v) { return sum + (Number(v) || 0); }, 0));
+            });
+        } else {
+            ns.toEntries(data).forEach(function (entry) { if (entry) add(entry.name, entry.value); });
+        }
+        return totals;
+    }
+
+    /**
+     * The colour scale of one chart.
+     *
+     * @param {string} key        the chart's data key ('types', 'stackedTimeline', …)
+     * @param {*} data            the chart's own data, ranked when the dashboard
+     *                            says nothing about `key`
+     * @param {Object} [dashboard] the whole dashboard, or in Compare what
+     *                            ns.comparedCategories made of both
+     * @returns {{has: function, rank: function, folds: function, color: function, cycled: function}}
+     *          `color` is muted past the palette's end; `cycled` starts the
+     *          palette again, for a chart whose axis names every bar anyway.
+     *          Colours are read when asked for, so a light/dark rebuild follows.
+     */
+    ns.categoryScale = function (key, data, dashboard) {
+        var from = READS[key] || key;
+        var keys = VOCABULARIES.filter(function (group) { return group.indexOf(from) >= 0; })[0] || [from];
+        var sources = keys.filter(function (k) { return dashboard && dashboard[k]; })
+            .map(function (k) { return dashboard[k]; });
+        if (!sources.length) sources = [data];
+        // The same items counted twice, not two sets of items: the larger
+        // total ranks the name, never their sum.
+        var best = {};
+        sources.forEach(function (source) {
+            var totals = totalsOf(source);
+            Object.keys(totals).forEach(function (name) {
+                best[name] = Object.prototype.hasOwnProperty.call(best, name) ? Math.max(best[name], totals[name]) : totals[name];
+            });
+        });
+        // By name on a tie, so the order the names were met in never matters.
+        var names = Object.keys(best).sort(function (a, b) { return best[b] - best[a] || (a < b ? -1 : 1); });
+        var ranks = {};
+        names.forEach(function (name, i) { ranks[name] = i; });
+        function has(name) { return Object.prototype.hasOwnProperty.call(ranks, name); }
+        function rank(name) { return has(name) ? ranks[name] : names.length; }
+        function folds(name) { return rank(name) >= ns.COLORS.length; }
+        return {
+            has: has,
+            rank: rank,
+            folds: folds,
+            color: function (name) { return folds(name) ? ns.THEME.muted : ns.COLORS[rank(name)]; },
+            cycled: function (name) { return ns.COLORS[rank(name) % ns.COLORS.length]; }
+        };
+    };
+
+    /**
+     * The categories a chart tells apart by colour, in rank order, with those
+     * past the palette's end merged into one "Other", last. A lone one keeps
+     * its name: it is no less precise than "Other", and takes the same colour.
+     *
+     * @param {Array<{name: string}>} list    slices or series
+     * @param {Object} scale                  from ns.categoryScale
+     * @param {function(Array): Object} merge the fields of "Other" from the
+     *                                        categories it stands for
+     */
+    ns.foldCategories = function (list, scale, merge) {
+        var ordered = list.slice().sort(function (a, b) { return scale.rank(a.name) - scale.rank(b.name); });
+        var kept = ordered.filter(function (entry) { return !scale.folds(entry.name); });
+        var tail = ordered.slice(kept.length);
+        if (tail.length < 2) return ordered;
+        return kept.concat([Object.assign({ name: ns.t('otherCategories', 'Other') }, merge(tail))]);
+    };
+
+    /** `merge` for the series of a stack: their values added up, year by year. */
+    ns.sumSeries = function (tail) {
+        return {
+            data: tail[0].data.map(function (_, i) {
+                return tail.reduce(function (sum, s) { return sum + (Number(s.data[i]) || 0); }, 0);
+            })
+        };
+    };
+
+    /**
+     * What Compare hands its charts as "the whole dashboard": the categories of
+     * both sides under each of `keys`, so A and B share one scale. Each side
+     * counts in shares of its own total; ranked by count, the categories of a
+     * project of twenty items would all fold beside one of two thousand.
+     */
+    ns.comparedCategories = function (left, right, keys) {
+        var merged = {};
+        [left, right].forEach(function (side) {
+            keys.forEach(function (key) {
+                if (!side || !side[key]) return;
+                var totals = totalsOf(side[key]);
+                var names = Object.keys(totals);
+                var sum = names.reduce(function (acc, name) { return acc + totals[name]; }, 0) || 1;
+                merged[key] = (merged[key] || []).concat(names.map(function (name) {
+                    return { name: name, value: totals[name] / sum };
+                }));
+            });
+        });
+        return merged;
+    };
+})();
+;
+
 /* ---- js/core/data.js ---- */
 /**
  * Dashboard core: where module assets and generated data live, and the one
@@ -1503,7 +1704,8 @@
             el._rvPointerTracked = true;
             el.addEventListener('pointerdown', function (e) { el._rvPointer = e.pointerType; }, { capture: true, passive: true });
         }
-        if (ns.prefersReducedMotion()) chart.setOption({ animation: false });
+        // ns._still: a print is waiting for this chart (dashboard.js buildForPrint).
+        if (ns.prefersReducedMotion() || ns._still) chart.setOption({ animation: false });
         var label = ns.labelChart(el);
         // ECharts writes its own generic aria-label ("This is a chart…") on the
         // container once a builder enables `aria`; a description replaces it.
@@ -1574,6 +1776,7 @@
     ns.buildChart = function (build) {
         var chart = build();
         if (chart && typeof chart.setOption === 'function' && typeof chart._rvRebuild !== 'function') {
+            chart._rvReplaced = true;
             chart._rvRebuild = function () {
                 // The rebuild re-inits the same container, which still carries
                 // the name ns.labelChart gave it; labelChart would then skip it,
@@ -1584,6 +1787,12 @@
                 if (!chart.isDisposed()) chart.dispose();
                 ns.buildChart(build);
             };
+        }
+        // The fill patterns are one switch for the page: a chart that is built
+        // after it was thrown (below the fold, a tab, a light/dark switch)
+        // starts with them.
+        if (chart && ns._decalEnabled && !chart._noDecal && typeof chart.setOption === 'function') {
+            chart.setOption({ aria: { enabled: true, decal: { show: true } } });
         }
         return chart;
     };
@@ -1793,7 +2002,9 @@
         // _reapplyThemeStyles then overrides the stale colours getOption() pinned.
         ns._allCharts.forEach(function (c) {
             try {
-                c.setTheme(ns._echartsTheme);
+                // An instance about to be replaced needs no new theme: setTheme
+                // would lay the whole chart out once more to throw it away.
+                if (!c._rvReplaced) c.setTheme(ns._echartsTheme);
                 if (typeof c._rvRebuild === 'function') {
                     c._rvRebuild();
                     // A dashboard rebuild disposes this instance and builds a
@@ -1828,13 +2039,63 @@
     /*  Builder helpers                                                    */
     /* ------------------------------------------------------------------ */
 
-    /** Build a dataZoom config (slider + scroll) for timeline-type charts. */
+    /**
+     * Build a dataZoom config (slider + Ctrl + scroll) for timeline-type
+     * charts. A plain scroll belongs to the page: these charts are as wide as
+     * the text, so one that took it would stop the reader at every timeline.
+     */
     ns.buildDataZoom = function (count) {
         if (count <= 15) return [];
         return [
             { type: 'slider', start: 0, end: 100, bottom: 8, height: 22 },
-            { type: 'inside' }
+            { type: 'inside', zoomOnMouseWheel: 'ctrl' }
         ];
+    };
+
+    /**
+     * Zoom for an ECharts graph (`roam: true`, series 0): the panel's zoom
+     * buttons (core/toolbar.js, through `zoomBy` and `resetView`), and a wheel
+     * that leaves a plain scroll to the page. ECharts has no such setting for a
+     * graph, so the event is stopped on its way down to it, unless Ctrl or ⌘ is
+     * held or the panel fills the screen, where there is no page to scroll.
+     *
+     * @param {HTMLElement} el   the chart container
+     * @param {Object} chart     the ECharts instance
+     * @param {number} [zoom]    the zoom the chart opens at (default 1)
+     */
+    ns.zoomableGraph = function (el, chart, zoom) {
+        chart.zoomBy = function (factor) {
+            chart.dispatchAction({
+                type: 'graphRoam', seriesIndex: 0, zoom: factor,
+                originX: el.clientWidth / 2, originY: el.clientHeight / 2
+            });
+        };
+        chart.resetView = function () { chart.setOption({ series: [{ zoom: zoom || 1, center: null }] }); };
+
+        // Said once over the chart, as the maps and the canvas graphs say it.
+        // Hidden from assistive technology: it answers a mouse gesture, and
+        // the zoom buttons work without one.
+        var mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+        var hint = ns.el('div', 'rv-graph-wheel-hint');
+        hint.appendChild(ns.el('span', null, mac
+            ? ns.t('graphGestureMac', 'Use ⌘ + scroll to zoom the graph')
+            : ns.t('graphGestureWindows', 'Use Ctrl + scroll to zoom the graph')));
+        hint.setAttribute('aria-hidden', 'true');
+        el.appendChild(hint);
+        // ECharts empties the container for each instance, the hint with it;
+        // the listener stays and speaks through the current one.
+        el._rvWheelHint = hint;
+        if (el._rvWheelGate) return;
+        el._rvWheelGate = true;
+        var timer = 0;
+        el.addEventListener('wheel', function (e) {
+            var on = !e.ctrlKey && !e.metaKey && !el.closest('.rv-fullscreen');
+            if (on) e.stopPropagation();
+            // A sideways swipe is not an attempt to zoom.
+            el._rvWheelHint.classList.toggle('rv-graph-wheel-hint-on', on && Math.abs(e.deltaY) > Math.abs(e.deltaX));
+            clearTimeout(timer);
+            timer = setTimeout(function () { el._rvWheelHint.classList.remove('rv-graph-wheel-hint-on'); }, 1400);
+        }, { capture: true, passive: true });
     };
 
     /**
@@ -2567,6 +2828,36 @@
         featureMatch: featureMatch
     };
 
+    /**
+     * Say under a map that its countries could not be shaded, with a "Try
+     * again" that runs `retry`. The basemap and any bubbles still stand, so the
+     * message goes beside them; without it the map just looks as if no country
+     * had anything. loadCountries forgets a failed download, so a retry fetches
+     * the outlines again.
+     */
+    ns.countryError = function (el, retry) {
+        var stale = el._rvCountryError;
+        if (stale) stale.remove();
+        var message = ns.t('countriesLoadError', 'The countries could not be shaded on this map.');
+        var notice = ns.errorNotice(message, function () {
+            notice.remove();
+            el._rvCountryError = null;
+            retry();
+        });
+        el._rvCountryError = notice;
+        if (el.parentNode) el.parentNode.insertBefore(notice, el.nextSibling);
+        ns.announce(message);
+    };
+
+    /**
+     * Name a MapLibre pin after its place, before it joins the map: each is a
+     * button that opens a popup, and MapLibre calls every one "Map marker".
+     */
+    ns.nameMarker = function (marker, name) {
+        if (name) marker.getElement().setAttribute('aria-label', String(name));
+        return marker;
+    };
+
     /* ------------------------------------------------------------------ */
     /*  Interaction helpers                                                */
     /* ------------------------------------------------------------------ */
@@ -2651,12 +2942,16 @@
         var xCategories = option.xAxis && option.xAxis[0] && option.xAxis[0].data || [];
         var yCategories = option.yAxis && option.yAxis[0] && option.yAxis[0].data || [];
         var categories = xCategories.length ? xCategories : yCategories;
-        var rows = [[
-            ns.t('series', 'Series'),
+        // A chart with one unnamed series has no series to tell apart; ECharts
+        // gives it a placeholder name with a null character in it.
+        var named = function (series) { return !!series.name && String(series.name).indexOf('\u0000') === -1; };
+        var list = option.series || [];
+        var withSeries = list.length > 1 || list.some(named);
+        var rows = [(withSeries ? [ns.t('series', 'Series')] : []).concat([
             ns.t('category', 'Category'),
             ns.t('value', 'Value')
-        ]];
-        (option.series || []).forEach(function (series) {
+        ])];
+        list.forEach(function (series) {
             (series.data || []).forEach(function (point, index) {
                 var raw = point && typeof point === 'object' && !Array.isArray(point)
                     ? point.value : point;
@@ -2664,15 +2959,49 @@
                     ? point.name : (categories[index] != null ? categories[index] : index + 1);
                 var value = Array.isArray(raw) ? raw.join(' | ') : raw;
                 if (value == null || typeof value === 'object') value = JSON.stringify(value == null ? '' : value);
-                rows.push([series.name || series.type || '', name, value]);
+                // The category as text: a year is not a count to group into "2,019".
+                rows.push((withSeries ? [named(series) ? series.name : ''] : []).concat([String(name), value]));
             });
         });
         return rows;
     };
 
+    /** Rows for a ranked or proportional chart: one named entry a row, with its value. */
+    ns.entryCsvRows = function (entries, nameLabel) {
+        return [[nameLabel || ns.t('category', 'Category'), ns.t('value', 'Value')]]
+            .concat(entries.map(function (e) { return [String(e.name == null ? '' : e.name), e.value]; }));
+    };
+
+    /** Rows for a stack over time: a row per year, a column per series. */
+    ns.yearSeriesCsvRows = function (data) {
+        return [[ns.t('year', 'Year')].concat(data.series.map(function (s) { return s.name; }))]
+            .concat(data.years.map(function (year, i) {
+                return [String(year)].concat(data.series.map(function (s) { return s.data[i] || 0; }));
+            }));
+    };
+
+    /**
+     * Rows for a network or a flow: one connection a row. Links name their
+     * ends, as in every node-link payload of the module.
+     */
+    ns.linkCsvRows = function (links) {
+        return [[ns.t('source', 'Source'), ns.t('target', 'Target'), ns.t('value', 'Value')]]
+            .concat((links || []).map(function (l) { return [l.source, l.target, l.value == null ? 1 : l.value]; }));
+    };
+
+    /**
+     * The whole items a hierarchy node stands for: its own `items` when the
+     * snapshot counts them apart from the size it is drawn at (`value`, which
+     * can then be a fraction), else that size.
+     */
+    ns.nodeItems = function (node, drawn) {
+        var items = node && node.items != null && isFinite(Number(node.items)) ? node.items : drawn;
+        return Math.round(Number(items) || 0);
+    };
+
     /**
      * Rows for a hierarchy chart (treemap, sunburst): every node, parents
-     * first, under one column per level, with its value. A parent without a
+     * first, under one column per level, with its items (ns.nodeItems). A parent without a
      * value of its own counts its children's, as the chart draws it. The
      * generic series walk above would list the top level only.
      *
@@ -2691,9 +3020,10 @@
                 body.push(row);
                 var below = walk(node.children, here);
                 var own = Number(Array.isArray(node.value) ? node.value[0] : node.value);
-                row[1] = isFinite(own) && node.value != null ? own : below;
+                var drawn = isFinite(own) && node.value != null ? own : below;
+                row[1] = ns.nodeItems(node, drawn);
                 depth = Math.max(depth, here.length);
-                sum += row[1];
+                sum += drawn;
             });
             return sum;
         }
@@ -2716,6 +3046,10 @@
         if (rows.length < 2) return;
         var csvCell = function (value) {
             var text = String(value == null ? '' : value);
+            // A spreadsheet runs a cell that opens with one of these as a
+            // formula, and a title is anyone's text: the apostrophe makes it
+            // text again. Numbers, negative ones too, stay numbers.
+            if (/^[=+\-@\t\r]/.test(text) && !(text.trim() !== '' && isFinite(Number(text)))) text = "'" + text;
             return '"' + text.replace(/"/g, '""') + '"';
         };
         var csv = '\ufeff' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
@@ -2781,7 +3115,8 @@
     /**
      * Mount the collapsed "Data table" disclosure at the foot of `panel`.
      * `rowsFn` returns the current rows (header first); with fewer than two
-     * there is nothing to tabulate and nothing is mounted.
+     * there is nothing to tabulate and nothing is mounted. `caption` is the
+     * table's name, or a function returning it when it can change.
      */
     ns.attachDataTable = function (panel, rowsFn, caption) {
         if (!panel || panel.querySelector('.rv-data-table')) return;
@@ -2791,9 +3126,22 @@
         details.appendChild(summary);
         details.addEventListener('toggle', function () {
             if (!details.open) return;
-            ns.setChildren(details, [summary, ns.buildDataTable(rowsFn() || [], caption)]);
+            ns.setChildren(details, [summary, ns.buildDataTable(rowsFn() || [], typeof caption === 'function' ? caption() : caption)]);
         });
         panel.appendChild(details);
+    };
+
+    /**
+     * What a panel shows right now, for the saved file and the data table: its
+     * heading and, on a tabbed panel, the tab that is open. Read when needed,
+     * never kept: a tab or a renamed heading would leave the old name behind.
+     */
+    ns.panelName = function (panel) {
+        var title = panel.querySelector('h3');
+        var name = title ? (title.textContent || '').trim() : '';
+        var tab = panel.querySelector('.rv-chart-tab[aria-pressed="true"]');
+        var label = tab && tab.getAttribute('data-label');
+        return label && label !== name ? (name ? name + ' – ' : '') + label : name;
     };
 
     /**
@@ -2899,16 +3247,17 @@
      *
      * Two kinds qualify: an ECharts chart whose `dataZoom` pans and zooms it
      * (the semantic scatters, `_zoomable`), where each step halves or doubles
-     * the visible window around its centre, and an adapter with its own
-     * `zoomBy(factor)` and `resetView()` (the d3-force networks).
+     * the visible window around its centre, and one with its own `zoomBy(factor)`
+     * and `resetView()` (the d3-force networks, the ECharts ones by ns.zoomableGraph).
      */
     function attachZoom(panel, chart) {
         if (panel.querySelector('.rv-chart-toolbar [data-action="zoom-in"]')) return;
+        var live = liveChart(chart);
         var actions = typeof chart.zoomBy === 'function' ? {
-            zoomIn: function () { chart.zoomBy(1.5); },
-            zoomOut: function () { chart.zoomBy(1 / 1.5); },
-            reset: function () { chart.resetView(); }
-        } : dataZoomActions(chart);
+            zoomIn: function () { live().zoomBy(1.5); },
+            zoomOut: function () { live().zoomBy(1 / 1.5); },
+            reset: function () { live().resetView(); }
+        } : dataZoomActions(live);
         var buttons = [
             ['zoom-in', ns.ICONS.zoomIn, ns.t('zoomIn', 'Zoom in'), actions.zoomIn],
             ['zoom-out', ns.ICONS.zoomOut, ns.t('zoomOut', 'Zoom out'), actions.zoomOut],
@@ -2923,12 +3272,19 @@
         ns.addToChartToolbar(panel, 'zoom', buttons);
     }
 
-    function dataZoomActions(chart) {
+    /**
+     * A light/dark switch or a tab replaces the ECharts instance in the same
+     * container, so a toolbar acts on whichever one is live when it is used.
+     */
+    function liveChart(chart) {
         var dom = typeof chart.getDom === 'function' ? chart.getDom() : null;
-        var live = function () {
+        return function () {
             var current = dom && window.echarts && echarts.getInstanceByDom(dom);
             return current && !current.isDisposed() ? current : chart;
         };
+    }
+
+    function dataZoomActions(live) {
         function step(factor) {
             var target = live();
             (target.getOption().dataZoom || []).forEach(function (zoom, index) {
@@ -2953,13 +3309,7 @@
 
     function attachExports(panel, chart) {
         if (panel.querySelector('.rv-chart-toolbar [data-action="save"]')) return;
-        // A dashboard rebuild (light/dark switch) replaces the ECharts instance
-        // in the same container; the buttons act on whichever one is live.
-        var dom = typeof chart.getDom === 'function' ? chart.getDom() : null;
-        var live = function () {
-            var current = dom && window.echarts && echarts.getInstanceByDom(dom);
-            return current && !current.isDisposed() ? current : chart;
-        };
+        var live = liveChart(chart);
         var showDecal = !chart._noDecal;
         var decalTitle = ns._decalEnabled
             ? ns.t('hidePatterns', 'Hide the fill patterns')
@@ -2967,8 +3317,7 @@
         var saveTitle = ns.t('saveImage', 'Save this chart as an image');
         var csvTitle = ns.t('downloadCsv', 'Download data (CSV)');
         var hasCsv = ns.chartCsvRows(chart).length > 1;
-        var title = panel.querySelector('h3');
-        var panelTitle = title ? (title.textContent || '').trim() : '';
+        var name = function () { return ns.panelName(panel); };
         var buttons = document.createElement('div');
         // eslint-disable-next-line no-unsanitized/property -- icon constants + escaped titles
         buttons.innerHTML = (showDecal
@@ -2986,20 +3335,19 @@
         var exports = Array.prototype.slice.call(buttons.children);
         ns.addToChartToolbar(panel, 'export', exports);
         if (hasCsv && !chart._noDataTable) {
-            ns.attachDataTable(panel, function () { return ns.chartCsvRows(live()); }, panelTitle);
+            ns.attachDataTable(panel, function () { return ns.chartCsvRows(live()); }, name);
         }
         exports.forEach(function (btn) { btn.addEventListener('click', onExport); });
         function onExport(e) {
             var btn = e.currentTarget;
-            var name = panelTitle || 'chart';
             if (btn.dataset.action === 'save') {
                 var url = live().getDataURL({ pixelRatio: 2, backgroundColor: ns.exportBg() });
                 var a = document.createElement('a');
                 a.href = url;
-                a.download = name.replace(/[\\/:*?"<>|]+/g, '-') + '.png';
+                a.download = (name() || 'chart').replace(/[\\/:*?"<>|]+/g, '-') + '.png';
                 a.click();
             } else if (btn.dataset.action === 'csv') {
-                ns.downloadChartCsv(live(), name);
+                ns.downloadChartCsv(live(), name() || 'chart');
             } else if (btn.dataset.action === 'decal') {
                 ns.toggleDecals();
             }
@@ -3062,6 +3410,7 @@
         return origin + url;
     };
 
+    /** Copy through a hidden field, where the async API is missing or refused. Returns whether it worked. */
     function fallbackCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -3070,17 +3419,20 @@
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) { /* refused */ }
         document.body.removeChild(ta);
+        return copied;
     }
 
-    /** Copy text to the clipboard; resolves whether via the async API or fallback. */
+    /** Copy text to the clipboard, by the async API or the fallback; rejects when neither could. */
     ns.copyToClipboard = function (text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+            return navigator.clipboard.writeText(text).catch(function (error) {
+                if (!fallbackCopy(text)) throw error;
+            });
         }
-        fallbackCopy(text);
-        return Promise.resolve();
+        return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error('Copy refused'));
     };
 
     /**
@@ -3143,6 +3495,11 @@
             e.stopPropagation();
             ns.copyToClipboard(ns.embedSnippet(opts.src, opts.title, opts.height)).then(function () {
                 flashCopied(btn, label, copyTitle);
+            }).catch(function () {
+                // Never "Copied" over an unchanged clipboard.
+                var failed = ns.t('copyFailed', 'The code could not be copied.');
+                btn.title = failed;
+                ns.announce(failed);
             });
         });
         return btn;
@@ -3412,6 +3769,280 @@
             return nb[walk.cursor];
         }
         return null;
+    };
+})();
+;
+
+/* ---- js/core/point-map.js ---- */
+/**
+ * What the "similar things sit close together" maps share: Records by
+ * similarity (semantic-map.js), a collection's By content view
+ * (item-set-content-map.js) and the dashboards' small one
+ * (dashboard-charts-semantic.js, without the search). All are ECharts scatters
+ * without meaningful axes, which a reader zooms, pans and searches by title.
+ *
+ *   - the opening window: the few points that lie far from all the others would
+ *     squeeze the rest into a corner, so a map opens on the bulk of its points;
+ *   - panning that lets a phone scroll the page;
+ *   - the title search.
+ *
+ * Part of dashboard-core.js.
+ */
+(function () {
+    'use strict';
+
+    var ns = window.RV;
+    if (!ns) return;
+
+    var el = ns.el;
+    var MAX_RESULTS = 8;
+
+    /* ------------------------------------------------------------------ */
+    /*  Window                                                             */
+    /* ------------------------------------------------------------------ */
+
+    /** The value `share` of the way through a sorted list, interpolated. */
+    function quantile(sorted, share) {
+        var at = (sorted.length - 1) * share;
+        var low = Math.floor(at);
+        var high = Math.min(low + 1, sorted.length - 1);
+        return sorted[low] + (sorted[high] - sorted[low]) * (at - low);
+    }
+
+    /**
+     * The range to open one axis on: the middle 98% of the values and a margin,
+     * or null (show everything) when leaving the rest out would hardly help.
+     *
+     * @param {number[]} values
+     * @returns {number[]|null} [from, to]
+     */
+    function openingRange(values) {
+        var sorted = values.filter(isFinite).sort(function (a, b) { return a - b; });
+        if (sorted.length < 2) return null;
+        var min = sorted[0];
+        var max = sorted[sorted.length - 1];
+        var low = quantile(sorted, 0.01);
+        var high = quantile(sorted, 0.99);
+        var margin = (high - low) * 0.06;
+        var from = Math.max(min, low - margin);
+        var to = Math.min(max, high + margin);
+        return to > from && to - from < (max - min) * 0.8 ? [from, to] : null;
+    }
+
+    function coarsePointer() {
+        return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    }
+
+    function isFullscreen(node) {
+        return !!(node && node.closest && node.closest('.rv-fullscreen'));
+    }
+
+    /**
+     * One finger scrolls the page past the map and two zoom it. In fullscreen
+     * there is no page to scroll, so one finger moves the map there. A mouse
+     * always drags it.
+     */
+    function dragMoves(chartEl) {
+        return !coarsePointer() || isFullscreen(chartEl);
+    }
+
+    /** The window a live chart is showing, as `dataZoom` start/end pairs. */
+    function currentZoom(chart) {
+        var option = null;
+        try { option = chart && chart.getOption(); } catch (e) { /* nothing drawn yet */ }
+        return (option && option.dataZoom) || [];
+    }
+
+    /**
+     * The `dataZoom` pair for a map of `points` ({x, y}). A chart already drawn
+     * keeps the window its reader moved to, whatever redraws it (a colour
+     * switch, a selection, the theme).
+     */
+    function dataZoom(points, chart) {
+        var chartEl = chart && chart.getDom ? chart.getDom() : null;
+        var drawn = currentZoom(chart);
+        return ['x', 'y'].map(function (axis, index) {
+            var zoom = {
+                type: 'inside',
+                filterMode: 'none',
+                zoomOnMouseWheel: 'ctrl',
+                moveOnMouseMove: dragMoves(chartEl),
+                // ECharts cancels a touch move even when it does not pan by it,
+                // which would hold the page still under the finger.
+                preventDefaultMouseMove: dragMoves(chartEl)
+            };
+            zoom[axis + 'AxisIndex'] = 0;
+            if (drawn[index] && drawn[index].start != null) {
+                zoom.start = drawn[index].start;
+                zoom.end = drawn[index].end;
+                return zoom;
+            }
+            var range = openingRange(points.map(function (point) { return point[axis]; }));
+            if (range) {
+                zoom.startValue = range[0];
+                zoom.endValue = range[1];
+            }
+            return zoom;
+        });
+    }
+
+    /** Does the map open on part of its points? The note under it then says so. */
+    function opensZoomed(points) {
+        return ['x', 'y'].some(function (axis) {
+            return openingRange(points.map(function (point) { return point[axis]; })) !== null;
+        });
+    }
+
+    /** Show everything when `point` lies outside the current window. */
+    function reveal(chart, point) {
+        var zooms = currentZoom(chart);
+        var outside = ['x', 'y'].some(function (axis, index) {
+            var zoom = zooms[index];
+            return !!zoom && zoom.startValue != null
+                && (point[axis] < zoom.startValue || point[axis] > zoom.endValue);
+        });
+        if (!outside) return;
+        zooms.forEach(function (_zoom, index) {
+            chart.dispatchAction({ type: 'dataZoom', dataZoomIndex: index, start: 0, end: 100 });
+        });
+    }
+
+    /** Follow the surface into and out of fullscreen, where a finger may drag. */
+    function followFullscreen(chart) {
+        if (!coarsePointer()) return;
+        var chartEl = chart.getDom();
+        // The event does not bubble, but it can be caught on its way down.
+        document.addEventListener('rv-fullscreenchange', function onChange(ev) {
+            if (chart.isDisposed()) {
+                document.removeEventListener('rv-fullscreenchange', onChange, true);
+                return;
+            }
+            if (!ev.target.contains || !ev.target.contains(chartEl)) return;
+            var moves = { moveOnMouseMove: dragMoves(chartEl), preventDefaultMouseMove: dragMoves(chartEl) };
+            chart.setOption({ dataZoom: [moves, moves] });
+        }, true);
+    }
+
+    /** How to zoom and move, for the pointer at hand, and where the rest is. */
+    function hint(points) {
+        var text = coarsePointer()
+            ? ns.t('semanticZoomHintTouch', 'To zoom, use the buttons above the map or two fingers. In fullscreen, drag with one finger to move around.')
+            : ns.t('semanticZoomHint', 'To zoom, use the buttons above the map or hold Ctrl and scroll. Drag to move around.');
+        return opensZoomed(points)
+            ? text + ' ' + ns.t('semanticOpensZoomed', 'A few dots lie far from the others, outside the view the map opens on: “Show everything again” brings them in.')
+            : text;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Title search                                                       */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Find a point by its title. The list closes when focus leaves it, on
+     * Escape and on a choice, each of which leaves focus in the box; how many
+     * titles match is announced once typing pauses.
+     *
+     * @param {Object} spec {
+     *     label: string,
+     *     empty: string,                 // when nothing matches
+     *     items: Array,
+     *     title: item → string,
+     *     meta:  item → string,          // the line under the title
+     *     onPick: item → void
+     * }
+     */
+    function search(spec) {
+        var wrap = el('div', 'semantic-map-search');
+        var label = el('label', 'semantic-map-search__label', spec.label);
+        var input = el('input', 'semantic-map-search__input');
+        input.type = 'search';
+        input.placeholder = ns.t('semanticSearchPlaceholder', 'Search by title…');
+        input.autocomplete = 'off';
+        label.appendChild(input);
+        wrap.appendChild(label);
+        var results = el('ul', 'semantic-map-search__results');
+        results.hidden = true;
+        wrap.appendChild(results);
+        var sayTimer = null;
+
+        function close() {
+            clearTimeout(sayTimer);
+            results.hidden = true;
+        }
+
+        function say(message) {
+            clearTimeout(sayTimer);
+            sayTimer = setTimeout(function () { ns.announce(message); }, 500);
+        }
+
+        function result(item) {
+            var li = el('li', 'semantic-map-search__result');
+            var button = el('button', 'semantic-map-search__pick', spec.title(item));
+            button.type = 'button';
+            button.addEventListener('click', function () {
+                close();
+                input.value = '';
+                // The button is hidden with its list. On a touch screen the box
+                // would bring the keyboard back over the map.
+                if (coarsePointer()) input.blur(); else input.focus({ preventScroll: true });
+                spec.onPick(item);
+            });
+            li.appendChild(button);
+            var meta = spec.meta(item);
+            if (meta) li.appendChild(el('span', 'semantic-map-search__type', meta));
+            return li;
+        }
+
+        function run() {
+            var query = ns.fold(input.value.trim());
+            if (query.length < 2) {
+                close();
+                ns.setChildren(results);
+                return;
+            }
+            var matches = spec.items.filter(function (item) {
+                return ns.fold(spec.title(item)).indexOf(query) !== -1;
+            });
+            var rows = matches.slice(0, MAX_RESULTS).map(result);
+            if (!matches.length) {
+                rows.push(el('li', 'semantic-map-search__empty', spec.empty));
+            } else if (matches.length > MAX_RESULTS) {
+                rows.push(el('li', 'semantic-map-search__empty', ns.fill(
+                    ns.t('searchCapped', 'Showing {shown} of {total}. Search to narrow the list.'),
+                    { shown: ns.formatNumber(MAX_RESULTS), total: ns.formatNumber(matches.length) })));
+            }
+            ns.setChildren(results, rows);
+            results.hidden = false;
+            say(matches.length ? ns.plural(matches.length, 'searchFound', 'result found', 'results found', true) : spec.empty);
+        }
+
+        input.addEventListener('input', run);
+        // Coming back to a box that still holds a search shows its results again.
+        input.addEventListener('focus', function () { if (results.hidden && input.value) run(); });
+        // Pressing a result must not take focus from the box first: in a browser
+        // that does not focus buttons, the list would close under the pointer.
+        results.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        wrap.addEventListener('focusout', function (ev) {
+            if (!ev.relatedTarget || !wrap.contains(ev.relatedTarget)) close();
+        });
+        wrap.addEventListener('keydown', function (ev) {
+            if (ev.key !== 'Escape' || results.hidden) return;
+            // The list is what this Escape closes, not the fullscreen around it.
+            ev.preventDefault();
+            ev.stopPropagation();
+            input.focus({ preventScroll: true });
+            close();
+        });
+        return wrap;
+    }
+
+    ns.pointMap = {
+        openingRange: openingRange,
+        dataZoom: dataZoom,
+        reveal: reveal,
+        followFullscreen: followFullscreen,
+        hint: hint,
+        search: search
     };
 })();
 ;
