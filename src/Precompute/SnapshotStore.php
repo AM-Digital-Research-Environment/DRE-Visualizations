@@ -150,14 +150,21 @@ final readonly class SnapshotStore
      * since the store was created. Readable in either lock mode, or none (the
      * file is replaced atomically).
      *
-     * @return array{token:?string,changedAt:int}
+     * `content` is the same token for the records alone: installing semantic
+     * inputs makes the snapshot stale without changing any record, and the
+     * nightly build that makes those inputs must be able to tell the two apart,
+     * or each build would be the reason for the next (tools/embeddings/source_state.py).
+     *
+     * @return array{token:?string,content:?string,changedAt:int}
      */
     public function changes(): array
     {
         $path = $this->directory . '/changes.json';
         $data = is_file($path) ? json_decode((string) file_get_contents($path), true) : null;
+        $token = is_string($data['token'] ?? null) ? $data['token'] : null;
         return [
-            'token' => is_string($data['token'] ?? null) ? $data['token'] : null,
+            'token' => $token,
+            'content' => is_string($data['content'] ?? null) ? $data['content'] : $token,
             'changedAt' => is_int($data['changedAt'] ?? null) ? $data['changedAt'] : 0,
         ];
     }
@@ -165,10 +172,21 @@ final readonly class SnapshotStore
     /** Record a source change; the published snapshot stays served. Not durable: losing one only delays a refresh. */
     public function markChanged(): void
     {
-        $this->locked(function (): void {
-            (new JsonArtifactWriter())->write($this->directory . '/changes.json',
-                ['token' => bin2hex(random_bytes(16)), 'changedAt' => time()]);
-        });
+        $this->locked(fn () => $this->writeChange());
+    }
+
+    /** New semantic inputs were installed: the snapshot is stale, but no record changed. */
+    public function markInputsChanged(): void
+    {
+        $this->locked(fn () => $this->writeChange($this->changes()['content']));
+    }
+
+    /** Caller holds the policy lock exclusively. $content: the content token to keep; null for a new one. */
+    private function writeChange(?string $content = null): void
+    {
+        $token = bin2hex(random_bytes(16));
+        (new JsonArtifactWriter())->write($this->directory . '/changes.json',
+            ['token' => $token, 'content' => $content ?? $token, 'changedAt' => time()]);
     }
 
     /** Whether the served manifest was read at the latest source change. Caller holds the policy lock. */
@@ -288,8 +306,7 @@ final readonly class SnapshotStore
                 $writer->write($this->directory . '/revisions.json', ['links' => $links], durable: true);
             }
             $writer->write($this->directory . '/revision.json', ['revision' => $revision], durable: true);
-            $writer->write($this->directory . '/changes.json',
-                ['token' => bin2hex(random_bytes(16)), 'changedAt' => time()]);
+            $this->writeChange();
             // Nothing ever published, or already withdrawn by hand: an automatic
             // withdrawal leaves that state, so it cannot start a first publication.
             if ($automatic && ($this->current() === null || $this->withdrawnByHand())) return;

@@ -427,6 +427,46 @@ class EmbeddingBuildTests(unittest.TestCase):
         finally:
             emb.OUT_DIR, emb.RELEASE_DIR, emb.OUTPUT_DIMS = old_out, old_release, old_dims
 
+    def test_the_map_is_kept_while_the_vectors_are_the_same(self):
+        import numpy as np
+
+        cards = [
+            emb.Card(1, "podcasts", "Podcast", "Episode", "", "a", 200, 20, False, False, ["English"]),
+            emb.Card(2, "publications", "Publication", "Article", "", "b", 200, 20, False, False, ["French"]),
+        ]
+        matrix = np.asarray([[1.0, 0.0], [0.8, 0.2]], dtype=np.float32)
+        old_out, old_release, old_dims = emb.OUT_DIR, emb.RELEASE_DIR, emb.OUTPUT_DIMS
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                emb.OUTPUT_DIMS = 2
+
+                def build(name, coords, clusters, count, layouts, title="Episode", scope="r1"):
+                    emb.OUT_DIR = Path(directory) / name
+                    emb.RELEASE_DIR = Path(directory) / name / "release"
+                    rows = [emb.Card(1, "podcasts", "Podcast", title, "", "a", 200, 20, False, False, ["English"]), cards[1]]
+                    emb.write_derived(rows, matrix, coords, clusters, count, {}, {}, {},
+                                      scope={"revision": scope}, layouts=layouts, key=emb.layout_key(rows, matrix))
+                    return emb.OUT_DIR
+
+                first = build("first", np.asarray([[-1.0, 0.1234567], [1.0, 0.0]]), np.asarray([0, 1]), 2, {})
+                published = emb.read_scoped(first / "map.php")
+                kept = emb.previous_layout(published, emb.layout_key(cards, matrix), cards)
+                self.assertIsNotNone(kept)
+                self.assertEqual([(-1.0, 0.123457), (1.0, 0.0)], kept[0])
+
+                # The same records again: nothing to publish, whatever the date.
+                self.assertTrue(emb.same_inputs(first, build("again", *kept)))
+                # A new title keeps the positions and is worth publishing; so is a new revision.
+                self.assertFalse(emb.same_inputs(first, build("renamed", *kept, title="Renamed")))
+                self.assertFalse(emb.same_inputs(first, build("revision", *kept, scope="r2")))
+                self.assertFalse(emb.same_inputs(Path(directory) / "missing", first))
+
+                changed = np.asarray([[1.0, 0.0], [0.7, 0.3]], dtype=np.float32)
+                self.assertIsNone(emb.previous_layout(published, emb.layout_key(cards, changed), cards))
+                self.assertIsNone(emb.previous_layout(None, emb.layout_key(cards, matrix), cards))
+        finally:
+            emb.OUT_DIR, emb.RELEASE_DIR, emb.OUTPUT_DIMS = old_out, old_release, old_dims
+
     def test_artifact_validation_rejects_a_tampered_vector_release(self):
         import numpy as np
 

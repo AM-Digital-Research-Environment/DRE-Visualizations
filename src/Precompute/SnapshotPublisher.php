@@ -72,8 +72,8 @@ final class SnapshotPublisher
 
         $store = new SnapshotStore($this->dataDir);
         try {
-            [$revision, $source] = $store->quiescent(
-                fn () => [$store->revision(), $store->changes()['token']], $this->writeWaitSeconds);
+            [$revision, $source, $content] = $store->quiescent(
+                fn () => [$store->revision(), $store->changes()['token'], $store->changes()['content']], $this->writeWaitSeconds);
         } catch (\Throwable $e) {
             flock($lock, LOCK_UN);
             fclose($lock);
@@ -112,6 +112,7 @@ final class SnapshotPublisher
                 'schemaVersion' => self::SCHEMA_VERSION,
                 'revision' => $revision,
                 'sourceChange' => $source,
+                'contentChange' => $content,
                 'generationId' => $generationId,
                 'basePath' => 'generations/' . $generationId,
                 'moduleVersion' => $this->moduleVersion,

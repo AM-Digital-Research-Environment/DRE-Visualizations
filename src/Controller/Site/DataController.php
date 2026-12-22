@@ -97,7 +97,7 @@ final class DataController extends AbstractActionController
             'profile' => ScopedInput::profileHash(),
         ], EmbeddingInputs::CHECK_AT_MOST_EVERY);
         if ($result === 'installed') {
-            $store->markChanged();
+            $store->markInputsChanged();
             AutomaticRefresh::request($services);
         }
         return $this->json($response, json_encode(['status' => $result], JSON_THROW_ON_ERROR));

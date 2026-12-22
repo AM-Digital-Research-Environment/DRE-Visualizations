@@ -63,6 +63,18 @@ try {
     $third = $publisher->publish($generate);
     verify($fresh() && $third['sourceChange'] === $store->changes()['token'], 'Regeneration records the source change it read');
 
+    // Installing semantic inputs makes the snapshot stale, but no record changed:
+    // the nightly build compares contentChange, or each build would cause the next.
+    $store->markInputsChanged();
+    verify(!$fresh(), 'New semantic inputs make the snapshot stale');
+    $afterInputs = $publisher->publish($generate);
+    verify($fresh() && $afterInputs['sourceChange'] !== $third['sourceChange'] && $afterInputs['contentChange'] === $third['contentChange'],
+        'A snapshot made for new inputs reports the same records');
+    $store->markChanged();
+    $third = $publisher->publish($generate);
+    verify($third['contentChange'] === $third['sourceChange'] && $third['contentChange'] !== $afterInputs['contentChange'],
+        'A record write changes both tokens');
+
     // A write while the corpus is read discards the run; one after it only makes the result stale.
     try {
         $publisher->publish(function ($dir, $revision, $loaded) use ($generate, $store): array {

@@ -12,7 +12,8 @@ name: Build semantic embeddings
 # - `semantic-embeddings-v1-<n>`: the full vectors, for downstream indexes.
 #
 # Every night it builds only when the site changed since the last
-# semantic-inputs release (tools/embeddings/source_state.py). Ordinary
+# semantic-inputs release (tools/embeddings/source_state.py), and publishes the
+# inputs only when they differ from that release's. Ordinary
 # pull-request CI tests every pure contract without the model.
 #
 # Only the publish job can write: the build job installs the model stack from
@@ -57,9 +58,21 @@ jobs:
     timeout-minutes: 10
     outputs:
       build: ${{ steps.decide.outputs.build }}
+      previous: ${{ steps.previous.outputs.tag }}
     steps:
       # actions/checkout v7.0.1, verified upstream 2026-07-31.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      # publishedAt, not createdAt: a release's createdAt is its target
+      # commit's date, so every nightly build on one commit ties.
+      - name: Find the last build
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --limit 100 --json tagName,publishedAt \
+            -q '[.[] | select(.tagName | startswith("semantic-inputs-"))] | sort_by(.publishedAt) | last | .tagName // ""')
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       # A manual run always builds; a scheduled one only when the site changed
       # since the newest semantic-inputs release. An unreachable site skips the
@@ -68,17 +81,14 @@ jobs:
         id: decide
         env:
           GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ steps.previous.outputs.tag }}
         run: |
           if [ "$GITHUB_EVENT_NAME" != schedule ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # publishedAt, not createdAt: a release's createdAt is its target
-          # commit's date, so every nightly build on one commit ties.
-          tag=$(gh release list --limit 100 --json tagName,publishedAt \
-            -q '[.[] | select(.tagName | startswith("semantic-inputs-"))] | sort_by(.publishedAt) | last | .tagName // ""')
-          if [ -n "$tag" ]; then
-            gh release download "$tag" --pattern source-state.json --dir "$RUNNER_TEMP/previous" || true
+          if [ -n "$PREVIOUS_TAG" ]; then
+            gh release download "$PREVIOUS_TAG" --pattern source-state.json --dir "$RUNNER_TEMP/previous" || true
           fi
           python tools/embeddings/source_state.py "$RUNNER_TEMP/state.json" \
             --previous "$RUNNER_TEMP/previous/source-state.json" --skip-unreachable >> "$GITHUB_OUTPUT"
@@ -88,6 +98,8 @@ jobs:
     if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240  # a full CPU re-embed (scope: all) is the long case
+    outputs:
+      unchanged: ${{ steps.compare.outputs.unchanged }}
     steps:
       # actions/checkout v7.0.1, verified upstream 2026-07-31.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -133,11 +145,24 @@ jobs:
       - name: Record the site's state
         run: python tools/embeddings/source_state.py "$RUNNER_TEMP/source-state.json"
 
+      # Its map is kept when the vectors are the same: UMAP draws another one on
+      # every runner. Without it the build draws a new map.
+      - name: Fetch the last build's map
+        if: needs.check.outputs.previous != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ needs.check.outputs.previous }}
+        run: gh release download "$PREVIOUS_TAG" --pattern map.php --pattern similar.php --dir "$RUNNER_TEMP/previous-inputs" || true
+
       - name: Build public semantic artifacts
-        run: python tools/embeddings/build_embeddings.py --scope "${{ inputs.scope || 'missing' }}"
+        run: python tools/embeddings/build_embeddings.py --scope "${{ inputs.scope || 'missing' }}" --previous "$RUNNER_TEMP/previous-inputs"
 
       - name: Validate generated artifact set
         run: python tools/embeddings/build_embeddings.py --validate-artifacts
+
+      - name: Compare with the last build
+        id: compare
+        run: python tools/embeddings/build_embeddings.py --same-as-previous --previous "$RUNNER_TEMP/previous-inputs" | tee -a "$GITHUB_OUTPUT"
 
       # Save even when a later batch fails or the job times out: the builder
       # flushes finished batches, so the next run resumes instead of restarting.
@@ -163,7 +188,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    needs: build
+    needs: [check, build]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -209,8 +234,20 @@ jobs:
               esac
             done
 
+      # The records changed but nothing the map or the recommendations use did.
+      # Only the recorded state moves on, so the next night compares with today;
+      # a new release would make the site regenerate for nothing.
+      - name: Record that the last build is still current
+        if: needs.build.outputs.unchanged == 'true'
+        env:
+          PREVIOUS_TAG: ${{ needs.check.outputs.previous }}
+        run: |
+          gh release upload "$PREVIOUS_TAG" build/inputs/source-state.json --clobber
+          echo "The inputs equal $PREVIOUS_TAG: nothing to publish."
+
       # Never the Latest release: the server's deploy pins that one as the module.
       - name: Publish the map inputs the module downloads
+        if: needs.build.outputs.unchanged != 'true'
         run: |
           tag="semantic-inputs-${GITHUB_RUN_NUMBER}"
           gh release create "$tag"             build/inputs/map.php             build/inputs/similar.php             build/inputs/report.php             build/inputs/source-state.json             --target "$GITHUB_SHA"             --title "AMIRA semantic map inputs · build ${GITHUB_RUN_NUMBER}"             --notes "Scoped semantic-map inputs for the DRE Visualizations module, which downloads the newest build made for its current publication revision."             --latest=false
@@ -221,6 +258,7 @@ jobs:
       # The site installs the build and refreshes its snapshot in the background.
       # Not fatal: the next regeneration downloads it anyway.
       - name: Tell the site a new build is out
+        if: needs.build.outputs.unchanged != 'true'
         run: |
           if ! answer=$(curl -fsS --max-time 60 -X POST "${OMEKA_SITE_URL%/}/dre-data/embeddings-refresh"); then
             echo "::warning::The site did not take the ping; its next regeneration downloads the build."

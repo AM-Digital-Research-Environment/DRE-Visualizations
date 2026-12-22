@@ -599,6 +599,58 @@ def project_and_cluster(matrix):
     return coords, clusters, cluster_count
 
 
+def layout_key(cards: Sequence[Card], matrix) -> str:
+    """Everything the map's positions depend on, as one hash."""
+    digest = hashlib.sha256(matrix.astype("<f4", copy=False).tobytes())
+    digest.update(json.dumps([
+        [[card.id, card.corpus] for card in cards],
+        [UMAP_NEIGHBORS, UMAP_MIN_DIST, UMAP_SEED],
+        list(LAYOUT_CORPORA),
+    ]).encode())
+    return digest.hexdigest()
+
+
+def read_scoped(path: Path) -> dict[str, Any] | None:
+    """The payload of a published .php input, or None when absent or unreadable."""
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def previous_layout(previous: dict[str, Any] | None, key: str, cards: Sequence[Card]):
+    """(coords, clusters, cluster_count, layouts) of the last published map when it
+    was drawn from these same vectors, else None.
+
+    A seed does not make UMAP repeatable across CPUs, and each run gets another
+    runner: rebuilding an unchanged corpus moved every dot on the public map.
+    """
+    if not previous or previous.get("layoutKey") != key:
+        return None
+    rows = previous.get("items")
+    if not isinstance(rows, list) or [row.get("id") for row in rows] != [card.id for card in cards]:
+        return None
+    return (
+        [(row["x"], row["y"]) for row in rows],
+        [row["cluster"] for row in rows],
+        previous["clustering"]["clusters"],
+        previous.get("corpusLayouts") or {},
+    )
+
+
+def same_inputs(previous_dir: Path, out_dir: Path = OUT_DIR) -> bool:
+    """Whether the site would gain nothing from this build: the map and the
+    recommendations equal the published ones in all but their date."""
+    for name in ("map.php", "similar.php"):
+        old, new = read_scoped(previous_dir / name), read_scoped(out_dir / name)
+        if old is None or new is None:
+            return False
+        if {**old, "generatedAt": None} != {**new, "generatedAt": None}:
+            return False
+    return True
+
+
 def _label_words(text: str) -> set[str]:
     return {word for word in re.findall(r"\w+", text.casefold()) if len(word) >= 4}
 
@@ -815,6 +867,7 @@ def write_derived(
     cache_stats: dict[str, int],
     scope: dict | None = None,
     layouts: dict[str, list[list[float]]] | None = None,
+    key: str | None = None,
 ) -> dict[str, Any]:
     generated_at = utc_now()
     counts = Counter(card.corpus for card in cards)
@@ -851,6 +904,7 @@ def write_derived(
             for index, card in enumerate(cards)
         ],
         "corpusLayouts": layouts or {},
+        "layoutKey": key,
     }
     map_path = OUT_DIR / "map.php"
     similar_path = OUT_DIR / "similar.php"
@@ -1040,8 +1094,22 @@ def main() -> int:
         action="store_true",
         help="Validate the complete derived and vector artifact set without network access.",
     )
+    parser.add_argument(
+        "--previous",
+        type=Path,
+        metavar="DIR",
+        help="The last published map.php and similar.php: positions are kept when the vectors are the same.",
+    )
+    parser.add_argument(
+        "--same-as-previous",
+        action="store_true",
+        help="Print unchanged=true or unchanged=false (for $GITHUB_OUTPUT): whether the built inputs equal --previous.",
+    )
     args = parser.parse_args()
 
+    if args.same_as_previous:
+        print(f"unchanged={'true' if args.previous and same_inputs(args.previous) else 'false'}")
+        return 0
     if args.validate_artifacts:
         summary = validate_artifacts()
         print(
@@ -1081,9 +1149,15 @@ def main() -> int:
     cache_stats = update_cache(cards, cache, GemmaEmbedder(), args.scope)
     print(f"Embedding finished in {time.time() - started:.0f} s.")
     matrix = vector_matrix(cards, cache)
-    coords, clusters, cluster_count = project_and_cluster(matrix)
+    key = layout_key(cards, matrix)
+    kept = previous_layout(read_scoped(args.previous / "map.php") if args.previous else None, key, cards)
+    if kept is not None:
+        print("The vectors have not changed since the last build: keeping its map.")
+        coords, clusters, cluster_count, layouts = kept
+    else:
+        coords, clusters, cluster_count = project_and_cluster(matrix)
+        layouts = corpus_layouts(cards, matrix)
     recommendations = similar_items(cards, matrix)
-    layouts = corpus_layouts(cards, matrix)
     verify_scope(scope, fetch_json, API_BASE, PROFILE_PATH)
     report = write_derived(
         cards,
@@ -1096,6 +1170,7 @@ def main() -> int:
         cache_stats,
         scope=scope,
         layouts=layouts,
+        key=key,
     )
     print(
         f"Wrote map/similar/report for {report['totals']['cards']} public items; "
