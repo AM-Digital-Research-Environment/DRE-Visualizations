@@ -68,10 +68,10 @@ const expectedLayouts = JSON.stringify({
 
 const stringsPath = join(ROOT, 'config', 'client-strings.json');
 const { strings, conflicts } = collectClientStrings(ROOT);
-// One key, one English source text: two fallbacks for the same key would
+// One key, one English source text, written out: two fallbacks for the same key would
 // make the translated string depend on which file happened to load first.
 if (conflicts.length) {
-  console.error('Interface strings: one key has different English texts:');
+  console.error('Interface strings: one key has two English texts, or one that cannot be collected:');
   for (const conflict of conflicts) console.error('  ' + conflict);
   process.exit(1);
 }
