@@ -24,7 +24,7 @@
                     if (p.dataType === 'node') return '<strong>' + echarts.format.encodeHTML(p.name) + '</strong>';
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
-                            + echarts.format.encodeHTML(p.data.target) + ': ' + p.data.value;
+                            + echarts.format.encodeHTML(p.data.target) + ns.COLON + p.data.value;
                     }
                     return '';
                 }

@@ -36,15 +36,15 @@
     /*  Range slider                                                       */
     /* ------------------------------------------------------------------ */
 
-    /** One labelled range slider. Returns {el, onInput, reset}. */
-    function makeSlider(label, description, min, max, value, suffix) {
+    /** One labelled range slider; `show` writes its value. Returns {el, onInput, reset}. */
+    function makeSlider(label, description, min, max, value, show) {
         var row = el('div', 'rv-kg-slider');
         var lbl = document.createElement('label');
 
         // Top row: label text + current value, side by side.
         var topRow = el('span', 'rv-kg-slider-label');
         topRow.appendChild(el('span', null, label));
-        var val = el('span', 'rv-kg-slider-value', value + suffix);
+        var val = el('span', 'rv-kg-slider-value', show(value));
         topRow.appendChild(val);
         lbl.appendChild(topRow);
 
@@ -63,7 +63,7 @@
         var cbs = [];
         input.addEventListener('input', function () {
             var v = Number(input.value);
-            val.textContent = v + suffix;
+            val.textContent = show(v);
             for (var i = 0; i < cbs.length; i++) cbs[i](v);
         });
 
@@ -72,7 +72,7 @@
             onInput: function (cb) { cbs.push(cb); },
             // Restore the initial value + label WITHOUT firing callbacks — the
             // caller batches one re-render after resetting every slider.
-            reset: function () { input.value = value; val.textContent = value + suffix; }
+            reset: function () { input.value = value; val.textContent = show(value); }
         };
     }
 
@@ -130,8 +130,8 @@
             if (resetBtn) resetBtn.disabled = !filtersActive();
         }
 
-        function addSlider(key, label, description, min, max, value, suffix) {
-            var s = makeSlider(label, description, min, max, value, suffix);
+        function addSlider(key, label, description, min, max, value, show) {
+            var s = makeSlider(label, description, min, max, value, show);
             panel.appendChild(s.el);
             s.onInput(function (v) { state[key] = v; fireChange(); });
             sliders.push(s);
@@ -140,21 +140,21 @@
         addSlider('maxCommonality',
             t('kgMaxCommonality', 'Hide the most common links'),
             t('kgMaxCommonalityHelp', 'Leave out subjects, places and the like that almost every record shares, since they say little about this one'),
-            1, Math.ceil(maxFreq), state.maxCommonality, '%');
+            1, Math.ceil(maxFreq), state.maxCommonality, ns.formatPercent);
 
         if (hasShared) {
             // Round up so the whole range stays reachable.
             addSlider('minStrength',
                 t('kgMinStrength', 'Keep only the strongest links'),
                 t('kgMinStrengthHelp', 'Show only the records that have a distinctive amount in common with this one'),
-                0, Math.max(1, Math.ceil(maxStr)), 0, '');
+                0, Math.max(1, Math.ceil(maxStr)), 0, String);
         }
 
         if (data.nodes.length > 10) {
             addSlider('maxNodes',
                 t('kgMaxNeighbours', 'Number of connections shown'),
                 t('kgMaxNeighboursHelp', 'Limit how much the graph draws at once'),
-                5, data.nodes.length, data.nodes.length, '');
+                5, data.nodes.length, data.nodes.length, String);
         }
 
         // One click back to the unfiltered graph. Disabled until a slider moves.
@@ -247,7 +247,7 @@
         var lines = [];
         if (node.deg) lines.push(ns.plural(node.deg, 'kgConnection', 'connection shown', 'connections shown', true));
         if (d.freqPct !== undefined && d.freqPct !== null) {
-            lines.push(t('kgSharedBy', 'Also on') + ' ' + d.freqPct + '% ' + t('kgOfItems', 'of all records'));
+            lines.push(t('kgSharedBy', 'Also on') + ' ' + ns.formatPercent(d.freqPct) + ' ' + t('kgOfItems', 'of all records'));
         }
         if (d.strength !== undefined) {
             lines.push(ns.plural(d.sharedCount, 'kgShared', 'thing in common', 'things in common', true));
@@ -312,7 +312,7 @@
                 rows.push(el('strong', null, link.name || ''));
                 if (link.weak && e.freqPct !== undefined) {
                     rows.push(el('span', 'rv-kg-tip-meta', t('kgResourceSharedBy', 'Also on')
-                        + ' ' + e.freqPct + '% ' + t('kgOfItems', 'of all records')));
+                        + ' ' + ns.formatPercent(e.freqPct) + ' ' + t('kgOfItems', 'of all records')));
                 }
                 return rows;
             }

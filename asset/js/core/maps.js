@@ -142,7 +142,7 @@
         var panel = el.closest && el.closest('.chart-panel');
         var heading = panel && panel.querySelector('h3');
         var title = heading && heading.textContent.trim();
-        if (title) map.getCanvas().setAttribute('aria-label', ns.t('mapTitle', 'Map') + ': ' + title);
+        if (title) map.getCanvas().setAttribute('aria-label', ns.t('mapTitle', 'Map') + ns.COLON + title);
         if (opts.nav !== false) map.addControl(ns.navControl(), 'top-right');
         if (opts.globe !== false && maplibregl.GlobeControl) {
             map.addControl(new maplibregl.GlobeControl(), 'top-right');

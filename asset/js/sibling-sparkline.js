@@ -19,7 +19,7 @@
     function render(container, block, timeline, itemYear, projectName, siteBase, projectId) {
         var years = Object.keys(timeline).sort();
         block.hidden = false;
-        var text = (projectName || ns.t('thisProject', 'This project')) + ': '
+        var text = (projectName || ns.t('thisProject', 'This project')) + ns.COLON
             + ns.t('itemsPerYear', 'items per year');
         var heading = ns.el('h2');
         // A real link, so the project is reachable from the keyboard too.

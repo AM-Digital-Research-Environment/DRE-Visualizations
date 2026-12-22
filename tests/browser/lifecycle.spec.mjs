@@ -83,8 +83,8 @@ async function goldenData(path) {
 const dataFor = (name) => (FIXTURE_DATA[name] === 'golden' ? goldenData : fullData);
 
 /** Open a fixture and wait until its surface reports a terminal state. */
-async function openSurface(page, name, { theme = 'light', i18n } = {}) {
-  const query = new URLSearchParams({ theme, ...(i18n ? { i18n: JSON.stringify(i18n) } : {}) });
+async function openSurface(page, name, { theme = 'light', i18n, lang } = {}) {
+  const query = new URLSearchParams({ theme, ...(lang ? { lang } : {}), ...(i18n ? { i18n: JSON.stringify(i18n) } : {}) });
   await page.goto(`/fixture/${name}?${query}`);
   const container = page.locator('[data-state]').first();
   await expect(container).toHaveAttribute('data-state', /^(ready|empty|error|unavailable|partial)$/);
@@ -514,6 +514,29 @@ test.describe('content map', () => {
     await page.getByRole('button', { name: '1950s' }).click();
     await page.getByRole('button', { name: /^Ghana/ }).click();
     await expect(page.locator('.photo-content-places .photo-content-detail ol > li')).toHaveCount(1);
+  });
+});
+
+test.describe('a French page', () => {
+  for (const name of FIXTURES.filter((fixture) => FIXTURE_DATA[fixture] === 'golden')) {
+    test(`${name}: renders the English snapshot in French with no error`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+      await stubData(page, goldenData);
+      const container = await openSurface(page, name, { lang: 'fr' });
+      await expect(container).toHaveAttribute('data-state', 'ready');
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('titles, composed descriptions and fallback names of the snapshot are translated', async ({ page }) => {
+    await stubData(page, goldenData);
+    await openSurface(page, 'collection-overview', { lang: 'fr' });
+    const languages = page.locator('.chart-panel', { has: page.getByRole('heading', { name: 'Langues', exact: true }) });
+    await expect(languages.locator('.chart-description')).toHaveText(
+      'Les langues enregistrées pour ces contenus\u00a0: documents de recherche, publications, vidéos YouTube et épisodes de podcast.');
+    await expect(page.locator('.chart-description', { hasText: /\b(the|and)\b/ })).toHaveCount(0);
   });
 });
 

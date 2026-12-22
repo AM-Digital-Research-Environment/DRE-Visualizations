@@ -13,6 +13,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { assetPlans, planScripts } from '../../scripts/lib/frontend-sources.mjs';
+import { parsePo } from '../../scripts/lib/po.mjs';
 
 const MANIFEST = assetPlans();
 
@@ -194,10 +195,28 @@ export const FIXTURES = Object.keys(PAGES);
 export const FIXTURE_DATA = Object.fromEntries(Object.entries(PAGES).map(([name, page]) => [name, page.data]));
 
 /**
- * One fixture page. `theme` writes data-theme on <html> and <body>, as
- * DRE-theme does; `i18n` seeds the translated strings (window.RV_I18N).
+ * What DashboardAssets sends a page in `lang`, from language/<lang>.po: the
+ * interface strings by key, and the snapshot's texts whose translation differs
+ * (Module::clientTranslations(), snapshotTranslations()).
  */
-export function fixturePage(name, { theme = 'light', i18n = {} } = {}) {
+function translatedConfig(lang) {
+  const source = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+  const { strings, snapshot } = JSON.parse(source('config/client-strings.json'));
+  const catalogue = new Map(parsePo(source(`language/${lang}.po`)).map((entry) => [entry.msgid, entry.msgstr[0]]));
+  const translate = (english) => catalogue.get(english) || english;
+  return {
+    i18n: Object.fromEntries(Object.entries(strings).map(([key, english]) => [key, translate(english)])),
+    snapshotText: Object.fromEntries([...snapshot.module, ...snapshot.core]
+      .map((english) => [english, translate(english)]).filter(([english, translated]) => translated !== english)),
+  };
+}
+
+/**
+ * One fixture page. `theme` writes data-theme on <html> and <body>, as
+ * DRE-theme does; `i18n` seeds the translated strings (window.RV_I18N), and a
+ * `lang` other than English all of its catalogue.
+ */
+export function fixturePage(name, { theme = 'light', i18n = {}, lang = 'en' } = {}) {
   const page = PAGES[name];
   if (!page) return null;
   const { scripts, libs, stylesheet } = assetsFor(page.plan);
@@ -206,7 +225,7 @@ export function fixturePage(name, { theme = 'light', i18n = {} } = {}) {
     ? `<link rel="stylesheet" href="/asset/${MANIFEST.tokenFallback}"><link rel="stylesheet" href="/asset/${MANIFEST.stylesheet}">`
     : '';
   return `<!doctype html>
-<html lang="en" data-theme="${theme}">
+<html lang="${lang}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -218,7 +237,7 @@ ${css}
          font-family: system-ui, sans-serif; }
   main { max-width: 76rem; margin: 0 auto; }
 </style>
-<script type="application/json" id="rv-config-1">${inertJson({ dataBase: '/s/test/dre-data/', i18n })}</script>
+<script type="application/json" id="rv-config-1">${inertJson({ dataBase: '/s/test/dre-data/', i18n, ...(lang === 'en' ? {} : translatedConfig(lang)) })}</script>
 <script type="application/json" id="rv-config-2">${inertJson({ libs })}</script>
 ${tags}
 </head>

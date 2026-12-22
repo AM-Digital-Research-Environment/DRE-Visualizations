@@ -56,7 +56,7 @@
                     }
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
-                            + echarts.format.encodeHTML(p.data.target) + ': '
+                            + echarts.format.encodeHTML(p.data.target) + ns.COLON
                             + echarts.format.encodeHTML(ns.plural(p.data.value, 'sharedItem', 'shared item', 'shared items', true));
                     }
                     return '';

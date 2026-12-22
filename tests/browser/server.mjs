@@ -3,7 +3,7 @@
  * Static server for the browser suite (playwright.config.mjs `webServer`) and
  * the Lighthouse budgets (scripts/check-lighthouse.mjs): the module's own files
  * under /asset/, and the fixture pages at
- * /fixture/<name>?theme=light|dark&i18n=<json>.
+ * /fixture/<name>?theme=light|dark&i18n=<json>&lang=fr.
  *
  * Generated-data requests (/s/test/dre-data/…) answer 404 here, and each
  * Playwright test stubs the ones it needs; with FIXTURE_DATA=golden (what
@@ -52,7 +52,7 @@ createServer(async (req, res) => {
   if (fixture) {
     let i18n = {};
     try { i18n = JSON.parse(url.searchParams.get('i18n') || '{}'); } catch { /* ignore */ }
-    const html = fixturePage(fixture[1], { theme: url.searchParams.get('theme') === 'dark' ? 'dark' : 'light', i18n });
+    const html = fixturePage(fixture[1], { theme: url.searchParams.get('theme') === 'dark' ? 'dark' : 'light', i18n, lang: url.searchParams.get('lang') === 'fr' ? 'fr' : 'en' });
     if (html === null) { res.statusCode = 404; return res.end(); }
     return send(req, res, 'text/html; charset=utf-8', Buffer.from(html));
   }

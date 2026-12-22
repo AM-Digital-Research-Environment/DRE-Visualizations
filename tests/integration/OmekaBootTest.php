@@ -245,10 +245,22 @@ switch ($phase) {
             if (!in_array($target, $names, true)) continue;
             verify(get_class($layouts->get($alias)) === get_class($layouts->get($target)), "The saved name $alias still resolves to $target");
         }
-        $api->create('site_pages', [
-            'o:site' => ['o:id' => $site->id()], 'o:slug' => PAGE_SLUG, 'o:title' => 'Every block', 'o:is_public' => true,
-            'o:block' => array_map(static fn (string $name): array => ['o:layout' => $name, 'o:data' => []], $names),
-        ]);
+        // The same page on a translation of the site, grouped with it as the
+        // Internationalisation module does, and on a site of no group.
+        $sites = ['the canonical site' => $site];
+        foreach (['its translation' => 'boot-test-translated', 'an ungrouped site' => 'boot-test-other'] as $label => $slug) {
+            $sites[$label] = $api->create('sites', [
+                'o:slug' => $slug, 'o:title' => $slug, 'o:theme' => 'default', 'o:is_public' => true,
+            ])->getContent();
+        }
+        $group = [SITE_SLUG, 'boot-test-translated'];
+        $settings->set('internationalisation_site_groups', array_fill_keys($group, $group));
+        foreach ($sites as $target) {
+            $api->create('site_pages', [
+                'o:site' => ['o:id' => $target->id()], 'o:slug' => PAGE_SLUG, 'o:title' => 'Every block', 'o:is_public' => true,
+                'o:block' => array_map(static fn (string $name): array => ['o:layout' => $name, 'o:data' => []], $names),
+            ]);
+        }
 
         // Regenerate now, as the maintenance page does, but in this process.
         $job = $services->get('Omeka\Job\Dispatcher')->dispatch(
@@ -259,17 +271,26 @@ switch ($phase) {
         verify($store !== null && $store->manifest() !== null, 'The regeneration publishes a snapshot');
 
         $renderer = $services->get('ViewRenderer');
-        $services->get('ViewHelperManager')->get('currentSite')->setSite($site);
-        $services->get('Omeka\Settings\Site')->setTargetId($site->id());
-        $page = $api->read('site_pages', ['site' => $site->id(), 'slug' => PAGE_SLUG])->getContent();
-        verify(count($page->blocks()) === count($names), 'The page hydrates one block per layout');
-        $rendered = 0;
-        foreach ($page->blocks() as $block) {
-            $html = $layouts->get($block->layout())->render($renderer, $block);
-            verify(is_string($html), $block->layout() . ' renders');
-            if (trim($html) !== '') $rendered++;
+        $enterSite = static function ($target) use ($services): void {
+            $services->get('ViewHelperManager')->get('currentSite')->setSite($target);
+            $services->get('Omeka\Settings\Site')->setTargetId($target->id());
+        };
+        $rendered = [];
+        foreach ($sites as $label => $target) {
+            $enterSite($target);
+            $page = $api->read('site_pages', ['site' => $target->id(), 'slug' => PAGE_SLUG])->getContent();
+            verify(count($page->blocks()) === count($names), "The page on $label hydrates one block per layout");
+            $rendered[$label] = [];
+            foreach ($page->blocks() as $block) {
+                $html = $layouts->get($block->layout())->render($renderer, $block);
+                verify(is_string($html), $block->layout() . " renders on $label");
+                if (trim($html) !== '') $rendered[$label][] = $block->layout();
+            }
         }
-        verify($rendered > 0, "$rendered page blocks render markup");
+        verify($rendered['the canonical site'] !== [], count($rendered['the canonical site']) . ' page blocks render markup');
+        verify($rendered['its translation'] === $rendered['the canonical site'], 'A translation of the site renders the same blocks');
+        verify($rendered['an ungrouped site'] === [], 'A site of no group renders no block');
+        $enterSite($site);
 
         $itemLayouts = $services->get('Omeka\ResourcePageBlockLayoutManager');
         $work = $items['Boot test work'];

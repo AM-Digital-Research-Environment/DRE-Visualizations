@@ -242,7 +242,7 @@
             bar = document.createElement('div');
             bar.className = 'rv-chart-toolbar';
             bar.setAttribute('role', 'toolbar');
-            bar.setAttribute('aria-label', panelTitle ? toolbarLabel + ': ' + panelTitle : toolbarLabel);
+            bar.setAttribute('aria-label', panelTitle ? toolbarLabel + ns.COLON + panelTitle : toolbarLabel);
             heading.appendChild(bar);
         }
         var rank = SLOTS.indexOf(slot);

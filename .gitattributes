@@ -10,6 +10,11 @@
 *.jpg -text -diff
 *.ico -text -diff
 
+# Compiled translations (npm run build:mo): binary, and what Omeka loads. The
+# .po sources stay out of the release archive.
+*.mo binary
+/language/*.po export-ignore
+
 # Vendored third-party libraries (self-hosted ECharts / MapLibre): keep them
 # byte-identical to upstream — no EOL conversion — and exclude from GitHub's
 # language statistics and diffs.

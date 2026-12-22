@@ -724,7 +724,7 @@
                     // says instead how many texts use the word (`docs`).
                     formatter: function (p) {
                         var docs = p.data && p.data.docs;
-                        return echarts.format.encodeHTML(p.name) + ': ' + (docs
+                        return echarts.format.encodeHTML(p.name) + ns.COLON + (docs
                             ? ns.fill(ns.t('usedInTexts', 'used in {count} texts'), { count: docs })
                             : p.value);
                     }
@@ -1015,7 +1015,7 @@
                 confine: true,
                 formatter: function (p) {
                     return echarts.format.encodeHTML(data.rows[p.value[1]]) + ' \u00d7 '
-                        + echarts.format.encodeHTML(data.cols[p.value[0]]) + ': ' + p.value[2];
+                        + echarts.format.encodeHTML(data.cols[p.value[0]]) + ns.COLON + p.value[2];
                 }
             },
             aria: { enabled: true },
@@ -1122,7 +1122,7 @@
                     if (p.dataType === 'node') return '<strong>' + echarts.format.encodeHTML(p.name) + '</strong>';
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
-                            + echarts.format.encodeHTML(p.data.target) + ': ' + p.data.value;
+                            + echarts.format.encodeHTML(p.data.target) + ns.COLON + p.data.value;
                     }
                     return '';
                 }
@@ -2202,7 +2202,7 @@
                     // per-person map omits this field, so the block is skipped there.
                     if (org.members && org.members.length) {
                         html += '<br/><span class="rv-popup-meta">'
-                            + esc(ns.plural(org.members.length, 'member', 'Member', 'Members')) + ': '
+                            + esc(ns.plural(org.members.length, 'member', 'Member', 'Members')) + ns.COLON
                             + esc(org.members.join(', ')) + '</span>';
                     }
                     if (siteBase && org.itemId) {
@@ -2541,7 +2541,7 @@
                     }
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
-                            + echarts.format.encodeHTML(p.data.target) + ': '
+                            + echarts.format.encodeHTML(p.data.target) + ns.COLON
                             + echarts.format.encodeHTML(ns.plural(p.data.value, 'sharedItem', 'shared item', 'shared items', true));
                     }
                     return '';
@@ -2625,6 +2625,12 @@
         return ns.entityColor(name);
     }
 
+    var CATEGORY_NAMES = {
+        person: function () { return ns.t('rolePerson', 'person'); },
+        project: function () { return ns.t('roleProject', 'project'); },
+        institution: function () { return ns.t('roleInstitution', 'institution'); }
+    };
+
     /**
      * Generic bipartite force graph builder.
      * Used for both contributor networks (person↔project) and
@@ -2639,9 +2645,10 @@
         chart._noDecal = true;
         var n = data.nodes.length;
 
-        // Build categories array for legend.
+        // Build categories array for legend. The payload names a category by
+        // its English key, which also picks the colour.
         var cats = (data.categories || []).map(function (c) {
-            return { name: c, itemStyle: { color: categoryColor(c) } };
+            return { name: CATEGORY_NAMES[c] ? CATEGORY_NAMES[c]() : c, itemStyle: { color: categoryColor(c) } };
         });
 
         // A circle's area follows its count, against the largest in this
@@ -2679,7 +2686,7 @@
                     if (p.dataType === 'edge') {
                         return echarts.format.encodeHTML(p.data.source) + ' \u2194 '
                             + echarts.format.encodeHTML(p.data.target)
-                            + ': ' + echarts.format.encodeHTML(ns.plural(p.data.value, 'item', 'item', 'items', true));
+                            + ns.COLON + echarts.format.encodeHTML(ns.plural(p.data.value, 'item', 'item', 'items', true));
                     }
                     return '';
                 }
@@ -2751,7 +2758,7 @@
             if (p.dataType === 'edge') {
                 return echarts.format.encodeHTML(p.data.source) + ' \u2192 '
                     + echarts.format.encodeHTML(p.data.target)
-                    + ': ' + echarts.format.encodeHTML(ns.plural(p.data.value, 'contribution', 'contribution', 'contributions', true));
+                    + ns.COLON + echarts.format.encodeHTML(ns.plural(p.data.value, 'contribution', 'contribution', 'contributions', true));
             }
             return '';
         });
@@ -3803,7 +3810,7 @@
                             if (p.dataType === 'node') return '<strong>' + echarts.format.encodeHTML(p.name) + '</strong>';
                             if (p.dataType === 'edge') {
                                 return echarts.format.encodeHTML(p.data.source) + ' ↔ '
-                                    + echarts.format.encodeHTML(p.data.target) + ': ' + p.data.value;
+                                    + echarts.format.encodeHTML(p.data.target) + ns.COLON + p.data.value;
                             }
                             return '';
                         }

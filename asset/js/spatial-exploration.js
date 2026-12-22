@@ -507,7 +507,7 @@
             ns.setChildren(tabs);
             data.types.forEach(function (t) {
                 if (!(data.pickers[t] && data.pickers[t].length)) return; // hide empty types
-                var btn = el('button', 'rv-spatial-tab', t);
+                var btn = el('button', 'rv-spatial-tab', ns.snapshotText(t));
                 btn.type = 'button';
                 btn._type = t;
                 btn.addEventListener('click', function () {

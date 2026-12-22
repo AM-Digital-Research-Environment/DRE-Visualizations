@@ -19,6 +19,32 @@
     /*  ECharts instances                                                  */
     /* ------------------------------------------------------------------ */
 
+    var _chartLocale = null;
+    /**
+     * ECharts brings month and weekday names in English and Chinese only, and
+     * a time axis writes them. In any other language they come from the
+     * browser, in the page's locale; an English chart takes no options.
+     */
+    function chartOptions() {
+        var lang = ns.locale;
+        if (/^en\b/i.test(lang)) return undefined;
+        if (!_chartLocale || _chartLocale.lang !== lang) {
+            var names = function (count, date, options) {
+                options.timeZone = 'UTC';
+                return Array.from({ length: count }, function (_, i) { return ns.formatDate(date(i), options); });
+            };
+            var month = function (i) { return new Date(Date.UTC(2024, i, 1)); };
+            var day = function (i) { return new Date(Date.UTC(2024, 0, 7 + i)); }; // 7 January 2024 is a Sunday
+            _chartLocale = { lang: lang, options: { locale: { time: {
+                month: names(12, month, { month: 'long' }),
+                monthAbbr: names(12, month, { month: 'short' }),
+                dayOfWeek: names(7, day, { weekday: 'long' }),
+                dayOfWeekAbbr: names(7, day, { weekday: 'short' })
+            } } } };
+        }
+        return _chartLocale.options;
+    }
+
     /**
      * Init an ECharts instance using the current theme, tracking it for
      * re-theming and resizing. Every chart also gets:
@@ -32,7 +58,7 @@
         if (!ns._echartsTheme) ns.readTheme();
         var existing = window.echarts.getInstanceByDom && window.echarts.getInstanceByDom(el);
         if (existing) existing.dispose();
-        var chart = echarts.init(el, ns._echartsTheme);
+        var chart = echarts.init(el, ns._echartsTheme, chartOptions());
         ns._allCharts.push(chart);
         // The last pointer that pressed on the chart, for ns.confirmOpen: a tap
         // previews before it opens, a mouse click opens.
@@ -61,7 +87,7 @@
         var desc = panel && panel.querySelector('.chart-description');
         var name = heading ? (heading.textContent || '').trim() : '';
         if (!name) return '';
-        var label = name + (desc && desc.textContent ? ': ' + desc.textContent.trim() : '');
+        var label = name + (desc && desc.textContent ? ns.COLON + desc.textContent.trim() : '');
         el.setAttribute('role', 'img');
         el.setAttribute('aria-label', label);
         return label;

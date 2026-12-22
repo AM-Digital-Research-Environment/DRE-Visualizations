@@ -105,12 +105,13 @@
     /* ------------------------------------------------------------------ */
 
     function build(container, data, ctx) {
-        var types = data.types;
-        var sections = data.sections || [];
+        // The colours go by the English name, whatever language is shown.
+        var types = data.types.map(ns.snapshotText);
+        var sections = (data.sections || []).map(ns.snapshotText);
         var siteBase = ctx.siteBase;
 
         // typeColor() resolves through the shared entity-type registry by name.
-        _types = types;
+        _types = data.types;
 
         ns.setChildren(container);
 

@@ -7,7 +7,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "node scripts/build-frontend-bundles.mjs",
+    "build": "node scripts/build-frontend-bundles.mjs && npm run build:mo",
+    "build:mo": "node scripts/build-mo.mjs",
     "build:tree": "node scripts/build-tree.mjs",
     "check:tree": "node scripts/build-tree.mjs --check",
     "vendor:maplibre": "node scripts/vendor-maplibre.mjs",

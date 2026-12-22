@@ -21,7 +21,8 @@ namespace Laminas\View\Renderer {
                 public function isPublic(): bool { return true; }
             };
         }
-        public function setting(string $key, mixed $default = null): mixed { return 1; }
+        /** CanonicalSite::serves(), tested in tests/integration/CanonicalSiteTest.php. */
+        public function dreServesSite(object $site): bool { return $site->id() === 1; }
         /** Item set id => the item ids its dcterms:isPartOf links; a missing set fails to read. */
         public array $partOf = [];
         public int $apiReads = 0;

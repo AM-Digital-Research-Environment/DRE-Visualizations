@@ -2,18 +2,23 @@
 declare(strict_types=1);
 namespace DreVisualizations\Controller\Site;
 
-use DreVisualizations\Module;
 use DreVisualizations\Precompute\EmbeddingInputs;
 use DreVisualizations\Precompute\PublishedSnapshot;
 use DreVisualizations\Precompute\ScopedInput;
 use DreVisualizations\Precompute\SnapshotStore;
 use DreVisualizations\Service\AutomaticRefresh;
+use DreVisualizations\Service\CanonicalSite;
 use Laminas\Http\Response\Stream;
 use Laminas\Mvc\Controller\AbstractActionController;
 
-/** Only the current, public canonical site's generation is addressable. */
+/**
+ * Only the current, public canonical site's generation is addressable, from
+ * that site and from its translations (CanonicalSite::serves()).
+ */
 final class DataController extends AbstractActionController
 {
+    public function __construct(private readonly CanonicalSite $canonicalSite) {}
+
     public function indexAction()
     {
         $response = $this->getResponse();
@@ -24,9 +29,9 @@ final class DataController extends AbstractActionController
         if ($ping ? !$this->getRequest()->isPost() : !$this->getRequest()->isGet() && !$this->getRequest()->isHead()) {
             return $response->setStatusCode(405);
         }
-        $site = $this->currentSite();
-        $siteId = (int) $this->settings()->get(Module::SETTING_SITE_ID, 0);
-        if (!$site || !$site->isPublic() || $site->id() !== $siteId) return $response;
+        if (!$this->canonicalSite->serves($this->currentSite())) return $response;
+        // The snapshot's scope is the canonical site, whichever site asks.
+        $siteId = $this->canonicalSite->id();
         $store = SnapshotStore::tryDefault();
         if ($store === null) return $response;
         if ($ping) return $this->refreshEmbeddings($response, $store, $siteId);

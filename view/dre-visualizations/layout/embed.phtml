@@ -22,6 +22,7 @@
  * @var string|null $embedTheme    'dark' opts into dark; anything else renders light (the embed default)
  * @var string|null $embedPrimary  '#rrggbb' brand-seed override, or ''
  * @var string|null $embedTitle    Block label (untranslated, with an optional " — chart" suffix), for <title>
+ * @var string|null $embedChart    The chart key of a single-chart embed, or ''
  * @var bool|null   $isGallery     True on the snippet-gallery / not-found page
  */
 $escapeAttr = $this->plugin('escapeHtmlAttr');
@@ -35,10 +36,14 @@ $embedTheme = isset($embedTheme) ? (string) $embedTheme : '';
 $embedPrimary = isset($embedPrimary) ? (string) $embedPrimary : '';
 $embedTitle = isset($embedTitle) ? (string) $embedTitle : 'DRE Visualizations';
 // The controller passes the registry's English label ("Not found", or a block
-// label with " — <chart>" spelled out from its key): translate the label part,
-// which is in the catalogue; the chart words, made from an identifier, are not.
+// label with " — <chart>" spelled out from its key). The label is in the
+// catalogue; the chart's words are made from an identifier, so a translated
+// page takes the chart's own title instead (Module::chartTitle).
 $titleParts = explode(' — ', $embedTitle, 2);
 $titleParts[0] = $this->translate($titleParts[0]);
+if (isset($titleParts[1]) && !empty($embedChart)) {
+    $titleParts[1] = \DreVisualizations\Module::chartTitle($this, (string) $embedChart, $titleParts[1]);
+}
 $embedTitle = implode(' — ', $titleParts);
 $isGallery = !empty($isGallery);
 

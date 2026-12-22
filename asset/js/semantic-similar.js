@@ -34,12 +34,12 @@
             link.href = ns.itemUrl((container.getAttribute('data-site-base') || ''), id);
 
             var copy = node('span', 'semantic-similar-copy');
-            copy.appendChild(node('span', 'semantic-similar-type', record.typeLabel || record.type || ns.t('itemFallback', 'Item')));
+            copy.appendChild(node('span', 'semantic-similar-type', ns.snapshotText(record.typeLabel || record.type) || ns.t('itemFallback', 'Item')));
             copy.appendChild(node('span', 'semantic-similar-title', record.title || ns.fill(ns.t('itemNumber', 'Item {id}'), { id: id })));
 
             var score = Math.max(0, Math.min(100, Math.round(Number(record.score || 0) * 100)));
-            var measure = node('span', 'semantic-similar-score', score + '%');
-            measure.setAttribute('aria-label', score + '% ' + ns.t('semanticSimilarity', 'match'));
+            var measure = node('span', 'semantic-similar-score', ns.formatPercent(score));
+            measure.setAttribute('aria-label', ns.formatPercent(score) + ' ' + ns.t('semanticSimilarity', 'match'));
 
             link.appendChild(copy);
             link.appendChild(measure);

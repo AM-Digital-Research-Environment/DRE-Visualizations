@@ -84,7 +84,8 @@ class DashboardAssets extends AbstractHelper
 
     /**
      * The configuration every surface shares, once per request: the translated
-     * interface strings, the data endpoint, and the basemap configuration both
+     * interface strings, the translations of the texts the snapshot carries
+     * (none on an English page), the data endpoint, and the basemap configuration both
      * this module and DRE Search read (never an empty style string: the
      * configured URL, else this module's self-hosted default by URL, else no key
      * at all; see Site\BasemapStyle::mapConfig).
@@ -96,6 +97,8 @@ class DashboardAssets extends AbstractHelper
         $view = $this->getView();
         $site = $view->currentSite();
         $config = ['i18n' => (object) Module::clientTranslations($view)];
+        $snapshotText = Module::snapshotTranslations($view);
+        if ($snapshotText) $config['snapshotText'] = $snapshotText;
         if ($site) $config['dataBase'] = preg_replace('/current\.json$/', '',
             $view->url('site/dre-data', ['site-slug' => $site->slug(), 'path' => 'current.json']));
         $defaults = $site ? [
@@ -148,7 +151,7 @@ class DashboardAssets extends AbstractHelper
     /**
      * Hands part of the page configuration to the core as inert JSON, a
      * `<script type="application/json" id="rv-config-N">` that core/base.js
-     * merges into window.RV_LIBS / RV_I18N / RV_MAP_CONFIG / RV_DATA_BASE (the
+     * merges into window.RV_LIBS / RV_I18N / RV_SNAPSHOT_TEXT / RV_MAP_CONFIG / RV_DATA_BASE (the
      * first value for a key wins). Never executable inline script, so a
      * `script-src 'self'` policy holds; `noescape` keeps Laminas from wrapping
      * the JSON in `//<!--` comments.

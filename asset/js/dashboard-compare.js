@@ -405,7 +405,7 @@
 
         if (overlap) {
             html += '<div class="compare-stat-card compare-stat-accent">'
-                + '<span class="compare-stat-value">' + escapeHtml(ns.formatNumber(Number(overlap.percentage))) + '%</span>'
+                + '<span class="compare-stat-value">' + escapeHtml(ns.formatPercent(overlap.percentage)) + '</span>'
                 + '<span class="compare-stat-label">' + escapeHtml(cfg.overlapLabel)
                 + '<br><small>' + escapeHtml(ns.formatNumber(Number(overlap.sharedCount)) + ' ' + ns.t('compareInCommonOf', 'in common out of')
                     + ' ' + ns.formatNumber(Number(overlap.totalCount))) + '</small>'

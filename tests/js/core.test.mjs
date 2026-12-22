@@ -247,3 +247,82 @@ test('the block actions are a named toolbar', () => {
   assert.equal(bar.getAttribute('role'), 'toolbar');
   assert.equal(bar.getAttribute('aria-label'), 'Visualisation actions');
 });
+
+const FRENCH = {
+  'No type': 'Aucun type', 'publications': 'publications', 'videos': 'vidéos', 'YouTube videos': 'Vidéos YouTube',
+  'The {sources} have no language.': 'Sans langue\u00a0: {sources}.', '{n} counted.': '{n} comptées.', '{sources} count once.': '{sources} comptent une fois.',
+};
+
+test('a snapshot text is translated by its English, and stays English without a translation', () => {
+  const { RV } = loadBase({ lang: 'fr', payloads: [{ snapshotText: FRENCH }] });
+  assert.equal(RV.snapshotText('No type'), 'Aucun type');
+  assert.equal(RV.snapshotText('Lagos'), 'Lagos');
+  assert.equal(RV.snapshotText('constructor'), 'constructor', 'only the dictionary\'s own entries');
+  assert.equal(RV.snapshotText(undefined), undefined);
+  assert.equal(loadBase().RV.snapshotText('No type'), 'No type');
+});
+
+test('a composed description is rebuilt from its translated sentences, or left whole in English', () => {
+  const { RV } = loadBase({ lang: 'fr', payloads: [{ snapshotText: FRENCH }] });
+  const parts = [
+    { text: '{sources} count once.', params: { sources: ['videos', 'publications'] } },
+    { text: '{n} counted.', params: { n: 12000 } },
+  ];
+  assert.equal(RV.snapshotSentence([{ text: 'The {sources} have no language.', params: { sources: ['publications', 'YouTube videos'] } }], ''),
+    'Sans langue\u00a0: publications et vidéos YouTube.', 'a name loses its capital inside a sentence');
+  assert.equal(RV.snapshotSentence(parts, 'English'), `Vidéos et publications comptent une fois. ${new Intl.NumberFormat('fr').format(12000)} comptées.`);
+  assert.equal(RV.snapshotSentence([...parts, { text: 'Unknown.' }], 'English'), 'English', 'never half translated');
+  assert.equal(RV.snapshotSentence(undefined, 'No type'), 'Aucun type', 'a fixed description has no parts');
+  assert.equal(loadBase().RV.snapshotSentence(parts, 'English'), 'English');
+});
+
+test('a dashboard\'s own names are translated in place; its records keep theirs', () => {
+  const fresh = () => ({
+    types: [{ name: 'No type', value: 2 }, { name: 'No type', value: 1, itemId: 7 }],
+    sunburst: [{ name: 'Lagos', children: [{ name: 'No type', value: 1 }] }],
+    stackedTimeline: { years: [2020], series: [{ name: 'No type', data: [1] }] },
+    heatmap: { rows: ['No type', 'Text'], cols: ['No type'], data: [] },
+    beeswarm: [{ category: 'No type', name: 'No type' }],
+    contributorNetwork: { nodes: [{ name: 'No type' }], links: [{ source: 'No type' }] },
+  });
+  const load = (snapshotText) => {
+    const window = loadBase({ lang: 'fr', payloads: [{ snapshotText }] });
+    vm.runInNewContext(read('data.js'), { window, document: {}, Promise, AbortController }, { filename: 'asset/js/core/data.js' });
+    return plain(window.RV.translateDashboard(fresh()));
+  };
+  assert.deepEqual(load({}), fresh(), 'untouched without translations');
+  const data = load(FRENCH);
+  assert.deepEqual(data.types.map((row) => row.name), ['Aucun type', 'No type']);
+  assert.equal(data.sunburst[0].children[0].name, 'Aucun type');
+  assert.equal(data.stackedTimeline.series[0].name, 'Aucun type');
+  assert.deepEqual(data.heatmap, { rows: ['Aucun type', 'Text'], cols: ['No type'], data: [] });
+  assert.deepEqual(data.beeswarm, [{ category: 'Aucun type', name: 'No type' }]);
+  assert.deepEqual(data.contributorNetwork, fresh().contributorNetwork, 'names that links refer to are left alone');
+});
+
+test('ECharts writes months in the page language, and an English chart takes no options', () => {
+  const optionsFor = (lang) => {
+    const window = loadBase({ lang });
+    let seen = null;
+    const echarts = { init: (...args) => { seen = args; return { setOption() {} }; } };
+    window.echarts = echarts;
+    vm.runInNewContext(read('charts.js'), { window, echarts, document: {}, requestAnimationFrame: () => {} }, { filename: 'asset/js/core/charts.js' });
+    Object.assign(window.RV, { _echartsTheme: {}, prefersReducedMotion: () => false, labelChart: () => '', observeResize() {} });
+    window.RV.initChart({});
+    return seen[2];
+  };
+  assert.equal(optionsFor('en'), undefined);
+  assert.equal(optionsFor('en-GB'), undefined);
+  const { time } = optionsFor('fr').locale;
+  assert.equal(time.month[1], 'février');
+  assert.equal(time.monthAbbr[7], 'août');
+  assert.equal(time.dayOfWeek[0], 'dimanche');
+  assert.deepEqual([time.month.length, time.dayOfWeekAbbr.length], [12, 7]);
+});
+
+test('percentages and labels take the page language\'s punctuation; English is as it was', () => {
+  const english = loadBase().RV;
+  assert.equal(english.formatPercent(12.5), '12.5%');
+  assert.equal(english.COLON, ': ');
+  assert.equal(loadBase({ lang: 'fr' }).RV.formatPercent(12.5), '12,5\u202f%'.replace('\u202f', new Intl.NumberFormat('fr', { style: 'percent' }).format(0.1).at(-2)));
+});

@@ -204,7 +204,7 @@ $this->dashboardAssets(['plan' => $plan]);
     <h2 class="photo-browse-heading"><?= $this->escapeHtml($heading) ?></h2>
     <?php endif; ?>
     <?php if (($partner ?? null)): ?>
-    <p class="photo-browse-partner"><?= $this->escapeHtml($partner) ?></p>
+    <p class="photo-browse-partner"><?= $this->escapeHtml($this->translate($partner)) ?></p>
     <?php endif; ?>
 
     <div class="photo-browse-container"

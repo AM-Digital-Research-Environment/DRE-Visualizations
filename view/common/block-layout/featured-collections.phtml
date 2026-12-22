@@ -103,10 +103,10 @@ $cardHeading = $heading !== '' ? 'h3' : 'h2';
                 <p class="collection-card-tagline"><?= $this->escapeHtml($entry['tagline']) ?></p>
                 <?php endif; ?>
                 <?php if ($entry['description'] !== ''): ?>
-                <p class="collection-card-desc"><?= $this->escapeHtml($entry['description']) ?></p>
+                <p class="collection-card-desc"><?= $this->escapeHtml($this->translate($entry['description'])) ?></p>
                 <?php endif; ?>
                 <?php if (!empty($entry['partner'])): ?>
-                <span class="collection-card-partner"><?= $this->escapeHtml($entry['partner']) ?></span>
+                <span class="collection-card-partner"><?= $this->escapeHtml($this->translate($entry['partner'])) ?></span>
                 <?php endif; ?>
 
                 <div class="collection-card-footer">

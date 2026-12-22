@@ -107,7 +107,8 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // embeddings build; absent until a build matches this site's revision.
         $typeOf = fn (int $id): ?string => $this->firstLinkedTitle($id, Terms::TYPE)
             ?? ($this->templateLabels[$this->items[$id]['template_id'] ?? 0] ?? null);
-        if ($v = $this->similarityPoints($pubs, 'publications', $typeOf, 'Other')) {
+        $ungrouped = 'Other'; // @translate
+        if ($v = $this->similarityPoints($pubs, 'publications', $typeOf, $ungrouped)) {
             $dashboard['similarity'] = $v;
         }
 
@@ -158,48 +159,53 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // and swap Languages to a pie. Read by renderDashboard() in dashboard.js.
         $dashboard['builders'] = ['languages' => 'buildPieChart'];
         $dashboard['labels'] = [
-            'types' => 'Publication types',
-            'stackedTimeline' => 'Publications by year and type',
-            'locations' => 'Where the publications appeared',
-            'topJournals' => 'Journals',
-            'topSeries' => 'Book series',
-            'topPublishers' => 'Publishers',
-            'funders' => 'Funders',
-            'coAuthorNetwork' => 'Collaboration network',
-            'coAuthorMap' => 'Where the co-authors are',
-            'chord' => 'Keywords that appear together',
-            'subjects' => 'Keywords',
-            'abstractWordcloud' => 'Words in the abstracts',
-            'fulltextWordcloud' => 'Words in the full texts',
-            'similarity' => 'Publications by similarity',
+            'types' => 'Publication types', // @translate
+            'stackedTimeline' => 'Publications by year and type', // @translate
+            'locations' => 'Where the publications appeared', // @translate
+            'topJournals' => 'Journals', // @translate
+            'topSeries' => 'Book series', // @translate
+            'topPublishers' => 'Publishers', // @translate
+            'funders' => 'Funders', // @translate
+            'coAuthorNetwork' => 'Collaboration network', // @translate
+            'coAuthorMap' => 'Where the co-authors are', // @translate
+            'chord' => 'Keywords that appear together', // @translate
+            'subjects' => 'Keywords', // @translate
+            'abstractWordcloud' => 'Words in the abstracts', // @translate
+            'fulltextWordcloud' => 'Words in the full texts', // @translate
+            'similarity' => 'Publications by similarity', // @translate
         ];
         $dashboard['descriptions'] = [
-            'types' => 'The mix of publication types: article, book, chapter, thesis, and so on.',
-            'languages' => 'The languages the publications are written in.',
-            'stackedTimeline' => 'Publications issued each year, split by type.',
-            'locations' => 'Countries are shaded by the number of publications that appeared there: an article counts for the country its journal comes from, a book or chapter for the country of its place of publication. The bubbles mark those places of publication, sized by the number of publications issued there. Click a country or a bubble to list its publications.',
-            'topJournals' => 'The journals these publications appear in most often. Click a bar to open the journal\'s page. On a touch screen, the first tap shows the count and a second tap opens the page.',
-            'topSeries' => 'The book and working-paper series these publications belong to most often.',
-            'topPublishers' => 'The publishers that issued the most of these publications.',
-            'funders' => 'The funding bodies credited on these publications. Click a bar to open a funder\'s page. On a touch screen, the first tap shows the count and a second tap opens the page.',
-            'topAuthors' => 'The authors credited on the most publications.',
-            'coAuthorNetwork' => 'Authors and editors are linked when they appear on the same publication. The chart shows everyone with at least one collaborator. Circle size follows how well connected a person is across the network. Circle colour marks groups who publish together more often than with others, or, if you switch the colouring, whether a person belongs to the Africa Multiple cluster or a partner institution. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship.',
-            'chord' => 'Keywords that are often assigned to the same publication.',
-            'subjects' => 'The keywords assigned to these publications most often.',
-            'abstractWordcloud' => 'The words that come up most often across the publication abstracts. Words are reduced to their base form, and everyday words such as "the" and "of" are left out.',
-            'similarity' => 'Each dot is a publication. Publications about similar topics appear close to each other, even when they are in different languages. Colours show the type of publication. Pale dots are publications with little or no abstract, so their position is less reliable. Click a dot to open the publication. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.',
+            'types' => 'The mix of publication types: article, book, chapter, thesis, and so on.', // @translate
+            'languages' => 'The languages the publications are written in.', // @translate
+            'stackedTimeline' => 'Publications issued each year, split by type.', // @translate
+            'locations' => 'Countries are shaded by the number of publications that appeared there: an article counts for the country its journal comes from, a book or chapter for the country of its place of publication. The bubbles mark those places of publication, sized by the number of publications issued there. Click a country or a bubble to list its publications.', // @translate
+            'topJournals' => 'The journals these publications appear in most often. Click a bar to open the journal\'s page. On a touch screen, the first tap shows the count and a second tap opens the page.', // @translate
+            'topSeries' => 'The book and working-paper series these publications belong to most often.', // @translate
+            'topPublishers' => 'The publishers that issued the most of these publications.', // @translate
+            'funders' => 'The funding bodies credited on these publications. Click a bar to open a funder\'s page. On a touch screen, the first tap shows the count and a second tap opens the page.', // @translate
+            'topAuthors' => 'The authors credited on the most publications.', // @translate
+            'coAuthorNetwork' => 'Authors and editors are linked when they appear on the same publication. The chart shows everyone with at least one collaborator. Circle size follows how well connected a person is across the network. Circle colour marks groups who publish together more often than with others, or, if you switch the colouring, whether a person belongs to the Africa Multiple cluster or a partner institution. The colour of a line shows the relationship: co-authorship, author and editor, or co-editorship.', // @translate
+            'chord' => 'Keywords that are often assigned to the same publication.', // @translate
+            'subjects' => 'The keywords assigned to these publications most often.', // @translate
+            'abstractWordcloud' => 'The words that come up most often across the publication abstracts. Words are reduced to their base form, and everyday words such as "the" and "of" are left out.', // @translate
+            'similarity' => 'Each dot is a publication. Publications about similar topics appear close to each other, even when they are in different languages. Colours show the type of publication. Pale dots are publications with little or no abstract, so their position is less reliable. Click a dot to open the publication. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.', // @translate
         ];
 
         // Its coverage, stated: only open-access full texts are on the site.
         if (isset($dashboard['fulltextWordcloud'])) {
-            $dashboard['descriptions']['fulltextWordcloud'] = sprintf('The words that come up most often in the full texts of the %d publications whose text is openly available here, out of %d. Each publication weighs the same, so a long book counts no more than a short article; a larger word is one these texts give more of their length to. Bibliographies, page furniture such as DOIs and licences, and everyday words are left out. Hover over a word to see how many texts use it. Open-access publications are over-represented.', count($openTexts), count($pubs));
+            Sentence::describe($dashboard, 'fulltextWordcloud', [[
+                'text' => 'The words that come up most often in the full texts of the {open} publications whose text is openly available here, out of {total}. Each publication weighs the same, so a long book counts no more than a short article; a larger word is one these texts give more of their length to. Bibliographies, page furniture such as DOIs and licences, and everyday words are left out. Hover over a word to see how many texts use it. Open-access publications are over-represented.', // @translate
+                'params' => ['open' => count($openTexts), 'total' => count($pubs)],
+            ]]);
         }
 
         // Named after the hub the data chose (the institution with the most of
         // these people: the University of Bayreuth on AMIRA).
         if (isset($dashboard['coAuthorMap'])) {
-            $hub = $dashboard['coAuthorMap']['institutions'][0]['name'];
-            $dashboard['descriptions']['coAuthorMap'] = 'Each circle is an institution that authors and editors of these publications are affiliated with, sized by the number of those people. The colour shows whether it is ' . $hub . ', where most of them work, an Africa Multiple Research Centre, another cluster partner or another institution. A line joins ' . $hub . ' to every institution it shares publications with, thicker for more of them. A publication counts only when two different people on it bring the two institutions, so one person with two affiliations is not a collaboration. Affiliations are the ones recorded today, not those at the time of publication, and people without a recorded affiliation are not on the map. Click a circle to list its people.';
+            Sentence::describe($dashboard, 'coAuthorMap', [[
+                'text' => 'Each circle is an institution that authors and editors of these publications are affiliated with, sized by the number of those people. The colour shows whether it is {hub}, where most of them work, an Africa Multiple Research Centre, another cluster partner or another institution. A line joins {hub} to every institution it shares publications with, thicker for more of them. A publication counts only when two different people on it bring the two institutions, so one person with two affiliations is not a collaboration. Affiliations are the ones recorded today, not those at the time of publication, and people without a recorded affiliation are not on the map. Click a circle to list its people.', // @translate
+                'params' => ['hub' => (string) $dashboard['coAuthorMap']['institutions'][0]['name']],
+            ]]);
         }
 
         $dashboard['resourceType'] = 'publications';
@@ -239,7 +245,8 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // The videos' place in the semantic space, coloured by playlist.
         $playlists = array_flip($this->itemSets[$this->profile->itemSet('youtubePlaylists')] ?? []);
         $playlistOf = fn (int $id): ?string => $this->firstLinkedTitle($id, Terms::IS_PART_OF, $playlists);
-        if ($v = $this->similarityPoints($videos, 'youtube', $playlistOf, 'Not in a playlist')) {
+        $ungrouped = 'Not in a playlist'; // @translate
+        if ($v = $this->similarityPoints($videos, 'youtube', $playlistOf, $ungrouped)) {
             $dashboard['similarity'] = $v;
         }
 
@@ -264,18 +271,18 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // research items; these retitle them for the channel. Read by
         // renderDashboard() in dashboard.js.
         $dashboard['labels'] = [
-            'timeline' => 'Videos by year',
-            'contributors' => 'Speakers',
-            'similarity' => 'Videos by similarity',
+            'timeline' => 'Videos by year', // @translate
+            'contributors' => 'Speakers', // @translate
+            'similarity' => 'Videos by similarity', // @translate
         ];
         $dashboard['descriptions'] = [
-            'timeline' => 'Videos uploaded each year.',
-            'languages' => 'The languages spoken across the channel\'s videos.',
-            'languageTimeline' => 'How the mix of languages in the uploads shifts over time.',
-            'contributors' => 'The people credited as speakers in the videos.',
-            'transcriptWordcloud' => 'The words that come up most often in the video captions. Everyday words and filler such as "um" are left out.',
-            'speakerNetwork' => 'People are linked when they appear in the same video, and colour marks groups who appear together often. The picture fills out as more speaker credits are added.',
-            'similarity' => 'Each dot is a video. Videos about similar topics appear close to each other, even when they are in different languages. Colours show the playlist. Pale dots are videos with little or no description, so their position is less reliable. Click a dot to open the video. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.',
+            'timeline' => 'Videos uploaded each year.', // @translate
+            'languages' => 'The languages spoken across the channel\'s videos.', // @translate
+            'languageTimeline' => 'How the mix of languages in the uploads shifts over time.', // @translate
+            'contributors' => 'The people credited as speakers in the videos.', // @translate
+            'transcriptWordcloud' => 'The words that come up most often in the video captions. Everyday words and filler such as "um" are left out.', // @translate
+            'speakerNetwork' => 'People are linked when they appear in the same video, and colour marks groups who appear together often. The picture fills out as more speaker credits are added.', // @translate
+            'similarity' => 'Each dot is a video. Videos about similar topics appear close to each other, even when they are in different languages. Colours show the playlist. Pale dots are videos with little or no description, so their position is less reliable. Click a dot to open the video. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.', // @translate
         ];
 
         $dashboard['resourceType'] = 'youtube';
@@ -335,7 +342,8 @@ final class MediaDashboardGenerator extends DashboardGenerator
         }
         // The episodes' place in the semantic space, coloured by series.
         $seriesOf = fn (int $id): ?string => $this->firstLinkedTitle($id, Terms::IS_PART_OF);
-        if ($v = $this->similarityPoints($ids, 'podcasts', $seriesOf, 'No series')) {
+        $ungrouped = 'No series'; // @translate
+        if ($v = $this->similarityPoints($ids, 'podcasts', $seriesOf, $ungrouped)) {
             $dashboard['similarity'] = $v;
         }
 
@@ -377,32 +385,32 @@ final class MediaDashboardGenerator extends DashboardGenerator
         // Podcast-specific chart wording (the shared registry titles charts for
         // research items). Read by renderDashboard() in dashboard.js.
         $dashboard['labels'] = [
-            'transcriptWordcloud' => 'Words in the transcripts',
-            'contributors' => 'Speakers and hosts',
-            'duration' => 'Episode length',
-            'timeline' => 'Episodes by year',
-            'series' => 'Episodes by series',
-            'speakerNetwork' => 'Who appears together',
-            'subjects' => 'Subjects',
-            'chord' => 'Subjects that appear together',
-            'subjectTrends' => 'Subjects over time',
-            'locations' => 'Places the episodes are about',
-            'choropleth' => 'Episodes by country',
-            'similarity' => 'Episodes by similarity',
+            'transcriptWordcloud' => 'Words in the transcripts', // @translate
+            'contributors' => 'Speakers and hosts', // @translate
+            'duration' => 'Episode length', // @translate
+            'timeline' => 'Episodes by year', // @translate
+            'series' => 'Episodes by series', // @translate
+            'speakerNetwork' => 'Who appears together', // @translate
+            'subjects' => 'Subjects', // @translate
+            'chord' => 'Subjects that appear together', // @translate
+            'subjectTrends' => 'Subjects over time', // @translate
+            'locations' => 'Places the episodes are about', // @translate
+            'choropleth' => 'Episodes by country', // @translate
+            'similarity' => 'Episodes by similarity', // @translate
         ];
         $dashboard['descriptions'] = [
-            'transcriptWordcloud' => 'The words that come up most often across the episode transcripts, which are generated automatically from the audio. Audio cues, speaker names and everyday English and French words are left out.',
-            'contributors' => 'The people credited as speakers, hosts or moderators across the episodes.',
-            'duration' => 'How long the episodes run, grouped into length bands.',
-            'timeline' => 'Podcast episodes published each year.',
-            'series' => 'Episodes counted by the series they belong to.',
-            'speakerNetwork' => 'People are linked when they feature on the same episode, and colour marks groups who appear together often. A recurring host or guest sits at the centre of many links.',
-            'subjects' => 'The subjects assigned to the podcast episodes by the editors.',
-            'chord' => 'Subjects that are often assigned to the same episode.',
-            'subjectTrends' => 'How the most frequent subjects change from one year of episodes to the next.',
-            'locations' => 'The places the episodes are associated with.',
-            'choropleth' => 'Episodes counted by the country of the places they are associated with.',
-            'similarity' => 'Each dot is an episode. Episodes about similar topics appear close to each other, even when they are in different languages. Colours show the series. Pale dots are episodes with little or no summary, so their position is less reliable. Click a dot to open the episode. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.',
+            'transcriptWordcloud' => 'The words that come up most often across the episode transcripts, which are generated automatically from the audio. Audio cues, speaker names and everyday English and French words are left out.', // @translate
+            'contributors' => 'The people credited as speakers, hosts or moderators across the episodes.', // @translate
+            'duration' => 'How long the episodes run, grouped into length bands.', // @translate
+            'timeline' => 'Podcast episodes published each year.', // @translate
+            'series' => 'Episodes counted by the series they belong to.', // @translate
+            'speakerNetwork' => 'People are linked when they feature on the same episode, and colour marks groups who appear together often. A recurring host or guest sits at the centre of many links.', // @translate
+            'subjects' => 'The subjects assigned to the podcast episodes by the editors.', // @translate
+            'chord' => 'Subjects that are often assigned to the same episode.', // @translate
+            'subjectTrends' => 'How the most frequent subjects change from one year of episodes to the next.', // @translate
+            'locations' => 'The places the episodes are associated with.', // @translate
+            'choropleth' => 'Episodes counted by the country of the places they are associated with.', // @translate
+            'similarity' => 'Each dot is an episode. Episodes about similar topics appear close to each other, even when they are in different languages. Colours show the series. Pale dots are episodes with little or no summary, so their position is less reliable. Click a dot to open the episode. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around.', // @translate
         ];
 
         $dashboard['resourceType'] = 'podcasts';

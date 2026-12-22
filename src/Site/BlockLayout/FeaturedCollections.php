@@ -52,7 +52,7 @@ class FeaturedCollections extends AbstractDreBlockLayout
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
-        if (!PublishedData::onCanonicalSite($view)) return '';
+        if (!PublishedData::onServedSite($view)) return '';
         return $view->partial($templateViewScript ?? BlockRegistry::template(self::SLUG), [
             'block'    => $block,
             'heading'  => (string) $block->dataValue('heading', ''),

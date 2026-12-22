@@ -25,7 +25,7 @@
     // as the Object.assign chains they replaced did. They are published on the
     // window globals the rest of the core reads at call time; DRE Search reads
     // RV_LIBS and RV_MAP_CONFIG from there too.
-    var PAGE_GLOBALS = { libs: 'RV_LIBS', i18n: 'RV_I18N', mapConfig: 'RV_MAP_CONFIG' };
+    var PAGE_GLOBALS = { libs: 'RV_LIBS', i18n: 'RV_I18N', snapshotText: 'RV_SNAPSHOT_TEXT', mapConfig: 'RV_MAP_CONFIG' };
     ns.readPageConfig = function () {
         var nodes = document.querySelectorAll
             ? document.querySelectorAll('script[type="application/json"][id^="rv-config-"]') : [];
@@ -54,6 +54,7 @@
     // when the document declares nothing (DESIGN-INTEGRATION.md "Numbers").
     ns.locale = document.documentElement.lang || 'en';
     ns.strings = window.RV_I18N || {};
+    ns.snapshotStrings = window.RV_SNAPSHOT_TEXT || {};
     ns.t = function (key, fallback) {
         return Object.prototype.hasOwnProperty.call(ns.strings, key) ? ns.strings[key] : fallback;
     };
@@ -66,6 +67,53 @@
         return String(template).replace(/\{(\w+)\}/g, function (whole, name) {
             return params && Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : whole;
         });
+    };
+
+    /**
+     * The translation of a text the snapshot carries in English: a chart
+     * title, an entity type, a fallback such as "No type". The snapshot is one
+     * file for every language, so the lookup is by the English itself, among
+     * the texts the precompute writes (scripts/lib/client-strings.mjs). A
+     * record's own title is not one of them, and an English page is sent no
+     * translations: both come back as they are.
+     */
+    ns.snapshotText = function (english) {
+        return Object.prototype.hasOwnProperty.call(ns.snapshotStrings, english)
+            ? ns.snapshotStrings[english] : english;
+    };
+
+    /**
+     * A name from the catalogue inside a sentence. "YouTube videos" opens with
+     * a capital in English wherever it stands; its translation is a heading's
+     * ("Vidéos YouTube"), whose capital goes unless it opens the English too.
+     * German keeps it, as it does on every noun.
+     */
+    function nameInSentence(english) {
+        var name = ns.snapshotText(english);
+        if (/^de\b/i.test(ns.locale) || english.indexOf(name.split(' ')[0]) !== -1) return name;
+        return name.charAt(0).toLocaleLowerCase(ns.locale) + name.slice(1);
+    }
+
+    /**
+     * A description the precompute composed from data. `parts` are its
+     * sentences, `{ text, params }` with the text a template (Precompute\Sentence);
+     * `english` is the whole, already put together. It is rebuilt only when
+     * every sentence has a translation, so a page never mixes two languages.
+     */
+    ns.snapshotSentence = function (parts, english) {
+        if (!Array.isArray(parts) || !parts.length || !parts.every(function (part) {
+            return part && Object.prototype.hasOwnProperty.call(ns.snapshotStrings, part.text);
+        })) return ns.snapshotText(english);
+        return parts.map(function (part) {
+            var values = {};
+            Object.keys(part.params || {}).forEach(function (name) {
+                var value = part.params[name];
+                values[name] = Array.isArray(value) ? ns.formatList(value.map(nameInSentence))
+                    : typeof value === 'number' ? ns.formatNumber(value) : value;
+            });
+            var sentence = ns.fill(ns.snapshotText(part.text), values);
+            return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+        }).join(' ');
     };
 
     /* ------------------------------------------------------------------ */
@@ -137,6 +185,22 @@
     ns.formatNumber = function (n) {
         var v = Number(n);
         return isFinite(v) ? new Intl.NumberFormat(ns.locale).format(v) : String(n == null ? '' : n);
+    };
+
+    /** What stands between a label and its value: French sets a no-break space before the colon. */
+    ns.COLON = ns.t('colon', ': ');
+
+    /** 12.5 as "12.5%", with the sign set as the page's language sets it. */
+    ns.formatPercent = function (value) {
+        var v = Number(value);
+        return isFinite(v)
+            ? new Intl.NumberFormat(ns.locale, { style: 'percent', maximumFractionDigits: 3 }).format(v / 100)
+            : String(value == null ? '' : value);
+    };
+
+    /** "a, b and c" in the page's language. */
+    ns.formatList = function (names) {
+        try { return new Intl.ListFormat(ns.locale, { type: 'conjunction' }).format(names); } catch (e) { return names.join(', '); }
     };
 
     /** Locale-consistent date formatting, with one safe fallback for bad input. */

@@ -173,7 +173,9 @@
 
         // Optional per-dashboard overrides over the shared registry: retitle a
         // chart (`labels`) or reword its subheader (`descriptions`). Absent on
-        // every other dashboard, so they all keep the registry defaults.
+        // every other dashboard, so they all keep the registry defaults. Both are
+        // English, translated here; `descriptionParts` holds the pieces of a
+        // description that quotes a count or a name (ns.snapshotSentence).
         var labelOverrides = data.labels || {};
         var descOverrides = data.descriptions || {};
 
@@ -198,12 +200,12 @@
         // overrides them; the raw tables only when dashboard-registry.js has
         // not loaded.
         function labelFor(key) {
-            return labelOverrides[key] || (ns.chartLabel ? ns.chartLabel(key)
+            return (labelOverrides[key] && ns.snapshotText(labelOverrides[key])) || (ns.chartLabel ? ns.chartLabel(key)
                 : ((ns.CHART_LABELS && ns.CHART_LABELS[key]) || key));
         }
         function descriptionFor(key) {
             return Object.prototype.hasOwnProperty.call(descOverrides, key)
-                ? descOverrides[key]
+                ? ns.snapshotSentence((data.descriptionParts || {})[key], descOverrides[key])
                 : (ns.chartDescription ? ns.chartDescription(key)
                     : ((ns.CHART_DESCRIPTIONS && ns.CHART_DESCRIPTIONS[key]) || ''));
         }

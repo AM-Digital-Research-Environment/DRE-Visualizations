@@ -129,7 +129,8 @@ trait HierarchyChartsTrait
         if ($unassigned) {
             $children = $typeChildren($unassigned);
             if ($children) {
-                $result[] = ['name' => '(unassigned)', 'value' => count($unassigned), 'children' => $children];
+                $name = '(unassigned)'; // @translate
+                $result[] = ['name' => $name, 'value' => count($unassigned), 'children' => $children];
             }
         }
         return $result ?: null;

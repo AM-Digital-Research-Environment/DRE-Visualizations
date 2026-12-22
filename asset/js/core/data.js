@@ -58,6 +58,43 @@
     // server's no-store still keeps withdrawn data out of the browser's cache.
     ns._dataBodies = Object.create(null);
 
+    // Where a dashboard's charts keep names the precompute may have written
+    // itself ("No type", "Publication", "Other"): lists of rows or series with
+    // a `name`, and plain lists of labels. Named one by one, so a chart whose
+    // names are identifiers or link ends (networks, chords) is never touched.
+    var NAMED_ROWS = ['types', 'roles', 'contentSources', 'sunburst', 'treemap'];
+    var NAMED_SERIES = ['stackedTimeline', 'publishedHere'];
+    var LABEL_LISTS = [['heatmap', 'rows'], ['sectionUniversity', 'rows'], ['similarity', 'groups']];
+
+    /** Rows with an itemId are records, whose titles are data. */
+    function translateRows(rows) {
+        if (!Array.isArray(rows)) return;
+        rows.forEach(function (row) {
+            if (!row || typeof row !== 'object') return;
+            if (!row.itemId && typeof row.name === 'string') row.name = ns.snapshotText(row.name);
+            translateRows(row.children);
+        });
+    }
+
+    /**
+     * Translate, in place, the names the precompute wrote into a dashboard, so
+     * every chart, tooltip, CSV and data table built from it agrees. A no-op
+     * on a page that was sent no translations of snapshot text.
+     */
+    ns.translateDashboard = function (data) {
+        if (!data || !Object.keys(ns.snapshotStrings || {}).length) return data;
+        NAMED_ROWS.forEach(function (key) { translateRows(data[key]); });
+        NAMED_SERIES.forEach(function (key) { translateRows(data[key] && data[key].series); });
+        LABEL_LISTS.forEach(function (at) {
+            var chart = data[at[0]];
+            if (chart && Array.isArray(chart[at[1]])) chart[at[1]] = chart[at[1]].map(ns.snapshotText);
+        });
+        if (Array.isArray(data.beeswarm)) {
+            data.beeswarm.forEach(function (point) { point.category = ns.snapshotText(point.category); });
+        }
+        return data;
+    };
+
     /** Central JSON loader for every generated dashboard artifact. */
     ns.fetchDataJson = function (path, options) {
         options = options || {};
@@ -121,7 +158,7 @@
             if (!payload || typeof payload !== 'object') {
                 throw new Error('Generated data has an invalid top-level value');
             }
-            return payload;
+            return /^item(?:-set)?-dashboards\//.test(path) ? ns.translateDashboard(payload) : payload;
         });
     };
 })();
