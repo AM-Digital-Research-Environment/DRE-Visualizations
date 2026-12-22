@@ -125,6 +125,69 @@ test.describe('lifecycle', () => {
     expect(errors).toEqual([]);
   });
 
+  test('compare: switching the type keeps the keyboard on the button pressed', async ({ page }) => {
+    await stubData(page, fullData);
+    await openSurface(page, 'compare');
+    const people = page.getByRole('button', { name: 'People', exact: true });
+    await people.focus();
+    await page.keyboard.press('Enter');
+    await expect(people).toHaveAttribute('aria-pressed', 'true');
+    await expect(people).toBeFocused();
+    await expect(page.getByRole('combobox').first()).toHaveAttribute('placeholder', 'Search for a person\u2026');
+  });
+
+  test('printing builds the charts nobody scrolled to', async ({ page }) => {
+    await stubData(page, (path) => (path.endsWith('/test.json')
+      ? { ...DASHBOARD, locations: undefined, contributors: DASHBOARD.types, projects: DASHBOARD.types,
+        stackedTimeline: { years: [2019, 2020], series: [{ name: 'Book', data: [1, 1] }] } }
+      : fullData(path)));
+    // A window one line high: every panel but the first is out of reach.
+    await page.setViewportSize({ width: 900, height: 40 });
+    await openSurface(page, 'dashboard');
+    const drawn = () => page.evaluate(() => {
+      const charts = [...document.querySelectorAll('[data-chart]')];
+      return [charts.length, charts.filter((el) => el.querySelector('canvas')).length];
+    });
+    const [charts, before] = await drawn();
+    expect(before).toBeLessThan(charts);
+    // Synchronous: the page is laid out for paper as soon as the event returns.
+    const blank = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      return [...document.querySelectorAll('[data-chart]')].filter((el) => !el.querySelector('canvas')).map((el) => el.dataset.chart);
+    });
+    expect(blank).toEqual([]);
+  });
+
+  test('a click on a place opens the place, not the line that ends there', async ({ page }) => {
+    const places = [{ name: 'Salvador', lat: -12.98, lon: -38.5, value: 2, itemId: 7, items: [{ id: 1, title: 'Drum' }] }];
+    const held = [{ name: 'Bayreuth', lat: 49.94, lon: 11.58, value: 2, itemId: 8, items: [{ id: 1, title: 'Drum' }] }];
+    await stubData(page, (path) => (path.endsWith('/test.json') ? {
+      ...DASHBOARD, locations: places, currentLocations: held,
+      geoFlows: { links: [{ from: 'Salvador', fromLat: -12.98, fromLon: -38.5, to: 'Bayreuth', toLat: 49.94, toLon: 11.58, value: 2 }] },
+    } : fullData(path)));
+    await openSurface(page, 'dashboard');
+    const map = page.locator('[data-chart="locations"]');
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => window.RV._allMaps[0]?.map.getLayer('flow-lines'));
+    const at = (lngLat) => page.evaluate((point) => {
+      const { map: m } = window.RV._allMaps[0];
+      const { x, y } = m.project(point);
+      const box = m.getCanvas().getBoundingClientRect();
+      return { x: box.left + x, y: box.top + y,
+        line: !m.isMoving() && m.queryRenderedFeatures([x, y], { layers: ['flow-lines'] }).length > 0 };
+    }, lngLat);
+    const popup = page.locator('.maplibregl-popup');
+    for (const [name, lngLat] of [['Salvador', [-38.5, -12.98]], ['Bayreuth', [11.58, 49.94]]]) {
+      await expect.poll(async () => (await at(lngLat)).line, 'the line does end under the click').toBe(true);
+      const { x, y } = await at(lngLat);
+      await page.mouse.click(x, y);
+      await expect(popup).toHaveCount(1);
+      await expect(popup.locator('strong')).toHaveText(name);
+      await page.locator('.maplibregl-popup-close-button').click();
+      await expect(popup).toHaveCount(0);
+    }
+  });
+
   test('real ECharts, MapLibre and d3 renderers are disposed, and a detached theme switch is safe', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -792,6 +855,34 @@ test.describe('interaction contract', () => {
     await page.locator('#zoom-panel [data-action="zoom-out"]').click();
     await page.locator('#zoom-panel [data-action="zoom-reset"]').click();
     expect(await page.evaluate(() => window.__zoomCalls)).toEqual([1.5, 1 / 1.5, 'reset']);
+  });
+
+  test('an ECharts network leaves a plain scroll to the page and zooms with Ctrl or its buttons', async ({ page }) => {
+    const names = ['Music', 'Dance', 'Ritual', 'Radio'];
+    await stubData(page, (path) => (path.endsWith('/test.json') ? {
+      totalItems: 3,
+      chord: { nodes: names.map((name, i) => ({ name, value: 9 - i })), links: names.slice(1).map((name) => ({ source: 'Music', target: name, value: 2 })) },
+    } : fullData(path)));
+    await openSurface(page, 'dashboard');
+    const panel = page.locator('.chart-panel', { has: page.locator('[data-chart="chord"]') });
+    await panel.locator('canvas').first().waitFor();
+    await page.evaluate(() => { document.body.style.minHeight = '3000px'; });
+    const zoom = () => page.evaluate(() => window.echarts.getInstanceByDom(document.querySelector('[data-chart="chord"]')).getOption().series[0].zoom);
+    const start = await zoom();
+    await panel.locator('[data-chart]').hover();
+    await page.mouse.wheel(0, 120);
+    await expect(panel.locator('.rv-graph-wheel-hint')).toHaveClass(/rv-graph-wheel-hint-on/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    expect(await zoom()).toBe(start);
+    await panel.locator('[data-action="zoom-in"]').click();
+    expect(await zoom()).toBeCloseTo(start * 1.5);
+    await panel.locator('[data-action="zoom-reset"]').click();
+    expect(await zoom()).toBe(start);
+    await panel.locator('[data-chart]').hover();
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -120);
+    await page.keyboard.up('Control');
+    expect(await zoom()).toBeGreaterThan(start);
   });
 
   test('a block expands whole with its controls; Escape leaves the innermost surface first', async ({ page }) => {

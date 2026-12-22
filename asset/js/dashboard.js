@@ -223,8 +223,10 @@
                         label: labelFor(key),
                         count: ns.formatNumber(ns.toEntries(data[key]).length)
                     });
-                    return '<button type="button" class="rv-chart-tab" data-tab="' + escapeHtml(key)
-                        + '" aria-pressed="' + (index === 0) + '">' + escapeHtml(name) + '</button>';
+                    // data-label names the saved file and the data table
+                    // (ns.panelName); data-print keeps the open tab on paper.
+                    return '<button type="button" class="rv-chart-tab" data-print="" data-tab="' + escapeHtml(key)
+                        + '" data-label="' + escapeHtml(labelFor(key)) + '" aria-pressed="' + (index === 0) + '">' + escapeHtml(name) + '</button>';
                 }).join('')
                 + '</div>';
         }
@@ -309,7 +311,19 @@
                 build(entry.target.getAttribute('data-chart'), entry.target);
             });
         }, { rootMargin: '400px 0px' }) : null;
-        if (observer) container._rvPanelObserver = observer;
+        if (observer) {
+            container._rvPanelObserver = observer;
+            // On paper there is no nearing the viewport (buildForPrint below).
+            container._rvBuildPending = function () {
+                plan.keys.forEach(function (key) {
+                    var el = container.querySelector('[data-chart="' + key + '"]');
+                    if (!el || el._rvBuilt || !el.clientWidth) return;   // built, or inside a closed section
+                    observer.unobserve(el);
+                    build(key, el);
+                });
+            };
+            _waiting = _waiting.filter(function (other) { return other !== container && other.isConnected; }).concat([container]);
+        }
 
         /**
          * Show another chart of a tabbed panel in the same container. The
@@ -378,6 +392,26 @@
     // Expose the render loop so other controllers (e.g. Project Explorer) reuse
     // the exact item-page renderer instead of duplicating it.
     ns.renderInto = renderDashboard;
+
+    // Dashboards with panels that wait for the viewport. A print takes the page
+    // as it stands, so those the reader had not scrolled to came out blank.
+    var _waiting = [];
+    /**
+     * Build every waiting panel at once, without its entrance animation: the
+     * browser prints as soon as this returns, and gives no way to wait. ECharts
+     * draws within the call; a map needs its tiles and a word cloud lays its
+     * words out on a timer, so one that starts here may print empty the first
+     * time, and is there for the next.
+     */
+    function buildForPrint() {
+        ns._still = true;
+        try {
+            _waiting.forEach(function (container) { if (container.isConnected) container._rvBuildPending(); });
+        } finally {
+            ns._still = false;
+        }
+    }
+    if (window.addEventListener) window.addEventListener('beforeprint', buildForPrint);
 
     /* ------------------------------------------------------------------ */
     /*  Async dashboard (precomputed JSON)                                 */

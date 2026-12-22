@@ -51,6 +51,7 @@
         return origin + url;
     };
 
+    /** Copy through a hidden field, where the async API is missing or refused. Returns whether it worked. */
     function fallbackCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -59,17 +60,20 @@
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) { /* refused */ }
         document.body.removeChild(ta);
+        return copied;
     }
 
-    /** Copy text to the clipboard; resolves whether via the async API or fallback. */
+    /** Copy text to the clipboard, by the async API or the fallback; rejects when neither could. */
     ns.copyToClipboard = function (text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+            return navigator.clipboard.writeText(text).catch(function (error) {
+                if (!fallbackCopy(text)) throw error;
+            });
         }
-        fallbackCopy(text);
-        return Promise.resolve();
+        return fallbackCopy(text) ? Promise.resolve() : Promise.reject(new Error('Copy refused'));
     };
 
     /**
@@ -132,6 +136,11 @@
             e.stopPropagation();
             ns.copyToClipboard(ns.embedSnippet(opts.src, opts.title, opts.height)).then(function () {
                 flashCopied(btn, label, copyTitle);
+            }).catch(function () {
+                // Never "Copied" over an unchanged clipboard.
+                var failed = ns.t('copyFailed', 'The code could not be copied.');
+                btn.title = failed;
+                ns.announce(failed);
             });
         });
         return btn;
