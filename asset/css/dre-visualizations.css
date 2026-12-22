@@ -4790,6 +4790,16 @@ body.photo-lightbox-open {
     .rv-chart-tabs {
         border: 0;
     }
+    /* A canvas keeps the size it was drawn at for the screen, and a sheet is
+       narrower: scale it to the panel, which would cut off its right side. Not
+       a map: its pins are elements of their own and would stay behind. */
+    .chart-container > div,
+    .chart-container canvas:not(.maplibregl-canvas) {
+        max-width: 100%;
+    }
+    .chart-container canvas:not(.maplibregl-canvas) {
+        height: auto !important;
+    }
     /* stylelint-enable declaration-no-important */
     /* Paper has no viewport to scroll into: whatever had not arrived yet
        would print blank. */

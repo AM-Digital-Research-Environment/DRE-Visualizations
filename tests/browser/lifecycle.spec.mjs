@@ -156,6 +156,16 @@ test.describe('lifecycle', () => {
       return [...document.querySelectorAll('[data-chart]')].filter((el) => !el.querySelector('canvas')).map((el) => el.dataset.chart);
     });
     expect(blank).toEqual([]);
+    // A sheet is narrower than the window the charts were drawn for, and nothing
+    // redraws them: measured before a resize observer can.
+    await page.emulateMedia({ media: 'print' });
+    const cut = await page.evaluate(() => {
+      document.body.style.width = '480px';
+      const wide = [...document.querySelectorAll('[data-chart]')].filter((el) => [...el.querySelectorAll('canvas')]
+        .some((canvas) => canvas.getBoundingClientRect().right > el.getBoundingClientRect().right + 1));
+      return wide.map((el) => el.dataset.chart);
+    });
+    expect(cut).toEqual([]);
   });
 
   test('a click on a place opens the place, not the line that ends there', async ({ page }) => {
