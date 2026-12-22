@@ -35,7 +35,7 @@ workflow publishes it as the notes of the GitHub release
 - **A failure says so.** When country shading or an item's location map cannot load, the panel shows a message and "Try again"; a code that could not be copied is no longer announced as copied.
 - **The page scrolls past every graph and similarity map**, with the wheel or one finger. Ctrl (Command on a Mac) and scroll, two fingers or the toolbar buttons zoom.
 - **Years without records keep their place** in time charts and in the sibling sparkline. A gap of more than 100 years stays closed.
-- On phones, chart titles take their own line and keyword labels are no longer cut off. Compare keeps the keyboard focus when the type changes, and its search ignores accents. Map pins are named after their places, What's New dates follow the page's language, and the lightbox shows the thumbnail when a browser cannot display the original.
+- On phones, chart titles take their own line, keyword labels are no longer cut off, and the names in the flow chart and the years of the project timeline no longer run into each other. Compare keeps the keyboard focus when the type changes, and its search ignores accents. Map pins are named after their places, What's New dates follow the page's language, and the lightbox shows the thumbnail when a browser cannot display the original.
 
 ### Changed
 

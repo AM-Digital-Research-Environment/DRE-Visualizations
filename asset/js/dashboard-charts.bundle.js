@@ -958,7 +958,7 @@
                 type: 'time',
                 min: Date.UTC(minYear, 0, 1),
                 max: Date.UTC(maxYear + 1, 0, 1),
-                axisLabel: { fontSize: THEME.fontSize }
+                axisLabel: { fontSize: THEME.fontSize, hideOverlap: true }
             },
             yAxis: {
                 type: 'category', data: names,
@@ -1226,7 +1226,13 @@
         var chart = initChart(el);
         chart._noDecal = true;
 
-        chart.setOption({
+        // On a phone the three columns stand about 110px apart: a longer name ran
+        // over the next column, or off the panel in the last one. The tooltip
+        // and the data table carry the full names.
+        var wide = { left: '5%', right: '20%', label: { width: null, overflow: 'none' } };
+        var narrow = { left: 4, right: 88, label: { width: 76, overflow: 'truncate' } };
+
+        chart.setOption({ baseOption: {
             tooltip: { trigger: 'item', confine: true },
             aria: { enabled: true, decal: { show: ns._decalEnabled } },
             series: [{
@@ -1244,7 +1250,7 @@
                 }),
                 links: data.links
             }]
-        });
+        }, media: [{ query: { maxWidth: 560 }, option: { series: [narrow] } }, { option: { series: [wide] } }] });
         chart.csvRows = function () { return ns.linkCsvRows(data.links); };
         return chart;
     };
