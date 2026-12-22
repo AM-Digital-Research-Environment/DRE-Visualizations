@@ -880,6 +880,9 @@ test.describe('interaction contract', () => {
   for (const name of FIXTURES.filter((fixture) => FIXTURE_DATA[fixture] !== 'item')) {
     for (const theme of ['light', 'dark']) {
       test(`${name} (${theme}): no serious or critical axe violations`, async ({ page }) => {
+        // Reduced motion: a card caught halfway through its fade-in measures as
+        // low contrast, and one still waiting to fade in is not measured at all.
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await stubData(page, dataFor(name));
         await openSurface(page, name, { theme });
         if (name === 'compare') {
