@@ -84,10 +84,15 @@
         }
 
         if (totalPages > 1) {
-            h += '<div class="rv-popup-pagination">';
-            if (page > 0) h += '<button type="button" data-page="' + (page - 1) + '">\u2190</button>';
+            // Both buttons always: one that goes away takes the focus with it.
+            var button = function (to, label, arrow) {
+                return '<button type="button" data-page="' + to + '" aria-label="' + esc(label) + '"'
+                    + (to < 0 || to >= totalPages ? ' disabled' : '') + '>' + arrow + '</button>';
+            };
+            h += '<div class="rv-popup-pagination" role="group" aria-label="' + esc(ns.t('pages', 'Pages')) + '">';
+            h += button(page - 1, ns.t('previousPage', 'Previous page'), '\u2190');
             h += '<span>' + (page + 1) + ' / ' + totalPages + '</span>';
-            if (page < totalPages - 1) h += '<button type="button" data-page="' + (page + 1) + '">\u2192</button>';
+            h += button(page + 1, ns.t('nextPage', 'Next page'), '\u2192');
             h += '</div>';
         }
 
@@ -319,11 +324,16 @@
                 (function attach() {
                     var pe = activePopup && activePopup.getElement();
                     if (!pe) return;
-                    pe.querySelectorAll('[data-page]').forEach(function (btn) {
+                    pe.querySelectorAll('[data-page]').forEach(function (btn, side) {
                         btn.addEventListener('click', function (evt) {
                             evt.stopPropagation();
                             activePopup.setHTML(buildMapPopup(props, list, parseInt(btn.dataset.page, 10), perPage, siteBase));
                             attach();
+                            // The new page has new buttons: stay on the same one,
+                            // or on the way back once the last page is reached.
+                            var buttons = pe.querySelectorAll('[data-page]');
+                            var next = buttons[side].disabled ? buttons[1 - side] : buttons[side];
+                            next.focus({ preventScroll: true });
                         });
                     });
                 })();

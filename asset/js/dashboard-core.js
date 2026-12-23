@@ -804,14 +804,20 @@
      */
     var _themeListeners = [];
     var _themeObserver = null;
+    var _lastDark = null;
     ns.onThemeChange = function (handler) {
         if (typeof handler !== 'function') return function () {};
         var tokens = bridge();
         if (tokens && typeof tokens.onThemeChange === 'function') return tokens.onThemeChange(handler);
         _themeListeners.push(handler);
         if (!_themeObserver && window.MutationObserver) {
+            _lastDark = ns.isDark();
             _themeObserver = new window.MutationObserver(function () {
+                // As in the bridge: a rewrite that leaves the mode as it was
+                // (ns.inLightMode) is no change.
                 var dark = ns.isDark();
+                if (dark === _lastDark) return;
+                _lastDark = dark;
                 _themeListeners.slice().forEach(function (listener) {
                     try { listener(dark); } catch (e) { /* one bad listener must not stop the others */ }
                 });
@@ -824,6 +830,27 @@
             var at = _themeListeners.indexOf(handler);
             if (at !== -1) _themeListeners.splice(at, 1);
         };
+    };
+
+    /**
+     * Run `work` with the page in light mode, then put its mode back, all before
+     * the browser paints. For paper, which is light whatever the screen is
+     * (DRE-theme's print sheet): a canvas has no `@media print` of its own. The
+     * attribute is switched because the tokens hang on it; it is back before any
+     * theme observer runs, and each of those compares the mode with the last one.
+     */
+    ns.inLightMode = function (work) {
+        var hosts = [document.documentElement, document.body];
+        var modes = hosts.map(function (host) { return host.getAttribute('data-theme'); });
+        hosts.forEach(function (host) { host.setAttribute('data-theme', 'light'); });
+        try {
+            work();
+        } finally {
+            hosts.forEach(function (host, i) {
+                if (modes[i] === null) host.removeAttribute('data-theme');
+                else host.setAttribute('data-theme', modes[i]);
+            });
+        }
     };
 
     /** Parse an 'rgb(r,g,b)' / 'rgba(...)' string to a [r,g,b] array. */
@@ -1769,6 +1796,24 @@
     };
 
     /**
+     * What the reader chose in a chart, to hand to the one that replaces it: the
+     * stretch of a zoomed axis and the series switched off in the legend. A dark
+     * page rebuilds its charts for paper, which should show what the screen did.
+     */
+    function readerView(chart) {
+        if (chart.isDisposed() || typeof chart.getOption !== 'function') return null;
+        var option = chart.getOption() || {};
+        var view = {};
+        if (option.dataZoom && option.dataZoom.length) {
+            view.dataZoom = option.dataZoom.map(function (zoom) { return { start: zoom.start, end: zoom.end }; });
+        }
+        if (option.legend && option.legend.length) {
+            view.legend = option.legend.map(function (legend) { return { selected: legend.selected || {} }; });
+        }
+        return view.dataZoom || view.legend ? view : null;
+    }
+
+    /**
      * Run a chart builder and make its result rebuildable on a light/dark
      * switch. Builders bake palette and entity colours into their options, so
      * re-applying the old option in a new theme keeps stale colours; instead
@@ -1787,8 +1832,10 @@
                 // summary. Drop the name so the rebuilt chart is named again.
                 var dom = chart.getDom();
                 if (dom && dom.removeAttribute) dom.removeAttribute('aria-label');
+                var view = readerView(chart);
                 if (!chart.isDisposed()) chart.dispose();
-                ns.buildChart(build);
+                var next = ns.buildChart(build);
+                if (view && next && typeof next.setOption === 'function') next.setOption(view);
             };
         }
         // The fill patterns are one switch for the page: a chart that is built
@@ -1993,8 +2040,13 @@
     /**
      * Re-apply the active theme to every live chart and map. Triggered when the
      * DRE theme toggles between light and dark (or the system preference does).
+     *
+     * @param {Object} [options] `keepMaps`: leave the maps as they are, and the
+     *     renderers that paint one. A map loads its basemap again, which a page
+     *     about to be printed cannot wait for (core/print.js).
      */
-    ns.refresh = function () {
+    ns.refresh = function (options) {
+        var keepMaps = !!(options && options.keepMaps);
         ns.readTheme();
         ns.pruneCharts();
 
@@ -2021,8 +2073,8 @@
         });
 
         // MapLibre: rebuild each map so it picks up the new basemap + colours.
-        var maps = ns._allMaps.slice();
-        ns._allMaps = [];
+        var maps = keepMaps ? [] : ns._allMaps.slice();
+        if (!keepMaps) ns._allMaps = [];
         maps.forEach(function (entry) {
             try { if (entry.map && entry.map.remove) entry.map.remove(); } catch (e) { /* noop */ }
             try { if (typeof entry.rebuild === 'function') entry.rebuild(); } catch (e) { /* noop */ }
@@ -2034,6 +2086,7 @@
             return entry.el && entry.el.isConnected;
         });
         ns._allRenderers.forEach(function (entry) {
+            if (keepMaps && ns._liveMaps.some(function (live) { return entry.el.contains(live.map.getContainer()); })) return;
             try { entry.redraw(); } catch (e) { /* keep going */ }
         });
     };
@@ -3887,6 +3940,10 @@
  *  - The browser's own menu cannot be held back: the page is laid out for paper
  *    as soon as `beforeprint` returns. What was not there by then says so.
  *  - Either way, each map is copied to a plain picture for the sheet.
+ *  - Paper is light. The theme's print sheet turns the page light, which no
+ *    canvas hears of: a dark page's charts printed pale text on white. They are
+ *    drawn in light colours for the sheet, and dark again afterwards. Maps keep
+ *    the screen's colours: they carry their own ground, so they stay readable.
  *
  * Source file of the generated asset/js/dashboard-core.js (see base.js).
  */
@@ -4083,9 +4140,35 @@
         return credit ? credit.textContent.trim() : '';
     }
 
+    var chartsOnPaper = false;
+
+    /** Draw every chart and canvas graph in light colours, at once and without motion. */
+    function chartsForPaper() {
+        if (chartsOnPaper || !ns.isDark()) return;
+        chartsOnPaper = true;
+        ns._still = true;
+        try {
+            ns.inLightMode(function () { ns.refresh({ keepMaps: true }); });
+        } finally {
+            ns._still = preparing;
+        }
+        // ECharts draws in the next frame, which the sheet does not wait for.
+        ns._allCharts.forEach(function (chart) {
+            if (chart.isDisposed()) return; // replaced by the refresh above
+            try {
+                var canvas = chart.getZr();
+                canvas.storage.traverse(function (shape) { shape.stopAnimation(null, true); });
+                canvas.flush();
+            } catch (error) {
+                console.warn('DreVisualizations: chart not redrawn for print', error);
+            }
+        });
+    }
+
     function dressForPrint() {
-        undress();
+        clearAdditions();
         startEverything();
+        chartsForPaper();
         shownMaps().forEach(function (entry) {
             var box = entry.map.getContainer();
             try {
@@ -4108,6 +4191,13 @@
     }
 
     function undress() {
+        clearAdditions();
+        if (!chartsOnPaper) return;
+        chartsOnPaper = false;
+        ns.refresh({ keepMaps: true });
+    }
+
+    function clearAdditions() {
         additions.forEach(function (node) { node.remove(); });
         additions = [];
         document.querySelectorAll('.rv-map-printed').forEach(function (box) { box.classList.remove('rv-map-printed'); });

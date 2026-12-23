@@ -13,6 +13,16 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **The pager in a map's popup** has names for screen readers ("Previous page", "Next page"), buttons large enough to touch, and keeps the keyboard focus when the page changes.
+
+### Fixed
+
+- **Charts print in light colours from a dark page.** The page turned light on paper but the charts did not: their labels came out pale grey on white. They are now drawn light for the sheet, and dark again afterwards. Maps print as they stand on screen, as before.
+- **A light/dark switch keeps the reader's view of a chart**: the zoomed part of a timeline and the series switched off in the legend. Both used to be reset.
+- **In French, an editor is "responsable d’édition" everywhere.** The role was "rédacteur" in one place.
+
 ## [2.68.2] - 2026-12-22
 
 ### Fixed

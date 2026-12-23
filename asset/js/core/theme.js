@@ -369,14 +369,20 @@
      */
     var _themeListeners = [];
     var _themeObserver = null;
+    var _lastDark = null;
     ns.onThemeChange = function (handler) {
         if (typeof handler !== 'function') return function () {};
         var tokens = bridge();
         if (tokens && typeof tokens.onThemeChange === 'function') return tokens.onThemeChange(handler);
         _themeListeners.push(handler);
         if (!_themeObserver && window.MutationObserver) {
+            _lastDark = ns.isDark();
             _themeObserver = new window.MutationObserver(function () {
+                // As in the bridge: a rewrite that leaves the mode as it was
+                // (ns.inLightMode) is no change.
                 var dark = ns.isDark();
+                if (dark === _lastDark) return;
+                _lastDark = dark;
                 _themeListeners.slice().forEach(function (listener) {
                     try { listener(dark); } catch (e) { /* one bad listener must not stop the others */ }
                 });
@@ -389,6 +395,27 @@
             var at = _themeListeners.indexOf(handler);
             if (at !== -1) _themeListeners.splice(at, 1);
         };
+    };
+
+    /**
+     * Run `work` with the page in light mode, then put its mode back, all before
+     * the browser paints. For paper, which is light whatever the screen is
+     * (DRE-theme's print sheet): a canvas has no `@media print` of its own. The
+     * attribute is switched because the tokens hang on it; it is back before any
+     * theme observer runs, and each of those compares the mode with the last one.
+     */
+    ns.inLightMode = function (work) {
+        var hosts = [document.documentElement, document.body];
+        var modes = hosts.map(function (host) { return host.getAttribute('data-theme'); });
+        hosts.forEach(function (host) { host.setAttribute('data-theme', 'light'); });
+        try {
+            work();
+        } finally {
+            hosts.forEach(function (host, i) {
+                if (modes[i] === null) host.removeAttribute('data-theme');
+                else host.setAttribute('data-theme', modes[i]);
+            });
+        }
     };
 
     /** Parse an 'rgb(r,g,b)' / 'rgba(...)' string to a [r,g,b] array. */

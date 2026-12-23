@@ -212,6 +212,40 @@ test.describe('lifecycle', () => {
     }
   });
 
+  test('the pager of a map popup names its buttons and keeps the focus', async ({ page }) => {
+    const items = Array.from({ length: 17 }, (_, i) => ({ id: i + 1, title: `Item ${i + 1}` }));
+    const locations = [{ name: 'Bayreuth', lat: 49.94, lon: 11.58, value: 17, itemId: 7, items }];
+    await stubData(page, (path) => (path.endsWith('/test.json')
+      ? { ...DASHBOARD, currentLocations: [], geoFlows: [], locations } : fullData(path)));
+    await openSurface(page, 'dashboard');
+    const map = page.locator('[data-chart="locations"]');
+    await map.scrollIntoViewIfNeeded();
+    const canvas = map.locator('.maplibregl-canvas');
+    const position = () => page.evaluate(() => {
+      const m = window.RV._allMaps[0]?.map;
+      if (!m || !m.getLayer('points') || !m.loaded() || m.isMoving()) return null;
+      const { x, y } = m.project([11.58, 49.94]);
+      return m.queryRenderedFeatures([x, y], { layers: ['points'] }).length ? { x, y } : null;
+    });
+    let at = null;
+    await expect.poll(async () => { at = await position(); return at; }).not.toBeNull();
+    await canvas.click({ position: at });
+    const pager = page.getByRole('group', { name: 'Pages' });
+    const [previous, next] = ['Previous page', 'Next page'].map((name) => pager.getByRole('button', { name }));
+    await expect(pager).toContainText('1 / 3');
+    await expect(previous).toBeDisabled();
+    const box = await next.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(24);
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await expect(pager).toContainText('2 / 3');
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(pager).toContainText('3 / 3');
+    await expect(next).toBeDisabled();
+    await expect(previous).toBeFocused();
+  });
+
   test('real ECharts, MapLibre and d3 renderers are disposed, and a detached theme switch is safe', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));

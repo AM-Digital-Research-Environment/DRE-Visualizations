@@ -7,6 +7,10 @@
  *  - The browser's own menu cannot be held back: the page is laid out for paper
  *    as soon as `beforeprint` returns. What was not there by then says so.
  *  - Either way, each map is copied to a plain picture for the sheet.
+ *  - Paper is light. The theme's print sheet turns the page light, which no
+ *    canvas hears of: a dark page's charts printed pale text on white. They are
+ *    drawn in light colours for the sheet, and dark again afterwards. Maps keep
+ *    the screen's colours: they carry their own ground, so they stay readable.
  *
  * Source file of the generated asset/js/dashboard-core.js (see base.js).
  */
@@ -203,9 +207,35 @@
         return credit ? credit.textContent.trim() : '';
     }
 
+    var chartsOnPaper = false;
+
+    /** Draw every chart and canvas graph in light colours, at once and without motion. */
+    function chartsForPaper() {
+        if (chartsOnPaper || !ns.isDark()) return;
+        chartsOnPaper = true;
+        ns._still = true;
+        try {
+            ns.inLightMode(function () { ns.refresh({ keepMaps: true }); });
+        } finally {
+            ns._still = preparing;
+        }
+        // ECharts draws in the next frame, which the sheet does not wait for.
+        ns._allCharts.forEach(function (chart) {
+            if (chart.isDisposed()) return; // replaced by the refresh above
+            try {
+                var canvas = chart.getZr();
+                canvas.storage.traverse(function (shape) { shape.stopAnimation(null, true); });
+                canvas.flush();
+            } catch (error) {
+                console.warn('DreVisualizations: chart not redrawn for print', error);
+            }
+        });
+    }
+
     function dressForPrint() {
-        undress();
+        clearAdditions();
         startEverything();
+        chartsForPaper();
         shownMaps().forEach(function (entry) {
             var box = entry.map.getContainer();
             try {
@@ -228,6 +258,13 @@
     }
 
     function undress() {
+        clearAdditions();
+        if (!chartsOnPaper) return;
+        chartsOnPaper = false;
+        ns.refresh({ keepMaps: true });
+    }
+
+    function clearAdditions() {
         additions.forEach(function (node) { node.remove(); });
         additions = [];
         document.querySelectorAll('.rv-map-printed').forEach(function (box) { box.classList.remove('rv-map-printed'); });

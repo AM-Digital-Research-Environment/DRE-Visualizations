@@ -129,6 +129,24 @@
     };
 
     /**
+     * What the reader chose in a chart, to hand to the one that replaces it: the
+     * stretch of a zoomed axis and the series switched off in the legend. A dark
+     * page rebuilds its charts for paper, which should show what the screen did.
+     */
+    function readerView(chart) {
+        if (chart.isDisposed() || typeof chart.getOption !== 'function') return null;
+        var option = chart.getOption() || {};
+        var view = {};
+        if (option.dataZoom && option.dataZoom.length) {
+            view.dataZoom = option.dataZoom.map(function (zoom) { return { start: zoom.start, end: zoom.end }; });
+        }
+        if (option.legend && option.legend.length) {
+            view.legend = option.legend.map(function (legend) { return { selected: legend.selected || {} }; });
+        }
+        return view.dataZoom || view.legend ? view : null;
+    }
+
+    /**
      * Run a chart builder and make its result rebuildable on a light/dark
      * switch. Builders bake palette and entity colours into their options, so
      * re-applying the old option in a new theme keeps stale colours; instead
@@ -147,8 +165,10 @@
                 // summary. Drop the name so the rebuilt chart is named again.
                 var dom = chart.getDom();
                 if (dom && dom.removeAttribute) dom.removeAttribute('aria-label');
+                var view = readerView(chart);
                 if (!chart.isDisposed()) chart.dispose();
-                ns.buildChart(build);
+                var next = ns.buildChart(build);
+                if (view && next && typeof next.setOption === 'function') next.setOption(view);
             };
         }
         // The fill patterns are one switch for the page: a chart that is built
@@ -353,8 +373,13 @@
     /**
      * Re-apply the active theme to every live chart and map. Triggered when the
      * DRE theme toggles between light and dark (or the system preference does).
+     *
+     * @param {Object} [options] `keepMaps`: leave the maps as they are, and the
+     *     renderers that paint one. A map loads its basemap again, which a page
+     *     about to be printed cannot wait for (core/print.js).
      */
-    ns.refresh = function () {
+    ns.refresh = function (options) {
+        var keepMaps = !!(options && options.keepMaps);
         ns.readTheme();
         ns.pruneCharts();
 
@@ -381,8 +406,8 @@
         });
 
         // MapLibre: rebuild each map so it picks up the new basemap + colours.
-        var maps = ns._allMaps.slice();
-        ns._allMaps = [];
+        var maps = keepMaps ? [] : ns._allMaps.slice();
+        if (!keepMaps) ns._allMaps = [];
         maps.forEach(function (entry) {
             try { if (entry.map && entry.map.remove) entry.map.remove(); } catch (e) { /* noop */ }
             try { if (typeof entry.rebuild === 'function') entry.rebuild(); } catch (e) { /* noop */ }
@@ -394,6 +419,7 @@
             return entry.el && entry.el.isConnected;
         });
         ns._allRenderers.forEach(function (entry) {
+            if (keepMaps && ns._liveMaps.some(function (live) { return entry.el.contains(live.map.getContainer()); })) return;
             try { entry.redraw(); } catch (e) { /* keep going */ }
         });
     };

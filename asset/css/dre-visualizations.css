@@ -2691,12 +2691,27 @@ button.compare-type-btn:disabled:hover {
     padding: var(--rv-space-1) var(--rv-space-2);
     font-size: var(--rv-text-sm);
     line-height: 1;
-    min-width: 28px;
+    min-width: 2rem;
+    min-height: 2rem;
     color: var(--rv-text-strong);
 }
 
 .rv-popup-pagination button:hover {
     background: var(--rv-bg-sunken);
+}
+
+.rv-popup-pagination button:disabled,
+.rv-popup-pagination button:disabled:hover {
+    background: transparent;
+    opacity: 0.45;
+    cursor: default;
+}
+
+@media (pointer: coarse) {
+    .rv-popup-pagination button {
+        min-width: var(--rv-control-lg);
+        min-height: var(--rv-control-lg);
+    }
 }
 
 .rv-popup-location-link {
