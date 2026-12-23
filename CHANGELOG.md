@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.69.0] - 2026-12-23
+
 ### Changed
 
 - **The pager in a map's popup** has names for screen readers ("Previous page", "Next page"), buttons large enough to touch, and keeps the keyboard focus when the page changes.
@@ -1495,7 +1497,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.2...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.0...HEAD
+[2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.2...v2.69.0
 [2.68.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.1...v2.68.2
 [2.68.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.0...v2.68.1
 [2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.67.0...v2.68.0
