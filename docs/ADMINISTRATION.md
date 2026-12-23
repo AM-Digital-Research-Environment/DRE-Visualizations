@@ -15,10 +15,15 @@ this setting is valid.
 To show the visualisations on a translation of that site, group the two in the
 Internationalisation module's settings. A public site in the canonical site's
 group is served the same snapshot, in its own language where the module has a
-catalogue (`language/<locale>.mo`; French ships). Nothing else is configured or
-regenerated for it, and its items are not what is counted: the data is always
-the canonical site's. Sites outside the group render no visualisation, and
-neither does a translation while the canonical site is private.
+catalogue (`language/<locale>.mo`; French ships). Nothing is regenerated for it,
+and its items are not what is counted: the data is always the canonical site's.
+Sites outside the group render no visualisation, and neither does a translation
+while the canonical site is private.
+
+The blocks of record pages are kept per site. Under the translation's **Theme →
+Configure resource pages**, place the same blocks as on the canonical site, in
+the same order: a new site starts from the theme's defaults, which leave out the
+similar records.
 
 ## Basemaps
 

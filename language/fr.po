@@ -787,7 +787,7 @@ msgstr "Chaque point de cette carte est une notice publique de la collection : 
 #: config/client-strings.json:roleEditor
 #: src/Precompute/Roles.php:64
 msgid "editor"
-msgstr "rédacteur"
+msgstr "responsable d’édition"
 
 #: view/dre-visualizations/embed/index.phtml:180
 msgid "Embed a visualisation"
