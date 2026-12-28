@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Every class the stylesheet styles must be a class something builds.
+ * Every class a stylesheet styles must be a class something builds.
  *
  *   node scripts/check-css-dead.mjs        (npm run check:css-dead)
  *
@@ -26,7 +26,7 @@
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { STYLESHEET, isGeneratedJs } from './lib/frontend-sources.mjs';
+import { isGeneratedJs, stylesheetSources } from './lib/frontend-sources.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SEARCH_DIRS = ['asset/js', 'view', 'src', 'config'];
@@ -48,10 +48,10 @@ function walk(dir, out = []) {
   return out;
 }
 
-/** Each class a selector of the stylesheet names, with its first line. */
-function declaredClasses() {
+/** Each class a selector of one stylesheet names, with its first line. */
+function declaredClasses(path) {
   // Blank out comments, keeping line breaks: a class in a comment is not styled.
-  const css = readFileSync(join(ROOT, 'asset', STYLESHEET), 'utf8')
+  const css = readFileSync(join(ROOT, 'asset', path), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
   // A selector is the text before a `{` since the last `{`, `}` or `;`;
   // declarations end in `;` or `}`, so a class inside a value is never read.
@@ -90,13 +90,17 @@ function haystack() {
 }
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const declared = declaredClasses();
 const sources = haystack();
+const sheets = stylesheetSources();
 const dead = [];
-for (const [name, line] of declared) {
-  if ([...FOREIGN, ...COMPOSED].some(([prefix]) => name.startsWith(prefix))) continue;
-  if (new RegExp(`(?<![A-Za-z0-9_-])${escape(name)}(?![A-Za-z0-9_-])`).test(sources)) continue;
-  dead.push(`.${name}  (asset/${STYLESHEET}:${line})`);
+let checked = 0;
+for (const sheet of sheets) {
+  for (const [name, line] of declaredClasses(sheet)) {
+    checked++;
+    if ([...FOREIGN, ...COMPOSED].some(([prefix]) => name.startsWith(prefix))) continue;
+    if (new RegExp(`(?<![A-Za-z0-9_-])${escape(name)}(?![A-Za-z0-9_-])`).test(sources)) continue;
+    dead.push(`.${name}  (asset/${sheet}:${line})`);
+  }
 }
 
 if (dead.length) {
@@ -107,4 +111,4 @@ if (dead.length) {
     + ' with the file that builds it.');
   process.exit(1);
 }
-console.log(`Dead CSS: clean (${declared.size} classes, every one built or listed).`);
+console.log(`Dead CSS: clean (${checked} classes in ${sheets.length} stylesheets, every one built or listed).`);

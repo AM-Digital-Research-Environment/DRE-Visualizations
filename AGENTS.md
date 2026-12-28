@@ -26,6 +26,7 @@ npm ci
 npm run build          # bundles, minified copies, layouts, client strings
 npm run check          # the CI contract: unit tests, lints, bundles, tokens, i18n, release metadata, tree, vendor, audit
 npm run test:browser   # Playwright on the block fixtures (Chromium, axe)
+npm run check:lighthouse   # page-weight and score budgets, after an asset/ change; not part of `check`
 npm run i18n:extract   # after adding, changing or removing a translatable string
 npm run build:mo       # after editing language/fr.po, which must stay complete
 npm run build:tree     # after adding, moving or removing a tracked file
@@ -49,8 +50,9 @@ commands are in `.github/workflows/ci.yml`. Omeka S:
   `asset/js/core/`), `asset/js/dashboard-charts.bundle.js` (from the
   `dashboard-charts-*.js` sources), their `.min.js` and `.map`, the
   `asset/js/<controller>.min.js` (and `.map`) of every script an asset plan
-  names as `js/<controller>.min.js`, `asset/css/dre-visualizations.min.css`,
-  `config/dashboard-layouts.json` and `config/client-strings.json` come from
+  names as `js/<controller>.min.js`, the `.min.css` (and `.map`) of every
+  stylesheet in `asset/css/`, `config/dashboard-layouts.json` and
+  `config/client-strings.json` come from
   `npm run build`. Edit the sources, rebuild, commit both; `npm run check`
   fails a stale output. A new controller goes into its plan as `.min.js`.
 - **The README tree is generated** from `git ls-files` (`npm run build:tree`,
@@ -75,7 +77,9 @@ commands are in `.github/workflows/ci.yml`. Omeka S:
   never a hand-written script tag, and render their spinner and live region
   through `partials/async-surface.phtml`. No inline script anywhere
   (`scripts/check-html-safety.mjs`): configuration travels as
-  `application/json`.
+  `application/json`. Every item page loads `dre-visualizations.css`, so CSS
+  only one block needs goes in a file of its own, named in its plan's `styles`
+  (`asset/css/remembered.css`).
 - **HTML sinks are counted.** `check-html-safety.mjs` holds an exact count of
   `innerHTML`/`setHTML`/tooltip formatters; a new sink fails until reviewed.
   Clear nodes with `ns.setChildren`, build them with `ns.el`, escape with

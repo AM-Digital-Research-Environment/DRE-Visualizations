@@ -26,7 +26,7 @@ function planChain(name, seen = new Set()) {
   return [...(plan.after ? planChain(plan.after, seen) : []), name];
 }
 
-/** What the head carries for a plan: scripts, library URLs and whether the stylesheet. */
+/** What the head carries for a plan: scripts, library URLs and stylesheets, in link order. */
 function assetsFor(planName) {
   const chain = planChain(planName);
   const scripts = [...new Set(chain.flatMap((name) => planScripts(MANIFEST, name)))];
@@ -38,7 +38,11 @@ function assetsFor(planName) {
       libs[key] = Array.isArray(value) ? value.map((path) => `/asset/${path}`) : `/asset/${value}`;
     }
   }
-  return { scripts, libs, stylesheet: chain.some((name) => MANIFEST.plans[name].stylesheet) };
+  const styles = [...new Set(chain.flatMap((name) => [
+    ...(MANIFEST.plans[name].stylesheet ? [MANIFEST.tokenFallback, MANIFEST.stylesheet] : []),
+    ...(MANIFEST.plans[name].styles || []),
+  ]))];
+  return { scripts, libs, styles };
 }
 
 /**
@@ -243,11 +247,9 @@ function translatedConfig(lang) {
 export function fixturePage(name, { theme = 'light', i18n = {}, lang = 'en' } = {}) {
   const page = PAGES[name];
   if (!page) return null;
-  const { scripts, libs, stylesheet } = assetsFor(page.plan);
+  const { scripts, libs, styles } = assetsFor(page.plan);
   const tags = scripts.map((path) => `<script defer src="/asset/${path}"></script>`).join('');
-  const css = stylesheet
-    ? `<link rel="stylesheet" href="/asset/${MANIFEST.tokenFallback}"><link rel="stylesheet" href="/asset/${MANIFEST.stylesheet}">`
-    : '';
+  const css = styles.map((path) => `<link rel="stylesheet" href="/asset/${path}">`).join('');
   return `<!doctype html>
 <html lang="${lang}" data-theme="${theme}">
 <head>

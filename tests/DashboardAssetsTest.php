@@ -101,6 +101,14 @@ foreach (['network' => 'js/dashboard-network-explorer.min.js', 'whatsNew' => 'js
     check(end($files) === $controller, $plan . ': the controller loads last');
 }
 
+// A block's own CSS is linked by its plan alone, after the shared stylesheet
+// whose aliases it reads: the shared one loads on every item page.
+$view = new AssetsTestView();
+assetsHelper($view)(['plan' => 'remembered']);
+check($view->head->stylesheets === ['css/dre-tokens-fallback.min.css', 'css/dre-visualizations.min.css', 'css/remembered.min.css'],
+    'Africa Re:Membered links its own stylesheet, last');
+check(array_unique($view->head->media) === ['all'], 'its own stylesheet is linked for print as well as screen');
+
 // A wrong name fails loudly instead of loading nothing.
 foreach ([['plan' => 'no-such-plan'], ['cdn' => true], ['plan' => 'dashboard', 'controller' => 'x']] as $options) {
     $threw = false;
@@ -117,6 +125,7 @@ foreach ($manifest['plans'] as $name => $plan) {
     $missing = array_filter(AssetPlans::scripts($name), static fn (string $path): bool => !is_file($root . $path));
     check($missing === [], "plan $name: every script exists" . ($missing ? ' (missing ' . implode(', ', $missing) . ')' : ''));
     if (isset($plan['after'])) check(isset($manifest['plans'][$plan['after']]), "plan $name: after names a plan");
+    foreach ($plan['styles'] ?? [] as $path) check(is_file($root . $path), "plan $name: $path exists");
     foreach ($plan['publish'] ?? [] as $key) {
         check(isset($manifest['libs'][$key]), "plan $name: publishes a known library ($key)");
     }

@@ -61,13 +61,22 @@ export function runtimeAssets(manifest = assetPlans()) {
   return [...new Set([
     manifest.tokenFallback,
     manifest.stylesheet,
+    ...planStyles(manifest),
     ...Object.values(manifest.libs).flat(),
     ...Object.keys(manifest.plans).flatMap((name) => planScripts(manifest, name)),
   ])];
 }
 
-/** The hand-written stylesheet. */
-export const STYLESHEET = 'css/dre-visualizations.css';
+/** The stylesheets a plan links for itself alone, after the shared one (`styles`). */
+function planStyles(manifest) {
+  return Object.values(manifest.plans).flatMap((plan) => plan.styles || []);
+}
+
+/** The hand-written stylesheets, as readable asset/-relative paths: the shared one, then the plans' own. */
+export function stylesheetSources(manifest = assetPlans()) {
+  return [...new Set([manifest.stylesheet, ...planStyles(manifest)])]
+    .map((path) => path.replace(/\.min\.css$/, '.css'));
+}
 
 /**
  * DRE-theme's token table as a stylesheet, vendored by its `npm run
@@ -99,11 +108,11 @@ export function controllerSources(manifest = assetPlans()) {
 }
 
 /**
- * What Omeka serves: the two bundles, the controllers and the stylesheet,
+ * What Omeka serves: the two bundles, the controllers and the stylesheets,
  * minified by the build with a source map beside each that points back at the
  * readable file.
  */
-export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, STYLESHEET, ...controllerSources()];
+export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, ...stylesheetSources(), ...controllerSources()];
 
 /** Every generated JavaScript file. Scanners read the sources instead. */
 export const GENERATED_JS = [CORE_BUNDLE, CHART_BUNDLE, minifiedPath(CORE_BUNDLE), minifiedPath(CHART_BUNDLE)];

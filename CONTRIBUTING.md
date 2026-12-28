@@ -6,7 +6,7 @@ modular, maintainable, and theme-consistent; they were proven out over the
 visualization-parity initiative with the sibling
 [amira dashboard](https://github.com/AM-Digital-Research-Environment/amira).
 
-The module ships plain PHP, CSS and vanilla JavaScript. `npm run build` concatenates the modular sources into two committed bundles, then minifies both, every controller script the asset plans load and the stylesheet into the `.min.js` / `.min.css` files Omeka serves, each with a source map pointing back at the readable file. ECharts 6, MapLibre 6 and d3-force 3 are vendored under `asset/vendor`; esbuild (the minifier) and Playwright are development dependencies only. Record any changed vendored dependency in `asset/vendor/versions.json` (version, source file in the npm tarball, SHA-256) and in `THIRD_PARTY_NOTICES`; `npm run check:vendor` holds the two together, and `node scripts/check-vendor.mjs --latest --verify` compares the pins with npm and the bytes with the tarballs.
+The module ships plain PHP, CSS and vanilla JavaScript. `npm run build` concatenates the modular sources into two committed bundles, then minifies both and every controller script and stylesheet the asset plans load into the `.min.js` / `.min.css` files Omeka serves, each with a source map pointing back at the readable file. ECharts 6, MapLibre 6 and d3-force 3 are vendored under `asset/vendor`; esbuild (the minifier) and Playwright are development dependencies only. Record any changed vendored dependency in `asset/vendor/versions.json` (version, source file in the npm tarball, SHA-256) and in `THIRD_PARTY_NOTICES`; `npm run check:vendor` holds the two together, and `node scripts/check-vendor.mjs --latest --verify` compares the pins with npm and the bytes with the tarballs.
 
 Three renderers, and the choice between them is not a matter of taste: ECharts for
 charts, MapLibre for maps, and the module's own canvas + d3-force for a graph the
@@ -149,7 +149,7 @@ the config invokables, the classes, the templates and the plans disagree.
 | 2 | `src/Site/BlockLayout/Xxx.php` | `class Xxx extends AbstractDreBlockLayout { const SLUG = 'xxx'; }` — label, admin text and template come from the row. Only a block with settings overrides `form()` (row `description` null) and `render()`. |
 | 3 | `config/module.config.php` | The same `'dreXxx' => Site\BlockLayout\Xxx::class` under `block_layouts.invokables` (literal: module config is read before the registry can load). |
 | 4 | `view/common/block-layout/xxx.phtml` | Call `$this->dashboardAssets(['plan' => $plan])` and stamp `'embed-slug' => $slug` through `partials/async-surface` (the dashboard blocks pass `$slug` and `$plan` to `partials/dashboard-async.phtml`). Never a literal slug or a hand-written script tag. |
-| 5 | `config/asset-plans.json` + `asset/js/dashboard-xxx.js` | A plan for the block (stylesheet, the library URLs it publishes, its scripts in load order — groups such as `@core`, `@chartBundle`), ending with the controller IIFE that fetches its JSON and renders via `CHART_MAP`. |
+| 5 | `config/asset-plans.json` + `asset/js/dashboard-xxx.js` | A plan for the block (stylesheet, any `styles` only it needs, the library URLs it publishes, its scripts in load order — groups such as `@core`, `@chartBundle`), ending with the controller IIFE that fetches its JSON and renders via `CHART_MAP`. |
 | 6 | *(if data-driven)* `src/Precompute/Aggregators/*Trait.php` + a generator | New aggregator, called from the generator that owns the artifact (`OverviewDashboardGenerator`, `MediaDashboardGenerator`, …; a new kind of artifact gets its own generator, which `Runner::run()` adds to its list), emitting an index/feed JSON inside the generation staging directory. |
 | 7 | README | Document adding the block (Admin → Sites → [site] → Pages). |
 
@@ -208,12 +208,15 @@ Overview is the first consumer (`OverviewDashboardGenerator::buildOverviewStats`
   - In **CSS**, use the `--rv-*` aliases at the top of
     `asset/css/dre-visualizations.css`. Never introduce a raw hex. (See the
     README's *Theming* section for the full alias → token table.) Edit that
-    file and run `npm run build`; never edit the generated `.min.css`.
-    `npm run check` runs stylelint over it (`no-duplicate-selectors`,
+    file and run `npm run build`; never edit the generated `.min.css`. It loads
+    on every item page, so styles only one block needs go in a stylesheet of
+    their own that its plan names in `styles` (`asset/css/remembered.css`).
+    `npm run check` runs stylelint over them all (`no-duplicate-selectors`,
     `declaration-no-important`: an exemption carries its reason in a
     `stylelint-disable` comment) and `check:css-dead`, which fails on a class
-    the stylesheet styles but nothing in `asset/js`, `view`, `src` or `config`
-    builds.
+    a stylesheet styles but nothing in `asset/js`, `view`, `src` or `config`
+    builds. `npm run check:lighthouse`, which it does not run, holds what each
+    page downloads to a budget.
 
 ## Data architecture
 

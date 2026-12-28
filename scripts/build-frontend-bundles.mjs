@@ -5,9 +5,9 @@
  *     concatenated in order;
  *   - asset/js/dashboard-charts.bundle.js — `chartSources` (config/asset-plans.json)
  *     concatenated in order;
- *   - a minified `.min.js` / `.min.css` copy of both bundles, of every
- *     controller script the asset plans load and of
- *     asset/css/dre-visualizations.css, each with a `.map` — what Omeka serves;
+ *   - a minified `.min.js` / `.min.css` copy of both bundles and of every
+ *     controller script and hand-written stylesheet the asset plans load, each
+ *     with a `.map` — what Omeka serves;
  *   - the manifest's `tokenFallback`, DRE-theme's vendored token stylesheet
  *     minified (no map: its readable source is DRE-theme's and does not ship);
  *   - config/dashboard-layouts.json — each layout's chart keys, read by PHP
@@ -27,7 +27,7 @@ import { basename, join } from 'node:path';
 import vm from 'node:vm';
 import { transformSync } from 'esbuild';
 import { collectClientStrings, collectSnapshotStrings } from './lib/client-strings.mjs';
-import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, STYLESHEET, TOKEN_FALLBACK_SOURCE, assetPlans, controllerSources, minifiedPath } from './lib/frontend-sources.mjs';
+import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, TOKEN_FALLBACK_SOURCE, assetPlans, controllerSources, minifiedPath, stylesheetSources } from './lib/frontend-sources.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const paths = assetPlans().chartSources;
@@ -104,8 +104,6 @@ function minified(readable, contents, loader) {
   ];
 }
 
-const stylesheet = readFileSync(join(ROOT, 'asset', STYLESHEET), 'utf8').replace(/\r\n/g, '\n');
-
 // esbuild keeps the @layer block; minifying drops the source's long header, so
 // a one-line note says where the file comes from.
 const tokenFallback = '/* DRE-theme token fallbacks (layer dre-token-fallback), from '
@@ -118,7 +116,8 @@ const outputs = [
   [chartOutputPath, expectedCharts],
   ...minified(CORE_BUNDLE, expectedCore, 'js'),
   ...minified(CHART_BUNDLE, expectedCharts, 'js'),
-  ...minified(STYLESHEET, stylesheet, 'css'),
+  ...stylesheetSources().flatMap((path) => minified(path,
+    readFileSync(join(ROOT, 'asset', path), 'utf8').replace(/\r\n/g, '\n'), 'css')),
   [join(ROOT, 'asset', assetPlans().tokenFallback), tokenFallback],
   ...controllerSources().flatMap((path) => minified(path,
     readFileSync(join(ROOT, 'asset', path), 'utf8').replace(/\r\n/g, '\n'), 'js')),

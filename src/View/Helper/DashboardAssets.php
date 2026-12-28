@@ -12,10 +12,11 @@ use Laminas\View\Helper\AbstractHelper;
  *
  * What each surface loads is data, in config/asset-plans.json (Site\AssetPlans),
  * which the build and the contract checks read too: a plan names whether it needs the
- * stylesheet, which vendored library URLs it hands the core for lazy loading
- * (`publish`), and its scripts in load order (paths, `@group` lists, or
- * `lib:key` for a library loaded eagerly). A block's plan is its BlockRegistry
- * row's `plan`, which its template receives as `$plan`:
+ * shared stylesheet, the stylesheets only it needs (`styles`), which vendored
+ * library URLs it hands the core for lazy loading (`publish`), and its scripts in
+ * load order (paths, `@group` lists, or `lib:key` for a library loaded eagerly).
+ * A block's plan is its BlockRegistry row's `plan`, which its template receives
+ * as `$plan`:
  *
  *     $this->dashboardAssets(['plan' => $plan]);
  *
@@ -70,6 +71,10 @@ class DashboardAssets extends AbstractHelper
             // left the stylesheet's print rules out of a printed page.
             $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['tokenFallback']), 'all');
             $view->headLink()->appendStylesheet($asset(AssetPlans::manifest()['stylesheet']), 'all');
+        }
+        // After the shared stylesheet, whose --rv-* aliases they read.
+        foreach ($plan['styles'] ?? [] as $path) {
+            $view->headLink()->appendStylesheet($asset($path), 'all');
         }
         if (!empty($plan['publish'])) {
             $libs = [];

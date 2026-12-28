@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- The Africa Re:Membered block’s styles are now in a stylesheet of their own, `asset/css/remembered.css`, which only a page with the block loads. In 2.70.0 they were part of the shared stylesheet, so every item page and dashboard downloaded about 2 KB of compressed CSS it did not use. An asset plan names such a stylesheet in `styles`.
+
 ## [2.70.0] - 2026-12-28
 
 **After upgrading**, add the Africa Re:Membered block to a page on the public site or one of its translations. Existing published maps can be reused without regenerating the snapshot.
