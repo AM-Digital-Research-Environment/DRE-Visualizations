@@ -229,6 +229,17 @@ Two kinds of card are special:
 - **Sub-collections** — one project or item set split into several cards, either by `dcterms:identifier` prefix (the three Museu Afro-Digital sub-collections belong to one project) or grouped into journal issues by DOI (ILAM).
 - **Link-out cards** — a collection with no in-module gallery. The **DECCA** and **Jambo** record-label catalogues are image-less **Audio** recordings credited as the *producer* (`marcrel:prn`) of records of the "Beyond the Digital Return" project, so they are not collections of their own. Their cards show a producer-filtered count and link straight to the matching Omeka listing (the entry's `externalUrl`); set the entry's `thumbnail` to give the card a cover.
 
+### Africa Re:Membered
+
+In **Sites → Pages**, edit a page on the configured public site and add **Africa Re:Membered**. All four components start selected. Keep any combination or add several blocks with independent settings. Clear all four to hide the block.
+
+* **Resonance atlas** opens in Flight, Relief, Year or Flat. Pick a featured collection or override it with a public item set. An optional opening item ID must belong to the result, otherwise the first available record opens. Use **Route** beside a search result to travel between reachable records. A reverse step follows a neighbour list backwards. Similarity indicates a connection between texts, without implying historical influence.
+* **Musical instrument** explores Chapinga’s playing through Gerhard Kubik’s account, with synthesised tones and linked readings. **Listening desk** compares published ILAM word counts by decade. **Guided narratives** follow Mestre Nô’s archive and related research. These three retain their original sources whatever the atlas selection. Direct links into the atlas appear only for matching ILAM records.
+
+Featured collections use the current public gallery and its sub-collection filter. Public item sets use site membership, including items without images. A collection-specific projection in `config/fulltext-maps/<slug>.json` (or `<set ID>.json`) uses the full-text export format and its minimum of 20 visible records. Otherwise the block uses the published semantic map and ranked neighbours, keeping only records in the selection and excluding low-signal entries. Metadata maps need at least two placed records. Dates come from gallery records. The year view is hidden when dates cannot distinguish records. Isolated records remain searchable.
+
+Publish the usual DRE snapshot with the relevant gallery and embedding data. No new snapshot schema or external Three.js service is needed. A missing map leaves the other components available. The archive images use current public gallery derivatives. The offline prototypes under `tools/` are excluded from releases.
+
 ### Photo Browsing
 
 Image-first browsing for an image-heavy collection, as a **site-page block** (Admin > Sites > [site] > Pages). Pick a featured collection, a research project (its records from all of its collections) or an item set in the block settings, in that order of precedence; the page renders their image-bearing items into three browsers sharing one keyboard-navigable **lightbox** (← / → / Esc, with a metadata sidebar and an item deep-link):
@@ -458,6 +469,30 @@ DreVisualizations/
 │   │   ├── point-map.js
 │   │   ├── point-map.min.js
 │   │   ├── point-map.min.js.map
+│   │   ├── remembered-atlas.js
+│   │   ├── remembered-atlas.min.js
+│   │   ├── remembered-atlas.min.js.map
+│   │   ├── remembered-bow.js
+│   │   ├── remembered-bow.min.js
+│   │   ├── remembered-bow.min.js.map
+│   │   ├── remembered-flight.js
+│   │   ├── remembered-flight.min.js
+│   │   ├── remembered-flight.min.js.map
+│   │   ├── remembered-paths.js
+│   │   ├── remembered-paths.min.js
+│   │   ├── remembered-paths.min.js.map
+│   │   ├── remembered-readings.js
+│   │   ├── remembered-readings.min.js
+│   │   ├── remembered-readings.min.js.map
+│   │   ├── remembered-scene.js
+│   │   ├── remembered-scene.min.js
+│   │   ├── remembered-scene.min.js.map
+│   │   ├── remembered-score.js
+│   │   ├── remembered-score.min.js
+│   │   ├── remembered-score.min.js.map
+│   │   ├── remembered.js
+│   │   ├── remembered.min.js
+│   │   ├── remembered.min.js.map
 │   │   ├── semantic-map.js                          # Semantic Map controller
 │   │   ├── semantic-map.min.js
 │   │   ├── semantic-map.min.js.map
@@ -470,7 +505,8 @@ DreVisualizations/
 │   │   ├── spatial-exploration.js                   # Spatial Exploration: places map controller
 │   │   ├── spatial-exploration.min.js
 │   │   └── spatial-exploration.min.js.map
-│   └── vendor/                                      # 11 files — committed third-party builds; versions.json pins them (THIRD_PARTY_NOTICES)
+│   ├── vendor/                                      # 13 files — committed third-party builds; versions.json pins them (THIRD_PARTY_NOTICES)
+│   └── bow-still.png
 ├── config/
 │   ├── fulltext-maps/                               # 1 file — Full-text maps by collection slug, exported by tools/fulltext (ids and coordinates only)
 │   ├── amira-profile.json                           # Templates, item sets and authorities the precompute reads
@@ -524,7 +560,8 @@ DreVisualizations/
 │   │       └── EmbedController.php                  # Public iframe-embed endpoint (gallery + block/chart)
 │   ├── FeaturedCollections/
 │   │   ├── ContentMap.php                           # A collection's committed full-text map, restricted to the public gallery
-│   │   └── Registry.php
+│   │   ├── Registry.php
+│   │   └── ResonanceAtlas.php
 │   ├── Form/
 │   │   ├── ConfigForm.php
 │   │   ├── ConfigValues.php
@@ -590,7 +627,7 @@ DreVisualizations/
 │   │   ├── CanonicalSite.php                        # The canonical site, and the translations its snapshot is served on
 │   │   └── CanonicalSiteFactory.php
 │   ├── Site/
-│   │   ├── BlockLayout/                             # 16 files — site-page block layouts
+│   │   ├── BlockLayout/                             # 17 files — site-page block layouts
 │   │   ├── ResourcePageBlockLayout/                 # 6 files — item and item-set page blocks
 │   │   ├── AssetPlans.php
 │   │   ├── BasemapStyle.php
@@ -606,10 +643,29 @@ DreVisualizations/
 │           ├── ProjectExplorerUrlFactory.php
 │           ├── ServesSite.php
 │           └── ServesSiteFactory.php
-├── tests/                                           # 289 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 290 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)
+│   ├── prototypes/
+│   │   └── africa-remembered/
+│   │       ├── atlas-data.js
+│   │       ├── atlas-flight.js
+│   │       ├── atlas-scene.js
+│   │       ├── atlas.css
+│   │       ├── atlas.js
+│   │       ├── bow-still.png
+│   │       ├── bow-three.min.js
+│   │       ├── bow.css
+│   │       ├── bow.js
+│   │       ├── exhibit.css
+│   │       ├── exhibit.js
+│   │       ├── index.html
+│   │       ├── letter.webp
+│   │       ├── list.webp
+│   │       ├── mestre-no.webp
+│   │       ├── pathways.js
+│   │       └── score.js
 │   ├── wordclouds/
 │   │   ├── tests/
 │   │   │   └── test_wordclouds.py
@@ -618,7 +674,7 @@ DreVisualizations/
 │   └── scoped_source.py
 ├── view/
 │   ├── common/
-│   │   ├── block-layout/                            # 17 files — one template per site-page block, plus the shared partials
+│   │   ├── block-layout/                            # 22 files — one template per site-page block, plus the shared partials
 │   │   └── resource-page-block-layout/              # 6 files — one template per resource-page block
 │   └── dre-visualizations/
 │       ├── admin/

@@ -3,6 +3,7 @@
   "tokenFallback": "css/dre-tokens-fallback.min.css",
   "stylesheet": "css/dre-visualizations.min.css",
   "libs": {
+    "three": ["vendor/three.module.js", "vendor/three.core.js"],
     "echarts": "vendor/echarts.min.js",
     "wordcloud": "vendor/echarts-wordcloud.min.js",
     "maplibre": "vendor/maplibre-gl.js",
@@ -89,6 +90,11 @@
       "stylesheet": true,
       "publish": ["maplibre", "maplibreWorker", "maplibreCss"],
       "scripts": ["@core", "js/spatial-exploration.min.js"]
+    },
+    "remembered": {
+      "stylesheet": true,
+      "publish": ["three"],
+      "scripts": ["@core", "js/remembered-scene.min.js", "js/remembered-flight.min.js", "js/remembered-atlas.min.js", "js/remembered-bow.min.js", "js/remembered-readings.min.js", "js/remembered-score.min.js", "js/remembered-paths.min.js", "js/remembered.min.js"]
     },
     "semanticMap": {
       "stylesheet": true,

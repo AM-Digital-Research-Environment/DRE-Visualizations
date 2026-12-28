@@ -99,6 +99,10 @@ msgstr ""
 msgid "{type} B"
 msgstr ""
 
+#: config/client-strings.json:arGap
+msgid "{value}% of the modelled gap"
+msgstr ""
+
 #: config/client-strings.json:contentWordsOption
 msgid "{word}, {count} occurrences"
 msgstr ""
@@ -137,8 +141,16 @@ msgstr ""
 msgid "20–30 min"
 msgstr ""
 
+#: config/client-strings.json:ar2ndHarmonic
+msgid "2nd harmonic"
+msgstr ""
+
 #: config/client-strings.json:duration.30to40
 msgid "30–40 min"
+msgstr ""
+
+#: config/client-strings.json:ar3rdHarmonic
+msgid "3rd harmonic"
 msgstr ""
 
 #: config/client-strings.json:duration.40to50
@@ -153,8 +165,20 @@ msgstr ""
 msgid "60 min +"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:65
+#: src/Site/BlockRegistry.php:74
 msgid "A curated overview for the home page: the Africa Multiple Research Centres (AMRCs) & partners map, research sections, the section × university breakdown, an item timeline, resource types, languages, subjects and a map of items by country. For the full set of visualisations use the \"Collection Dashboard\" block instead. No configuration needed."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:13
+msgid "A curved wooden stave and taut string joined by a cord to a hollow calabash."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:29
+msgid "A diagram of vibration along a string held at both ends."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "A duet of words"
 msgstr ""
 
 #: config/client-strings.json:semanticOpensZoomed
@@ -165,11 +189,40 @@ msgstr ""
 msgid "A graph of everything this record is connected to. Use the arrow keys to move between connected entities and Enter to select one."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "A letter"
+msgstr ""
+
+#: config/client-strings.json:arALetterToTheStudents
+msgid "A letter to the students"
+msgstr ""
+
+#: config/client-strings.json:arAListFrom1987
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "A list from 1987"
+msgstr ""
+
+#: config/client-strings.json:arAMusicianTellsHisOwnStory
+msgid "A musician tells his own story"
+msgstr ""
+
+#: config/client-strings.json:arAMusicianSOwnTuningTerms
+msgid "A musician’s own tuning terms"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "A player's hands"
+msgstr ""
+
+#: config/client-strings.json:arAPlayerSHands
+msgid "A player’s hands"
+msgstr ""
+
 #: config/client-strings.json:chartDescription.radar
 msgid "A profile across six measures: items, languages, subjects, people, resource types and year span. Each is scaled against the largest of its kind."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:155
+#: src/Site/BlockRegistry.php:164
 msgid "A project selector that retunes a full dashboard beneath it. No configuration needed."
 msgstr ""
 
@@ -177,8 +230,20 @@ msgstr ""
 msgid "A research project whose images to display, from all of its collections. Ignored when a Featured collection is selected above."
 msgstr ""
 
+#: config/client-strings.json:arAStudyBasedOnResearchIn
+msgid "A study based on research in 1972 describes differences in the tuning and layout of Ndau mbiras. One tuning would tell only part of that story."
+msgstr ""
+
 #: src/Form/ConfigForm.php:66
 msgid "A token is saved. Leave blank to keep it, or paste a new one to replace it."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:63
+msgid "About the model and its sources"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:32
+msgid "Acervo Pessoal de Mestre Nô"
 msgstr ""
 
 #: config/client-strings.json:contentWordsAdd
@@ -234,6 +299,10 @@ msgstr ""
 msgid "Africa Multiple Research Centres (AMRCs) and partners"
 msgstr ""
 
+#: src/Site/BlockRegistry.php:52
+msgid "Africa Re:Membered"
+msgstr ""
+
 #: config/client-strings.json:contentAiBadge
 msgid "AI-generated group names"
 msgstr ""
@@ -257,6 +326,14 @@ msgstr ""
 msgid "Also on"
 msgstr ""
 
+#: config/client-strings.json:arAmiraRanksThisArticleSecondAmong
+msgid "AMIRA ranks this article second among the full-text neighbours of Kubik’s study. The model compared the articles’ texts. We selected this neighbour because Dargie explains how a single string carries melody and identifies performers and their roles on page 81. The ranking supplied a lead. The recording list supplied the story."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "AMIRA record"
+msgstr ""
+
 #: config/client-strings.json:contentAiNote
 msgid "An AI model, {model}, named the groups from the titles of their articles. The names are an experiment: no editor has checked them, and they can be wrong."
 msgstr ""
@@ -269,11 +346,15 @@ msgstr ""
 msgid "An edit made something private, so the visualisations are hidden. They are regenerated automatically once edits have been quiet for a minute."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:143
+#: config/client-strings.json:arAnIdealStringAtTwoLengths
+msgid "An ideal string at two lengths, with tension held constant."
+msgstr ""
+
+#: src/Site/BlockRegistry.php:152
 msgid "Analytics for the cluster podcast episodes: a word cloud built from the episode transcripts, the most frequent speakers, episode length, the publication timeline, and the series breakdown. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:215
+#: src/Site/BlockRegistry.php:224
 msgid "Analytics for the cluster YouTube channel: videos by year, the language mix and how it shifts over time, the channel's playlists, and any credited speakers. No configuration needed."
 msgstr ""
 
@@ -303,6 +384,10 @@ msgstr ""
 msgid "article in this issue."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:17
+msgid "Article landscape. Select a point to read. Drag to rotate, pinch to zoom or shift-drag to pan. Use plus and minus to zoom, arrow keys to pan and zero to reset."
+msgstr ""
+
 #: config/client-strings.json:articleOther
 #: config/client-strings.json:contentArticleOther
 msgid "articles"
@@ -326,6 +411,10 @@ msgstr ""
 
 #: config/client-strings.json:contentPlacesArticles
 msgid "Articles that write about {country}"
+msgstr ""
+
+#: config/client-strings.json:arAudioIsUnavailableInThisBrowser
+msgid "Audio is unavailable in this browser. Select a decade to read its values."
 msgstr ""
 
 #: config/client-strings.json:roleAuthor
@@ -366,8 +455,16 @@ msgstr ""
 msgid "Authors are linked when they appear on the same publication. Colour marks groups who publish together."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:46
+msgid "Authorship"
+msgstr ""
+
 #: config/client-strings.json:contentWordsSmooth
 msgid "Average over {years} years"
+msgstr ""
+
+#: config/client-strings.json:arBackToThePhotograph
+msgid "Back to the photograph"
 msgstr ""
 
 #: src/Form/ConfigForm.php:54
@@ -382,13 +479,17 @@ msgstr ""
 msgid "Basemap styles must use HTTPS or a same-origin absolute path beginning with “/”."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:167
+#: src/Site/BlockRegistry.php:176
 msgid "Bibliographic analytics across all publications (articles, books, chapters, …): by-template breakdown, top venues and authors, co-author network and keyword co-occurrence. No configuration needed."
 msgstr ""
 
 #: config/client-strings.json:chartLabel.topSeries
 #: src/Precompute/MediaDashboardGenerator.php:168
 msgid "Book series"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:20
+msgid "Bow view"
 msgstr ""
 
 #: view/common/block-layout/featured-collections.phtml:120
@@ -412,12 +513,36 @@ msgstr ""
 msgid "By content"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:15
+msgid "Calabash"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:31
+msgid "Calabash position"
+msgstr ""
+
 #: src/Form/ConfigForm.php:30
 msgid "Canonical public site"
 msgstr ""
 
 #: config/client-strings.json:category
 msgid "Category"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:47
+msgid "CC BY-NC-SA 4.0"
+msgstr ""
+
+#: config/client-strings.json:arChapingaStruckTheLongerSectionOf
+msgid "Chapinga struck the longer section of the string with a short stick. In the same article, Kubik describes José Emanuel Virasanda in Mukondo alternating between singing and playing."
+msgstr ""
+
+#: config/client-strings.json:arChapingaUsedAFingerAndThumb
+msgid "Chapinga used a finger and thumb to shorten the vibrating string. Kubik measured the interval at about a whole tone. Compare the two model notes, then follow how other players and makers describe tuning."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:7
+msgid "Chapinga’s bow"
 msgstr ""
 
 #: config/client-strings.json:chartActions
@@ -436,6 +561,22 @@ msgstr ""
 msgid "Choose a project…"
 msgstr ""
 
+#: config/client-strings.json:arChooseAnotherRecordToStartA
+msgid "Choose another record to start a route."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:38
+msgid "Choose any stop."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:51
+msgid "Choose Route beside a search result to take a shortest path along the available links in either direction. A reverse step means the new record lists the previous one. Similarity alone cannot establish influence, collaboration or a shared tradition."
+msgstr ""
+
+#: config/client-strings.json:arChooseRouteInSearchToChange
+msgid "Choose Route in search to change the destination."
+msgstr ""
+
 #: config/client-strings.json:compareChooseTwo
 msgid "Choose two {types} above to compare them side by side."
 msgstr ""
@@ -444,8 +585,16 @@ msgstr ""
 msgid "Clear all filters"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:7
+msgid "Clear highlights"
+msgstr ""
+
 #: config/client-strings.json:spatialClearSelection
 msgid "Clear selection: {name}"
+msgstr ""
+
+#: config/client-strings.json:arClickALightToFlyTo
+msgid "Click a light to fly to a record."
 msgstr ""
 
 #: config/client-strings.json:communitiesHint
@@ -515,32 +664,41 @@ msgstr ""
 msgid "Collection"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:57
+#: src/Site/BlockRegistry.php:66
 msgid "Collection dashboard"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:52
+#: src/Site/BlockRegistry.php:61
 msgid "Collection Dashboard"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:69
+#: config/client-strings.json:arCollectionDocument
+msgid "Collection document"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:78
 #: view/common/block-layout/collection-overview.phtml:28
 msgid "Collection overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:64
+#: src/Site/BlockRegistry.php:73
 msgid "Collection Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:101
+#: config/client-strings.json:arCollectionPhotograph
+#: view/common/block-layout/partials/remembered-paths.phtml:24
+msgid "Collection photograph"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:110
 msgid "Collection-wide entity network: people, organisations, places, subjects and tags that co-occur across the research items, rendered as an explorable force-directed graph (MapLibre GL, positions precomputed) and coloured by entity type. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:191
+#: src/Site/BlockRegistry.php:200
 msgid "Collection-wide map of every geocoded place the research items reference (origins and current locations), as bubbles sized by how many items mention each place. A sidebar lets visitors filter the map to a single project, research section, person, organisation or subject, and a country dropdown zooms in. Positions are precomputed (MapLibre GL). No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:122
+#: src/Site/BlockRegistry.php:131
 msgid "Collection-wide network explorer for contributors, co-authorship, people-institution affiliations, and institution collaborations. No configuration needed."
 msgstr ""
 
@@ -582,7 +740,7 @@ msgstr ""
 msgid "Comes from here"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:76
+#: src/Site/BlockRegistry.php:85
 msgid "Compare (any entity)"
 msgstr ""
 
@@ -590,7 +748,7 @@ msgstr ""
 msgid "Compare {types}"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:88
+#: src/Site/BlockRegistry.php:97
 msgid "Compare Genres"
 msgstr ""
 
@@ -598,11 +756,11 @@ msgstr ""
 msgid "Compare it with other projects in the Project explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:93
+#: src/Site/BlockRegistry.php:102
 msgid "Compare two genres"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:81
+#: src/Site/BlockRegistry.php:90
 msgid "Compare two of anything"
 msgstr ""
 
@@ -722,6 +880,18 @@ msgstr ""
 msgid "Current location"
 msgstr ""
 
+#: config/client-strings.json:arDargieComparesWaysOfBringingOut
+msgid "Dargie compares ways of bringing out overtones on musical bows. The article’s recording list also names the sisters Z. Nyandu and U. E. Zulu and describes their different roles."
+msgstr ""
+
+#: config/client-strings.json:arDargieCreditsZNyanduOnThe
+msgid "Dargie credits Z. Nyandu on the umakhweyane and her sister U. E. Zulu singing with her on tracks 9 and 10. On track 11, U. E. Zulu plays the bow. Which of those roles would we miss if we labelled one sister the singer and the other the player?"
+msgstr ""
+
+#: config/client-strings.json:arDargieDescribesFormsOfUmngqokoloIn
+msgid "Dargie describes forms of umngqokolo in the Lumko district. Here the question of which overtones become audible leads to a study of singing."
+msgstr ""
+
 #: src/Form/ConfigForm.php:46
 msgid "Dark basemap style URL"
 msgstr ""
@@ -755,16 +925,32 @@ msgstr ""
 msgid "Did not succeed (%1$s), started %2$s (%3$s)."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:100
+#: config/client-strings.json:arDigitisedLetterAddressedByMestreN
+msgid "Digitised letter addressed by Mestre Nô to his students."
+msgstr ""
+
+#: config/client-strings.json:arDigitisedListOfChildrenBaptisedInto
+msgid "Digitised list of children baptised into capoeira Angola by Mestre Nô in 1987."
+msgstr ""
+
+#: src/Site/BlockRegistry.php:109
 msgid "Discursive Communities"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:105
+#: src/Site/BlockRegistry.php:114
 msgid "Discursive communities (entity network)"
 msgstr ""
 
 #: config/client-strings.json:downloadCsv
 msgid "Download data (CSV)"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Drag to rotate · Click, then scroll to zoom"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:19
+msgid "Drag to turn the bow"
 msgstr ""
 
 #: view/dre-visualizations/admin/maintenance/index.phtml:29
@@ -777,6 +963,10 @@ msgstr ""
 
 #: config/client-strings.json:degGroupLegend
 msgid "Each colour is a group of entities that keep appearing together. Grey entities belong to no group."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Each decade pools the available article texts and counts each spelling separately. The two voices use the same pitch scale. Each pair starts with the first word, followed by the second. A zero rate produces a rest. The tones are synthesised from the word counts. The first and last decades cover part of the decade."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.beeswarm
@@ -807,6 +997,10 @@ msgstr ""
 msgid "Each dot on this map is a public record from the collection: a project, a research item, a publication, a podcast episode or a video. Records about similar topics appear close to each other, even when they are in different languages. Only the distance between dots matters. The axes have no meaning."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "Each light represents a record. In Flight, click a light to fly towards it. Drag to turn, Shift-drag to pan and pinch to zoom. Click the map before using the wheel. Press 0 for the overview."
+msgstr ""
+
 #: config/client-strings.json:roleEditor
 #: src/Precompute/Roles.php:64
 msgid "editor"
@@ -830,6 +1024,10 @@ msgstr ""
 
 #: config/client-strings.json:ganttEnd
 msgid "End"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:31
+msgid "End flight"
 msgstr ""
 
 #: config/client-strings.json:langEnglish
@@ -915,8 +1113,45 @@ msgstr ""
 msgid "Exit fullscreen"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:179
+#: config/client-strings.json:arExitView
+msgid "Exit view"
+msgstr ""
+
+#: config/client-strings.json:arExpand
+#: view/common/block-layout/partials/remembered-atlas.phtml:12
+msgid "Expand ↗"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:9
+msgid "Expanded article flight"
+msgstr ""
+
+#: config/client-strings.json:arExploreAStringSModes
+msgid "Explore a string’s modes"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:42
+msgid "Explore by question"
+msgstr ""
+
+#: config/client-strings.json:arExploreChapingaSTechnique
+msgid "Explore Chapinga’s technique"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:188
 msgid "Explore podcasts, videos, publications, projects, research sections, and research items in one multilingual semantic space. No configuration needed."
+msgstr ""
+
+#: config/client-strings.json:arExploreTheInstrumentSPath
+msgid "Explore the instrument’s path"
+msgstr ""
+
+#: config/client-strings.json:arExploreTheTeacherSPath
+msgid "Explore the teacher’s path"
+msgstr ""
+
+#: config/client-strings.json:arExploreThisArticleInTheAtlas
+msgid "Explore this article in the atlas"
 msgstr ""
 
 #: config/amira-profile.json
@@ -931,8 +1166,24 @@ msgstr ""
 msgid "Featured collection"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:112
+#: src/Site/BlockLayout/AfricaRemembered.php:71
+msgid "Featured collection for the atlas"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:121
 msgid "Featured Collections"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:90
+msgid "Featured collections use the published gallery. Other item sets use public records assigned to this site, including those without images. Only records with map coordinates appear."
+msgstr ""
+
+#: config/client-strings.json:arFigure
+msgid "Fig. {number}"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:24
+msgid "Fig. 1"
 msgstr ""
 
 #: config/client-strings.json:spatialFilterBy
@@ -943,6 +1194,10 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:36
+msgid "Find a record"
+msgstr ""
+
 #: config/client-strings.json:semanticSearch
 msgid "Find a record on the map"
 msgstr ""
@@ -951,12 +1206,48 @@ msgstr ""
 msgid "Find an article on the map"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:16
+msgid "Finger stop"
+msgstr ""
+
 #: config/client-strings.json:firstPage
 msgid "First page"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-listening.phtml:6
+msgid "First voice"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:68
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Flat"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:65
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Flight"
+msgstr ""
+
 #: config/client-strings.json:flow
 msgid "Flow"
+msgstr ""
+
+#: config/client-strings.json:arFlyARoute
+#: view/common/block-layout/partials/remembered-atlas.phtml:23
+msgid "Fly a route"
+msgstr ""
+
+#: config/client-strings.json:arFlyToRecord
+msgid "Fly to record"
+msgstr ""
+
+#: config/client-strings.json:arFollowTheBow
+#: view/common/block-layout/partials/remembered-paths.phtml:7
+msgid "Follow the bow."
+msgstr ""
+
+#: config/client-strings.json:arFollowTheFullTextConnection
+msgid "Follow the full-text connection"
 msgstr ""
 
 #: src/Form/ConfigForm.php:76
@@ -995,9 +1286,17 @@ msgstr ""
 msgid "Fullscreen"
 msgstr ""
 
+#: config/client-strings.json:arFundamental
+msgid "Fundamental"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.funders
 #: src/Precompute/MediaDashboardGenerator.php:170
 msgid "Funders"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:33
+msgid "Further away"
 msgstr ""
 
 #: src/Site/BlockLayout/PhotoBrowse.php:103
@@ -1022,8 +1321,16 @@ msgstr ""
 msgid "Genres"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "Gerhard Kubik recorded Chapinga’s playing in Munengole in 1965 and published his account in 1975. He describes Chapinga shortening the string against his thumb and varying the distance between the calabash and his chest. The two fundamental notes differed by roughly a whole tone."
+msgstr ""
+
 #: config/client-strings.json:langGerman
 msgid "German"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:43
+msgid "Gesture"
 msgstr ""
 
 #: src/Controller/Admin/MaintenanceController.php:88
@@ -1091,8 +1398,20 @@ msgstr ""
 msgid "Groups with the most items"
 msgstr ""
 
+#: src/Site/BlockLayout/AfricaRemembered.php:50
+msgid "Guided narratives — Salvador and ILAM"
+msgstr ""
+
 #: src/Site/BlockLayout/FeaturedCollections.php:45
 msgid "Heading"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "Hear how often two words appear in the journal African Music. Higher tones mean more mentions per 10,000 words. The graph reflects what authors wrote and which issues we could map."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:49
+msgid "Height and colour in Flight show publication or record year. Undated records sit at the middle level. Relief shows the density of projected records. Year uses height for dates. Flat shows the projection alone."
 msgstr ""
 
 #: config/client-strings.json:spatialHeldHere
@@ -1123,6 +1442,14 @@ msgstr ""
 msgid "Hide the most common links"
 msgstr ""
 
+#: config/client-strings.json:arHighlightedOne
+msgid "highlighted record"
+msgstr ""
+
+#: config/client-strings.json:arHighlightedOther
+msgid "highlighted records"
+msgstr ""
+
 #: config/client-strings.json:stat.hoursOfAudio
 msgid "Hours of audio"
 msgstr ""
@@ -1131,8 +1458,28 @@ msgstr ""
 msgid "Hover over an entity, or click it, to see what it is connected to."
 msgstr ""
 
+#: config/client-strings.json:arHowDidChapingaPlay
+msgid "How did Chapinga play?"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:16
+msgid "How did Mestre Nô address his students?"
+msgstr ""
+
+#: config/client-strings.json:arHowDoPlayersCoordinate
+msgid "How do players coordinate?"
+msgstr ""
+
+#: config/client-strings.json:arHowDoesABowAccompanyA
+msgid "How does a bow accompany a voice?"
+msgstr ""
+
 #: config/client-strings.json:contentMethod
 msgid "How it is made: each article’s full text is cut into passages of about 300 words, and the open embedding model {model} turns each passage into a semantic embedding, a list of 768 numbers that captures what the passage is about. An article’s embedding is the average of its passages’. UMAP projects the embeddings onto the map, HDBSCAN finds the groups, and an article’s closest articles are those whose embeddings are most similar (cosine similarity). The full text itself stays private: the page receives only the positions and the lists of closest articles."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:37
+msgid "How it works"
 msgstr ""
 
 #: config/client-strings.json:chartDescription.gantt
@@ -1145,6 +1492,10 @@ msgstr ""
 
 #: config/client-strings.json:contentGroupsOverTimeNote
 msgid "How many of each decade’s articles fall in each group. The shade shows the group’s share of the decade, so a decade with few articles reads as clearly as a busy one."
+msgstr ""
+
+#: config/client-strings.json:arHowMuchDoTuningsVary
+msgid "How much do tunings vary?"
 msgstr ""
 
 #: config/client-strings.json:contentWordsIntro
@@ -1163,12 +1514,32 @@ msgstr ""
 msgid "How the most frequent subjects change from one year of episodes to the next."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "How the score works"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:53
+msgid "How to find articles"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "How to read the atlas"
+msgstr ""
+
 #: config/client-strings.json:chartDescription.boxplot
 msgid "How widely project sizes vary within each research section: the smallest and largest project, the middle value, and the quarter marks in between."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-paths.phtml:28
+msgid "Image unavailable in the public gallery."
+msgstr ""
+
 #: view/common/resource-page-block-layout/linked-items-dashboard.phtml:34
 msgid "Images"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:47
+msgid "Images from Acervo Pessoal de Mestre Nô, Museu Afro-Digital, Universidade Federal da Bahia. Norival Moreira de Oliveira."
 msgstr ""
 
 #: config/client-strings.json:inCountry
@@ -1190,6 +1561,22 @@ msgstr ""
 
 #: config/client-strings.json:compareInCommon
 msgid "In common:"
+msgstr ""
+
+#: config/client-strings.json:arInHisOwnArchiveMestreN
+msgid "In his own archive, Mestre Nô appears as a correspondent as well as a performer. The catalogue identifies his students as the recipients of this letter. What can you learn about the relationship from the way he addresses them?"
+msgstr ""
+
+#: config/client-strings.json:arInKubikSAccountChapingaVaried
+msgid "In Kubik’s account, Chapinga varied the gap between the calabash and his chest. In Kalova, a musician Kubik identifies as “Pequenino” shaped the sound of a sagaya with his mouth. Listen for changes in tone colour as you move the slider."
+msgstr ""
+
+#: config/client-strings.json:arInThisInterviewEdmundNtemiPiliso
+msgid "In this interview, Edmund “Ntemi” Piliso reflects on his work in South African jazz and the politics of his time. Compare an interview with the field notes that introduce Chapinga."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Inspect a decade"
 msgstr ""
 
 #: config/client-strings.json:compareNounInstitution
@@ -1227,6 +1614,10 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.topInstitutions
 msgid "Institutions with the most items"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "Instrument"
 msgstr ""
 
 #: src/Controller/Admin/MaintenanceController.php:233
@@ -1271,7 +1662,7 @@ msgstr ""
 msgid "Item set"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:234
+#: src/Site/BlockRegistry.php:243
 msgid "Item Set Dashboard"
 msgstr ""
 
@@ -1348,10 +1739,18 @@ msgstr ""
 msgid "Items:"
 msgstr ""
 
+#: config/client-strings.json:arJonesDescribesHardwoodKeysMountedAbove
+msgid "Jones describes hardwood keys mounted above resonators. Compare the relationship between the vibrating material and the air beneath it with the role of Chapinga’s calabash."
+msgstr ""
+
 #: config/client-strings.json:chartLabel.topJournals
 #: config/client-strings.json:stat.journals
 #: src/Precompute/MediaDashboardGenerator.php:167
 msgid "Journals"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:45
+msgid "Keep all four for the complete experience, or select any combination. The collection settings apply only to the atlas."
 msgstr ""
 
 #: config/client-strings.json:kgMinStrength
@@ -1379,7 +1778,7 @@ msgstr ""
 msgid "Knowledge graph"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:241
+#: src/Site/BlockRegistry.php:250
 msgid "Knowledge Graph"
 msgstr ""
 
@@ -1389,6 +1788,18 @@ msgstr ""
 
 #: config/client-strings.json:kgReady
 msgid "Knowledge graph ready."
+msgstr ""
+
+#: config/client-strings.json:arKoblaLadzekpoDrawsOnHisExperience
+msgid "Kobla Ladzekpo draws on his experience in Anyako and supplies the musical examples. Hewitt Pantaleoni adds notation and analysis. How does sharing the work shape their account?"
+msgstr ""
+
+#: config/client-strings.json:arKubikObservedKufunaKandongaTuningHis
+msgid "Kubik observed Kufuna Kandonga tuning his likembe over six weeks in Angola. The article puts Kandonga’s musical vocabulary alongside measurements. Which questions can each answer?"
+msgstr ""
+
+#: config/client-strings.json:arLadzekpoKoblaAndPantaleoniHewitt
+msgid "Ladzekpo, Kobla and Pantaleoni, Hewitt"
 msgstr ""
 
 #: config/client-strings.json:compareNounLanguage
@@ -1497,6 +1908,14 @@ msgstr ""
 msgid "List of the records on the map"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "Listening desk"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:49
+msgid "Listening desk — ILAM"
+msgstr ""
+
 #: config/client-strings.json:semanticLowSignalColumn
 msgid "Little description"
 msgstr ""
@@ -1514,6 +1933,10 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: config/client-strings.json:arLocateInAtlas
+msgid "Locate in atlas"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.selfLocation
 #: src/Precompute/Aggregators/EntityGraphTrait.php:51
 #: src/Precompute/KnowledgeGraphs.php:78
@@ -1527,6 +1950,10 @@ msgstr ""
 
 #: config/client-strings.json:longitude
 msgid "Longitude"
+msgstr ""
+
+#: config/client-strings.json:arMakwaExaminesWorkshopsLedByCommunity
+msgid "Makwa examines workshops led by community musicians at Makerere University in Kampala from 2021 to 2023. He asks how universities recognise the expertise of those who teach."
 msgstr ""
 
 #: config/client-strings.json:mapTitle
@@ -1559,6 +1986,10 @@ msgstr ""
 msgid "Map ready."
 msgstr ""
 
+#: config/client-strings.json:arMapSelection
+msgid "Map selection ({count})"
+msgstr ""
+
 #: config/client-strings.json:spatialMappedPlaceOne
 msgid "mapped place"
 msgstr ""
@@ -1567,12 +1998,32 @@ msgstr ""
 msgid "mapped places"
 msgstr ""
 
+#: config/client-strings.json:arMappedOne
+msgid "mapped record"
+msgstr ""
+
+#: config/client-strings.json:arMappedOther
+msgid "mapped records"
+msgstr ""
+
 #: config/client-strings.json:semanticFound
 msgid "Marked on the map"
 msgstr ""
 
 #: config/client-strings.json:semanticSimilarity
 msgid "match"
+msgstr ""
+
+#: config/client-strings.json:arMatchesOne
+msgid "matching record"
+msgstr ""
+
+#: config/client-strings.json:arMatchesOther
+msgid "matching records"
+msgstr ""
+
+#: config/client-strings.json:arMatchingTitleWords
+msgid "Matching title words"
 msgstr ""
 
 #: config/client-strings.json:boxplotMax
@@ -1591,8 +2042,28 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-paths.phtml:26
+msgid "Mestre Nô in profile, facing the raised bow of his berimbau."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:8
+msgid "Mestre Nô plays the berimbau in this photograph from his personal archive. Follow his work as a teacher in Salvador, or compare what a photograph and a field report can tell us about two musicians’ techniques."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:34
+msgid "Mestre Nô tocando berimbau"
+msgstr ""
+
+#: config/client-strings.json:arMestreNSArchiveAlsoContains
+msgid "Mestre Nô’s archive also contains a list of children who took part in a capoeira Angola batizado in 1987. The letter and the list document different moments in teaching. Whose recollections would help us understand what that occasion meant to the participants?"
+msgstr ""
+
 #: config/client-strings.json:boxplotMin
 msgid "min"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:12
+msgid "Model of a mbulumbumba. Use arrow keys to turn, plus and minus to zoom, and Space to strike the string. The same choices appear in the controls."
 msgstr ""
 
 #: config/client-strings.json:monthOne
@@ -1615,12 +2086,32 @@ msgstr ""
 msgid "Most published authors"
 msgstr ""
 
+#: config/client-strings.json:arMouthOrAttachedResonator
+msgid "Mouth or attached resonator?"
+msgstr ""
+
 #: config/client-strings.json:degMultipleOrNoSection
 msgid "Multiple / no section"
 msgstr ""
 
 #: config/client-strings.json:degMultipleSections
 msgid "Multiple sections"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:8
+msgid "Munengole, Angola · 15 July 1965"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:48
+msgid "Musical instrument — Chapinga’s bow"
+msgstr ""
+
+#: config/client-strings.json:arMutual
+msgid "Mutual"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:19
+msgid "Mutual neighbours"
 msgstr ""
 
 #: config/client-strings.json:kgEdgeLabelsLabel
@@ -1639,16 +2130,29 @@ msgstr ""
 msgid "named {count} times"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:33
+msgid "Near chest"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:19
+#: view/common/block-layout/partials/remembered-atlas.phtml:40
+msgid "Nearest records"
+msgstr ""
+
+#: config/client-strings.json:arRank
+msgid "Neighbour {rank} of previous record"
+msgstr ""
+
 #: config/client-strings.json:degSideTitle
 msgid "Network"
 msgstr ""
 
 #: config/client-strings.json:networkExplorer
-#: src/Site/BlockRegistry.php:126
+#: src/Site/BlockRegistry.php:135
 msgid "Network explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:121
+#: src/Site/BlockRegistry.php:130
 msgid "Network Explorer"
 msgstr ""
 
@@ -1669,11 +2173,20 @@ msgid "new items"
 msgstr ""
 
 #: config/client-strings.json:next
+#: view/common/block-layout/partials/remembered-atlas.phtml:7
 msgid "Next"
 msgstr ""
 
 #: config/client-strings.json:nextPage
 msgid "Next page"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:30
+msgid "Next record on flight"
+msgstr ""
+
+#: config/client-strings.json:arNextStop
+msgid "Next stop"
 msgstr ""
 
 #: config/amira-profile.json:decca
@@ -1710,6 +2223,22 @@ msgstr ""
 
 #: config/client-strings.json:noItems
 msgid "No items"
+msgstr ""
+
+#: config/client-strings.json:arNoLinkedRecordsInThisCollection
+msgid "No linked records in this collection."
+msgstr ""
+
+#: config/client-strings.json:arNoMatchingReadingsInThePublic
+msgid "No matching readings in the public gallery."
+msgstr ""
+
+#: config/client-strings.json:arNoMatchingRecordTryAnotherTitle
+msgid "No matching record. Try another title or year."
+msgstr ""
+
+#: config/client-strings.json:arNoNeighboursInThisCollection
+msgid "No neighbours in this collection."
 msgstr ""
 
 #: config/client-strings.json:contentNoNeighbours
@@ -1843,12 +2372,29 @@ msgstr ""
 msgid "Only when you want the visualisations updated straight away. After an edit or import, the published data stays online and refreshes in the background once edits have been quiet for five minutes. Making an item, medium, item set or value private hides the visualisations until that refresh."
 msgstr ""
 
+#: config/client-strings.json:arOpen
+#: view/common/block-layout/partials/remembered-bow.phtml:29
+msgid "Open"
+msgstr ""
+
+#: config/client-strings.json:arOpenAQuestionToSeeWhy
+msgid "Open a question to see why we chose the article."
+msgstr ""
+
+#: config/client-strings.json:arOpenAmiraRecord
+msgid "Open AMIRA record"
+msgstr ""
+
 #: view/dre-visualizations/config-form.phtml:60
 msgid "Open it on GitHub"
 msgstr ""
 
 #: config/client-strings.json:spatialOpenPage
 msgid "Open its page →"
+msgstr ""
+
+#: config/client-strings.json:arOpenString
+msgid "Open string"
 msgstr ""
 
 #: view/dre-visualizations/admin/maintenance/index.phtml:119
@@ -1889,6 +2435,14 @@ msgstr ""
 
 #: config/client-strings.json:stat.openAccessPdfs
 msgid "open-access PDFs you can read here"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:74
+msgid "Opening atlas view"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:73
+msgid "Opening item ID (optional)"
 msgstr ""
 
 #: src/Site/BlockLayout/PhotoBrowse.php:80
@@ -1964,8 +2518,20 @@ msgstr ""
 msgid "Other subjects"
 msgstr ""
 
+#: config/client-strings.json:arOvertoneStudy
+msgid "Overtone study"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:44
+msgid "Overview of the record map with the selected record and its route"
+msgstr ""
+
 #: config/client-strings.json:pages
 msgid "Pages"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "Pages 99–101"
 msgstr ""
 
 #: config/client-strings.json:pagesOf
@@ -1993,6 +2559,10 @@ msgstr ""
 
 #: Module.php:166
 msgid "Paste the GitHub token again: it was not saved."
+msgstr ""
+
+#: config/client-strings.json:arPause
+msgid "Pause"
 msgstr ""
 
 #: config/client-strings.json:stat.peerReviewed
@@ -2067,6 +2637,11 @@ msgstr ""
 msgid "People, organisations, places, subjects and tags are linked here when they are recorded on the same research item. The more often two of them appear together, the closer they sit, so the map falls into groups of entities that share a research context. Drag to move around. To zoom, use the + and − buttons or hold Ctrl and scroll. Hover over an entity to pick out its links, or click it for a summary and a link to its page."
 msgstr ""
 
+#: config/client-strings.json:arPer
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "per 10,000 words"
+msgstr ""
+
 #: config/client-strings.json:whatsNewPeriod
 msgid "Period"
 msgstr ""
@@ -2091,12 +2666,20 @@ msgstr ""
 msgid "Photo"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:133
+#: src/Site/BlockRegistry.php:142
 msgid "Photo Browsing"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:6
+msgid "Photograph"
 msgstr ""
 
 #: config/client-strings.json:spatialPickHint
 msgid "Pick something from the list to see only its places, or leave it as it is to browse the whole collection."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:45
+msgid "Pitch"
 msgstr ""
 
 #: config/client-strings.json:spatialPlaceOne
@@ -2131,6 +2714,11 @@ msgstr ""
 msgid "Places the episodes are about"
 msgstr ""
 
+#: config/client-strings.json:arPlayTheDuet
+#: view/common/block-layout/partials/remembered-listening.phtml:7
+msgid "Play the duet"
+msgstr ""
+
 #: config/client-strings.json:stat.playlists
 msgid "Playlists"
 msgstr ""
@@ -2152,9 +2740,13 @@ msgstr ""
 msgid "Podcast episodes published each year."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:142
-#: src/Site/BlockRegistry.php:147
+#: src/Site/BlockRegistry.php:151
+#: src/Site/BlockRegistry.php:156
 msgid "Podcasts"
+msgstr ""
+
+#: config/client-strings.json:arPooleyExaminesHowScholarshipProducedThe
+msgid "Pooley examines how scholarship produced the idea of one continental musical identity. Which differences between the people and practices on this page would that label obscure?"
 msgstr ""
 
 #: config/client-strings.json:langPortuguese
@@ -2174,12 +2766,29 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: config/client-strings.json:arPreview
+msgid "Preview · {count} stops"
+msgstr ""
+
 #: config/client-strings.json:previous
+#: view/common/block-layout/partials/remembered-atlas.phtml:7
 msgid "Previous"
 msgstr ""
 
 #: config/client-strings.json:previousPage
 msgid "Previous page"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:29
+msgid "Previous record on flight"
+msgstr ""
+
+#: config/client-strings.json:arPreviousStop
+msgid "Previous stop"
+msgstr ""
+
+#: config/client-strings.json:arPrincessConstanceMagogoKadinuzuluComposedAnd
+msgid "Princess Constance Magogo kaDinuzulu composed and performed songs, accompanying her singing on the ugubhu. What does naming the composer change about how we read a study of a bow?"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.radar
@@ -2208,11 +2817,11 @@ msgid "Project %s"
 msgstr ""
 
 #: config/client-strings.json:explorerTitle
-#: src/Site/BlockRegistry.php:159
+#: src/Site/BlockRegistry.php:168
 msgid "Project explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:154
+#: src/Site/BlockRegistry.php:163
 msgid "Project Explorer"
 msgstr ""
 
@@ -2239,6 +2848,10 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.topProjects
 msgid "Projects with the most items"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:72
+msgid "Public item set (optional, overrides featured collection)"
 msgstr ""
 
 #: config/client-strings.json:publicationOne
@@ -2274,8 +2887,8 @@ msgstr ""
 #: config/client-strings.json:publications
 #: config/client-strings.json:stat.publications
 #: src/Precompute/OverviewDashboardGenerator.php:388
-#: src/Site/BlockRegistry.php:166
-#: src/Site/BlockRegistry.php:171
+#: src/Site/BlockRegistry.php:175
+#: src/Site/BlockRegistry.php:180
 msgid "Publications"
 msgstr ""
 
@@ -2339,6 +2952,18 @@ msgstr ""
 msgid "Q3"
 msgstr ""
 
+#: config/client-strings.json:arReadTheAmiraRecord
+msgid "Read the AMIRA record"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:51
+msgid "Read the field account"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+msgid "Read this stop"
+msgstr ""
+
 #: view/dre-visualizations/admin/maintenance/index.phtml:33
 msgid "Rebuild all precomputed visualisation data directly from the Omeka database — no shell access or external tools required. Runs as a background job; track progress in the Jobs admin page."
 msgstr ""
@@ -2351,13 +2976,21 @@ msgstr ""
 msgid "Rebuilding from here needs a GitHub token, saved in the module configuration."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:203
+#: src/Site/BlockRegistry.php:212
 msgid "Recent additions and the most-active projects, in 3 / 6 / 12-month windows. No configuration needed."
 msgstr ""
 
 #: config/client-strings.json:projectRecordOne
 #: config/client-strings.json:semanticRecordOne
 msgid "record"
+msgstr ""
+
+#: config/client-strings.json:arPosition
+msgid "Record {index} of {total}"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:16
+msgid "Record flight. Drag to orbit, shift-drag to pan, pinch or use plus and minus to zoom. Arrow keys move the camera. Enter flies to the selected record. Zero returns to the overview."
 msgstr ""
 
 #: config/client-strings.json:projectRecordOther
@@ -2375,7 +3008,7 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.similarity
 #: config/client-strings.json:semanticMapTitle
-#: src/Site/BlockRegistry.php:183
+#: src/Site/BlockRegistry.php:192
 msgid "Records by similarity"
 msgstr ""
 
@@ -2415,8 +3048,17 @@ msgstr ""
 msgid "Relationship"
 msgstr ""
 
+#: src/Site/BlockLayout/AfricaRemembered.php:66
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Relief"
+msgstr ""
+
 #: config/client-strings.json:contentWordsRemove
 msgid "Remove {word}"
+msgstr ""
+
+#: config/client-strings.json:arReplay
+msgid "Replay"
 msgstr ""
 
 #: src/Form/ConfigForm.php:55
@@ -2464,6 +3106,10 @@ msgstr ""
 msgid "Research projects ranked by the number of items they hold."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:58
+msgid "Research results"
+msgstr ""
+
 #: config/amira-profile.json
 msgid "Research section"
 msgstr ""
@@ -2476,12 +3122,26 @@ msgstr ""
 msgid "Research sections"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Reset"
+msgstr ""
+
 #: config/client-strings.json:mapResetBearing
 msgid "Reset the map to north"
 msgstr ""
 
 #: config/client-strings.json:resetView
+#: view/common/block-layout/partials/remembered-bow.phtml:22
 msgid "Reset view"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:44
+msgid "Resonance"
+msgstr ""
+
+#: src/Site/BlockLayout/AfricaRemembered.php:47
+#: view/common/block-layout/partials/remembered-atlas.phtml:12
+msgid "Resonance atlas"
 msgstr ""
 
 #: config/client-strings.json:semanticType
@@ -2510,8 +3170,40 @@ msgstr ""
 msgid "results found"
 msgstr ""
 
+#: config/client-strings.json:arResume
+msgid "Resume"
+msgstr ""
+
 #: config/client-strings.json:kgResumeLabel
 msgid "Resume the layout"
+msgstr ""
+
+#: config/client-strings.json:arReverse
+msgid "Reverse link · previous record ranks {rank} here"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Rotate left"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Rotate right"
+msgstr ""
+
+#: config/client-strings.json:arRoute
+msgid "Route"
+msgstr ""
+
+#: config/client-strings.json:arPathLabel
+msgid "Route from {start} to {end}. Selected record: {record}"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:43
+msgid "Route overview"
+msgstr ""
+
+#: config/client-strings.json:arRouteTo
+msgid "Route to {title}"
 msgstr ""
 
 #: config/client-strings.json:row
@@ -2524,6 +3216,22 @@ msgstr ""
 
 #: view/dre-visualizations/config-form.phtml:34
 msgid "Running since %1$s (%2$s)."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:6
+msgid "Salvador, Bahia"
+msgstr ""
+
+#: config/client-strings.json:arSalvadorBahiaCapoeiraAngola
+msgid "Salvador, Bahia / Capoeira Angola"
+msgstr ""
+
+#: config/client-strings.json:arSalvadorBahiaCorrespondence
+msgid "Salvador, Bahia / Correspondence"
+msgstr ""
+
+#: config/client-strings.json:arSalvadorBahiaPhotograph
+msgid "Salvador, Bahia / Photograph"
 msgstr ""
 
 #: view/dre-visualizations/config-form.phtml:86
@@ -2586,6 +3294,14 @@ msgstr ""
 msgid "Search for an institution…"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:36
+msgid "Search titles or years…"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:6
+msgid "Second voice"
+msgstr ""
+
 #: config/client-strings.json:beeswarmSectionColumn
 #: config/client-strings.json:degSection
 #: src/Precompute/OverviewDashboardGenerator.php:17
@@ -2595,6 +3311,10 @@ msgstr ""
 #: config/client-strings.json:beeswarmSection
 #: config/client-strings.json:degSectionLabel
 msgid "Section:"
+msgstr ""
+
+#: config/client-strings.json:arAllNeighbours
+msgid "See all {count} neighbours"
 msgstr ""
 
 #: config/client-strings.json:kgListToggle
@@ -2611,6 +3331,10 @@ msgstr ""
 
 #: config/client-strings.json:contentPlacesHint
 msgid "Select a country on the map, or in the table under it, to list the articles that write about it."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:9
+msgid "Select a label to hear a test tone and explore the mbulumbumba as Gerhard Kubik described Chapinga playing it in 1975."
 msgstr ""
 
 #: src/Site/BlockLayout/PhotoBrowse.php:64
@@ -2633,6 +3357,15 @@ msgstr ""
 msgid "Select an item set…"
 msgstr ""
 
+#: config/client-strings.json:arSelectedReadings
+#: view/common/block-layout/partials/remembered-bow.phtml:54
+msgid "Selected readings"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:35
+msgid "Selected record"
+msgstr ""
+
 #: config/client-strings.json:graphDeselected
 msgid "Selection cleared."
 msgstr ""
@@ -2645,7 +3378,7 @@ msgstr ""
 msgid "Semantic map"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:178
+#: src/Site/BlockRegistry.php:187
 msgid "Semantic Map"
 msgstr ""
 
@@ -2686,8 +3419,20 @@ msgstr ""
 msgid "shared subject overlap"
 msgstr ""
 
+#: config/client-strings.json:arShortenTheVibratingLength
+msgid "Shorten the vibrating length"
+msgstr ""
+
 #: config/client-strings.json:showAbstract
 msgid "Show abstract"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:41
+msgid "Show all neighbours"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:59
+msgid "Show articles on the map"
 msgstr ""
 
 #: config/client-strings.json:mapGlobeDisable
@@ -2714,6 +3459,10 @@ msgstr ""
 msgid "Show everything again"
 msgstr ""
 
+#: config/client-strings.json:arShowFirstThree
+msgid "Show first three"
+msgstr ""
+
 #: config/client-strings.json:kgHalosLabel
 msgid "Show groups in colour"
 msgstr ""
@@ -2734,19 +3483,19 @@ msgstr ""
 msgid "Showing the first %s images"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:255
+#: src/Site/BlockRegistry.php:264
 msgid "Sibling Items Sparkline"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:77
+#: src/Site/BlockRegistry.php:86
 msgid "Side-by-side comparison of any two entities of the same type (projects, people, institutions, subjects, languages, genres), with an in-page type switcher. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:89
+#: src/Site/BlockRegistry.php:98
 msgid "Side-by-side comparison of two genres. No configuration needed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:262
+#: src/Site/BlockRegistry.php:271
 msgid "Similar Items"
 msgstr ""
 
@@ -2762,20 +3511,28 @@ msgstr ""
 msgid "Some visualisations could not be loaded."
 msgstr ""
 
+#: config/client-strings.json:arSoundUnavailable
+msgid "Sound unavailable"
+msgstr ""
+
 #: config/client-strings.json:source
 #: view/dre-visualizations/layout/embed.phtml:104
 msgid "Source"
+msgstr ""
+
+#: config/client-strings.json:arSouthWesternAngolaFieldNotes1965
+msgid "South-western Angola / Field notes, 1965"
 msgstr ""
 
 #: config/client-strings.json:spatialTitle
 msgid "Spatial exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:190
+#: src/Site/BlockRegistry.php:199
 msgid "Spatial Exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:195
+#: src/Site/BlockRegistry.php:204
 msgid "Spatial exploration (map of places)"
 msgstr ""
 
@@ -2808,13 +3565,58 @@ msgstr ""
 msgid "started by hand"
 msgstr ""
 
+#: config/client-strings.json:arStartingRecord
+msgid "Starting record"
+msgstr ""
+
 #: view/dre-visualizations/admin/maintenance/index.phtml:66
 #: view/dre-visualizations/admin/maintenance/index.phtml:99
 msgid "Status:"
 msgstr ""
 
+#: config/client-strings.json:arStillViewChooseAQuestionOr
+msgid "Still view · Choose a question or try the sound controls."
+msgstr ""
+
+#: config/client-strings.json:arStep
+msgid "Stop {step} of {total}"
+msgstr ""
+
+#: config/client-strings.json:arStopTheDuet
+msgid "Stop the duet"
+msgstr ""
+
 #: config/client-strings.json:kgFreezeTitle
 msgid "Stop the graph moving and leave everything where it is"
+msgstr ""
+
+#: config/client-strings.json:arStopped
+#: view/common/block-layout/partials/remembered-bow.phtml:29
+msgid "Stopped"
+msgstr ""
+
+#: config/client-strings.json:arStoppedString
+msgid "Stopped string"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:18
+msgid "Story navigation"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:35
+msgid "Strike string"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:14
+msgid "String"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:30
+msgid "String diagram settings"
+msgstr ""
+
+#: config/client-strings.json:arStringStudy
+msgid "String study"
 msgstr ""
 
 #: config/client-strings.json:degStrongest
@@ -2934,6 +3736,10 @@ msgstr ""
 msgid "Target audiences ranked by the number of items addressed to them."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "Teacher"
+msgstr ""
+
 #: config/client-strings.json:showPatterns
 msgid "Tell the colours apart with fill patterns"
 msgstr ""
@@ -2954,8 +3760,20 @@ msgstr ""
 msgid "The {sources} record no place of origin."
 msgstr ""
 
+#: config/client-strings.json:arTheArticleTakesTheXizambiFriction
+msgid "The article takes the xizambi friction bow as its subject. Compare the action that starts a vibration with Chapinga’s use of a stick."
+msgstr ""
+
 #: view/common/resource-page-block-layout/partials/content-neighbours.phtml:37
 msgid "The articles in the %1$s collection whose full text is closest to this one, from any decade. They are found by comparing semantic embeddings of the full texts, made with the open model %2$s; the texts themselves stay private."
+msgstr ""
+
+#: view/common/block-layout/africa-remembered.phtml:23
+msgid "The atlas has no published map for this collection."
+msgstr ""
+
+#: config/client-strings.json:arTheAuthorDiscussesTheNamesKangdi
+msgid "The author discusses the names kangdi, kututen and bundoma used by different musicians in Sierra Leone. A search for the word in the article title alone would miss this discussion."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.topAuthors
@@ -2999,7 +3817,7 @@ msgstr ""
 msgid "The filters hide all of its connections."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:53
+#: src/Site/BlockRegistry.php:62
 msgid "The full set of aggregate visualisations across the entire collection. For a curated, home-page-friendly subset use the \"Collection Overview\" block instead. No configuration needed."
 msgstr ""
 
@@ -3025,6 +3843,10 @@ msgstr ""
 
 #: config/client-strings.json:chartDescription.coAuthorMap
 msgid "The institutions the authors and editors are affiliated with today, linked to the one most of them work at by the publications they share."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:15
+msgid "The instrument"
 msgstr ""
 
 #: config/client-strings.json:chartDescription.topJournals
@@ -3064,12 +3886,28 @@ msgstr ""
 msgid "The last look at GitHub (%1$s) failed: %2$s"
 msgstr ""
 
+#: config/client-strings.json:arTheLetterAndPhotographBelongTo
+msgid "The letter and photograph belong to the same personal archive. Both records name the same owner. The title identifies the letter’s recipients as students. Their identities and the occasion of the photograph remain open questions."
+msgstr ""
+
+#: config/client-strings.json:arTheListAndLetterShareAn
+msgid "The list and letter share an owner and collection. The year 1987 comes from the list’s title. The catalogue leaves open whether any child on the list also received the letter."
+msgstr ""
+
 #: config/client-strings.json:compareListError
 msgid "The list of {types} could not be loaded."
 msgstr ""
 
 #: config/client-strings.json:explorerListError
 msgid "The list of projects could not be loaded."
+msgstr ""
+
+#: config/client-strings.json:arSourceMetadata
+msgid "The map compares catalogue metadata. Only links within this selection are shown."
+msgstr ""
+
+#: config/client-strings.json:arSourceText
+msgid "The map compares full texts. It only includes records from the current collection."
 msgstr ""
 
 #: config/client-strings.json:mapLoadError
@@ -3112,6 +3950,14 @@ msgstr ""
 msgid "The people who appear alongside this person most often."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-paths.phtml:40
+msgid "The photograph"
+msgstr ""
+
+#: config/client-strings.json:arThePhotographCatchesMestreNS
+msgid "The photograph catches Mestre Nô’s hand in mid-gesture. What could a still image tell us about a change of pitch? In a written account from Munengole, Kubik describes how Chapinga shortened the vibrating string with his finger and thumb. Try changing the length in the diagram."
+msgstr ""
+
 #: src/Precompute/MediaDashboardGenerator.php:413
 msgid "The places the episodes are associated with."
 msgstr ""
@@ -3135,6 +3981,10 @@ msgstr ""
 
 #: config/client-strings.json:chartDescription.roles
 msgid "The roles people are credited in: author, collector, photographer, and so on."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:66
+msgid "The routes are editorial suggestions for review with musicians and collection partners. The journal preserves changing terminology and unequal degrees of attribution. Its titles appear as catalogued. Select Authorship to compare the accounts of performers, interviewers and researchers."
 msgstr ""
 
 #: src/Controller/Admin/MaintenanceController.php:82
@@ -3171,6 +4021,14 @@ msgstr ""
 
 #: config/client-strings.json:chartDescription.coSubjects
 msgid "The subjects that appear alongside this one most often."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:16
+msgid "The teacher"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:38
+msgid "The two paths"
 msgstr ""
 
 #: config/client-strings.json:visualizationLoadError
@@ -3243,8 +4101,16 @@ msgstr ""
 msgid "There is nothing to show in this network yet."
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:37
+msgid "These are synthesised test tones. The model illustrates Kubik’s written account."
+msgstr ""
+
 #: config/client-strings.json:projectIntro
 msgid "These charts draw on the {records} of this research project."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:50
+msgid "Thin lines connect mutual neighbours. Gold links follow the selected record’s ranked neighbours. The closest point on screen can have a different rank. The coral line follows your selections."
 msgstr ""
 
 #: config/client-strings.json:kgSharedOne
@@ -3311,6 +4177,10 @@ msgstr ""
 msgid "This visualisation needs JavaScript."
 msgstr ""
 
+#: config/client-strings.json:arThreeVibrationModesOfAnIdeal
+msgid "Three vibration modes of an ideal string. The diagram is silent."
+msgstr ""
+
 #: src/Site/BlockLayout/PhotoBrowse.php:87
 #: view/common/block-layout/photo-browse.phtml:165
 msgid "Timeline"
@@ -3318,6 +4188,15 @@ msgstr ""
 
 #: config/client-strings.json:title
 msgid "Title"
+msgstr ""
+
+#: config/client-strings.json:arTitleMatches
+#: view/common/block-layout/partials/remembered-bow.phtml:55
+msgid "Title matches"
+msgstr ""
+
+#: config/client-strings.json:arTo
+msgid "To {title}"
 msgstr ""
 
 #: config/client-strings.json:semanticZoomHint
@@ -3336,8 +4215,29 @@ msgstr ""
 msgid "Toggle graph filters"
 msgstr ""
 
+#: config/client-strings.json:arTraceyExaminesHowKambazitheMakolekoleS
+msgid "Tracey examines how Kambazithe Makolekole’s valimba group in Malawi produces repeated notes at speed. Follow the gestures of several players across one instrument."
+msgstr ""
+
+#: config/client-strings.json:arTraceyWritesAsAMakerAbout
+msgid "Tracey writes as a maker about tuning mbira reeds. Compare a change made during construction with one made by a player in the course of a performance."
+msgstr ""
+
 #: config/client-strings.json:retry
 msgid "Try again"
+msgstr ""
+
+#: config/client-strings.json:arTuningAtTheWorkbench
+msgid "Tuning at the workbench"
+msgstr ""
+
+#: config/client-strings.json:arTurnToTheListFrom1987
+msgid "Turn to the list from 1987"
+msgstr ""
+
+#: config/client-strings.json:arTwoSisters
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "Two sisters"
 msgstr ""
 
 #: config/client-strings.json:degType
@@ -3352,6 +4252,7 @@ msgstr ""
 msgid "Types"
 msgstr ""
 
+#: config/client-strings.json:arUndated
 #: config/client-strings.json:undated
 msgid "Undated"
 msgstr ""
@@ -3393,6 +4294,10 @@ msgstr ""
 msgid "Use Ctrl + scroll to zoom the map"
 msgstr ""
 
+#: src/Site/BlockLayout/AfricaRemembered.php:63
+msgid "Use the featured collection"
+msgstr ""
+
 #: config/client-strings.json:mapGestureMobile
 msgid "Use two fingers to move the map"
 msgstr ""
@@ -3403,6 +4308,10 @@ msgstr ""
 
 #: config/client-strings.json:value
 msgid "Value"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:28
+msgid "Vibrating string"
 msgstr ""
 
 #: config/client-strings.json:stat.videos
@@ -3445,6 +4354,15 @@ msgstr ""
 msgid "View organisation"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+#: view/common/block-layout/partials/remembered-paths.phtml:34
+msgid "View record ↗"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "View the record map as"
+msgstr ""
+
 #: config/client-strings.json:blockActions
 msgid "Visualisation actions"
 msgstr ""
@@ -3454,7 +4372,7 @@ msgid "Visualisation ready."
 msgstr ""
 
 #: config/client-strings.json:visualisations
-#: src/Site/BlockRegistry.php:248
+#: src/Site/BlockRegistry.php:257
 msgid "Visualisations"
 msgstr ""
 
@@ -3480,6 +4398,38 @@ msgstr ""
 msgid "vs"
 msgstr ""
 
+#: view/common/block-layout/partials/remembered-bow.phtml:65
+msgid "We chose the model’s dimensions and colours, slowed the vibration and set the example pitches to 196 and 220 Hz. Moving the slider changes the balance of four harmonics. Chapinga’s recordings are identified in the publication as B 10095a and B 10095b. The sounds here come from oscillators in your browser."
+msgstr ""
+
+#: config/client-strings.json:arWeChoseTheseRecordsToCompare
+msgid "We chose these records to compare two ways of documenting a gesture. The photograph belongs to Mestre Nô’s personal archive in Salvador. The field report concerns Chapinga in Angola. The sources leave the historical relationship between these practices open."
+msgstr ""
+
+#: config/client-strings.json:arWeKnowThisPerformanceThroughKubik
+msgid "We know this performance through Kubik’s description. On page 101 he hears implied words in Chapinga’s playing. How might Chapinga have explained it? The article gives us the researcher’s interpretation."
+msgstr ""
+
+#: config/client-strings.json:arWhatCanAVoiceDo
+msgid "What can a voice do?"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:15
+msgid "What can we tell from a photograph?"
+msgstr ""
+
+#: config/client-strings.json:arWhatChangesWhenTheStringIs
+msgid "What changes when the string is rubbed?"
+msgstr ""
+
+#: config/client-strings.json:arWhatDoesASingleCategoryHide
+msgid "What does a single category hide?"
+msgstr ""
+
+#: config/client-strings.json:arWhatSitsBeneathAKey
+msgid "What sits beneath a key?"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.contentSources
 msgid "What the collection holds"
 msgstr ""
@@ -3489,11 +4439,11 @@ msgid "What to compare"
 msgstr ""
 
 #: config/client-strings.json:whatsNewTitle
-#: src/Site/BlockRegistry.php:207
+#: src/Site/BlockRegistry.php:216
 msgid "What's new"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:202
+#: src/Site/BlockRegistry.php:211
 msgid "What's New"
 msgstr ""
 
@@ -3503,6 +4453,10 @@ msgstr ""
 
 #: config/client-strings.json:chartLabel.affiliationMap
 msgid "Where affiliated institutions are"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:14
+msgid "Where does your eye go?"
 msgstr ""
 
 #: config/client-strings.json:coAuthorMapHub
@@ -3538,6 +4492,10 @@ msgstr ""
 msgid "Which institutions work together"
 msgstr ""
 
+#: config/client-strings.json:arWhichSoundsComeForward
+msgid "Which sounds come forward?"
+msgstr ""
+
 #: config/client-strings.json:chartLabel.speakerNetwork
 #: src/Precompute/MediaDashboardGenerator.php:395
 msgid "Who appears together"
@@ -3547,12 +4505,36 @@ msgstr ""
 msgid "Who contributes to which project"
 msgstr ""
 
+#: config/client-strings.json:arWhoDecidesThePitch
+msgid "Who decides the pitch?"
+msgstr ""
+
+#: config/client-strings.json:arWhoExplainsTheRhythm
+msgid "Who explains the rhythm?"
+msgstr ""
+
+#: config/client-strings.json:arWhoGetsToTeachAtA
+msgid "Who gets to teach at a university?"
+msgstr ""
+
 #: config/client-strings.json:networkTabCollaborationTitle
 msgid "Who works with whom"
 msgstr ""
 
 #: config/client-strings.json:spatialWholeCollection
 msgid "Whole collection"
+msgstr ""
+
+#: config/client-strings.json:arWhoseAccountDoWeHear
+msgid "Whose account do we hear?"
+msgstr ""
+
+#: config/client-strings.json:arWhoseNameEntersTheCatalogue
+msgid "Whose name enters the catalogue?"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-paths.phtml:10
+msgid "Why this connection?"
 msgstr ""
 
 #: config/client-strings.json:semanticLowSignalCount
@@ -3569,6 +4551,14 @@ msgstr ""
 
 #: config/client-strings.json:word
 msgid "Word"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Word frequencies across decades. Select a decade below to read both rates."
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Word frequency"
 msgstr ""
 
 #: view/common/block-layout/photo-browse.phtml:167
@@ -3615,6 +4605,8 @@ msgid "Working. GitHub accepts the saved token. If a build will not start, the o
 msgstr ""
 
 #: config/client-strings.json:year
+#: src/Site/BlockLayout/AfricaRemembered.php:67
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
 msgid "Year"
 msgstr ""
 
@@ -3630,8 +4622,12 @@ msgstr ""
 msgid "You do not have permission to edit any site that serves visualisations."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:214
-#: src/Site/BlockRegistry.php:219
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "Your trail"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:223
+#: src/Site/BlockRegistry.php:228
 msgid "YouTube"
 msgstr ""
 
@@ -3647,14 +4643,37 @@ msgstr ""
 
 #: config/client-strings.json:mapZoomIn
 #: config/client-strings.json:zoomIn
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
 msgid "Zoom in"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:23
+msgid "Zoom in on the bow"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Zoom level"
 msgstr ""
 
 #: config/client-strings.json:mapZoomOut
 #: config/client-strings.json:zoomOut
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
 msgid "Zoom out"
+msgstr ""
+
+#: view/common/block-layout/partials/remembered-bow.phtml:21
+msgid "Zoom out on the bow"
 msgstr ""
 
 #: config/client-strings.json:spatialZoomToCountry
 msgid "Zoom to country"
+msgstr ""
+
+#: config/client-strings.json:arZoomToRecord
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+msgid "Zoom to record"
+msgstr ""
+
+#: config/client-strings.json:arZuluBowSongsAfricanMusic2007
+msgid "Zulu bow songs / African Music, 2007"
 msgstr ""

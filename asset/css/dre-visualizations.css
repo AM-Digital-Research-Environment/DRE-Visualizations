@@ -32,6 +32,18 @@
 /* ------------------------------------------------------------------ */
 
 body {
+    /* Africa Re:Membered. A fixed dark field for luminous plots and labels,
+   with the reader, forms and notes following the current theme. */
+    --rv-ar-wood: var(--brand-braun);
+    --rv-ar-shell: var(--brand-gold);
+    --rv-ar-night: color-mix(in srgb, var(--brand-dunkelblau) 17%, black);
+    --rv-ar-field: color-mix(in srgb, var(--brand-green) 28%, var(--rv-ar-night));
+    --rv-ar-light: color-mix(in srgb, var(--brand-gold) 8%, white);
+    --rv-ar-gold: color-mix(in srgb, var(--brand-gelb) 46%, white);
+    --rv-ar-blue: color-mix(in srgb, var(--brand-hellblau) 42%, white);
+    --rv-ar-coral: color-mix(in srgb, var(--brand-braun) 55%, white);
+    --rv-ar-rule: color-mix(in srgb, var(--rv-ar-light) 36%, transparent);
+
     /* Surfaces — warm stone (mirrors the DRE light theme, never cold grey) */
     --rv-bg:              var(--surface, #fdfcf9);          /* cards, panels      */
     --rv-bg-raised:       var(--surface-raised, #faf8f4);   /* hovered / floating */
@@ -5026,4 +5038,142 @@ body.photo-lightbox-open {
     min-block-size: var(--rv-space-6);
     padding-block: var(--rv-space-1);
     color: var(--rv-primary-text);
+}
+
+/* Africa Re:Membered */
+
+.rv-remembered { container: remembered / inline-size; }
+.rv-ar { color: var(--rv-text-strong); font-family: var(--font-body); line-height: var(--rv-leading-normal); }
+.rv-ar *, .rv-ar *::after, .rv-ar *::before { box-sizing: border-box; }
+.rv-remembered .rv-ar [hidden], .rv-remembered-loader[hidden], .rv-ar[hidden] { display: none; }
+.rv-ar :is(p,h2,h3,figure,ol) { margin: 0; color: inherit; }
+.rv-ar h2 { font: 500 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -.025em; }
+.rv-ar h3, .rv-ar summary, .rv-ar label { font: 600 var(--text-sm)/1.4 var(--font-body); }
+.rv-ar a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.rv-ar :is(button,input,select) { font: inherit; color: inherit; min-width: 0; }
+.rv-ar button, .rv-ar select, .rv-ar [type=search] {
+    padding: var(--space-1) var(--space-3);
+    background: var(--rv-bg);
+    border: 1px solid var(--rv-field-border);
+    border-radius: var(--rv-radius-sm);
+    min-height: var(--size-control-sm);
+}
+.rv-ar button, .rv-ar summary { cursor: pointer; }
+.rv-ar button:hover { text-decoration: underline; }
+.rv-ar button:disabled { opacity: .48; cursor: default; }
+.rv-ar :focus-visible { outline: 2px solid var(--rv-focus-color); outline-offset: 2px; }
+.rv-ar canvas { display: block; width: 100%; height: 100%; }
+.rv-ar :is(.instrument, [data-ar=bow], .listening, .spread) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(18rem, 1fr);
+    border-radius: var(--rv-radius);
+    overflow: hidden;
+    background: var(--rv-bg-raised);
+    border: 1px solid var(--rv-border);
+    margin-block: var(--space-4);
+}
+.rv-ar :is(.viewport,.studio,.mount) {
+    position: relative;
+    min-width: 0;
+    color: var(--rv-ar-light);
+    background: radial-gradient(ellipse at 42% 52%, var(--rv-ar-field), var(--rv-ar-night));
+    isolation: isolate;
+}
+.rv-ar :is(.viewport,.studio,.mount) :focus-visible { outline-color: var(--rv-ar-gold); }
+.rv-ar :is(.viewport,.studio,.mount) button { background: transparent; border-color: var(--rv-ar-rule); }
+.rv-ar :is(.viewport,.studio,.mount) button[aria-pressed=true], .rv-ar .viewport [data-ar=fly-route], .rv-ar .studio [data-ar=strike] {
+    background: var(--rv-ar-gold);
+    color: var(--rv-ar-night);
+}
+.rv-ar :is(.viewport,.studio) { display: grid; grid-template-rows: auto auto minmax(21rem,1fr) auto; }
+.rv-ar .viewport.in-flight { grid-template-rows: auto auto minmax(23rem,1fr) auto auto auto; }
+.rv-ar :is(.atlas-head,.studio-text) { padding: var(--space-5) var(--space-5) 0; }
+.rv-ar :is([data-ar=atlas-title],[data-ar=bow-title],[data-ar=heading]) { font-size: var(--text-3xl); }
+.rv-ar :is(.folio,.year,.score-caption,.ends,.credit,.sound-strip p,.field-notes,.record-actions,.under-atlas,.route-atlas,.flight-key,.viewport,.mount,.steps,.citations,.map,.base,.locator,.route-keys,.result-switch,[data-ar=query-caption], [data-ar=physics], figcaption) { font-size: var(--text-xs); }
+.rv-ar :is(.scope-bar,.flight-key,.scene-foot,.journey,.zoom,.orbit,.route-atlas,.under-atlas,.record-actions,.base,.tools,.field-notes,.toggle,.ends,.route-keys,.result-switch,.steps,.citations,.track,.mount-top,.mount-bottom,.mode-control,figcaption,.selectors,.score-caption,.locator > div) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+.rv-ar :is(.scope-bar,.scene-foot,.base,.journey,.flight-key) { padding: var(--space-3) var(--space-4); }
+.rv-ar :is(.journey,.sound-strip) { background: var(--rv-ar-field); }
+.rv-ar .journey-text { display: grid; flex: 1; min-width: 0; }
+.rv-ar [data-ar=route-to] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rv-ar [data-ar=expand-flight] { float: right; }
+.rv-ar [data-ar=expanded-title], .rv-ar [data-ar=mobile-result] { display: none; }
+.rv-ar :is(.plot, [data-ar=object]) { position: relative; overflow: hidden; min-width: 0; }
+.rv-ar :is(.plot, [data-ar=object]) canvas, .rv-ar [data-ar=still] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: grab; touch-action: none; }
+.rv-ar canvas:focus-visible { outline-offset: -3px; }
+.rv-ar .viewport .flight-key { justify-content: center; gap: var(--space-4); }
+.rv-ar .flight-key i, .rv-ar .rank-key::before, .rv-ar .pair-key::before, .rv-ar .swatch {
+    display: inline-block; vertical-align: middle; margin-inline: var(--space-1);
+    content: ""; height: .18rem; width: 1.25rem; background: var(--rv-ar-gold);
+}
+.rv-ar .flight-key i { width: 4rem; background: linear-gradient(90deg, var(--brand-green), var(--rv-ar-gold), var(--rv-ar-blue)); }
+.rv-ar .pair-key::before { background: var(--rv-ar-blue); }
+.rv-ar [data-ar=flight-room] { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; margin: 0; border: 0; padding: 0; }
+.rv-ar [data-ar=flight-room] .viewport { height: 100%; grid-template-rows: auto minmax(10rem, 1fr) auto auto auto; }
+.rv-ar [data-ar=flight-room] :is(.scope-bar,.folio) { display: none; }
+.rv-ar [data-ar=flight-room] [data-ar=expanded-title] { display: block; color: var(--rv-ar-gold); }
+.rv-ar [data-ar=flight-room] h2 { font-size: var(--text-xl); }
+.rv-ar :is(.reader,.inquiry,.score-intro,.score-sheet,.copy,.mount,.sound-strip) { min-width: 0; padding: var(--space-5); }
+.rv-ar .reader { position: relative; display: flex; flex-direction: column; gap: var(--space-3); }
+.rv-ar .reader h2 { overflow-wrap: anywhere; font-size: var(--text-xl); }
+.rv-ar [data-ar=matches] { position: absolute; top: 6rem; inset-inline: var(--space-3); max-height: 17rem; overflow: auto; z-index: 3; background: var(--rv-bg); box-shadow: var(--rv-shadow); padding: var(--space-2); }
+.rv-ar [data-ar=matches] > div { display: flex; align-items: center; }
+.rv-ar :is([data-ar=matches],[data-ar=neighbours],[data-ar=trail]) button, .rv-ar .record-actions button, .rv-ar .text-button {
+    background: none; border: 0; text-align: start; padding: var(--space-1); font-size: var(--text-sm); color: var(--rv-primary-text);
+}
+.rv-ar [data-ar=neighbours] { padding-left: var(--space-5); list-style: decimal-leading-zero; max-height: 12rem; overflow: auto; }
+.rv-ar [data-ar=neighbours] li { font-size: var(--text-xs); }
+.rv-ar .locator { margin-top: auto; }
+.rv-ar [data-ar=navigator] { height: 8rem; background: var(--rv-bg-sunken); cursor: crosshair; }
+.rv-ar [data-ar=trail] button { max-width: 18ch; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; vertical-align: middle; }
+.rv-ar .map-note p, .rv-ar .field-notes p { max-width: 70ch; margin-block: var(--space-2); }
+.rv-ar :is(.field-notes,.route-atlas,.map,.under-atlas) { padding-block: var(--space-3); }
+.rv-ar [data-ar=bow] { grid-template-columns: minmax(0,1.4fr) minmax(22rem,1fr); }
+.rv-ar .studio { grid-template-rows: auto minmax(18rem,1fr) auto auto; }
+.rv-ar .studio .hot { position: absolute; transform: translateX(-50%); font-size: var(--text-xs); padding: var(--space-1) var(--space-2); white-space: nowrap; background: var(--rv-ar-night); }
+.rv-ar .hot::before { content: ""; position: absolute; bottom: 100%; height: 1.5rem; border-inline-start: 1px solid var(--rv-ar-gold); left: 50%; }
+.rv-ar [data-ar=gourd-pin]::before { bottom: auto; top: 100%; }
+.rv-ar .sound-settings { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; }
+.rv-ar fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.rv-ar [data-ar=distance] { width: 100%; accent-color: var(--rv-ar-gold); }
+.rv-ar [data-ar=physics] { display: block; }
+.rv-ar :is(.result-switch,.route-keys) button { background: none; padding: var(--space-1); border-color: transparent; }
+.rv-ar :is(.route-keys,.result-switch) button[aria-pressed=true] { border-bottom-color: var(--rv-accent); font-weight: bold; }
+.rv-ar .inquiry > *, .rv-ar .inquiry p, .rv-ar .score-intro > *, .rv-ar .copy > * { margin-block: var(--space-3); }
+.rv-ar [data-ar=findings] { padding: 0; list-style: none; max-height: 21rem; overflow: auto; }
+.rv-ar [data-ar=findings] summary { padding-block: var(--space-2); }
+.rv-ar [data-ar=findings] time { float: right; margin-inline-start: var(--space-2); }
+.rv-ar [data-ar=findings] a, .rv-ar .choice { display: block; margin-block: var(--space-2); }
+.rv-ar [data-ar=show-group], .rv-ar [data-ar=play-score], .rv-ar .next { display: inline-block; background: var(--rv-accent); color: var(--rv-accent-contrast); padding: var(--space-2) var(--space-4); border-radius: var(--rv-radius-sm); }
+.rv-ar :is(.listening,.spread) { grid-template-columns: 1fr 1.35fr; }
+.rv-ar [data-ar=score-chart] { height: 13rem; }
+.rv-ar .selectors select { display: block; }
+.rv-ar .swatch { background: var(--rv-accent); }
+.rv-ar .swatch.second { background: var(--brand-braun); }
+.rv-ar [data-ar=decades] button { padding: var(--space-1); font-size: var(--text-xs); }
+.rv-ar [data-ar=decades] button[aria-pressed=true] { background: var(--rv-primary-muted); }
+.rv-ar .choice small { display: block; }
+.rv-ar .choice b { display: none; }
+.rv-ar :is(.image-bed,[data-ar=study]) { height: 22rem; display: grid; place-items: center; grid-template-rows: minmax(0,1fr) auto; }
+.rv-ar .print, .rv-ar .print img { height: 100%; max-width: 100%; object-fit: contain; }
+.rv-ar .track { justify-content: flex-start; }
+.rv-ar .stop[aria-current] { font-weight: bold; }
+@container remembered (max-width: 65rem) {
+    .rv-ar .sound-settings { grid-template-columns: 1fr 1fr; }
+    .rv-ar .gesture-hint { display: none; }
+    .rv-ar [data-ar=atlas-title] { font-size: var(--text-2xl); }
+}
+@container remembered (max-width: 52rem) {
+    .rv-ar :is(.instrument,[data-ar=bow],.listening,.spread) { grid-template-columns: minmax(0,1fr); }
+    .rv-ar [data-ar=mobile-result] { display: block; }
+    .rv-ar .journey-text { order: -1; flex-basis: 100%; }
+    .rv-ar :is(.journey,.scope-bar,.scene-foot,.base,.flight-key) { padding: var(--space-2); font-size: var(--text-xs); }
+    .rv-ar .viewport button, .rv-ar .studio button { padding-inline: var(--space-2); }
+    .rv-ar .sound-settings { grid-template-columns: minmax(0,1fr); }
+    .rv-ar .toggle { justify-content: flex-start; }
 }

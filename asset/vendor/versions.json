@@ -76,6 +76,19 @@
           "sha256": "f6b80ed73b21d01658db60d1c04adb88adc70f885346ae07d59ed69ba0348849"
         }
       }
+    },
+    "three": {
+      "version": "0.188.0",
+      "files": {
+        "three.module.js": {
+          "from": "build/three.module.js",
+          "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+        },
+        "three.core.js": {
+          "from": "build/three.core.js",
+          "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
+        }
+      }
     }
   }
 }

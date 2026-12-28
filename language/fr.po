@@ -713,7 +713,7 @@ msgstr "URL du style de fond de carte sombre"
 
 #: src/Controller/Admin/MaintenanceController.php:148
 msgid "Dashboard regeneration queued — rebuilds every precomputed visualisation (entities, overviews, communities). Track progress: %1$sjob #%2$d%3$s"
-msgstr "Régénération des tableaux de bord mise en file d’attente : toutes les visualisations précalculées (entités, vues d’ensemble, communautés) sont reconstruites. Suivre la progression : %1$stâche nº %2$d%3$s"
+msgstr "Régénération des tableaux de bord mise en file d’attente : toutes les visualisations précalculées (entités, vues d’ensemble, communautés) sont reconstruites. Suivre la progression : %1$stâche nº %2$d%3$s"
 
 #: config/client-strings.json:dataTable
 msgid "Data table"
@@ -3362,7 +3362,7 @@ msgstr "Vol. {volume}, nº {issue}"
 
 #: view/common/resource-page-block-layout/partials/content-neighbours.phtml:28
 msgid "Vol. %1$s No. %2$s"
-msgstr "Vol. %1$s, nº %2$s"
+msgstr "Vol. %1$s, nº %2$s"
 
 #: config/client-strings.json:compareVs
 msgid "vs"
@@ -3628,3 +3628,1014 @@ msgstr "Chargement de la page entière avant l’impression… Appuyez de nouvea
 #: config/client-strings.json:printNotLoaded
 msgid "This part had not loaded when the page was printed. Scroll down to it before printing, or print with Ctrl+P (⌘P on a Mac)."
 msgstr "Cette partie n’était pas encore chargée au moment de l’impression. Faites défiler la page jusqu’ici avant d’imprimer, ou imprimez avec Ctrl+P (⌘P sur un Mac)."
+
+#: config/client-strings.json:arGap
+msgid "{value}% of the modelled gap"
+msgstr "{value} % de l’écart modélisé"
+
+#: config/client-strings.json:ar2ndHarmonic
+msgid "2nd harmonic"
+msgstr "2e harmonique"
+
+#: config/client-strings.json:ar3rdHarmonic
+msgid "3rd harmonic"
+msgstr "3e harmonique"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:13
+msgid "A curved wooden stave and taut string joined by a cord to a hollow calabash."
+msgstr "Une baguette de bois courbe et une corde tendue, reliées par un lien à une calebasse évidée."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:29
+msgid "A diagram of vibration along a string held at both ends."
+msgstr "Schéma des vibrations d’une corde fixée à ses deux extrémités."
+
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "A duet of words"
+msgstr "Un duo de mots"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "A letter"
+msgstr "Une lettre"
+
+#: config/client-strings.json:arALetterToTheStudents
+msgid "A letter to the students"
+msgstr "Une lettre aux élèves"
+
+#: config/client-strings.json:arAListFrom1987
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "A list from 1987"
+msgstr "Une liste de 1987"
+
+#: config/client-strings.json:arAMusicianTellsHisOwnStory
+msgid "A musician tells his own story"
+msgstr "Un musicien raconte son histoire"
+
+#: config/client-strings.json:arAMusicianSOwnTuningTerms
+msgid "A musician’s own tuning terms"
+msgstr "Les mots d’un musicien pour décrire son accordage"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "A player's hands"
+msgstr "Les mains du musicien"
+
+#: config/client-strings.json:arAPlayerSHands
+msgid "A player’s hands"
+msgstr "Les mains du musicien"
+
+#: config/client-strings.json:arAStudyBasedOnResearchIn
+msgid "A study based on research in 1972 describes differences in the tuning and layout of Ndau mbiras. One tuning would tell only part of that story."
+msgstr "Une étude fondée sur des recherches menées en 1972 décrit les différences d’accordage et de disposition des lames des mbiras ndau. Un seul accordage ne rendrait compte que d’une partie de cette diversité."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:63
+msgid "About the model and its sources"
+msgstr "À propos du modèle et de ses sources"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:32
+msgid "Acervo Pessoal de Mestre Nô"
+msgstr "Acervo Pessoal de Mestre Nô"
+
+#: src/Site/BlockRegistry.php:52
+msgid "Africa Re:Membered"
+msgstr "Africa Re:Membered"
+
+#: config/client-strings.json:arAmiraRanksThisArticleSecondAmong
+msgid "AMIRA ranks this article second among the full-text neighbours of Kubik’s study. The model compared the articles’ texts. We selected this neighbour because Dargie explains how a single string carries melody and identifies performers and their roles on page 81. The ranking supplied a lead. The recording list supplied the story."
+msgstr "Dans AMIRA, la comparaison des textes intégraux classe cet article au deuxième rang des textes les plus proches de l’étude de Kubik. Nous l’avons retenu parce que Dargie explique comment une seule corde porte la mélodie et précise, à la page 81, les noms et les rôles des interprètes. Le classement nous a mis sur une piste. La liste des enregistrements nous a permis de raconter cette histoire."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "AMIRA record"
+msgstr "Notice AMIRA"
+
+#: config/client-strings.json:arAnIdealStringAtTwoLengths
+msgid "An ideal string at two lengths, with tension held constant."
+msgstr "Une corde idéale de deux longueurs différentes, à tension constante."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:17
+msgid "Article landscape. Select a point to read. Drag to rotate, pinch to zoom or shift-drag to pan. Use plus and minus to zoom, arrow keys to pan and zero to reset."
+msgstr "Paysage des articles. Sélectionnez un point pour le lire. Faites glisser pour pivoter, pincez pour zoomer ou maintenez Maj en faisant glisser pour vous déplacer. Utilisez les touches plus et moins pour zoomer, les flèches pour vous déplacer et zéro pour réinitialiser la vue."
+
+#: config/client-strings.json:arAudioIsUnavailableInThisBrowser
+msgid "Audio is unavailable in this browser. Select a decade to read its values."
+msgstr "Le son est indisponible dans ce navigateur. Sélectionnez une décennie pour en lire les valeurs."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:46
+msgid "Authorship"
+msgstr "Attribution"
+
+#: config/client-strings.json:arBackToThePhotograph
+msgid "Back to the photograph"
+msgstr "Retour à la photographie"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:20
+msgid "Bow view"
+msgstr "Vue de l’arc"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:15
+msgid "Calabash"
+msgstr "Calebasse"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:31
+msgid "Calabash position"
+msgstr "Position de la calebasse"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:47
+msgid "CC BY-NC-SA 4.0"
+msgstr "CC BY-NC-SA 4.0"
+
+#: config/client-strings.json:arChapingaStruckTheLongerSectionOf
+msgid "Chapinga struck the longer section of the string with a short stick. In the same article, Kubik describes José Emanuel Virasanda in Mukondo alternating between singing and playing."
+msgstr "Chapinga frappait la partie la plus longue de la corde avec une courte baguette. Dans le même article, Kubik décrit comment José Emanuel Virasanda alternait chant et jeu instrumental à Mukondo."
+
+#: config/client-strings.json:arChapingaUsedAFingerAndThumb
+msgid "Chapinga used a finger and thumb to shorten the vibrating string. Kubik measured the interval at about a whole tone. Compare the two model notes, then follow how other players and makers describe tuning."
+msgstr "Chapinga raccourcissait la partie vibrante de la corde entre son pouce et un autre doigt. Kubik a mesuré un intervalle d’environ un ton. Comparez les deux notes du modèle, puis découvrez comment d’autres interprètes et facteurs d’instruments décrivent l’accordage."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:7
+msgid "Chapinga’s bow"
+msgstr "L’arc de Chapinga"
+
+#: config/client-strings.json:arChooseAnotherRecordToStartA
+msgid "Choose another record to start a route."
+msgstr "Choisissez une autre notice pour commencer un parcours."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:38
+msgid "Choose any stop."
+msgstr "Choisissez une étape."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:51
+msgid "Choose Route beside a search result to take a shortest path along the available links in either direction. A reverse step means the new record lists the previous one. Similarity alone cannot establish influence, collaboration or a shared tradition."
+msgstr "Choisissez « Parcours » à côté d’un résultat de recherche pour suivre l’un des chemins les plus courts, dans les deux sens. Une étape à rebours signifie que la nouvelle notice cite la précédente parmi ses voisines. La ressemblance seule ne permet d’établir ni influence, ni collaboration, ni tradition commune."
+
+#: config/client-strings.json:arChooseRouteInSearchToChange
+msgid "Choose Route in search to change the destination."
+msgstr "Choisissez « Parcours » dans la recherche pour changer de destination."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:7
+msgid "Clear highlights"
+msgstr "Effacer les surbrillances"
+
+#: config/client-strings.json:arClickALightToFlyTo
+msgid "Click a light to fly to a record."
+msgstr "Cliquez sur un point lumineux pour rejoindre une notice."
+
+#: config/client-strings.json:arCollectionDocument
+msgid "Collection document"
+msgstr "Document de la collection"
+
+#: config/client-strings.json:arCollectionPhotograph
+#: view/common/block-layout/partials/remembered-paths.phtml:24
+msgid "Collection photograph"
+msgstr "Photographie de la collection"
+
+#: config/client-strings.json:arDargieComparesWaysOfBringingOut
+msgid "Dargie compares ways of bringing out overtones on musical bows. The article’s recording list also names the sisters Z. Nyandu and U. E. Zulu and describes their different roles."
+msgstr "Dargie compare différentes manières de faire ressortir les harmoniques des arcs musicaux. La liste des enregistrements de l’article nomme aussi les sœurs Z. Nyandu et U. E. Zulu et décrit leurs rôles respectifs."
+
+#: config/client-strings.json:arDargieCreditsZNyanduOnThe
+msgid "Dargie credits Z. Nyandu on the umakhweyane and her sister U. E. Zulu singing with her on tracks 9 and 10. On track 11, U. E. Zulu plays the bow. Which of those roles would we miss if we labelled one sister the singer and the other the player?"
+msgstr "Pour les pistes 9 et 10, Dargie indique que Z. Nyandu joue de l’umakhweyane et que sa sœur U. E. Zulu chante avec elle. Sur la piste 11, U. E. Zulu joue de l’arc. Quels rôles nous échapperaient si nous qualifiions l’une de chanteuse et l’autre d’instrumentiste ?"
+
+#: config/client-strings.json:arDargieDescribesFormsOfUmngqokoloIn
+msgid "Dargie describes forms of umngqokolo in the Lumko district. Here the question of which overtones become audible leads to a study of singing."
+msgstr "Dargie décrit plusieurs formes d’umngqokolo dans le district de Lumko. La question des harmoniques audibles nous conduit ici à une étude du chant."
+
+#: config/client-strings.json:arDigitisedLetterAddressedByMestreN
+msgid "Digitised letter addressed by Mestre Nô to his students."
+msgstr "Lettre numérisée de Mestre Nô à ses élèves."
+
+#: config/client-strings.json:arDigitisedListOfChildrenBaptisedInto
+msgid "Digitised list of children baptised into capoeira Angola by Mestre Nô in 1987."
+msgstr "Liste numérisée des enfants initiés à la capoeira Angola par Mestre Nô en 1987."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Drag to rotate · Click, then scroll to zoom"
+msgstr "Faites glisser pour pivoter · Cliquez puis utilisez la molette pour zoomer"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:19
+msgid "Drag to turn the bow"
+msgstr "Faites glisser pour tourner l’arc"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Each decade pools the available article texts and counts each spelling separately. The two voices use the same pitch scale. Each pair starts with the first word, followed by the second. A zero rate produces a rest. The tones are synthesised from the word counts. The first and last decades cover part of the decade."
+msgstr "Les textes disponibles sont regroupés par décennie. Chaque graphie est comptée séparément. Les deux voix utilisent la même échelle de hauteurs. Chaque paire commence par le premier mot, suivi du second. Une fréquence nulle produit un silence. Les sons sont synthétisés à partir du décompte des mots. Les première et dernière décennies ne sont que partiellement couvertes."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "Each light represents a record. In Flight, click a light to fly towards it. Drag to turn, Shift-drag to pan and pinch to zoom. Click the map before using the wheel. Press 0 for the overview."
+msgstr "Chaque point lumineux représente une notice. En mode Vol, cliquez sur un point pour le rejoindre. Faites glisser pour pivoter, maintenez Maj en faisant glisser pour vous déplacer et pincez pour zoomer. Cliquez sur la carte avant d’utiliser la molette. Appuyez sur 0 pour revenir à la vue d’ensemble."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:31
+msgid "End flight"
+msgstr "Terminer le vol"
+
+#: config/client-strings.json:arExitView
+msgid "Exit view"
+msgstr "Quitter la vue"
+
+#: config/client-strings.json:arExpand
+#: view/common/block-layout/partials/remembered-atlas.phtml:12
+msgid "Expand ↗"
+msgstr "Agrandir ↗"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:9
+msgid "Expanded article flight"
+msgstr "Survol des articles en vue agrandie"
+
+#: config/client-strings.json:arExploreAStringSModes
+msgid "Explore a string’s modes"
+msgstr "Explorer les modes de vibration d’une corde"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:42
+msgid "Explore by question"
+msgstr "Explorer par question"
+
+#: config/client-strings.json:arExploreChapingaSTechnique
+msgid "Explore Chapinga’s technique"
+msgstr "Explorer la technique de Chapinga"
+
+#: config/client-strings.json:arExploreTheInstrumentSPath
+msgid "Explore the instrument’s path"
+msgstr "Suivre le parcours de l’instrument"
+
+#: config/client-strings.json:arExploreTheTeacherSPath
+msgid "Explore the teacher’s path"
+msgstr "Suivre le parcours de l’enseignant"
+
+#: config/client-strings.json:arExploreThisArticleInTheAtlas
+msgid "Explore this article in the atlas"
+msgstr "Explorer cet article dans l’atlas"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:71
+msgid "Featured collection for the atlas"
+msgstr "Collection à la une pour l’atlas"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:90
+msgid "Featured collections use the published gallery. Other item sets use public records assigned to this site, including those without images. Only records with map coordinates appear."
+msgstr "Les collections à la une utilisent la galerie publiée. Pour les autres collections, l’atlas utilise les notices publiques du site, même sans image. Seules les notices disposant de coordonnées sur la carte apparaissent."
+
+#: config/client-strings.json:arFigure
+msgid "Fig. {number}"
+msgstr "Fig. {number}"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:24
+msgid "Fig. 1"
+msgstr "Fig. 1"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:36
+msgid "Find a record"
+msgstr "Trouver une notice"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:16
+msgid "Finger stop"
+msgstr "Point d’appui du doigt"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:6
+msgid "First voice"
+msgstr "Première voix"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:68
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Flat"
+msgstr "Plan"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:65
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Flight"
+msgstr "Vol"
+
+#: config/client-strings.json:arFlyARoute
+#: view/common/block-layout/partials/remembered-atlas.phtml:23
+msgid "Fly a route"
+msgstr "Survoler le parcours"
+
+#: config/client-strings.json:arFlyToRecord
+msgid "Fly to record"
+msgstr "Rejoindre la notice"
+
+#: config/client-strings.json:arFollowTheBow
+#: view/common/block-layout/partials/remembered-paths.phtml:7
+msgid "Follow the bow."
+msgstr "Suivre l’arc."
+
+#: config/client-strings.json:arFollowTheFullTextConnection
+msgid "Follow the full-text connection"
+msgstr "Suivre le lien entre les textes intégraux"
+
+#: config/client-strings.json:arFundamental
+msgid "Fundamental"
+msgstr "Fondamentale"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:33
+msgid "Further away"
+msgstr "Plus loin"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "Gerhard Kubik recorded Chapinga’s playing in Munengole in 1965 and published his account in 1975. He describes Chapinga shortening the string against his thumb and varying the distance between the calabash and his chest. The two fundamental notes differed by roughly a whole tone."
+msgstr "Gerhard Kubik a enregistré le jeu de Chapinga à Munengole en 1965 et publié son récit en 1975. Il décrit comment Chapinga raccourcissait la corde contre son pouce et faisait varier la distance entre la calebasse et sa poitrine. Les deux notes fondamentales étaient séparées d’environ un ton."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:43
+msgid "Gesture"
+msgstr "Geste"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:50
+msgid "Guided narratives — Salvador and ILAM"
+msgstr "Récits guidés — Salvador et ILAM"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "Hear how often two words appear in the journal African Music. Higher tones mean more mentions per 10,000 words. The graph reflects what authors wrote and which issues we could map."
+msgstr "Écoutez la fréquence de deux mots dans la revue African Music. Un son plus aigu indique davantage de mentions pour 10 000 mots. Le graphique reflète les écrits des auteurs et les numéros que nous avons pu cartographier."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:49
+msgid "Height and colour in Flight show publication or record year. Undated records sit at the middle level. Relief shows the density of projected records. Year uses height for dates. Flat shows the projection alone."
+msgstr "En mode Vol, la hauteur et la couleur indiquent l’année de publication ou la date de la notice. Les notices sans date occupent le niveau médian. Le mode Relief montre la densité des notices projetées. Le mode Année représente les dates par la hauteur. Le mode Plan montre la projection seule."
+
+#: config/client-strings.json:arHighlightedOne
+msgid "highlighted record"
+msgstr "notice en surbrillance"
+
+#: config/client-strings.json:arHighlightedOther
+msgid "highlighted records"
+msgstr "notices en surbrillance"
+
+#: config/client-strings.json:arHowDidChapingaPlay
+msgid "How did Chapinga play?"
+msgstr "Comment Chapinga jouait-il ?"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:16
+msgid "How did Mestre Nô address his students?"
+msgstr "Comment Mestre Nô s’adressait-il à ses élèves ?"
+
+#: config/client-strings.json:arHowDoPlayersCoordinate
+msgid "How do players coordinate?"
+msgstr "Comment les interprètes se coordonnent-ils ?"
+
+#: config/client-strings.json:arHowDoesABowAccompanyA
+msgid "How does a bow accompany a voice?"
+msgstr "Comment un arc accompagne-t-il une voix ?"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:37
+msgid "How it works"
+msgstr "Fonctionnement"
+
+#: config/client-strings.json:arHowMuchDoTuningsVary
+msgid "How much do tunings vary?"
+msgstr "Dans quelle mesure les accordages varient-ils ?"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "How the score works"
+msgstr "Comment lire la partition"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:53
+msgid "How to find articles"
+msgstr "Comment trouver des articles"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "How to read the atlas"
+msgstr "Comment lire l’atlas"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:28
+msgid "Image unavailable in the public gallery."
+msgstr "Image indisponible dans la galerie publique."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:47
+msgid "Images from Acervo Pessoal de Mestre Nô, Museu Afro-Digital, Universidade Federal da Bahia. Norival Moreira de Oliveira."
+msgstr "Images de l’Acervo Pessoal de Mestre Nô, Museu Afro-Digital, Universidade Federal da Bahia. Norival Moreira de Oliveira."
+
+#: config/client-strings.json:arInHisOwnArchiveMestreN
+msgid "In his own archive, Mestre Nô appears as a correspondent as well as a performer. The catalogue identifies his students as the recipients of this letter. What can you learn about the relationship from the way he addresses them?"
+msgstr "Dans ses archives personnelles, Mestre Nô apparaît à la fois comme épistolier et comme interprète. Le catalogue indique que cette lettre est destinée à ses élèves. Que vous apprend sa façon de s’adresser à eux sur leur relation ?"
+
+#: config/client-strings.json:arInKubikSAccountChapingaVaried
+msgid "In Kubik’s account, Chapinga varied the gap between the calabash and his chest. In Kalova, a musician Kubik identifies as “Pequenino” shaped the sound of a sagaya with his mouth. Listen for changes in tone colour as you move the slider."
+msgstr "Selon Kubik, Chapinga faisait varier la distance entre la calebasse et sa poitrine. À Kalova, un musicien que Kubik nomme « Pequenino » modulait avec sa bouche le son d’une sagaya. Écoutez les changements de timbre en déplaçant le curseur."
+
+#: config/client-strings.json:arInThisInterviewEdmundNtemiPiliso
+msgid "In this interview, Edmund “Ntemi” Piliso reflects on his work in South African jazz and the politics of his time. Compare an interview with the field notes that introduce Chapinga."
+msgstr "Dans cet entretien, Edmund « Ntemi » Piliso revient sur son travail dans le jazz sud-africain et sur la vie politique de son époque. Comparez cet entretien aux notes de terrain qui présentent Chapinga."
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Inspect a decade"
+msgstr "Examiner une décennie"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "Instrument"
+msgstr "Instrument"
+
+#: config/client-strings.json:arJonesDescribesHardwoodKeysMountedAbove
+msgid "Jones describes hardwood keys mounted above resonators. Compare the relationship between the vibrating material and the air beneath it with the role of Chapinga’s calabash."
+msgstr "Jones décrit des lames de bois dur montées au-dessus de résonateurs. Comparez les relations entre le matériau vibrant et l’air situé en dessous au rôle de la calebasse de Chapinga."
+
+#: src/Site/BlockLayout/AfricaRemembered.php:45
+msgid "Keep all four for the complete experience, or select any combination. The collection settings apply only to the atlas."
+msgstr "Conservez les quatre composantes pour une expérience complète ou combinez-les à votre guise. Les paramètres de collection s’appliquent uniquement à l’atlas."
+
+#: config/client-strings.json:arKoblaLadzekpoDrawsOnHisExperience
+msgid "Kobla Ladzekpo draws on his experience in Anyako and supplies the musical examples. Hewitt Pantaleoni adds notation and analysis. How does sharing the work shape their account?"
+msgstr "Kobla Ladzekpo s’appuie sur son expérience à Anyako et fournit les exemples musicaux. Hewitt Pantaleoni y ajoute la notation et l’analyse. Comment ce partage du travail façonne-t-il leur récit ?"
+
+#: config/client-strings.json:arKubikObservedKufunaKandongaTuningHis
+msgid "Kubik observed Kufuna Kandonga tuning his likembe over six weeks in Angola. The article puts Kandonga’s musical vocabulary alongside measurements. Which questions can each answer?"
+msgstr "Pendant six semaines en Angola, Kubik a observé Kufuna Kandonga accorder son likembe. L’article met en regard le vocabulaire musical de Kandonga et des mesures. À quelles questions chacun permet-il de répondre ?"
+
+#: config/client-strings.json:arLadzekpoKoblaAndPantaleoniHewitt
+msgid "Ladzekpo, Kobla and Pantaleoni, Hewitt"
+msgstr "Ladzekpo, Kobla et Pantaleoni, Hewitt"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:5
+msgid "Listening desk"
+msgstr "Poste d’écoute"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:49
+msgid "Listening desk — ILAM"
+msgstr "Poste d’écoute — ILAM"
+
+#: config/client-strings.json:arLocateInAtlas
+msgid "Locate in atlas"
+msgstr "Situer dans l’atlas"
+
+#: config/client-strings.json:arMakwaExaminesWorkshopsLedByCommunity
+msgid "Makwa examines workshops led by community musicians at Makerere University in Kampala from 2021 to 2023. He asks how universities recognise the expertise of those who teach."
+msgstr "Makwa étudie les ateliers animés par des musiciens locaux à l’université Makerere de Kampala entre 2021 et 2023. Il s’interroge sur la reconnaissance par les universités de l’expertise des personnes qui y enseignent."
+
+#: config/client-strings.json:arMapSelection
+msgid "Map selection ({count})"
+msgstr "Cartographier la sélection ({count})"
+
+#: config/client-strings.json:arMappedOne
+msgid "mapped record"
+msgstr "notice cartographiée"
+
+#: config/client-strings.json:arMappedOther
+msgid "mapped records"
+msgstr "notices cartographiées"
+
+#: config/client-strings.json:arMatchesOne
+msgid "matching record"
+msgstr "notice correspondante"
+
+#: config/client-strings.json:arMatchesOther
+msgid "matching records"
+msgstr "notices correspondantes"
+
+#: config/client-strings.json:arMatchingTitleWords
+msgid "Matching title words"
+msgstr "Mots communs aux titres"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:26
+msgid "Mestre Nô in profile, facing the raised bow of his berimbau."
+msgstr "Mestre Nô de profil, face à l’arc levé de son berimbau."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:8
+msgid "Mestre Nô plays the berimbau in this photograph from his personal archive. Follow his work as a teacher in Salvador, or compare what a photograph and a field report can tell us about two musicians’ techniques."
+msgstr "Sur cette photographie de ses archives personnelles, Mestre Nô joue du berimbau. Suivez son travail d’enseignant à Salvador ou comparez ce qu’une photographie et un compte rendu de terrain nous apprennent des techniques de deux musiciens."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:34
+msgid "Mestre Nô tocando berimbau"
+msgstr "Mestre Nô tocando berimbau"
+
+#: config/client-strings.json:arMestreNSArchiveAlsoContains
+msgid "Mestre Nô’s archive also contains a list of children who took part in a capoeira Angola batizado in 1987. The letter and the list document different moments in teaching. Whose recollections would help us understand what that occasion meant to the participants?"
+msgstr "Les archives de Mestre Nô contiennent aussi une liste d’enfants ayant participé à un batizado de capoeira Angola en 1987. La lettre et la liste documentent des moments distincts de l’enseignement. Quels témoignages aideraient à comprendre ce que cette occasion représentait pour les participants ?"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:12
+msgid "Model of a mbulumbumba. Use arrow keys to turn, plus and minus to zoom, and Space to strike the string. The same choices appear in the controls."
+msgstr "Modèle de mbulumbumba. Utilisez les flèches pour le faire pivoter, plus et moins pour zoomer et la barre d’espace pour frapper la corde. Les commandes offrent les mêmes possibilités."
+
+#: config/client-strings.json:arMouthOrAttachedResonator
+msgid "Mouth or attached resonator?"
+msgstr "La bouche ou un résonateur fixé à l’arc ?"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:8
+msgid "Munengole, Angola · 15 July 1965"
+msgstr "Munengole, Angola · 15 juillet 1965"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:48
+msgid "Musical instrument — Chapinga’s bow"
+msgstr "Instrument de musique — L’arc de Chapinga"
+
+#: config/client-strings.json:arMutual
+msgid "Mutual"
+msgstr "Réciproque"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:19
+msgid "Mutual neighbours"
+msgstr "Voisinages réciproques"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:33
+msgid "Near chest"
+msgstr "Près de la poitrine"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:19
+#: view/common/block-layout/partials/remembered-atlas.phtml:40
+msgid "Nearest records"
+msgstr "Notices les plus proches"
+
+#: config/client-strings.json:arRank
+msgid "Neighbour {rank} of previous record"
+msgstr "Voisine de rang {rank} de la notice précédente"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:30
+msgid "Next record on flight"
+msgstr "Notice suivante du survol"
+
+#: config/client-strings.json:arNextStop
+msgid "Next stop"
+msgstr "Étape suivante"
+
+#: config/client-strings.json:arNoLinkedRecordsInThisCollection
+msgid "No linked records in this collection."
+msgstr "Aucune notice liée dans cette collection."
+
+#: config/client-strings.json:arNoMatchingReadingsInThePublic
+msgid "No matching readings in the public gallery."
+msgstr "Aucune lecture correspondante dans la galerie publique."
+
+#: config/client-strings.json:arNoMatchingRecordTryAnotherTitle
+msgid "No matching record. Try another title or year."
+msgstr "Aucune notice correspondante. Essayez un autre titre ou une autre année."
+
+#: config/client-strings.json:arNoNeighboursInThisCollection
+msgid "No neighbours in this collection."
+msgstr "Aucune notice voisine dans cette collection."
+
+#: config/client-strings.json:arOpen
+#: view/common/block-layout/partials/remembered-bow.phtml:29
+msgid "Open"
+msgstr "À vide"
+
+#: config/client-strings.json:arOpenAQuestionToSeeWhy
+msgid "Open a question to see why we chose the article."
+msgstr "Ouvrez une question pour découvrir pourquoi nous avons choisi cet article."
+
+#: config/client-strings.json:arOpenAmiraRecord
+msgid "Open AMIRA record"
+msgstr "Ouvrir la notice AMIRA"
+
+#: config/client-strings.json:arOpenString
+msgid "Open string"
+msgstr "Corde à vide"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:74
+msgid "Opening atlas view"
+msgstr "Vue initiale de l’atlas"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:73
+msgid "Opening item ID (optional)"
+msgstr "Identifiant du contenu initial (facultatif)"
+
+#: config/client-strings.json:arOvertoneStudy
+msgid "Overtone study"
+msgstr "Étude des harmoniques"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:44
+msgid "Overview of the record map with the selected record and its route"
+msgstr "Vue d’ensemble de la carte des notices avec la notice sélectionnée et son parcours"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:64
+msgid "Pages 99–101"
+msgstr "Pages 99–101"
+
+#: config/client-strings.json:arPause
+msgid "Pause"
+msgstr "Pause"
+
+#: config/client-strings.json:arPer
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "per 10,000 words"
+msgstr "pour 10 000 mots"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:6
+msgid "Photograph"
+msgstr "Photographie"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:45
+msgid "Pitch"
+msgstr "Hauteur du son"
+
+#: config/client-strings.json:arPlayTheDuet
+#: view/common/block-layout/partials/remembered-listening.phtml:7
+msgid "Play the duet"
+msgstr "Écouter le duo"
+
+#: config/client-strings.json:arPooleyExaminesHowScholarshipProducedThe
+msgid "Pooley examines how scholarship produced the idea of one continental musical identity. Which differences between the people and practices on this page would that label obscure?"
+msgstr "Pooley examine comment les travaux de recherche ont construit l’idée d’une identité musicale unique à l’échelle du continent. Quelles différences entre les personnes et les pratiques présentées ici cette étiquette masquerait-elle ?"
+
+#: config/client-strings.json:arPreview
+msgid "Preview · {count} stops"
+msgstr "Aperçu · {count} étapes"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:29
+msgid "Previous record on flight"
+msgstr "Notice précédente du survol"
+
+#: config/client-strings.json:arPreviousStop
+msgid "Previous stop"
+msgstr "Étape précédente"
+
+#: config/client-strings.json:arPrincessConstanceMagogoKadinuzuluComposedAnd
+msgid "Princess Constance Magogo kaDinuzulu composed and performed songs, accompanying her singing on the ugubhu. What does naming the composer change about how we read a study of a bow?"
+msgstr "La princesse Constance Magogo kaDinuzulu composait et interprétait des chansons en s’accompagnant à l’ugubhu. En quoi le fait de nommer la compositrice change-t-il notre lecture d’une étude sur un arc musical ?"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:72
+msgid "Public item set (optional, overrides featured collection)"
+msgstr "Collection publique (facultative, prioritaire sur la collection à la une)"
+
+#: config/client-strings.json:arReadTheAmiraRecord
+msgid "Read the AMIRA record"
+msgstr "Lire la notice AMIRA"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:51
+msgid "Read the field account"
+msgstr "Lire le compte rendu de terrain"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+msgid "Read this stop"
+msgstr "Lire cette étape"
+
+#: config/client-strings.json:arPosition
+msgid "Record {index} of {total}"
+msgstr "Notice {index} sur {total}"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:16
+msgid "Record flight. Drag to orbit, shift-drag to pan, pinch or use plus and minus to zoom. Arrow keys move the camera. Enter flies to the selected record. Zero returns to the overview."
+msgstr "Survol des notices. Faites glisser pour pivoter, maintenez Maj en faisant glisser pour vous déplacer, pincez ou utilisez plus et moins pour zoomer. Les flèches déplacent la caméra. Entrée vous amène à la notice sélectionnée. Zéro rétablit la vue d’ensemble."
+
+#: src/Site/BlockLayout/AfricaRemembered.php:66
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "Relief"
+msgstr "Relief"
+
+#: config/client-strings.json:arReplay
+msgid "Replay"
+msgstr "Réécouter"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:58
+msgid "Research results"
+msgstr "Résultats de la recherche"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:44
+msgid "Resonance"
+msgstr "Résonance"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:47
+#: view/common/block-layout/partials/remembered-atlas.phtml:12
+msgid "Resonance atlas"
+msgstr "Atlas des résonances"
+
+#: config/client-strings.json:arResume
+msgid "Resume"
+msgstr "Reprendre"
+
+#: config/client-strings.json:arReverse
+msgid "Reverse link · previous record ranks {rank} here"
+msgstr "Lien inverse · la notice précédente occupe ici le rang {rank}"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Rotate left"
+msgstr "Tourner à gauche"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Rotate right"
+msgstr "Tourner à droite"
+
+#: config/client-strings.json:arRoute
+msgid "Route"
+msgstr "Parcours"
+
+#: config/client-strings.json:arPathLabel
+msgid "Route from {start} to {end}. Selected record: {record}"
+msgstr "Parcours de {start} à {end}. Notice sélectionnée : {record}"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:43
+msgid "Route overview"
+msgstr "Aperçu du parcours"
+
+#: config/client-strings.json:arRouteTo
+msgid "Route to {title}"
+msgstr "Parcours vers {title}"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:6
+msgid "Salvador, Bahia"
+msgstr "Salvador, Bahia"
+
+#: config/client-strings.json:arSalvadorBahiaCapoeiraAngola
+msgid "Salvador, Bahia / Capoeira Angola"
+msgstr "Salvador, Bahia / Capoeira Angola"
+
+#: config/client-strings.json:arSalvadorBahiaCorrespondence
+msgid "Salvador, Bahia / Correspondence"
+msgstr "Salvador, Bahia / Correspondance"
+
+#: config/client-strings.json:arSalvadorBahiaPhotograph
+msgid "Salvador, Bahia / Photograph"
+msgstr "Salvador, Bahia / Photographie"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:36
+msgid "Search titles or years…"
+msgstr "Rechercher un titre ou une année…"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:6
+msgid "Second voice"
+msgstr "Deuxième voix"
+
+#: config/client-strings.json:arAllNeighbours
+msgid "See all {count} neighbours"
+msgstr "Voir les {count} notices voisines"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:9
+msgid "Select a label to hear a test tone and explore the mbulumbumba as Gerhard Kubik described Chapinga playing it in 1975."
+msgstr "Sélectionnez une étiquette pour entendre un son de démonstration et explorer le jeu de Chapinga au mbulumbumba tel que Gerhard Kubik l’a décrit en 1975."
+
+#: config/client-strings.json:arSelectedReadings
+#: view/common/block-layout/partials/remembered-bow.phtml:54
+msgid "Selected readings"
+msgstr "Choix de lectures"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:35
+msgid "Selected record"
+msgstr "Notice sélectionnée"
+
+#: config/client-strings.json:arShortenTheVibratingLength
+msgid "Shorten the vibrating length"
+msgstr "Raccourcir la partie vibrante"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:41
+msgid "Show all neighbours"
+msgstr "Afficher toutes les notices voisines"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:59
+msgid "Show articles on the map"
+msgstr "Afficher les articles sur la carte"
+
+#: config/client-strings.json:arShowFirstThree
+msgid "Show first three"
+msgstr "Afficher les trois premières"
+
+#: config/client-strings.json:arSoundUnavailable
+msgid "Sound unavailable"
+msgstr "Son indisponible"
+
+#: config/client-strings.json:arSouthWesternAngolaFieldNotes1965
+msgid "South-western Angola / Field notes, 1965"
+msgstr "Sud-ouest de l’Angola / Notes de terrain, 1965"
+
+#: config/client-strings.json:arStartingRecord
+msgid "Starting record"
+msgstr "Notice de départ"
+
+#: config/client-strings.json:arStillViewChooseAQuestionOr
+msgid "Still view · Choose a question or try the sound controls."
+msgstr "Vue fixe · Choisissez une question ou essayez les commandes sonores."
+
+#: config/client-strings.json:arStep
+msgid "Stop {step} of {total}"
+msgstr "Étape {step} sur {total}"
+
+#: config/client-strings.json:arStopTheDuet
+msgid "Stop the duet"
+msgstr "Arrêter le duo"
+
+#: config/client-strings.json:arStopped
+#: view/common/block-layout/partials/remembered-bow.phtml:29
+msgid "Stopped"
+msgstr "Raccourcie"
+
+#: config/client-strings.json:arStoppedString
+msgid "Stopped string"
+msgstr "Corde raccourcie"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:18
+msgid "Story navigation"
+msgstr "Navigation dans le récit"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:35
+msgid "Strike string"
+msgstr "Frapper la corde"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:14
+msgid "String"
+msgstr "Corde"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:30
+msgid "String diagram settings"
+msgstr "Réglages du schéma de la corde"
+
+#: config/client-strings.json:arStringStudy
+msgid "String study"
+msgstr "Étude de la corde"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:43
+msgid "Teacher"
+msgstr "Enseignant"
+
+#: config/client-strings.json:arTheArticleTakesTheXizambiFriction
+msgid "The article takes the xizambi friction bow as its subject. Compare the action that starts a vibration with Chapinga’s use of a stick."
+msgstr "L’article porte sur le xizambi, un arc à friction. Comparez le geste qui déclenche la vibration à la façon dont Chapinga utilisait sa baguette."
+
+#: view/common/block-layout/africa-remembered.phtml:23
+msgid "The atlas has no published map for this collection."
+msgstr "Aucune carte n’est publiée pour cette collection dans l’atlas."
+
+#: config/client-strings.json:arTheAuthorDiscussesTheNamesKangdi
+msgid "The author discusses the names kangdi, kututen and bundoma used by different musicians in Sierra Leone. A search for the word in the article title alone would miss this discussion."
+msgstr "L’auteur examine les termes kangdi, kututen et bundoma utilisés par différents musiciens en Sierra Leone. Une recherche limitée au titre de l’article ne permettrait pas de retrouver cette discussion."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:15
+msgid "The instrument"
+msgstr "L’instrument"
+
+#: config/client-strings.json:arTheLetterAndPhotographBelongTo
+msgid "The letter and photograph belong to the same personal archive. Both records name the same owner. The title identifies the letter’s recipients as students. Their identities and the occasion of the photograph remain open questions."
+msgstr "La lettre et la photographie proviennent des mêmes archives personnelles. Les deux notices indiquent le même propriétaire. Le titre précise que la lettre s’adresse à des élèves. Leur identité et les circonstances de la prise de vue restent à éclaircir."
+
+#: config/client-strings.json:arTheListAndLetterShareAn
+msgid "The list and letter share an owner and collection. The year 1987 comes from the list’s title. The catalogue leaves open whether any child on the list also received the letter."
+msgstr "La liste et la lettre appartiennent au même propriétaire et à la même collection. L’année 1987 figure dans le titre de la liste. Le catalogue ne précise pas si des enfants de cette liste ont aussi reçu la lettre."
+
+#: config/client-strings.json:arSourceMetadata
+msgid "The map compares catalogue metadata. Only links within this selection are shown."
+msgstr "La carte compare les métadonnées du catalogue. Seuls les liens internes à la sélection sont affichés."
+
+#: config/client-strings.json:arSourceText
+msgid "The map compares full texts. It only includes records from the current collection."
+msgstr "La carte compare les textes intégraux. Elle se limite aux notices de la collection en cours."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:40
+msgid "The photograph"
+msgstr "La photographie"
+
+#: config/client-strings.json:arThePhotographCatchesMestreNS
+msgid "The photograph catches Mestre Nô’s hand in mid-gesture. What could a still image tell us about a change of pitch? In a written account from Munengole, Kubik describes how Chapinga shortened the vibrating string with his finger and thumb. Try changing the length in the diagram."
+msgstr "La photographie saisit la main de Mestre Nô en plein geste. Que peut nous apprendre une image fixe sur un changement de hauteur du son ? Dans son compte rendu de Munengole, Kubik décrit comment Chapinga raccourcissait la corde entre son pouce et un autre doigt. Essayez de modifier sa longueur sur le schéma."
+
+#: view/common/block-layout/partials/remembered-bow.phtml:66
+msgid "The routes are editorial suggestions for review with musicians and collection partners. The journal preserves changing terminology and unequal degrees of attribution. Its titles appear as catalogued. Select Authorship to compare the accounts of performers, interviewers and researchers."
+msgstr "Ces parcours sont des propositions éditoriales à examiner avec les musiciens et les partenaires des collections. La revue témoigne d’un vocabulaire changeant et d’une reconnaissance inégale des contributions. Les titres sont repris du catalogue. Sélectionnez « Attribution » pour comparer les récits des interprètes, des personnes qui mènent les entretiens et des chercheurs."
+
+#: view/common/block-layout/partials/remembered-paths.phtml:16
+msgid "The teacher"
+msgstr "L’enseignant"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:38
+msgid "The two paths"
+msgstr "Les deux parcours"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:37
+msgid "These are synthesised test tones. The model illustrates Kubik’s written account."
+msgstr "Ces sons de démonstration sont synthétisés. Le modèle illustre le récit écrit de Kubik."
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:50
+msgid "Thin lines connect mutual neighbours. Gold links follow the selected record’s ranked neighbours. The closest point on screen can have a different rank. The coral line follows your selections."
+msgstr "Les traits fins relient les notices qui se citent mutuellement comme voisines. Les liens dorés suivent le classement des voisines de la notice sélectionnée. Le point le plus proche à l’écran peut avoir un rang différent. La ligne corail retrace vos sélections."
+
+#: config/client-strings.json:arThreeVibrationModesOfAnIdeal
+msgid "Three vibration modes of an ideal string. The diagram is silent."
+msgstr "Trois modes de vibration d’une corde idéale. Le schéma est silencieux."
+
+#: config/client-strings.json:arTitleMatches
+#: view/common/block-layout/partials/remembered-bow.phtml:55
+msgid "Title matches"
+msgstr "Correspondances dans les titres"
+
+#: config/client-strings.json:arTo
+msgid "To {title}"
+msgstr "Vers {title}"
+
+#: config/client-strings.json:arTraceyExaminesHowKambazitheMakolekoleS
+msgid "Tracey examines how Kambazithe Makolekole’s valimba group in Malawi produces repeated notes at speed. Follow the gestures of several players across one instrument."
+msgstr "Tracey étudie comment l’ensemble de valimba de Kambazithe Makolekole au Malawi produit des notes répétées à grande vitesse. Suivez les gestes de plusieurs interprètes sur un même instrument."
+
+#: config/client-strings.json:arTraceyWritesAsAMakerAbout
+msgid "Tracey writes as a maker about tuning mbira reeds. Compare a change made during construction with one made by a player in the course of a performance."
+msgstr "Tracey décrit l’accordage des lames de mbira du point de vue du facteur d’instruments. Comparez une modification apportée lors de la fabrication à celle qu’effectue un interprète en cours de jeu."
+
+#: config/client-strings.json:arTuningAtTheWorkbench
+msgid "Tuning at the workbench"
+msgstr "L’accordage à l’atelier"
+
+#: config/client-strings.json:arTurnToTheListFrom1987
+msgid "Turn to the list from 1987"
+msgstr "Consulter la liste de 1987"
+
+#: config/client-strings.json:arTwoSisters
+#: view/common/block-layout/partials/remembered-paths.phtml:42
+msgid "Two sisters"
+msgstr "Deux sœurs"
+
+#: src/Site/BlockLayout/AfricaRemembered.php:63
+msgid "Use the featured collection"
+msgstr "Utiliser la collection à la une"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:28
+msgid "Vibrating string"
+msgstr "Corde vibrante"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+#: view/common/block-layout/partials/remembered-paths.phtml:34
+msgid "View record ↗"
+msgstr "Voir la notice ↗"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:13
+msgid "View the record map as"
+msgstr "Mode d’affichage de la carte des notices"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:65
+msgid "We chose the model’s dimensions and colours, slowed the vibration and set the example pitches to 196 and 220 Hz. Moving the slider changes the balance of four harmonics. Chapinga’s recordings are identified in the publication as B 10095a and B 10095b. The sounds here come from oscillators in your browser."
+msgstr "Nous avons choisi les dimensions et les couleurs du modèle, ralenti la vibration et fixé les fréquences des exemples à 196 et 220 Hz. Le curseur modifie l’équilibre entre quatre harmoniques. Les enregistrements de Chapinga portent les références B 10095a et B 10095b dans la publication. Les sons présentés ici proviennent des oscillateurs de votre navigateur."
+
+#: config/client-strings.json:arWeChoseTheseRecordsToCompare
+msgid "We chose these records to compare two ways of documenting a gesture. The photograph belongs to Mestre Nô’s personal archive in Salvador. The field report concerns Chapinga in Angola. The sources leave the historical relationship between these practices open."
+msgstr "Nous avons choisi ces notices pour comparer deux façons de documenter un geste. La photographie appartient aux archives personnelles de Mestre Nô à Salvador. Le compte rendu de terrain concerne Chapinga en Angola. Les sources laissent ouverte la question des liens historiques entre ces pratiques."
+
+#: config/client-strings.json:arWeKnowThisPerformanceThroughKubik
+msgid "We know this performance through Kubik’s description. On page 101 he hears implied words in Chapinga’s playing. How might Chapinga have explained it? The article gives us the researcher’s interpretation."
+msgstr "Nous connaissons cette interprétation par la description de Kubik. À la page 101, il croit entendre des mots suggérés par le jeu de Chapinga. Comment Chapinga l’aurait-il expliqué ? L’article nous livre l’interprétation du chercheur."
+
+#: config/client-strings.json:arWhatCanAVoiceDo
+msgid "What can a voice do?"
+msgstr "Que peut faire une voix ?"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:15
+msgid "What can we tell from a photograph?"
+msgstr "Que nous apprend une photographie ?"
+
+#: config/client-strings.json:arWhatChangesWhenTheStringIs
+msgid "What changes when the string is rubbed?"
+msgstr "Que change le frottement de la corde ?"
+
+#: config/client-strings.json:arWhatDoesASingleCategoryHide
+msgid "What does a single category hide?"
+msgstr "Que masque une catégorie unique ?"
+
+#: config/client-strings.json:arWhatSitsBeneathAKey
+msgid "What sits beneath a key?"
+msgstr "Que trouve-t-on sous une lame ?"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:14
+msgid "Where does your eye go?"
+msgstr "Qu’est-ce qui attire votre regard ?"
+
+#: config/client-strings.json:arWhichSoundsComeForward
+msgid "Which sounds come forward?"
+msgstr "Quels sons ressortent ?"
+
+#: config/client-strings.json:arWhoDecidesThePitch
+msgid "Who decides the pitch?"
+msgstr "Qui décide de la hauteur du son ?"
+
+#: config/client-strings.json:arWhoExplainsTheRhythm
+msgid "Who explains the rhythm?"
+msgstr "Qui explique le rythme ?"
+
+#: config/client-strings.json:arWhoGetsToTeachAtA
+msgid "Who gets to teach at a university?"
+msgstr "Qui peut enseigner à l’université ?"
+
+#: config/client-strings.json:arWhoseAccountDoWeHear
+msgid "Whose account do we hear?"
+msgstr "Quel récit entendons-nous ?"
+
+#: config/client-strings.json:arWhoseNameEntersTheCatalogue
+msgid "Whose name enters the catalogue?"
+msgstr "Quels noms entrent dans le catalogue ?"
+
+#: view/common/block-layout/partials/remembered-paths.phtml:10
+msgid "Why this connection?"
+msgstr "Pourquoi ce rapprochement ?"
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Word frequencies across decades. Select a decade below to read both rates."
+msgstr "Fréquence des mots au fil des décennies. Sélectionnez une décennie ci-dessous pour lire les deux fréquences."
+
+#: view/common/block-layout/partials/remembered-listening.phtml:9
+msgid "Word frequency"
+msgstr "Fréquence des mots"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:48
+msgid "Your trail"
+msgstr "Votre cheminement"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:23
+msgid "Zoom in on the bow"
+msgstr "Zoom avant sur l’arc"
+
+#: view/common/block-layout/partials/remembered-atlas.phtml:21
+msgid "Zoom level"
+msgstr "Niveau de zoom"
+
+#: view/common/block-layout/partials/remembered-bow.phtml:21
+msgid "Zoom out on the bow"
+msgstr "Zoom arrière sur l’arc"
+
+#: config/client-strings.json:arZoomToRecord
+#: view/common/block-layout/partials/remembered-atlas.phtml:39
+msgid "Zoom to record"
+msgstr "Zoomer sur la notice"
+
+#: config/client-strings.json:arZuluBowSongsAfricanMusic2007
+msgid "Zulu bow songs / African Music, 2007"
+msgstr "Chants zoulous accompagnés à l’arc / African Music, 2007"

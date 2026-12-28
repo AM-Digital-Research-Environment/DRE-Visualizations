@@ -1,0 +1,47 @@
+<?php
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
+?>
+<section class="spread" data-ar="start" aria-labelledby="<?= $prefix ?>heading">
+      <div class="copy">
+        <p class="folio" data-ar="folio"><?= $this->escapeHtml($this->translate('Salvador, Bahia')) ?><span>/</span><?= $this->escapeHtml($this->translate('Photograph')) ?></p>
+        <h2 data-ar="heading" id="<?= $prefix ?>heading" tabindex="-1"><?= $this->escapeHtml($this->translate('Follow the bow.')) ?></h2>
+        <p class="lead" data-ar="narrative"><?= $this->escapeHtml($this->translate('Mestre Nô plays the berimbau in this photograph from his personal archive. Follow his work as a teacher in Salvador, or compare what a photograph and a field report can tell us about two musicians’ techniques.')) ?></p>
+        <div data-ar="evidence" hidden>
+          <details data-ar="reason"><summary><?= $this->escapeHtml($this->translate('Why this connection?')) ?></summary><p data-ar="basis"></p></details>
+          <div class="citations" data-ar="citations"></div>
+        </div>
+        <div class="choices" data-ar="choices">
+          <h2><?= $this->escapeHtml($this->translate('Where does your eye go?')) ?></h2>
+          <a class="choice" href="#instrument-1"><span><strong><?= $this->escapeHtml($this->translate('The instrument')) ?></strong><small><?= $this->escapeHtml($this->translate('What can we tell from a photograph?')) ?></small></span><b aria-hidden="true">↗</b></a>
+          <a class="choice" href="#teacher-1"><span><strong><?= $this->escapeHtml($this->translate('The teacher')) ?></strong><small><?= $this->escapeHtml($this->translate('How did Mestre Nô address his students?')) ?></small></span><b aria-hidden="true">↗</b></a>
+        </div>
+        <nav class="steps" data-ar="steps" aria-label="<?= $this->escapeHtmlAttr($this->translate('Story navigation')) ?>" hidden>
+          <a data-ar="next" class="next" href="#start"></a><a data-ar="previous" href="#start"></a>
+        </nav>
+      </div>
+      <figure data-ar="plate">
+        <div class="mount">
+          <div class="mount-top"><span data-ar="plate-label"><?= $this->escapeHtml($this->translate('Collection photograph')) ?></span><span class="plate-number" data-ar="plate-number"><?= $this->escapeHtml($this->translate('Fig. 1')) ?></span></div>
+          <div class="image-bed" data-ar="image-bed">
+            <div class="print"><img data-ar="scan" alt="<?= $this->escapeHtmlAttr($this->translate('Mestre Nô in profile, facing the raised bow of his berimbau.')) ?>"></div>
+          </div>
+          <p data-ar="scan-unavailable" hidden><?= $this->escapeHtml($this->translate('Image unavailable in the public gallery.')) ?></p><div data-ar="study" hidden>
+            <canvas data-ar="waves" width="660" height="370" role="img" aria-label="<?= $this->escapeHtmlAttr($this->translate('A diagram of vibration along a string held at both ends.')) ?>"></canvas>
+            <div class="mode-control" data-ar="modes" aria-label="<?= $this->escapeHtmlAttr($this->translate('String diagram settings')) ?>" role="group"></div>
+          </div>
+          <div class="mount-bottom"><span class="rule"></span><span data-ar="plate-tag"><?= $this->escapeHtml($this->translate('Acervo Pessoal de Mestre Nô')) ?></span></div>
+        </div>
+        <figcaption><span data-ar="caption"><?= $this->escapeHtml($this->translate('Mestre Nô tocando berimbau')) ?></span><a data-ar="plate-source" ><?= $this->escapeHtml($this->translate('View record ↗')) ?></a></figcaption>
+      </figure>
+    </section>
+    <section class="map" aria-labelledby="<?= $prefix ?>map-title">
+      <div><h2 data-ar="map-title" id="<?= $prefix ?>map-title"><?= $this->escapeHtml($this->translate('The two paths')) ?></h2><p><?= $this->escapeHtml($this->translate('Choose any stop.')) ?></p></div>
+      <div class="routes">
+        <a class="root-stop stop" href="#start" aria-current="step"><?= $this->escapeHtml($this->translate('The photograph')) ?></a>
+        <div class="tracks">
+          <div class="track"><span class="route-name"><?= $this->escapeHtml($this->translate('Instrument')) ?></span><a class="stop" href="#instrument-1"><?= $this->escapeHtml($this->translate("A player's hands")) ?></a><a class="stop" href="#instrument-2"><?= $this->escapeHtml($this->translate('Two sisters')) ?></a></div>
+          <div class="track"><span class="route-name"><?= $this->escapeHtml($this->translate('Teacher')) ?></span><a class="stop" href="#teacher-1"><?= $this->escapeHtml($this->translate('A letter')) ?></a><a class="stop" href="#teacher-2"><?= $this->escapeHtml($this->translate('A list from 1987')) ?></a></div>
+        </div>
+      </div>
+    </section>
+    <p><?= $this->escapeHtml($this->translate('Images from Acervo Pessoal de Mestre Nô, Museu Afro-Digital, Universidade Federal da Bahia. Norival Moreira de Oliveira.')) ?></p> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><?= $this->escapeHtml($this->translate('CC BY-NC-SA 4.0')) ?></a>

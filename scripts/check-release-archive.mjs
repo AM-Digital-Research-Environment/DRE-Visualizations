@@ -32,6 +32,7 @@ const runtimeAssets = new Set(planAssets().map((path) => 'asset/' + path));
 // point back to, so devtools on the live site show readable code.
 const debugAssets = MINIFIED.flatMap((path) => [path, minifiedPath(path) + '.map']).map((path) => 'asset/' + path);
 for (const required of [...runtimeAssets, ...debugAssets,
+  'asset/bow-still.png',
   'config/asset-plans.json', 'config/dashboard-layouts.json', 'config/client-strings.json', 'config/module.ini', 'Module.php',
   // The compiled catalogues Omeka's translator loads (module.config.php), one for
   // each translation, and the template a further language starts from.

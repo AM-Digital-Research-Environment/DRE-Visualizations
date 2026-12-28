@@ -13,6 +13,13 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**After upgrading**, add the Africa Re:Membered block to a page on the public site or one of its translations. Existing published maps can be reused without regenerating the snapshot.
+
+### Added
+
+- **Africa Re:Membered** is now a native Omeka site-page block. Editors can show any combination of the Resonance atlas, Chapinga’s bow, the ILAM listening desk and guided narratives. The atlas accepts a featured collection or a public site item set, an opening record and an initial view. It reads published full-text or metadata maps and limits links to the chosen records. Three.js is served locally, with a canvas atlas and a still instrument available without WebGL.
+- An offline Africa Re:Membered prototype under `tools/prototypes/africa-remembered/` lets visitors zoom and pan through a shaded relief of 657 ILAM articles. An interactive Three.js model based on Gerhard Kubik’s account of Chapinga’s playing links gesture, resonance, pitch and authorship to 14 selected readings. It distinguishes synthesised tones, editorial comparisons, title searches and full-text neighbours. The Three.js flight view traces mutual neighbours and lets readers travel between any two articles with a route overview and step controls. The listening desk turns the changing frequency of two chosen words into a duet. Two guided paths connect Mestre Nô’s teaching archive in Salvador with close readings and interactive string studies.
+
 ## [2.69.1] - 2026-12-28
 
 **Regenerate after installing** to apply the updated top-authors and chord/institution-network data to the published snapshot; the existing snapshot continues serving until then.

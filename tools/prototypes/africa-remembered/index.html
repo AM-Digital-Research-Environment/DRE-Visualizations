@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Chapinga’s playing through a musical bow model, archival sources and the texts of African Music.">
+  <title>Chapinga’s bow · Africa Re:Membered</title>
+  <link rel="stylesheet" href="exhibit.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="bow.css">
+  <script defer src="atlas-data.js"></script>
+  <script defer src="bow-three.min.js"></script>
+  <script defer src="atlas-scene.js"></script>
+  <script defer src="exhibit.js"></script>
+  <script defer src="atlas-flight.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="pathways.js"></script>
+  <script defer src="bow.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="wordmark" href="#bow"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>Africa Re:Membered</a>
+    <nav class="mast-nav" aria-label="Exhibit"><a href="#bow">Chapinga’s bow</a><a href="#atlas">Atlas</a><a href="#listening">Listening desk</a><a href="#start">Guided paths</a><a href="#sources" class="mast-link">Sources</a></nav>
+  </header>
+  <main>
+    <section id="bow" aria-labelledby="bow-title">
+      <div class="studio">
+        <div class="studio-text">
+          <h1 id="bow-title">Chapinga’s bow</h1>
+          <p>Munengole, Angola · 15 July 1965</p>
+          <p>Select a label to hear a test tone and explore the <em>mbulumbumba</em>. Read how Gerhard Kubik described Chapinga’s playing in 1975.</p>
+        </div>
+        <div id="object">
+          <canvas id="model" tabindex="0" aria-label="Model of a mbulumbumba. Use arrow keys to turn, plus and minus to zoom, and Space to strike the string. The same choices appear below."></canvas>
+          <img id="still" src="bow-still.png" hidden alt="A curved wooden stave and taut string joined by a cord to a hollow calabash.">
+          <button class="hot" id="string-pin" data-route="gesture" type="button">String</button>
+          <button class="hot" id="gourd-pin" data-route="resonance" type="button">Calabash</button>
+          <button class="hot" id="stop-pin" data-route="pitch" type="button">Finger stop</button>
+        </div>
+        <div class="base">
+          <span id="orientation">Drag to turn the bow</span>
+          <div class="tools" role="group" aria-label="Bow view">
+            <button id="far" aria-label="Zoom out on the bow" type="button">−</button>
+            <button id="home-bow" type="button">Reset view</button>
+            <button id="near" aria-label="Zoom in on the bow" type="button">+</button>
+          </div>
+        </div>
+        <div class="sound-strip">
+          <div class="sound-settings">
+            <fieldset><legend>Vibrating string</legend>
+              <div class="toggle"><button id="open-string" type="button" aria-pressed="true">Open</button><button id="stop-string" type="button" aria-pressed="false">Stopped</button></div>
+            </fieldset>
+            <div class="gap"><label for="distance">Calabash position</label>
+              <input id="distance" type="range" min="0" max="100" step="1" value="34">
+              <div class="ends"><span>Near chest</span><span>Further away</span></div>
+            </div>
+            <div><button id="strike" type="button">Strike string</button><output id="physics"></output></div>
+          </div>
+          <p>These are synthesised test tones. The model illustrates Kubik’s written account. <a href="#model-note">How it works</a></p>
+          <a id="mobile-result" href="#readings"></a>
+        </div>
+      </div>
+      <aside class="inquiry" id="readings" aria-labelledby="research-question">
+        <nav class="route-keys" aria-label="Explore by question">
+          <button type="button" data-route="gesture">Gesture</button>
+          <button type="button" data-route="resonance">Resonance</button>
+          <button type="button" data-route="pitch">Pitch</button>
+          <button type="button" data-route="accounts">Authorship</button>
+        </nav>
+        <div aria-live="polite">
+          <h2 id="research-question"></h2>
+          <p id="field-reading"></p>
+          <a id="field-page">Read the field account</a>
+        </div>
+        <div class="result-switch" role="group" aria-label="How to find articles">
+          <button id="editorial" type="button">Selected readings</button>
+          <button id="matches-tab" type="button">Title matches</button>
+        </div>
+        <p id="query-caption"></p>
+        <ol id="findings" aria-label="Research results"></ol>
+        <a id="show-group" href="#atlas">Show articles on the map</a>
+      </aside>
+    </section>
+    <div class="field-notes">
+      <details id="model-note"><summary>About the model and its sources</summary>
+        <p>Gerhard Kubik recorded Chapinga’s playing in Munengole in 1965 and published his account in 1975. He describes Chapinga shortening the string against his thumb and varying the distance between the calabash and his chest. The two fundamental notes differed by roughly a whole tone. <a href="https://data.africamultiple.uni-bayreuth.de/amira/item/29532">AMIRA record</a> · <a href="https://journal.ru.ac.za/index.php/africanmusic/article/download/1618/754/756#page=2">Pages 99–101</a></p>
+        <p>We chose the model’s dimensions and colours, slowed the vibration and set the example pitches to 196 and 220 Hz. Moving the slider changes the balance of four harmonics. Chapinga’s recordings are identified in the publication as B 10095a and B 10095b. The sounds here come from oscillators in your browser.</p>
+        <p>The routes are editorial suggestions for review with musicians and collection partners. The journal preserves changing terminology and unequal degrees of attribution. Its titles appear as catalogued. Select <a href="#authorship">Authorship</a> to compare the accounts of performers, interviewers and researchers.</p>
+      </details>
+      <a href="#atlas-29532">Kubik’s article in the atlas</a>
+      <a href="#start">Mestre Nô’s archive in Salvador</a>
+    </div>
+    <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+      <div class="route-atlas" id="route-atlas" hidden>
+        <div><a id="current-question" href="#readings"></a> <span id="group-label"></span> <span id="matched-count" aria-live="polite"></span></div>
+        <div class="match-nav"><button type="button" id="prev-result">Previous</button><button type="button" id="next-result">Next</button><button type="button" id="end-route">Clear highlights</button></div>
+      </div>
+      <dialog id="flight-room" aria-label="Expanded article flight"></dialog>
+      <div class="instrument">
+        <div class="viewport">
+          <div class="atlas-head"><button type="button" id="expand-flight" hidden>Expand ↗</button><p class="folio">International Library of African Music</p><h2 id="atlas-title">Resonance atlas</h2><p id="expanded-title" aria-live="polite"></p></div>
+          <div class="scope-bar"><span class="scope-label"><i aria-hidden="true"></i><span id="scope-count">ILAM full-text map</span></span><div class="views" role="group" aria-label="View the article map as"><button type="button" data-view="flight" hidden>Flight</button><button type="button" data-view="relief" aria-pressed="true">Relief</button><button type="button" data-view="year" aria-pressed="false">Year</button><button type="button" data-view="flat" aria-pressed="false">Flat</button></div></div>
+          <div class="plot">
+            <canvas id="flight" hidden aria-hidden="true"></canvas>
+            <canvas id="flight-overlay" hidden tabindex="0" aria-label="Article flight. Drag to orbit, shift-drag to pan, pinch or use plus and minus to zoom. Arrow keys move the camera. Enter flies to the selected article. Zero returns to the overview."></canvas>
+            <canvas id="sky" tabindex="0" aria-label="Article landscape. Select a point to read. Drag to rotate, pinch to zoom or shift-drag to pan. Use plus and minus to zoom, arrow keys to pan and zero to reset."></canvas></div>
+          <div class="flight-key" hidden>
+            <span>1954 <i></i> 2023</span><span class="rank-key">8 nearest texts</span><span class="pair-key">Mutual neighbours</span>
+          </div>
+          <div class="scene-foot"><div class="zoom"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-level" aria-label="Zoom level">100%</output><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div><span class="gesture-hint">Drag to rotate · Click, then scroll to zoom</span><div class="orbit"><button type="button" id="turn-left" aria-label="Rotate left">↶</button><button type="button" id="turn-right" aria-label="Rotate right">↷</button><button type="button" id="reset-view">Reset</button></div></div>
+          <div class="journey" hidden>
+            <button type="button" id="fly-route">Fly a route</button>
+            <div class="journey-text">
+              <strong id="route-to"></strong>
+              <span id="route-step" aria-live="polite"></span>
+            </div>
+            <div id="route-control" hidden>
+              <button id="back-stop" type="button" aria-label="Previous article on flight">←</button>
+              <button id="forward-stop" type="button" aria-label="Next article on flight">→</button>
+              <button id="leave-route" type="button" aria-label="End flight">×</button>
+            </div>
+          </div>
+        </div>
+        <aside class="reader" aria-label="Selected article">
+          <label for="find-article">Find an article</label><input type="search" id="find-article" placeholder="Search titles or years…" autocomplete="off" aria-controls="matches">
+          <div id="matches" hidden></div>
+          <div class="readout" aria-live="polite"><p class="year" id="record-year"></p><h2 id="record-title"></h2></div>
+          <div class="record-actions"><a id="record-url" href="https://data.africamultiple.uni-bayreuth.de/s/amira/page/home">AMIRA record ↗</a><button type="button" id="focus-article">Zoom to article</button><a id="story-link" href="#instrument-1" hidden>Read this stop</a></div>
+          <h3 class="near-title">Nearest full texts</h3>
+          <ol id="neighbours"></ol><button type="button" class="text-button" id="more-neighbours">Show all neighbours</button>
+          <div class="locator" hidden>
+            <div><h3>Route overview</h3><span id="route-length"></span></div>
+            <canvas id="navigator" role="img" aria-label="Overview of the article map with the selected article and its route"></canvas>
+          </div>
+        </aside>
+      </div>
+      <div class="under-atlas"><div class="trail"><strong>Your trail</strong><div id="trail"></div></div><details class="map-note"><summary>How to read the atlas</summary><p>Each light is one article. In Flight, click a light to move towards it. Drag to orbit, hold Shift and drag to pan, or pinch to zoom. For wheel zoom, click the map first. Press 0 to return to the overview. In Flight, the year of publication sets its height and colour. Thin lines connect pairs that each rank the other among their eight nearest texts. The eight gold lines lead to the selected text’s own neighbours. Numbers refer to the list beside the map. The map places texts with similar language near one another. In Relief, ridges rise where the projection packs more articles together. Year uses height for the article’s year. Flat shows the projection alone.</p><p>Turquoise rings mark the articles you brought from a question above. In Relief, Year and Flat, gold threads mark the first five full-text neighbours. The reading panel lists all eight in rank order. The ranking compares the full texts before they are projected onto the map. The closest point on screen can have a different rank. The coral thread follows your own selections.</p><p>The overview beside the reading list shows the whole map from above. Its gold marker is your selection. Use Route beside a search result to fly there from your selection. The blue path takes the fewest steps along the eight-neighbour lists, following links in either direction. A reverse step means the new article lists the one you just left. Textual similarity alone cannot establish influence, collaboration or a shared musical tradition.</p><p id="atlas-provenance"></p></details></div>
+      <noscript>The atlas needs JavaScript. The collection photograph and linked sources are available below.</noscript>
+    </section>
+    <section id="listening" class="listening" aria-labelledby="score-title">
+      <div class="score-intro"><p class="folio">Listening desk</p><h2 id="score-title">A duet of words</h2><p>Hear how often two words appear in the journal <em>African Music</em>. Higher tones mean more mentions per 10,000 words. The graph reflects what authors wrote and which issues we could map.</p>
+        <div class="selectors"><label><i class="swatch first"></i>First voice<select id="term-a"></select></label><label><i class="swatch second"></i>Second voice<select id="term-b"></select></label></div>
+        <button id="play-score" type="button">Play the duet</button><p id="sound-status" role="status"></p>
+      </div>
+      <div class="score-sheet"><div class="score-caption"><strong>Word frequency</strong><span>per 10,000 words</span></div><canvas id="score-chart" role="img" aria-label="Word frequencies across decades. Select a decade below to read both rates."></canvas><div id="decades" role="group" aria-label="Inspect a decade"></div><p id="score-reading"></p><details><summary>How the score works</summary><p>Each decade pools the available article texts and counts each spelling separately. The two voices use the same pitch scale. Each pair starts with the first word, followed by the second. A zero rate produces a rest. The tones are synthesised from the word counts. The first and last decades cover part of the decade.</p></details></div>
+    </section>
+    <section class="spread" id="start" aria-labelledby="heading">
+      <div class="copy">
+        <p class="folio" id="folio">Salvador, Bahia <span>/</span> Photograph</p>
+        <h2 id="heading" tabindex="-1">Follow the bow.</h2>
+        <p class="lead" id="narrative">Mestre Nô plays the berimbau in this photograph from his personal archive. Follow his work as a teacher in Salvador, or compare what a photograph and a field report can tell us about two musicians’ techniques.</p>
+        <div id="evidence" hidden>
+          <details id="reason"><summary>Why this connection?</summary><p id="basis"></p></details>
+          <div class="citations" id="citations"></div>
+        </div>
+        <div class="choices" id="choices">
+          <h2>Where does your eye go?</h2>
+          <a class="choice" href="#instrument-1"><span><strong>The instrument</strong><small>What can we tell from a photograph?</small></span><b aria-hidden="true">↗</b></a>
+          <a class="choice" href="#teacher-1"><span><strong>The teacher</strong><small>How did Mestre Nô address his students?</small></span><b aria-hidden="true">↗</b></a>
+        </div>
+        <nav class="steps" id="steps" aria-label="Story navigation" hidden>
+          <a id="next" class="next" href="#start"></a><a id="previous" href="#start"></a>
+        </nav>
+      </div>
+      <figure id="plate">
+        <div class="mount">
+          <div class="mount-top"><span id="plate-label">Collection photograph</span><span class="plate-number" id="plate-number">Fig. 1</span></div>
+          <div class="image-bed" id="image-bed">
+            <div class="print"><img src="mestre-no.webp" id="scan" alt="Mestre Nô in profile, facing the raised bow of his berimbau."></div>
+          </div>
+          <div id="study" hidden>
+            <canvas id="waves" width="660" height="370" role="img" aria-label="A diagram of vibration along a string held at both ends."></canvas>
+            <div class="mode-control" id="modes" aria-label="String diagram settings" role="group"></div>
+          </div>
+          <div class="mount-bottom"><span class="rule"></span><span id="plate-tag">Acervo Pessoal de Mestre Nô</span></div>
+        </div>
+        <figcaption><span id="caption">Mestre Nô tocando berimbau</span><a id="plate-source" href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/10207">AMIRA record ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="map" aria-labelledby="map-title">
+      <div><h2 id="map-title">The two paths</h2><p>Choose any stop.</p></div>
+      <div class="routes">
+        <a class="root-stop stop" href="#start" aria-current="step">The photograph</a>
+        <div class="tracks">
+          <div class="track"><span class="route-name">Instrument</span><a class="stop" href="#instrument-1">A player's hands</a><a class="stop" href="#instrument-2">Two sisters</a></div>
+          <div class="track"><span class="route-name">Teacher</span><a class="stop" href="#teacher-1">A letter</a><a class="stop" href="#teacher-2">A list from 1987</a></div>
+        </div>
+      </div>
+    </section>
+    <details id="sources" class="sources"><summary>Sources &amp; credits</summary>
+      <p>The atlas draws on 657 mapped articles in <em>African Music</em>. The two guided paths from Salvador draw on five public AMIRA records. The bow study adds selected articles from the same journal. These paths are editorial proposals for discussion with the Rhodes and Bahia teams. The map uses the 26 November 2026 snapshot. The additional reading notes draw on the 25 December 2026 AMIRA snapshot and the cited journal pages.</p>
+      <h3>Mestre Nô’s personal archive</h3>
+      <p>Scans from Museu Afro-Digital, Universidade Federal da Bahia. AMIRA lists <a href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/214">de Oliveira, Norival Moreira</a> as owner. All three images are reproduced under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <ul lang="pt"><li><a href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/10207">Mestre Nô tocando berimbau</a></li><li><a href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/10190">Carta do Mestre No enviada para os seus alunos</a></li><li><a href="https://data.africamultiple.uni-bayreuth.de/s/amira/item/10193">Lista de Crianças batizadas na capoeira Angola pelo Mestre No no ano de 1987</a></li></ul>
+      <h3><em>African Music</em></h3>
+      <ul><li><a href="https://data.africamultiple.uni-bayreuth.de/amira/item/29532">Musical bows in south-western Angola, 1965</a> (1975). <a href="https://journal.ru.ac.za/index.php/africanmusic/article/download/1618/754/756#page=2">Kubik’s account, pp. 99–101</a>.</li><li><a href="https://data.africamultiple.uni-bayreuth.de/amira/item/31068">Umakhweyane: A Musical bow and its contribution to Zulu music</a> (2007). <a href="https://journal.ru.ac.za/index.php/africanmusic/article/download/1712/829#page=22">Dargie’s recording list, p. 81</a>.</li></ul>
+    </details>
+    <noscript>The interactive routes need JavaScript. The photograph and the sources above are available here.</noscript>
+  </main>
+  <footer><span>Africa Re:Membered · Working exhibit</span><a href="https://data.africamultiple.uni-bayreuth.de/s/amira/page/home">Explore AMIRA ↗</a></footer>
+</body>
+</html>

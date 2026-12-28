@@ -1,0 +1,10 @@
+<?php
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
+?>
+<section data-ar="listening" class="listening" aria-labelledby="<?= $prefix ?>score-title">
+      <div class="score-intro"><p class="folio"><?= $this->escapeHtml($this->translate('Listening desk')) ?></p><h2 data-ar="score-title" id="<?= $prefix ?>score-title"><?= $this->escapeHtml($this->translate('A duet of words')) ?></h2><p><?= $this->escapeHtml($this->translate('Hear how often two words appear in the journal African Music. Higher tones mean more mentions per 10,000 words. The graph reflects what authors wrote and which issues we could map.')) ?></p>
+        <div class="selectors"><label><i class="swatch first"></i><?= $this->escapeHtml($this->translate('First voice')) ?><select data-ar="term-a"></select></label><label><i class="swatch second"></i><?= $this->escapeHtml($this->translate('Second voice')) ?><select data-ar="term-b"></select></label></div>
+        <button data-ar="play-score" type="button"><?= $this->escapeHtml($this->translate('Play the duet')) ?></button><p data-ar="sound-status" role="status"></p>
+      </div>
+      <div class="score-sheet"><div class="score-caption"><strong><?= $this->escapeHtml($this->translate('Word frequency')) ?></strong><span><?= $this->escapeHtml($this->translate('per 10,000 words')) ?></span></div><canvas data-ar="score-chart" role="img" aria-label="<?= $this->escapeHtmlAttr($this->translate('Word frequencies across decades. Select a decade below to read both rates.')) ?>"></canvas><div data-ar="decades" role="group" aria-label="<?= $this->escapeHtmlAttr($this->translate('Inspect a decade')) ?>"></div><p data-ar="score-reading"></p><details><summary><?= $this->escapeHtml($this->translate('How the score works')) ?></summary><p><?= $this->escapeHtml($this->translate('Each decade pools the available article texts and counts each spelling separately. The two voices use the same pitch scale. Each pair starts with the first word, followed by the second. A zero rate produces a rest. The tones are synthesised from the word counts. The first and last decades cover part of the decade.')) ?></p></details></div>
+    </section>

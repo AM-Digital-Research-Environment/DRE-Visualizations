@@ -6,6 +6,7 @@ require dirname(__DIR__, 2) . '/Module.php';
 
 use DreVisualizations\Precompute\{SnapshotStore, SnapshotPublisher, JsonArtifactWriter};
 use DreVisualizations\Controller\Site\DataController;
+use DreVisualizations\Site\BlockLayout\AfricaRemembered;
 use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
 
 $root = sys_get_temp_dir() . '/dre-core-' . bin2hex(random_bytes(6));
@@ -56,6 +57,20 @@ $request = static function (string $path) use ($controller): Laminas\Http\Respon
     return $controller->indexAction();
 };
 try {
+    $defaults = AfricaRemembered::settings([]);
+    verify($defaults['atlas'] && $defaults['bow'] && $defaults['listening'] && $defaults['paths'],
+        'The editor defaults to the complete experience');
+    foreach (['atlas', 'bow', 'listening', 'paths'] as $enabled) {
+        $parts = ['atlas' => '0', 'bow' => '0', 'listening' => '0', 'paths' => '0'];
+        $parts[$enabled] = '1';
+        $only = AfricaRemembered::settings($parts);
+        verify(array_keys(array_filter(array_intersect_key($only, $parts))) === [$enabled],
+            'The editor can enable just ' . $enabled);
+    }
+    $options = AfricaRemembered::settings(['first' => '-3', 'view' => 'untrusted', 'set' => ['foo']]);
+    verify($options['first'] === '' && $options['view'] === 'flight' && $options['set'] === '',
+        'Invalid record, view and set values fall back safely');
+
     $source = $request('source.json');
     verify($source->getStatusCode() === 200 && isset(json_decode($source->getContent(), true)['revision']), 'Source endpoint exposes the canonical revision');
     $publish = static function () use ($root): array {

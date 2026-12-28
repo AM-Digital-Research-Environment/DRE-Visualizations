@@ -46,6 +46,15 @@ final class BlockRegistry
      *               no $block.
      */
     public const BLOCKS = [
+        'africa-remembered' => [
+            'invokable'   => 'dreAfricaRemembered',
+            'class'       => BlockLayout\AfricaRemembered::class,
+            'label'       => 'Africa Re:Membered', // @translate
+            'description' => null,
+            'plan'        => 'remembered',
+            'data'        => null,
+            'embed'       => null,
+        ],
         'collection-dashboard' => [
             'invokable'   => 'dreCollectionDashboard',
             'class'       => BlockLayout\CollectionDashboard::class,

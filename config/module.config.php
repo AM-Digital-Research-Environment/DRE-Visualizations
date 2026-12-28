@@ -38,6 +38,7 @@ return [
             'dreCompareGenres' => Site\BlockLayout\CompareGenres::class,
             'dreNetworkExplorer' => Site\BlockLayout\NetworkExplorer::class,
             'dreWhatsNew' => Site\BlockLayout\WhatsNew::class,
+            'dreAfricaRemembered' => Site\BlockLayout\AfricaRemembered::class,
             'drePhotoBrowse' => Site\BlockLayout\PhotoBrowse::class,
             'dreFeaturedCollections' => Site\BlockLayout\FeaturedCollections::class,
             'dreSemanticMap' => Site\BlockLayout\SemanticMap::class,

@@ -1,0 +1,53 @@
+<?php
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
+?>
+<section class="atlas" data-ar="atlas" aria-labelledby="<?= $prefix ?>atlas-title">
+      <div class="route-atlas" data-ar="route-atlas" hidden>
+        <div><a data-ar="current-question" href="#readings"></a> <span data-ar="group-label"></span> <span data-ar="matched-count" aria-live="polite"></span></div>
+        <div class="match-nav"><button type="button" data-ar="prev-result"><?= $this->escapeHtml($this->translate('Previous')) ?></button><button type="button" data-ar="next-result"><?= $this->escapeHtml($this->translate('Next')) ?></button><button type="button" data-ar="end-route"><?= $this->escapeHtml($this->translate('Clear highlights')) ?></button></div>
+      </div>
+      <dialog data-ar="flight-room" aria-label="<?= $this->escapeHtmlAttr($this->translate('Expanded article flight')) ?>"></dialog>
+      <div class="instrument">
+        <div class="viewport">
+          <div class="atlas-head"><button type="button" data-ar="expand-flight" hidden><?= $this->escapeHtml($this->translate('Expand ↗')) ?></button><p class="folio"><?= $this->escapeHtml($title) ?></p><h2 data-ar="atlas-title" id="<?= $prefix ?>atlas-title"><?= $this->escapeHtml($this->translate('Resonance atlas')) ?></h2><p data-ar="expanded-title" aria-live="polite"></p></div>
+          <div class="scope-bar"><span class="scope-label"><i aria-hidden="true"></i><span data-ar="scope-count"></span></span><div class="views" role="group" aria-label="<?= $this->escapeHtmlAttr($this->translate('View the record map as')) ?>"><button type="button" data-view="flight" hidden><?= $this->escapeHtml($this->translate('Flight')) ?></button><button type="button" data-view="relief" aria-pressed="true"><?= $this->escapeHtml($this->translate('Relief')) ?></button><button type="button" data-view="year" aria-pressed="false"><?= $this->escapeHtml($this->translate('Year')) ?></button><button type="button" data-view="flat" aria-pressed="false"><?= $this->escapeHtml($this->translate('Flat')) ?></button></div></div>
+          <div class="plot">
+            <canvas data-ar="flight" hidden aria-hidden="true"></canvas>
+            <canvas data-ar="flight-overlay" hidden tabindex="0" aria-label="<?= $this->escapeHtmlAttr($this->translate('Record flight. Drag to orbit, shift-drag to pan, pinch or use plus and minus to zoom. Arrow keys move the camera. Enter flies to the selected record. Zero returns to the overview.')) ?>"></canvas>
+            <canvas data-ar="sky" tabindex="0" aria-label="<?= $this->escapeHtmlAttr($this->translate('Article landscape. Select a point to read. Drag to rotate, pinch to zoom or shift-drag to pan. Use plus and minus to zoom, arrow keys to pan and zero to reset.')) ?>"></canvas></div>
+          <div class="flight-key" hidden>
+            <span><span data-ar="min-date"></span><i></i><span data-ar="max-date"></span></span><span class="rank-key"><?= $this->escapeHtml($this->translate('Nearest records')) ?></span><span class="pair-key"><?= $this->escapeHtml($this->translate('Mutual neighbours')) ?></span>
+          </div>
+          <div class="scene-foot"><div class="zoom"><button type="button" data-ar="zoom-out" aria-label="<?= $this->escapeHtmlAttr($this->translate('Zoom out')) ?>">−</button><output data-ar="zoom-level" aria-label="<?= $this->escapeHtmlAttr($this->translate('Zoom level')) ?>">100%</output><button type="button" data-ar="zoom-in" aria-label="<?= $this->escapeHtmlAttr($this->translate('Zoom in')) ?>">+</button></div><span class="gesture-hint"><?= $this->escapeHtml($this->translate('Drag to rotate · Click, then scroll to zoom')) ?></span><div class="orbit"><button type="button" data-ar="turn-left" aria-label="<?= $this->escapeHtmlAttr($this->translate('Rotate left')) ?>">↶</button><button type="button" data-ar="turn-right" aria-label="<?= $this->escapeHtmlAttr($this->translate('Rotate right')) ?>">↷</button><button type="button" data-ar="reset-view"><?= $this->escapeHtml($this->translate('Reset')) ?></button></div></div>
+          <div class="journey" hidden>
+            <button type="button" data-ar="fly-route"><?= $this->escapeHtml($this->translate('Fly a route')) ?></button>
+            <div class="journey-text">
+              <strong data-ar="route-to"></strong>
+              <span data-ar="route-step" aria-live="polite"></span>
+            </div>
+            <div data-ar="route-control" hidden>
+              <button data-ar="back-stop" type="button" aria-label="<?= $this->escapeHtmlAttr($this->translate('Previous record on flight')) ?>">←</button>
+              <button data-ar="forward-stop" type="button" aria-label="<?= $this->escapeHtmlAttr($this->translate('Next record on flight')) ?>">→</button>
+              <button data-ar="leave-route" type="button" aria-label="<?= $this->escapeHtmlAttr($this->translate('End flight')) ?>">×</button>
+            </div>
+          </div>
+        </div>
+        <aside class="reader" aria-label="<?= $this->escapeHtmlAttr($this->translate('Selected record')) ?>">
+          <label for="<?= $prefix ?>find-article"><?= $this->escapeHtml($this->translate('Find a record')) ?></label><input type="search" data-ar="find-article" id="<?= $prefix ?>find-article" placeholder="<?= $this->escapeHtmlAttr($this->translate('Search titles or years…')) ?>" autocomplete="off" aria-controls="<?= $prefix ?>matches">
+          <div data-ar="matches" id="<?= $prefix ?>matches" hidden></div>
+          <div class="readout" aria-live="polite"><p class="year" data-ar="record-year"></p><h2 data-ar="record-title"></h2></div>
+          <div class="record-actions"><a data-ar="record-url" ><?= $this->escapeHtml($this->translate('View record ↗')) ?></a><button type="button" data-ar="focus-article"><?= $this->escapeHtml($this->translate('Zoom to record')) ?></button><a data-ar="story-link" href="#instrument-1" hidden><?= $this->escapeHtml($this->translate('Read this stop')) ?></a></div>
+          <h3 class="near-title"><?= $this->escapeHtml($this->translate('Nearest records')) ?></h3>
+          <ol data-ar="neighbours"></ol><button type="button" class="text-button" data-ar="more-neighbours"><?= $this->escapeHtml($this->translate('Show all neighbours')) ?></button>
+          <div class="locator" hidden>
+            <div><h3><?= $this->escapeHtml($this->translate('Route overview')) ?></h3><span data-ar="route-length"></span></div>
+            <canvas data-ar="navigator" role="img" aria-label="<?= $this->escapeHtmlAttr($this->translate('Overview of the record map with the selected record and its route')) ?>"></canvas>
+          </div>
+        </aside>
+      </div>
+      <div class="under-atlas"><div class="trail"><strong><?= $this->escapeHtml($this->translate('Your trail')) ?></strong><div data-ar="trail"></div></div><details class="map-note"><summary><?= $this->escapeHtml($this->translate('How to read the atlas')) ?></summary><p><?= $this->escapeHtml($this->translate('Each light represents a record. In Flight, click a light to fly towards it. Drag to turn, Shift-drag to pan and pinch to zoom. Click the map before using the wheel. Press 0 for the overview.')) ?></p>
+          <p><?= $this->escapeHtml($this->translate('Height and colour in Flight show publication or record year. Undated records sit at the middle level. Relief shows the density of projected records. Year uses height for dates. Flat shows the projection alone.')) ?></p>
+          <p><?= $this->escapeHtml($this->translate('Thin lines connect mutual neighbours. Gold links follow the selected record’s ranked neighbours. The closest point on screen can have a different rank. The coral line follows your selections.')) ?></p>
+          <p><?= $this->escapeHtml($this->translate('Choose Route beside a search result to take a shortest path along the available links in either direction. A reverse step means the new record lists the previous one. Similarity alone cannot establish influence, collaboration or a shared tradition.')) ?></p><p data-ar="atlas-provenance"></p></details></div>
+
+    </section>

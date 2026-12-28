@@ -1,0 +1,68 @@
+<?php
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
+?>
+<section data-ar="bow" aria-labelledby="<?= $prefix ?>bow-title">
+      <div class="studio">
+        <div class="studio-text">
+          <h2 data-ar="bow-title" id="<?= $prefix ?>bow-title"><?= $this->escapeHtml($this->translate('Chapinga’s bow')) ?></h2>
+          <p><?= $this->escapeHtml($this->translate('Munengole, Angola · 15 July 1965')) ?></p>
+          <p><?= $this->escapeHtml($this->translate('Select a label to hear a test tone and explore the mbulumbumba as Gerhard Kubik described Chapinga playing it in 1975.')) ?></p>
+        </div>
+        <div data-ar="object">
+          <canvas data-ar="model" tabindex="0" aria-label="<?= $this->escapeHtmlAttr($this->translate('Model of a mbulumbumba. Use arrow keys to turn, plus and minus to zoom, and Space to strike the string. The same choices appear in the controls.')) ?>"></canvas>
+          <img data-ar="still" src="<?= $this->escapeHtmlAttr($this->assetUrl('bow-still.png', 'DreVisualizations')) ?>"  hidden alt="<?= $this->escapeHtmlAttr($this->translate('A curved wooden stave and taut string joined by a cord to a hollow calabash.')) ?>">
+          <button class="hot" data-ar="string-pin" data-route="gesture" type="button"><?= $this->escapeHtml($this->translate('String')) ?></button>
+          <button class="hot" data-ar="gourd-pin" data-route="resonance" type="button"><?= $this->escapeHtml($this->translate('Calabash')) ?></button>
+          <button class="hot" data-ar="stop-pin" data-route="pitch" type="button"><?= $this->escapeHtml($this->translate('Finger stop')) ?></button>
+        </div>
+        <div class="base">
+          <span data-ar="orientation"><?= $this->escapeHtml($this->translate('Drag to turn the bow')) ?></span>
+          <div class="tools" role="group" aria-label="<?= $this->escapeHtmlAttr($this->translate('Bow view')) ?>">
+            <button data-ar="far" aria-label="<?= $this->escapeHtmlAttr($this->translate('Zoom out on the bow')) ?>" type="button">−</button>
+            <button data-ar="home-bow" type="button"><?= $this->escapeHtml($this->translate('Reset view')) ?></button>
+            <button data-ar="near" aria-label="<?= $this->escapeHtmlAttr($this->translate('Zoom in on the bow')) ?>" type="button">+</button>
+          </div>
+        </div>
+        <div class="sound-strip">
+          <div class="sound-settings">
+            <fieldset><legend><?= $this->escapeHtml($this->translate('Vibrating string')) ?></legend>
+              <div class="toggle"><button data-ar="open-string" type="button" aria-pressed="true"><?= $this->escapeHtml($this->translate('Open')) ?></button><button data-ar="stop-string" type="button" aria-pressed="false"><?= $this->escapeHtml($this->translate('Stopped')) ?></button></div>
+            </fieldset>
+            <div class="gap"><label for="<?= $prefix ?>distance"><?= $this->escapeHtml($this->translate('Calabash position')) ?></label>
+              <input data-ar="distance" id="<?= $prefix ?>distance" type="range" min="0" max="100" step="1" value="34">
+              <div class="ends"><span><?= $this->escapeHtml($this->translate('Near chest')) ?></span><span><?= $this->escapeHtml($this->translate('Further away')) ?></span></div>
+            </div>
+            <div><button data-ar="strike" type="button"><?= $this->escapeHtml($this->translate('Strike string')) ?></button><output data-ar="physics"></output></div>
+          </div>
+          <p><?= $this->escapeHtml($this->translate('These are synthesised test tones. The model illustrates Kubik’s written account.')) ?> <a href="#model-note"><?= $this->escapeHtml($this->translate('How it works')) ?></a></p>
+          <a data-ar="mobile-result" href="#readings"></a>
+        </div>
+      </div>
+      <aside class="inquiry" data-ar="readings" aria-labelledby="<?= $prefix ?>research-question">
+        <nav class="route-keys" aria-label="<?= $this->escapeHtmlAttr($this->translate('Explore by question')) ?>">
+          <button type="button" data-route="gesture"><?= $this->escapeHtml($this->translate('Gesture')) ?></button>
+          <button type="button" data-route="resonance"><?= $this->escapeHtml($this->translate('Resonance')) ?></button>
+          <button type="button" data-route="pitch"><?= $this->escapeHtml($this->translate('Pitch')) ?></button>
+          <button type="button" data-route="accounts"><?= $this->escapeHtml($this->translate('Authorship')) ?></button>
+        </nav>
+        <div aria-live="polite">
+          <h2 data-ar="research-question" id="<?= $prefix ?>research-question"></h2>
+          <p data-ar="field-reading"></p>
+          <a data-ar="field-page"><?= $this->escapeHtml($this->translate('Read the field account')) ?></a>
+        </div>
+        <div class="result-switch" role="group" aria-label="<?= $this->escapeHtmlAttr($this->translate('How to find articles')) ?>">
+          <button data-ar="editorial" type="button"><?= $this->escapeHtml($this->translate('Selected readings')) ?></button>
+          <button data-ar="matches-tab" type="button"><?= $this->escapeHtml($this->translate('Title matches')) ?></button>
+        </div>
+        <p data-ar="query-caption"></p>
+        <ol data-ar="findings" aria-label="<?= $this->escapeHtmlAttr($this->translate('Research results')) ?>"></ol>
+        <a data-ar="show-group" href="#atlas"><?= $this->escapeHtml($this->translate('Show articles on the map')) ?></a>
+      </aside>
+    </section>
+    <div class="field-notes">
+      <details data-ar="model-note"><summary><?= $this->escapeHtml($this->translate('About the model and its sources')) ?></summary>
+        <p><?= $this->escapeHtml($this->translate('Gerhard Kubik recorded Chapinga’s playing in Munengole in 1965 and published his account in 1975. He describes Chapinga shortening the string against his thumb and varying the distance between the calabash and his chest. The two fundamental notes differed by roughly a whole tone.')) ?> <a href="https://data.africamultiple.uni-bayreuth.de/amira/item/29532"><?= $this->escapeHtml($this->translate('AMIRA record')) ?></a> · <a href="https://journal.ru.ac.za/index.php/africanmusic/article/download/1618/754/756#page=2"><?= $this->escapeHtml($this->translate('Pages 99–101')) ?></a></p>
+        <p><?= $this->escapeHtml($this->translate('We chose the model’s dimensions and colours, slowed the vibration and set the example pitches to 196 and 220 Hz. Moving the slider changes the balance of four harmonics. Chapinga’s recordings are identified in the publication as B 10095a and B 10095b. The sounds here come from oscillators in your browser.')) ?></p>
+        <p><?= $this->escapeHtml($this->translate('The routes are editorial suggestions for review with musicians and collection partners. The journal preserves changing terminology and unequal degrees of attribution. Its titles appear as catalogued. Select Authorship to compare the accounts of performers, interviewers and researchers.')) ?></p>
+      </details>
+    </div>

@@ -1,0 +1,29 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var string $plan
+ * @var array $options
+ * @var array $config
+ * @var string $title
+ */
+use DreVisualizations\View\Helper\DashboardAssets;
+
+$this->dashboardAssets(['plan' => $plan]);
+$prefix = 'rv-ar-' . bin2hex(random_bytes(6)) . '-';
+?>
+<div class="resource-vis-block rv-remembered">
+    <?= $this->partial('common/block-layout/partials/async-surface', [
+        'class' => 'rv-remembered-loader',
+    ]) ?>
+    <script type="application/json" class="rv-remembered-data"><?= DashboardAssets::scriptJson($config) ?></script>
+    <div class="rv-ar" hidden>
+        <?php foreach (['atlas', 'bow', 'listening', 'paths'] as $part): ?>
+            <?php if (!$options[$part]) continue; ?>
+            <?php if ($part === 'atlas' && !$config['atlas']): ?>
+                <p class="rv-no-data"><?= $this->escapeHtml($this->translate('The atlas has no published map for this collection.')) ?></p>
+            <?php else: ?>
+                <?= $this->partial('common/block-layout/partials/remembered-' . $part, compact('prefix', 'title')) ?>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
+</div>

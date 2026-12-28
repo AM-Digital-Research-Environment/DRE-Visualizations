@@ -34,6 +34,7 @@ const inActions = process.env.GITHUB_ACTIONS === 'true';
 
 /** How THIRD_PARTY_NOTICES names a package in its heading, where it names one with a version. */
 const NOTICE_LABELS = {
+  three: 'Three.js',
   echarts: 'Apache ECharts',
   'echarts-wordcloud': 'echarts-wordcloud',
   'maplibre-gl': 'MapLibre GL JS',
