@@ -14,8 +14,11 @@
     // give the overview its structure without inventing clusters or edges.
     const gl = get('flight');
     const canvas = get('flight-overlay');
-    if (!T || !gl.getContext('webgl2', { alpha: true, antialias: true })) return null;
-    const renderer = new T.WebGLRenderer({ canvas: gl, antialias: true, alpha: true });
+    // The cloud stays on its canvas once it is on screen: Firefox prints a copy
+    // of the page, and found nothing there to copy.
+    const surface = { alpha: true, antialias: true, preserveDrawingBuffer: true };
+    if (!T || !gl.getContext('webgl2', surface)) return null;
+    const renderer = new T.WebGLRenderer({ canvas: gl, ...surface });
     const brush = canvas.getContext('2d');
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(42, 1, .2, 650);

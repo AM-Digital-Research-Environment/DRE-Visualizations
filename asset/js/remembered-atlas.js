@@ -47,6 +47,13 @@
       updateRoute();
       expand.focus({ preventScroll: true });
     };
+    // Paper has no window to fill: the expanded panel prints in its place on the page.
+    window.addEventListener('beforeprint', () => { if (room.open) root.querySelector('.instrument').prepend(panel); });
+    window.addEventListener('afterprint', () => {
+      if (!room.open) return;
+      room.append(panel);
+      get('flight-overlay').focus({ preventScroll: true });
+    });
     const flightButton = root.querySelector('[data-view="flight"]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     function report(zoom, max = 5) {
@@ -285,11 +292,13 @@
       const visible = expanded ? neighbours : neighbours.slice(0, 3);
       get('neighbours').replaceChildren(...visible.map(article => {
         const row = document.createElement('li');
-        row.append(button(article.title, () => {
+        const name = button(article.title, () => {
           choose(article.id);
           get('record-title').focus({ preventScroll: true });
           if (scene === flight && window.innerWidth <= 660) get('atlas').scrollIntoView();
-        }));
+        });
+        name.setAttribute('data-print', '');   // it names a number on the atlas: it prints
+        row.append(name);
         return row;
       }));
       get('neighbours').scrollTop = 0;
@@ -325,6 +334,7 @@
           choose(entry);
         });
         crumb.title = article.title;
+        crumb.setAttribute('data-print', '');   // it names a stop on the trail: it prints
         if (index === trail.length - 1) crumb.setAttribute('aria-current', 'step');
         if (i > 0) crumbs.push(' › ');
         crumbs.push(crumb);

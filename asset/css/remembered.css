@@ -169,3 +169,17 @@ body {
     .rv-ar .sound-settings { grid-template-columns: minmax(0,1fr); }
     .rv-ar .toggle { justify-content: flex-start; }
 }
+@media print {
+    /* These panels are drawn in light, and browsers leave their dark ground out
+       by default: on white, most of it was too pale to read. */
+    .rv-ar :is(.viewport,.studio,.mount) { print-color-adjust: exact; break-inside: avoid; }
+    /* A panel that goes to the next sheet whole left its empty frame on this one. */
+    .rv-ar :is(.instrument,[data-ar=bow],.listening,.spread) { border-color: transparent; }
+    /* The key to the two lines of the score is a background too. */
+    .rv-ar .swatch { print-color-adjust: exact; }
+    /* Empty by then: what it holds prints in its place (remembered-atlas.js). It
+       would cover every sheet. */
+    .rv-ar [data-ar=flight-room] { display: none; }
+    /* The names of the numbers on the atlas: paper has no box to scroll in. */
+    .rv-ar [data-ar=neighbours] { max-height: none; overflow: visible; }
+}

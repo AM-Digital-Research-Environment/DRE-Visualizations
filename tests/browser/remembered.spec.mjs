@@ -17,34 +17,33 @@ const STILL = '/asset/bow-still.png';
 async function open(page, { theme = 'light', state = 'ready' } = {}) {
   const requests = [];
   page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+  // What a canvas holds: the share of its pixels that are painted, and a fingerprint of which.
+  await page.addInitScript(() => {
+    window.readCanvas = (name) => {
+      const drawn = document.querySelector(`[data-ar="${name}"]`);
+      const copy = Object.assign(document.createElement('canvas'), { width: drawn.width, height: drawn.height });
+      const brush = copy.getContext('2d');
+      brush.drawImage(drawn, 0, 0);
+      const { data } = brush.getImageData(0, 0, copy.width, copy.height);
+      let painted = 0;
+      let shape = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (!data[i]) continue;
+        painted++;
+        shape = (Math.imul(shape, 31) + i) | 0;
+      }
+      return { painted: painted / (copy.width * copy.height), shape };
+    };
+  });
   await page.goto(`/fixture/africa-remembered?theme=${theme}`);
   await expect(page.locator('.rv-remembered-loader')).toHaveAttribute('data-state', state);
   return { part: (name) => page.locator(`[data-ar="${name}"]`), requests };
 }
 
-/**
- * Press a control and read the canvas it redraws: the share of its pixels that
- * are painted, and a fingerprint of which. Read within the frame that draws,
- * since a WebGL canvas may be cleared once that frame is shown.
- */
+/** Press a control and read the canvas it redraws, in the frame that draws it. */
 const press = (page, control, canvas) => page.evaluate(([button, name]) => new Promise((resolve) => {
-  const part = (key) => document.querySelector(`[data-ar="${key}"]`);
-  part(button).click();
-  requestAnimationFrame(() => {
-    const drawn = part(name);
-    const copy = Object.assign(document.createElement('canvas'), { width: drawn.width, height: drawn.height });
-    const brush = copy.getContext('2d');
-    brush.drawImage(drawn, 0, 0);
-    const { data } = brush.getImageData(0, 0, copy.width, copy.height);
-    let painted = 0;
-    let shape = 0;
-    for (let i = 3; i < data.length; i += 4) {
-      if (!data[i]) continue;
-      painted++;
-      shape = (Math.imul(shape, 31) + i) | 0;
-    }
-    resolve({ painted: painted / (copy.width * copy.height), shape });
-  });
+  document.querySelector(`[data-ar="${button}"]`).click();
+  requestAnimationFrame(() => { resolve(window.readCanvas(name)); });
 }), [control, canvas]);
 
 test('the flight and the bow are drawn in 3D from one Three.js file, and turn', async ({ page }) => {
@@ -202,6 +201,60 @@ test('the flight fills the window, and Escape puts it back', async ({ page }) =>
   await expect(page.locator('.instrument > .viewport')).toBeVisible();
   await expect(expand).toHaveText('Expand ↗');
   await expect(expand).toBeFocused();
+});
+
+/** Turn the page to paper and back, as the browser does around a print. */
+async function paper(page, on) {
+  if (!on) await page.emulateMedia({ media: null });
+  await page.evaluate((name) => { window.dispatchEvent(new Event(name)); }, on ? 'beforeprint' : 'afterprint');
+  if (on) await page.emulateMedia({ media: 'print' });
+}
+
+test('on paper the flight keeps its cloud, and its numbers their names', async ({ page }) => {
+  const { part } = await open(page);
+  // DRE-theme's print sheet hides every button but those whose label is content.
+  await page.addStyleTag({ content: '@media print { button:not([data-print]) { display: none !important; } }' });
+  await part('more-neighbours').click();
+  // Firefox prints a copy of the page, long after the frame that drew the cloud.
+  await page.waitForTimeout(200);
+  expect((await page.evaluate(() => window.readCanvas('flight'))).painted).toBeGreaterThan(0.02);
+
+  await paper(page, true);
+  await expect(part('neighbours').getByRole('button')).toHaveCount(8);
+  await expect(part('trail').getByRole('button')).toHaveCount(1);
+  await expect(part('neighbours')).toHaveCSS('overflow', 'visible');
+  await expect(part('neighbours')).toHaveCSS('max-height', 'none');
+});
+
+test('an expanded flight prints in its place, then fills the window again', async ({ page }) => {
+  const { part } = await open(page);
+  const inPlace = page.locator('.instrument > .viewport');
+  await part('expand-flight').click();
+  await expect(inPlace).toHaveCount(0);
+
+  await paper(page, true);
+  await expect(inPlace).toBeVisible();
+  await expect(part('flight-room')).toBeHidden();
+
+  await paper(page, false);
+  await expect(part('flight-room').locator('.viewport')).toBeVisible();
+  await expect(part('flight-overlay')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(inPlace).toBeVisible();
+});
+
+test('the dark panels print their ground, each on one sheet', async ({ page }) => {
+  await open(page);
+  // Browsers leave backgrounds out by default, and would cut a panel in two at the foot of a sheet.
+  await paper(page, true);
+  const panels = page.locator('.viewport, .studio, .mount');
+  await expect(panels).toHaveCount(3);
+  for (const panel of await panels.all()) {
+    await expect(panel).toHaveCSS('print-color-adjust', 'exact');
+    await expect(panel).toHaveCSS('break-inside', 'avoid');
+  }
+  // The key to the score's two lines is a background as well.
+  for (const swatch of await page.locator('.swatch').all()) await expect(swatch).toHaveCSS('print-color-adjust', 'exact');
 });
 
 test('the labels under the bow are read on its dark ground, whatever ink the theme gives them', async ({ page }) => {

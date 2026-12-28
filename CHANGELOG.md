@@ -15,7 +15,11 @@ workflow publishes it as the notes of the GitHub release
 
 ### Fixed
 
+- **The Flight view of the Africa Re:Membered atlas prints.** In Firefox the sheet showed only the chosen article and its neighbours: the other records, drawn with WebGL, were gone from their canvas by the time the browser copied the page for printing. In Chrome and Edge they were there, but on white paper, where most were too pale to read. The view keeps its dark ground now, whether or not the browser prints backgrounds, and stays on one sheet with its key.
+- **The names of the nearest records print beside their numbers**, and the trail prints too. They are buttons, which the theme leaves out on paper, so the list came out as “01. 02. 03.”.
+- **An expanded Flight view prints in its place on the page.** It was repeated on every sheet, over the rest of the page.
 - **“Vibrating string” and “Calabash position”, under the bow, can be read in the light theme.** The theme's ink for labels made them dark on dark green.
+- The bow and the photographs, on the same dark ground, print as they look on screen, and the key to the two voices of the listening desk keeps its colours.
 
 ## [2.70.1] - 2026-12-28
 
