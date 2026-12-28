@@ -47,6 +47,9 @@ jobs:
             https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl \
             https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl
 
+      - name: Run word-cloud unit tests
+        run: python -m unittest discover -s tools/wordclouds/tests -v
+
       - name: Build word-cloud inputs
         run: python tools/wordclouds/build_wordclouds.py
 

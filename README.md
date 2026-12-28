@@ -606,11 +606,13 @@ DreVisualizations/
 │           ├── ProjectExplorerUrlFactory.php
 │           ├── ServesSite.php
 │           └── ServesSiteFactory.php
-├── tests/                                           # 288 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 289 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)
 │   ├── wordclouds/
+│   │   ├── tests/
+│   │   │   └── test_wordclouds.py
 │   │   ├── build_wordclouds.py
 │   │   └── requirements.txt
 │   └── scoped_source.py

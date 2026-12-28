@@ -7,7 +7,7 @@ Runs in CI (see .github/workflows/wordclouds.yml), NOT in Omeka. It reads each
 corpus's text straight from the **public** Omeka REST API (public reads, no auth
 or VPN), groups items by language (the declared dcterms:language, else
 auto-detected), lemmatises each with the matching spaCy model, and writes a
-per-corpus frequency file to ``data/wordclouds/<corpus>.json``.
+per-corpus frequency file to ``data/wordclouds/<corpus>.php``.
 
 The corpora are multilingual (English, French, German, Portuguese), so a single
 mixed cloud would be meaningless — each language is kept in its own bucket and
@@ -52,11 +52,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-
-import spacy
-from langdetect import DetectorFactory, LangDetectException, detect
-
-DetectorFactory.seed = 0  # make langdetect deterministic across runs
 
 API_BASE = os.environ.get(
     "OMEKA_API_BASE", "https://data.africamultiple.uni-bayreuth.de"
@@ -108,8 +103,6 @@ def load_corpora() -> list[dict]:
         seen.add(corpus_id)
     return resolved
 
-
-CORPORA = load_corpora()
 
 # Supported languages: code -> spaCy model (each downloaded in the CI workflow).
 MODELS = {
@@ -254,6 +247,9 @@ def declared_lang(item: dict) -> str:
 
 def detect_lang(text: str) -> str:
     """Auto-detect language, restricted to the supported set ('' if unsure/other)."""
+    from langdetect import DetectorFactory, LangDetectException, detect
+
+    DetectorFactory.seed = 0  # make langdetect deterministic across runs
     try:
         code = detect(text[:2000])
     except LangDetectException:
@@ -293,7 +289,25 @@ def top_by_document(weights: Counter, docs: Counter) -> list[dict]:
     return rows[:TOP_N]
 
 
+def build_language_buckets(
+    counts: dict[str, Counter],
+    docs: dict[str, Counter],
+    lang_items: dict[str, int],
+    per_document: bool,
+) -> tuple[list[str], dict[str, list[dict]]]:
+    """Build (languages, by_lang) dropping languages with no surviving words."""
+    by_lang: dict[str, list[dict]] = {}
+    for code in sorted((c for c in SUPPORTED if counts[c]), key=lambda c: (-lang_items[c], c)):
+        rows = top_by_document(counts[code], docs[code]) if per_document else top(counts[code])
+        if rows:
+            by_lang[code] = rows
+    return list(by_lang), by_lang
+
+
 def main() -> int:
+    import spacy
+
+    corpora = load_corpora()
     print(f"Loading {len(MODELS)} spaCy models (API: {API_BASE}) …")
     models = {code: spacy.load(name, disable=["parser", "ner"]) for code, name in MODELS.items()}
     for nlp in models.values():
@@ -302,7 +316,7 @@ def main() -> int:
 
     scope = read_scope(fetch_json, API_BASE, PROFILE_PATH)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for corpus in CORPORA:
+    for corpus in corpora:
         cid, field, item_set = corpus["id"], corpus["field"], corpus["item_set"]
         per_document = corpus["weighting"] == "document"
         print(f"== {cid}: fetching item set {item_set} …")
@@ -335,7 +349,7 @@ def main() -> int:
                 counts[code].update(lemmatise(text, models[code]))
             lang_items[code] += 1
 
-        present = sorted((c for c in SUPPORTED if counts[c]), key=lambda c: -lang_items[c])
+        present, by_lang = build_language_buckets(counts, docs, lang_items, per_document)
         output_path = OUT_DIR / f"{cid}.php"
         payload = {
             "corpus": cid,
@@ -346,7 +360,7 @@ def main() -> int:
             "languages": present,
             "items": {"total": len(items), "skipped": skipped, **{c: lang_items[c] for c in present}},
             "weighting": corpus["weighting"],
-            "byLang": {c: (top_by_document(counts[c], docs[c]) if per_document else top(counts[c])) for c in present},
+            "byLang": by_lang,
         }
         # Preserve the previous timestamp when the semantic payload did not
         # change. This keeps scheduled/manual regeneration idempotent and stops
@@ -361,10 +375,12 @@ def main() -> int:
             except (OSError, ValueError, TypeError):
                 pass
         verify_scope(scope, fetch_json, API_BASE, PROFILE_PATH)
-        output_path.write_text(
+        tmp_path = output_path.with_suffix(".php.tmp")
+        tmp_path.write_text(
             encode_json(output_path, payload, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        print(f"   wrote data/wordclouds/{cid}.json: languages={present} "
+        tmp_path.replace(output_path)
+        print(f"   wrote data/wordclouds/{cid}.php: languages={present} "
               f"items={{{', '.join(f'{c}={lang_items[c]}' for c in present)}}} skipped={skipped}")
     return 0
 

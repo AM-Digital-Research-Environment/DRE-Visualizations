@@ -492,8 +492,24 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $this->log('  WARNING: the lemmatised word list ' . $corpus . ' was built for another revision or profile and is ignored; run the wordclouds workflow to rebuild it');
             return null;
         }
-        $languages = $json['languages'] ?? array_keys($byLang);
-        return ['languages' => array_values($languages), 'byLang' => $byLang];
+        $nonEmpty = [];
+        foreach ($byLang as $lang => $entries) {
+            if (is_array($entries) && $entries) {
+                $nonEmpty[(string) $lang] = $entries;
+            }
+        }
+        if (!$nonEmpty) {
+            return null;
+        }
+        $rawLanguages = is_array($json['languages'] ?? null) ? $json['languages'] : array_keys($nonEmpty);
+        $languages = array_values(array_filter(
+            $rawLanguages,
+            static fn (mixed $lang): bool => is_string($lang) && isset($nonEmpty[$lang]),
+        ));
+        if (!$languages) {
+            $languages = array_keys($nonEmpty);
+        }
+        return ['languages' => $languages, 'byLang' => $nonEmpty];
     }
 
     /** Colours a "by similarity" panel keeps before folding the rest into "Other". */

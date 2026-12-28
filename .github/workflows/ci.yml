@@ -207,3 +207,4 @@ jobs:
           python tools/embeddings/build_embeddings.py --validate-profile
           python -m unittest discover -s tools/embeddings/tests -v
           python -m unittest discover -s tools/fulltext/tests -v
+          python -m unittest discover -s tools/wordclouds/tests -v
