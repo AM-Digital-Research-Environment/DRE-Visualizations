@@ -70,8 +70,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh release list --limit 100 --json tagName,publishedAt \
-            -q '[.[] | select(.tagName | startswith("semantic-inputs-"))] | sort_by(.publishedAt) | last | .tagName // ""')
+          tag=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" |
+            jq -r '[.[][] | select((.draft | not) and (.tag_name | startswith("semantic-inputs-")))] | sort_by(.published_at) | last | .tag_name // ""')
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       # A manual run always builds; a scheduled one only when the site changed
@@ -213,20 +213,31 @@ jobs:
       - name: Publish versioned full-vector release
         if: ${{ github.event_name == 'schedule' || inputs.publish_vectors }}
         run: |
-          previous=$(gh release list --limit 100 --json tagName,publishedAt             -q '[.[] | select(.tagName | startswith("semantic-embeddings-v1-"))] | sort_by(.publishedAt) | last | .tagName // ""')
+          previous=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" |
+            jq -r '[.[][] | select((.draft | not) and (.tag_name | startswith("semantic-embeddings-v1-")))] | sort_by(.published_at) | last | .tag_name // ""')
           if [ -n "$previous" ] && gh release download "$previous" --pattern manifest.json --pattern ids.json --dir "$RUNNER_TEMP/previous-vectors"; then
-            same_vectors=$(jq -n --slurpfile a build/vectors/manifest.json --slurpfile b "$RUNNER_TEMP/previous-vectors/manifest.json"               '$a[0].vectorsSha256 == $b[0].vectorsSha256')
+            same_vectors=$(jq -n --slurpfile a build/vectors/manifest.json --slurpfile b "$RUNNER_TEMP/previous-vectors/manifest.json" \
+              '$a[0].vectorsSha256 == $b[0].vectorsSha256')
             if [ "$same_vectors" = true ] && cmp -s build/vectors/ids.json "$RUNNER_TEMP/previous-vectors/ids.json"; then
               echo "Vectors and row order equal $previous: nothing to publish."
               exit 0
             fi
           fi
           tag="semantic-embeddings-v1-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag"             build/vectors/vectors.f32             build/vectors/ids.json             build/vectors/manifest.json             --target "$GITHUB_SHA"             --title "AMIRA semantic embeddings v1 · EmbeddingGemma 2 · build ${GITHUB_RUN_NUMBER}"             --notes "Public AMIRA vectors. Read manifest.json before indexing; embedding spaces are model-specific."             --latest=false
+          gh release create "$tag" \
+            build/vectors/vectors.f32 \
+            build/vectors/ids.json \
+            build/vectors/manifest.json \
+            --target "$GITHUB_SHA" \
+            --title "AMIRA semantic embeddings v1 · EmbeddingGemma 2 · build ${GITHUB_RUN_NUMBER}" \
+            --notes "Public AMIRA vectors. Read manifest.json before indexing; embedding spaces are model-specific." \
+            --latest=false
 
       - name: Prune old full-vector releases
         run: |
-          gh release list --limit 200 --json tagName,publishedAt             -q '[.[] | select(.tagName | startswith("semantic-embeddings-v1-"))] | sort_by(.publishedAt) | reverse | .['"$VECTOR_RELEASES_KEPT"':] | .[].tagName' |
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" |
+            jq -r --argjson keep "$VECTOR_RELEASES_KEPT" \
+              '[.[][] | select((.draft | not) and (.tag_name | startswith("semantic-embeddings-v1-")))] | sort_by(.published_at) | reverse | .[$keep:] | .[].tag_name' |
             while read -r old; do
               case " $PINNED_VECTOR_TAGS " in
                 *" $old "*) echo "Keeping pinned $old" ;;
@@ -252,7 +263,8 @@ jobs:
           tag="semantic-inputs-${GITHUB_RUN_NUMBER}"
           gh release create "$tag"             build/inputs/map.php             build/inputs/similar.php             build/inputs/report.php             build/inputs/source-state.json             --target "$GITHUB_SHA"             --title "AMIRA semantic map inputs · build ${GITHUB_RUN_NUMBER}"             --notes "Scoped semantic-map inputs for the DRE Visualizations module, which downloads the newest build made for its current publication revision."             --latest=false
           # Keep the ten newest; the module only ever reads the newest.
-          gh release list --limit 200 --json tagName,publishedAt             -q '[.[] | select(.tagName | startswith("semantic-inputs-"))] | sort_by(.publishedAt) | reverse | .[10:] | .[].tagName' |
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100" |
+            jq -r '[.[][] | select((.draft | not) and (.tag_name | startswith("semantic-inputs-")))] | sort_by(.published_at) | reverse | .[10:] | .[].tag_name' |
             while read -r old; do gh release delete "$old" --cleanup-tag --yes; done
 
       # The site installs the build and refreshes its snapshot in the background.

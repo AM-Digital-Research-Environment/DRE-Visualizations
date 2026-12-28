@@ -29,6 +29,9 @@ final class EmbeddingInputs
     /** The shortest interval, for Regenerate now and the workflow's ping. */
     public const CHECK_AT_MOST_EVERY = 60;
     private const MAX_BYTES = 64 * 1024 * 1024;
+    private const RELEASES_PER_PAGE = 100;
+    /** Bound pagination so a missing build stays well under GitHub's 60 req/hr anonymous cap. */
+    private const MAX_RELEASE_PAGES = 5;
     private const TAG_PATTERN = '/^semantic-inputs-[A-Za-z0-9.-]{1,64}$/';
 
     /** @var callable(string):?string */
@@ -223,36 +226,55 @@ final class EmbeddingInputs
      */
     private function newestRelease(): ?array
     {
-        $body = ($this->fetch)('https://api.github.com/repos/' . self::REPOSITORY . '/releases?per_page=100');
-        $releases = $body === null ? null : json_decode($body, true);
-        if (!is_array($releases) || !array_is_list($releases)) {
-            throw new RuntimeException('GitHub did not list the releases.');
-        }
         $best = null;
         $bestAt = '';
+        $bestCreatedAt = '';
         $tooLarge = [];
+        $base = 'https://api.github.com/repos/' . self::REPOSITORY . '/releases?per_page=' . self::RELEASES_PER_PAGE;
         $downloads = 'https://github.com/' . self::REPOSITORY . '/releases/download/';
-        foreach ($releases as $release) {
-            $tag = is_array($release) ? ($release['tag_name'] ?? null) : null;
-            if (!is_string($tag) || !preg_match(self::TAG_PATTERN, $tag) || !empty($release['draft'])) continue;
-            $assets = [];
-            foreach ((array) ($release['assets'] ?? []) as $asset) {
-                $name = is_array($asset) ? ($asset['name'] ?? null) : null;
-                $url = is_array($asset) ? ($asset['browser_download_url'] ?? null) : null;
-                if (is_string($name) && is_string($url) && str_starts_with($url, $downloads . $tag . '/')
-                    && in_array(substr($name, 0, -4), self::FILES, true) && str_ends_with($name, '.php')) {
-                    if ((int) ($asset['size'] ?? 0) > self::MAX_BYTES) $tooLarge[$tag] = $name;
-                    $assets[substr($name, 0, -4)] = $url;
+
+        for ($page = 1; $page <= self::MAX_RELEASE_PAGES; $page++) {
+            $url = $page === 1 ? $base : $base . '&page=' . $page;
+            $body = ($this->fetch)($url);
+            $releases = $body === null ? null : json_decode($body, true);
+            if (!is_array($releases) || !array_is_list($releases)) {
+                throw new RuntimeException('GitHub did not list the releases.');
+            }
+            $lastCreatedAt = '';
+            foreach ($releases as $release) {
+                if (is_array($release) && is_string($release['created_at'] ?? null)) {
+                    $lastCreatedAt = $release['created_at'];
+                }
+                $tag = is_array($release) ? ($release['tag_name'] ?? null) : null;
+                if (!is_string($tag) || !preg_match(self::TAG_PATTERN, $tag) || !empty($release['draft'])) continue;
+                $assets = [];
+                foreach ((array) ($release['assets'] ?? []) as $asset) {
+                    $name = is_array($asset) ? ($asset['name'] ?? null) : null;
+                    $assetUrl = is_array($asset) ? ($asset['browser_download_url'] ?? null) : null;
+                    if (is_string($name) && is_string($assetUrl) && str_starts_with($assetUrl, $downloads . $tag . '/')
+                        && in_array(substr($name, 0, -4), self::FILES, true) && str_ends_with($name, '.php')) {
+                        if ((int) ($asset['size'] ?? 0) > self::MAX_BYTES) $tooLarge[$tag] = $name;
+                        $assets[substr($name, 0, -4)] = $assetUrl;
+                    }
+                }
+                // published_at, not created_at: a release's created_at is its target
+                // commit's date, so every nightly build on one commit ties.
+                $at = (string) ($release['published_at'] ?? '');
+                if (count($assets) === count(self::FILES) && ($best === null || strcmp($at, $bestAt) > 0)) {
+                    $best = [$tag, $assets];
+                    $bestAt = $at;
+                    $bestCreatedAt = (string) ($release['created_at'] ?? '');
                 }
             }
-            // published_at, not created_at: a release's created_at is its target
-            // commit's date, so every nightly build on one commit ties.
-            $at = (string) ($release['published_at'] ?? '');
-            if (count($assets) === count(self::FILES) && ($best === null || strcmp($at, $bestAt) > 0)) {
-                $best = [$tag, $assets];
-                $bestAt = $at;
+            if (count($releases) < self::RELEASES_PER_PAGE) break;
+            // GitHub orders /releases by created_at descending. Once a matching
+            // build is found and the page ends at an older created_at, later
+            // pages cannot carry a newer build from the same or a newer commit.
+            if ($best !== null && ($bestCreatedAt === '' || $lastCreatedAt === '' || strcmp($lastCreatedAt, $bestCreatedAt) < 0)) {
+                break;
             }
         }
+
         // Said before the download: the HTTP client holds a whole body in memory.
         if ($best !== null && isset($tooLarge[$best[0]])) {
             throw new RuntimeException(sprintf('%s in %s is too large.', $tooLarge[$best[0]], $best[0]));

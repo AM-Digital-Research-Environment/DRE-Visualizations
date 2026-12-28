@@ -119,4 +119,58 @@ check(ScopedInput::parse(str_replace("\n", "\r\n", inputsEnvelope('r1', 'x')), $
 check(ScopedInput::parse('{"scope":{"siteId":1,"revision":"r1","profile":"p"}}', $scope) === null, 'parse rejects plain JSON');
 check(preg_match('/^[a-f0-9]{64}$/', ScopedInput::profileHash()) === 1, 'the profile hash is a sha256');
 
+// Pagination: a build pushed onto page 2 by 100 module releases is still found.
+$moduleReleases = [];
+for ($i = 1; $i <= 100; $i++) {
+    $moduleReleases[] = [
+        'tag_name' => 'v2.' . $i . '.0',
+        'draft' => false,
+        'created_at' => sprintf('2026-11-%02dT00:00:00Z', max(1, 30 - intdiv($i, 4))),
+        'published_at' => '2026-11-30T00:00:00Z',
+        'assets' => [],
+    ];
+}
+$web[INPUTS_API] = json_encode($moduleReleases);
+$web[INPUTS_API . '&page=2'] = json_encode([
+    inputsRelease($web, 'semantic-inputs-14', '2026-12-01T00:00:00Z', 'r1', null, '2026-10-30T00:00:00Z'),
+]);
+$clock += EmbeddingInputs::CHECK_EVERY;
+check($inputs->refresh($scope) === 'installed', 'a build on page 2 behind 100 module releases is installed');
+check(basename((string) $inputs->currentDirectory()) === 'semantic-inputs-14', 'page 2 build becomes current');
+
+// A created_at tie split across page 1 and page 2 still picks the newer published_at on page 2.
+$tiePage1 = array_slice($moduleReleases, 0, 99);
+$tiePage1[] = inputsRelease($web, 'semantic-inputs-15', '2026-12-02T01:00:00Z', 'r1', null, '2026-11-05T00:00:00Z');
+$web[INPUTS_API] = json_encode($tiePage1);
+$web[INPUTS_API . '&page=2'] = json_encode([
+    inputsRelease($web, 'semantic-inputs-16', '2026-12-03T01:00:00Z', 'r1', null, '2026-11-05T00:00:00Z'),
+]);
+$clock += EmbeddingInputs::CHECK_EVERY;
+check($inputs->refresh($scope) === 'installed', 'a newer build sharing created_at on page 2 is installed');
+check(basename((string) $inputs->currentDirectory()) === 'semantic-inputs-16', 'page 2 tie-break wins by published_at');
+
+// When page 1 already has a build and ends on an older created_at, page 2 is never fetched.
+$page1Done = [inputsRelease($web, 'semantic-inputs-17', '2026-12-04T00:00:00Z', 'r1', null, '2026-12-04T00:00:00Z')];
+for ($i = 1; $i <= 99; $i++) {
+    $page1Done[] = [
+        'tag_name' => 'v1.' . $i . '.0',
+        'draft' => false,
+        'created_at' => '2026-10-01T00:00:00Z',
+        'published_at' => '2026-10-01T00:00:00Z',
+        'assets' => [],
+    ];
+}
+$web[INPUTS_API] = json_encode($page1Done);
+unset($web[INPUTS_API . '&page=2']);
+$fetchedUrls = [];
+$countingInputs = new EmbeddingInputs($root . '/embedding-inputs', static function (string $url) use (&$web, &$fetchedUrls): ?string {
+    $fetchedUrls[] = $url;
+    return $web[$url] ?? null;
+}, static function () use (&$clock): int {
+    return $clock;
+});
+$clock += EmbeddingInputs::CHECK_EVERY;
+check($countingInputs->refresh($scope) === 'installed', 'a build on page 1 installs without needing page 2');
+check(!in_array(INPUTS_API . '&page=2', $fetchedUrls, true), 'page 2 is not requested when page 1 already ends before the match');
+
 finish('Embedding inputs passed.');

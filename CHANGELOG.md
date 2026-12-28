@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **Semantic-input and embedding lookups paginate past 100 GitHub Releases.** Both the module's release downloader and the nightly embeddings workflow previously inspected only the first 100 releases, which would stop finding builds once module releases pushed them onto page 2.
+
 ## [2.69.0] - 2026-12-23
 
 ### Changed
