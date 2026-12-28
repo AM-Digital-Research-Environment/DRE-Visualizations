@@ -32,7 +32,7 @@ const SUMMARIZE = {
   '.github/workflows/': 'CI, release, embeddings, word clouds and the watches',
   'asset/fonts/': 'self-hosted MapLibre glyph ranges',
   'asset/js/core/': 'the dashboard-core sources, in scripts/lib/frontend-sources.mjs order',
-  'asset/vendor/': 'committed third-party builds; versions.json pins them (THIRD_PARTY_NOTICES)',
+  'asset/vendor/': 'third-party builds, pinned by versions.json (THIRD_PARTY_NOTICES), and the Three.js bundle npm run build makes',
   'data/wordclouds/': 'lemmatised frequencies from the Build word clouds Action — committed INPUT',
   'docs/': 'administration, architecture, releasing, roadmap, security, embeddings',
   'scripts/lib/': 'shared by the build and the checks; token rules vendored from DRE-theme',

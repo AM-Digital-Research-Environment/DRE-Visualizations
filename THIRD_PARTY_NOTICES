@@ -1,6 +1,7 @@
-DRE Visualizations includes the following unmodified, self-hosted browser
-libraries. Their licenses apply to those files; the module's own code is
-licensed under GPL-3.0-or-later. asset/vendor/versions.json records each
+DRE Visualizations includes the following self-hosted browser libraries, as
+published; Three.js is also bundled and minified (see its section). Their
+licenses apply to those files; the module's own code is licensed under
+GPL-3.0-or-later. asset/vendor/versions.json records each
 package's version and the SHA-256 of every vendored file; `npm run
 check:vendor` holds this notice to it, and the monthly "Vendored libraries"
 workflow compares the pins with npm and the files with the npm tarballs.
@@ -83,6 +84,10 @@ https://www.npmjs.com/package/three/v/0.188.0
 
     three.module.js  39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d
     three.core.js  d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7
+
+Pages load asset/vendor/three.module.min.js, which `npm run build` makes from
+these two files with esbuild (the package has no minified build) and which keeps
+the licence comment. `npm run check` fails if it differs from what they give.
 
 The MIT License
 

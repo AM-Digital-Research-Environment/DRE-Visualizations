@@ -46,7 +46,9 @@ python fulltext_map.py label --out ../../config/fulltext-maps/international-libr
 Run them in this order: `export` rewrites the map file, `features` adds the
 places to it, `label` the group names. `export` reuses the cached passage
 vectors, so after `embed` has run once it needs no model. Re-run it after the full text changes, commit the file and
-release the module; the map changes on the site with the module update.
+release the module; the map changes on the site with the module update. The
+Africa Re:Membered browser fixture is drawn on the ILAM map: rewrite it with
+`UPDATE_FIXTURES=1 php tests/AfricaRememberedTest.php` from the module's root.
 
 `--amira-dir` takes a folder holding a `semantic-embeddings-v1-*` release
 (`vectors.f32`, `ids.json`, `manifest.json`) and the `map.php` of the matching

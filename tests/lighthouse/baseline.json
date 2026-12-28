@@ -1,7 +1,7 @@
 {
   "_": "Written by `npm run check:lighthouse -- --update` (scripts/check-lighthouse.mjs), never by hand.",
-  "lighthouse": "13.8.0",
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "lighthouse": "13.9.0",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
   "runs": 3,
   "pages": {
     "collection-overview": {
@@ -73,6 +73,16 @@
       "image": 0,
       "font": 0,
       "requests": 12
+    },
+    "africa-remembered": {
+      "performance": 0.7,
+      "accessibility": 1,
+      "best-practices": 1,
+      "script": 248184,
+      "stylesheet": 19654,
+      "image": 268,
+      "font": 0,
+      "requests": 16
     }
   }
 }

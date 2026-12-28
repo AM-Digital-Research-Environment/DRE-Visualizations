@@ -2,8 +2,9 @@
 /**
  * Static server for the browser suite (playwright.config.mjs `webServer`) and
  * the Lighthouse budgets (scripts/check-lighthouse.mjs): the module's own files
- * under /asset/, and the fixture pages at
- * /fixture/<name>?theme=light|dark&i18n=<json>&lang=fr.
+ * under /asset/, the fixture pages at
+ * /fixture/<name>?theme=light|dark&i18n=<json>&lang=fr, and one drawn picture
+ * for every photograph Omeka would store under /files/.
  *
  * Generated-data requests (/s/test/dre-data/…) answer 404 here, and each
  * Playwright test stubs the ones it needs; with FIXTURE_DATA=golden (what
@@ -27,7 +28,9 @@ const GENERATION = '20261005T000000Z-aaaaaaaaaaaa';
 const TYPES = {
   '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.map': 'application/json', '.geojson': 'application/geo+json', '.pbf': 'application/x-protobuf', '.html': 'text/html',
+  '.png': 'image/png',
 };
+const PICTURE = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="gray"/></svg>');
 const COMPRESSIBLE = /^(text\/|application\/(json|geo\+json))/;
 const gzipped = new Map();
 
@@ -68,6 +71,7 @@ createServer(async (req, res) => {
     res.statusCode = 404;
     return res.end('{}');
   }
+  if (url.pathname.startsWith('/files/')) return send(req, res, 'image/svg+xml', PICTURE);
   if (!url.pathname.startsWith('/asset/') && !url.pathname.startsWith('/modules/DreVisualizations/asset/')) {
     res.statusCode = 404;
     return res.end();

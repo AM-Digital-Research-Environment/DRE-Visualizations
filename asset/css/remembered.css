@@ -26,6 +26,13 @@ body {
 .rv-ar { color: var(--rv-text-strong); font-family: var(--font-body); line-height: var(--rv-leading-normal); }
 .rv-ar *, .rv-ar *::after, .rv-ar *::before { box-sizing: border-box; }
 .rv-remembered .rv-ar [hidden], .rv-remembered-loader[hidden], .rv-ar[hidden] { display: none; }
+/* A screenful kept for the block, so that what follows it starts below the fold
+   and is not pushed there (.dashboard-async-container--page does the same). */
+.rv-remembered-loader .rv-async-loading {
+    min-height: 64rem;
+    justify-content: flex-start;
+    padding-top: var(--rv-space-8);
+}
 .rv-ar :is(p,h2,h3,figure,ol) { margin: 0; color: inherit; }
 .rv-ar h2 { font: 500 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -.025em; }
 .rv-ar h3, .rv-ar summary, .rv-ar label { font: 600 var(--text-sm)/1.4 var(--font-body); }
@@ -142,6 +149,9 @@ body {
 .rv-ar :is(.image-bed,[data-ar=study]) { height: 22rem; display: grid; place-items: center; grid-template-rows: minmax(0,1fr) auto; }
 .rv-ar .print, .rv-ar .print img { height: 100%; max-width: 100%; object-fit: contain; }
 .rv-ar .track { justify-content: flex-start; }
+/* Stacked links and disclosures: a 24px target each, stated as for .semantic-map-list__items. */
+.rv-ar :is(.stop, .citations a) { display: inline-flex; align-items: center; }
+.rv-ar :is(.stop, .citations a, summary) { min-block-size: var(--space-6); }
 .rv-ar .stop[aria-current] { font-weight: bold; }
 @container remembered (max-width: 65rem) {
     .rv-ar .sound-settings { grid-template-columns: 1fr 1fr; }

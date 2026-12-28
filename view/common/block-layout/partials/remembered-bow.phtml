@@ -10,7 +10,7 @@
         </div>
         <div data-ar="object">
           <canvas data-ar="model" tabindex="0" aria-label="<?= $this->escapeHtmlAttr($this->translate('Model of a mbulumbumba. Use arrow keys to turn, plus and minus to zoom, and Space to strike the string. The same choices appear in the controls.')) ?>"></canvas>
-          <img data-ar="still" src="<?= $this->escapeHtmlAttr($this->assetUrl('bow-still.png', 'DreVisualizations')) ?>"  hidden alt="<?= $this->escapeHtmlAttr($this->translate('A curved wooden stave and taut string joined by a cord to a hollow calabash.')) ?>">
+          <img data-ar="still" src="<?= $this->escapeHtmlAttr($this->assetUrl('bow-still.png', 'DreVisualizations')) ?>" loading="lazy" hidden alt="<?= $this->escapeHtmlAttr($this->translate('A curved wooden stave and taut string joined by a cord to a hollow calabash.')) ?>">
           <button class="hot" data-ar="string-pin" data-route="gesture" type="button"><?= $this->escapeHtml($this->translate('String')) ?></button>
           <button class="hot" data-ar="gourd-pin" data-route="resonance" type="button"><?= $this->escapeHtml($this->translate('Calabash')) ?></button>
           <button class="hot" data-ar="stop-pin" data-route="pitch" type="button"><?= $this->escapeHtml($this->translate('Finger stop')) ?></button>

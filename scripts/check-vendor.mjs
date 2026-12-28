@@ -18,12 +18,14 @@
  * Offline, the check holds the repository to the manifest: every vendored file
  * is listed once and has the recorded SHA-256; THIRD_PARTY_NOTICES names the
  * same versions and hashes; and every vendored path config/asset-plans.json
- * names is a recorded file. The registry being unreachable makes --latest warn, not
- * fail: pinning behind `latest` is a legitimate choice, and an offline machine
- * is not a finding.
+ * names is a recorded file, or one the build makes from recorded files
+ * (VENDOR_BUNDLES), which check:bundles holds to them. The registry being
+ * unreachable makes --latest warn, not fail: pinning behind `latest` is a
+ * legitimate choice, and an offline machine is not a finding.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { VENDOR_BUNDLES, minifiedPath } from './lib/frontend-sources.mjs';
 import { latestVersion, packageFiles, sha256 } from './lib/npm-tarball.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -63,8 +65,11 @@ for (const [name, pkg] of packages) {
     if (actual !== entry.sha256) fail(`asset/vendor/${file} has SHA-256 ${actual}; ${MANIFEST} records ${entry.sha256}`);
   }
 }
+/** What the build writes into asset/vendor from the recorded files. */
+const built = new Set(VENDOR_BUNDLES.map((path) => minifiedPath(path).replace(/^vendor\//, ''))
+  .flatMap((file) => [file, `${file}.map`]));
 for (const file of readdirSync(VENDOR)) {
-  if (file !== MANIFEST && !listed.has(file)) fail(`asset/vendor/${file} is not in ${MANIFEST}`);
+  if (file !== MANIFEST && !listed.has(file) && !built.has(file)) fail(`asset/vendor/${file} is not in ${MANIFEST}`);
 }
 
 // THIRD_PARTY_NOTICES: the human-readable copy names the same versions and hashes.
@@ -85,13 +90,13 @@ for (const match of notices.matchAll(/^\s+([\w.-]+\.(?:js|css))\s+([0-9a-f]{64})
 }
 
 // What the pages load: every vendored path the asset plans name is a file this
-// manifest records, so a library bump cannot leave a plan pointing at a file
-// that is no longer vendored, or at one nobody verifies.
+// manifest records or the build makes from one, so a library bump cannot leave a
+// plan pointing at a file that is no longer vendored, or at one nobody verifies.
 const plans = JSON.parse(readFileSync(join(ROOT, 'config', 'asset-plans.json'), 'utf8'));
 for (const [key, paths] of Object.entries(plans.libs || {})) {
   for (const path of [paths].flat()) {
     const file = path.replace(/^vendor\//, '');
-    if (!path.startsWith('vendor/') || !listed.has(file)) fail(`config/asset-plans.json libs.${key} names ${path}, which ${MANIFEST} does not record`);
+    if (!path.startsWith('vendor/') || !(listed.has(file) || built.has(file))) fail(`config/asset-plans.json libs.${key} names ${path}, which ${MANIFEST} does not record`);
   }
 }
 

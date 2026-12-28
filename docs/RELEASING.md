@@ -11,8 +11,9 @@
    `SnapshotPublisher::SCHEMA_VERSION` was bumped and say in the changelog that
    the upgrade needs a regeneration.
 3. Commit the generated files (`asset/js/dashboard-core.js`,
-   `asset/js/dashboard-charts.bundle.js`, their `.min.js` copies and the
-   `.min.css` stylesheets Omeka serves, each with its `.map`,
+   `asset/js/dashboard-charts.bundle.js`, their `.min.js` copies, the
+   `.min.css` stylesheets Omeka serves and
+   `asset/vendor/three.module.min.js`, each with its `.map`,
    `config/dashboard-layouts.json`, `config/client-strings.json`). Then bump
    with `npm version <patch|minor|major> -m "Release v%s"`, never by hand: npm
    writes `package.json` and `package-lock.json`, and its `version` hook

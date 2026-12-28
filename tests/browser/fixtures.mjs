@@ -131,12 +131,11 @@ function photoGalleryBlock() {
 }
 
 /**
- * name → { plan, body, data }. `data` says which generated data the suite
- * serves: 'synthetic' (small hand-made answers in lifecycle.spec.mjs),
- * 'golden' (tests/golden/, the precompute's output on the synthetic corpus) or
- * 'item' (golden too, for an item-page block that has no async surface: it
- * stays hidden until it has something to show).
+ * The whole Africa Re:Membered block as its own render() writes it, its data
+ * inline: written by tests/AfricaRememberedTest.php, which fails when it is stale.
  */
+const REMEMBERED = readFileSync(new URL('./africa-remembered.html', import.meta.url), 'utf8');
+
 /** An item-page block for research item 1000, a screen and more below the fold. */
 function itemBlock(blockClass, containerClass) {
   return '<div style="height: 2400px">Above the fold</div>'
@@ -144,6 +143,14 @@ function itemBlock(blockClass, containerClass) {
     + `<div class="${containerClass}" data-item-id="1000" data-base-path="" data-site-base="/s/test"></div></section>`;
 }
 
+/**
+ * name → { plan, body, data }. `data` says which generated data the suite
+ * serves: 'synthetic' (small hand-made answers in lifecycle.spec.mjs),
+ * 'golden' (tests/golden/, the precompute's output on the synthetic corpus; a
+ * block whose PHP writes its data into the page asks for none of it) or
+ * 'item' (golden too, for an item-page block that has no async surface: it
+ * stays hidden until it has something to show).
+ */
 const PAGES = {
   'similar-items': {
     plan: 'similarItems',
@@ -214,6 +221,11 @@ const PAGES = {
     plan: 'spatial',
     data: 'golden',
     body: `<div class="resource-vis-block spatial-exploration-block">${surface('dre-spatial-exploration', { 'embed-slug': 'spatial-exploration' })}</div>`,
+  },
+  'africa-remembered': {
+    plan: 'remembered',
+    data: 'golden',
+    body: REMEMBERED,
   },
 };
 

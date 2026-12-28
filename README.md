@@ -508,7 +508,7 @@ DreVisualizations/
 │   │   ├── spatial-exploration.js                   # Spatial Exploration: places map controller
 │   │   ├── spatial-exploration.min.js
 │   │   └── spatial-exploration.min.js.map
-│   ├── vendor/                                      # 13 files — committed third-party builds; versions.json pins them (THIRD_PARTY_NOTICES)
+│   ├── vendor/                                      # 15 files — third-party builds, pinned by versions.json (THIRD_PARTY_NOTICES), and the Three.js bundle npm run build makes
 │   └── bow-still.png
 ├── config/
 │   ├── fulltext-maps/                               # 1 file — Full-text maps by collection slug, exported by tools/fulltext (ids and coordinates only)
@@ -646,7 +646,7 @@ DreVisualizations/
 │           ├── ProjectExplorerUrlFactory.php
 │           ├── ServesSite.php
 │           └── ServesSiteFactory.php
-├── tests/                                           # 290 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
+├── tests/                                           # 295 files — PHP harnesses, the Omeka-core and golden suites, node and Playwright tests
 ├── tools/
 │   ├── embeddings/                                  # 6 files — the Build semantic embeddings Action (EmbeddingGemma 2)
 │   ├── fulltext/                                    # 9 files — full-text map of the ILAM journal: offline build and public export (not shipped)
@@ -832,6 +832,7 @@ Self-hosted from committed vendored bundles under `asset/vendor/`:
 - [echarts-wordcloud 2](https://github.com/ecomfe/echarts-wordcloud)
 - [MapLibre GL 6](https://maplibre.org/)
 - [d3-force 3](https://d3js.org/d3-force)
+- [Three.js](https://threejs.org/), for the Africa Re:Membered block only
 
 ## Related project
 

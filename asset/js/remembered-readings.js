@@ -77,7 +77,7 @@
       if (reading) details.name = get('bow-title').id + '-readings';
       const summary = element('summary');
       const label = element('span', reading ? reading[1] : article.title);
-      summary.append(label, element('time', String(article.year)));
+      summary.append(label, element('time', article.year ? String(article.year) : ns.t('arUndated', 'Undated')));
       details.append(summary);
       if (reading) {
         details.append(element('p', reading[3]), element('p', reading[2], 'credit'));

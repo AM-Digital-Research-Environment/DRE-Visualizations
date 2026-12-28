@@ -8,6 +8,8 @@
  *   - a minified `.min.js` / `.min.css` copy of both bundles and of every
  *     controller script and hand-written stylesheet the asset plans load, each
  *     with a `.map` — what Omeka serves;
+ *   - each vendored module in VENDOR_BUNDLES and what it imports as one minified
+ *     `.min.js` beside it, with a `.map`;
  *   - the manifest's `tokenFallback`, DRE-theme's vendored token stylesheet
  *     minified (no map: its readable source is DRE-theme's and does not ship);
  *   - config/dashboard-layouts.json — each layout's chart keys, read by PHP
@@ -25,9 +27,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import vm from 'node:vm';
-import { transformSync } from 'esbuild';
+import { buildSync, transformSync } from 'esbuild';
 import { collectClientStrings, collectSnapshotStrings } from './lib/client-strings.mjs';
-import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, TOKEN_FALLBACK_SOURCE, assetPlans, controllerSources, minifiedPath, stylesheetSources } from './lib/frontend-sources.mjs';
+import { CHART_BUNDLE, CORE_BUNDLE, CORE_SOURCES, TOKEN_FALLBACK_SOURCE, VENDOR_BUNDLES, assetPlans, controllerSources, minifiedPath, stylesheetSources } from './lib/frontend-sources.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const paths = assetPlans().chartSources;
@@ -104,6 +106,26 @@ function minified(readable, contents, loader) {
   ];
 }
 
+/**
+ * A vendored ES module and everything it imports as one minified file, as the
+ * same pairs. The upstream licence comment is kept, at the end of the file.
+ */
+function bundledModule(readable) {
+  const { outputFiles } = buildSync({
+    entryPoints: [join(ROOT, 'asset', readable)],
+    outfile: join(ROOT, 'asset', minifiedPath(readable)),
+    write: false,
+    bundle: true,
+    format: 'esm',
+    minify: true,
+    target: 'es2022',
+    legalComments: 'eof',
+    sourcemap: 'linked',
+    sourcesContent: false,
+  });
+  return outputFiles.map(({ path, text }) => [path, text]);
+}
+
 // esbuild keeps the @layer block; minifying drops the source's long header, so
 // a one-line note says where the file comes from.
 const tokenFallback = '/* DRE-theme token fallbacks (layer dre-token-fallback), from '
@@ -121,6 +143,7 @@ const outputs = [
   [join(ROOT, 'asset', assetPlans().tokenFallback), tokenFallback],
   ...controllerSources().flatMap((path) => minified(path,
     readFileSync(join(ROOT, 'asset', path), 'utf8').replace(/\r\n/g, '\n'), 'js')),
+  ...VENDOR_BUNDLES.flatMap(bundledModule),
   [layoutsPath, expectedLayouts],
   [stringsPath, expectedStrings],
 ];

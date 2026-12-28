@@ -32,11 +32,11 @@
             label: a => a.year ? a.year + ' · ' + a.title : a.title,
         };
         // One module import per URL, even with several blocks on the same page.
-        const three = window.RV_LIBS?.three?.[0];
+        const three = window.RV_LIBS?.three;
         if ((get('bow') || config.atlas) && three) {
             try {
                 const url = new URL(three, window.location.href);
-                if (url.origin !== window.location.origin || !url.pathname.endsWith('/vendor/three.module.js')) {
+                if (url.origin !== window.location.origin || !url.pathname.endsWith('/vendor/three.module.min.js')) {
                     throw new Error('Unexpected Three.js asset path');
                 }
                 // The module asset plan supplies this fixed, same-origin vendor file.
@@ -56,6 +56,10 @@
                 section.replaceChildren(ns.el('p', 'rv-no-data', ns.t('visualizationLoadError', 'The visualisation could not be loaded.')));
             }
         }
+        // The block takes its loader's place at once: the word counts come last, and a
+        // loader left above the rest until then would pull the page up under the reader.
+        loader.replaceChildren();
+        loader.hidden = true;
         root.hidden = false;
         mount('atlas', () => ns.rememberedAtlas(ctx));
         mount('bow', () => { ns.rememberedReadings(ctx); ns.rememberedBow(ctx); });
@@ -84,8 +88,6 @@
                 ns.rememberedScore(ctx, data);
             });
         }
-        loader.replaceChildren();
-        loader.hidden = true;
         if (partial) state.partial();
         else state.ready();
     }

@@ -6,7 +6,7 @@ modular, maintainable, and theme-consistent; they were proven out over the
 visualization-parity initiative with the sibling
 [amira dashboard](https://github.com/AM-Digital-Research-Environment/amira).
 
-The module ships plain PHP, CSS and vanilla JavaScript. `npm run build` concatenates the modular sources into two committed bundles, then minifies both and every controller script and stylesheet the asset plans load into the `.min.js` / `.min.css` files Omeka serves, each with a source map pointing back at the readable file. ECharts 6, MapLibre 6 and d3-force 3 are vendored under `asset/vendor`; esbuild (the minifier) and Playwright are development dependencies only. Record any changed vendored dependency in `asset/vendor/versions.json` (version, source file in the npm tarball, SHA-256) and in `THIRD_PARTY_NOTICES`; `npm run check:vendor` holds the two together, and `node scripts/check-vendor.mjs --latest --verify` compares the pins with npm and the bytes with the tarballs.
+The module ships plain PHP, CSS and vanilla JavaScript. `npm run build` concatenates the modular sources into two committed bundles, then minifies both and every controller script and stylesheet the asset plans load into the `.min.js` / `.min.css` files Omeka serves, each with a source map pointing back at the readable file. ECharts 6, MapLibre 6, d3-force 3 and Three.js are vendored under `asset/vendor`, where the build also bundles the two unminified modules Three.js publishes into the one file pages load; esbuild (the minifier) and Playwright are development dependencies only. Record any changed vendored dependency in `asset/vendor/versions.json` (version, source file in the npm tarball, SHA-256) and in `THIRD_PARTY_NOTICES`; `npm run check:vendor` holds the two together, and `node scripts/check-vendor.mjs --latest --verify` compares the pins with npm and the bytes with the tarballs.
 
 Three renderers, and the choice between them is not a matter of taste: ECharts for
 charts, MapLibre for maps, and the module's own canvas + d3-force for a graph the
@@ -72,6 +72,14 @@ compares every artifact with `tests/golden/`. A change that alters generated
 JSON fails it; when the change is intended, regenerate with `UPDATE_GOLDEN=1`
 (e.g. `docker run … -e UPDATE_GOLDEN=1 php:8.5-cli php
 tests/integration/GoldenTest.php /omeka-s`) and review the diff in the commit.
+
+**Fixtures written by PHP.** The browser suite serves some pages as PHP renders
+them: `tests/browser/async-surface.json` comes from `tests/AsyncSurfaceTest.php`
+and `tests/browser/africa-remembered.html`, the whole Africa Re:Membered block on
+the published ILAM map with invented titles, from
+`tests/AfricaRememberedTest.php`. Each harness fails when its file is stale. Run it
+with `UPDATE_FIXTURES=1` after changing the templates or rebuilding that map, and
+review the diff in the commit.
 
 **Artifact schema.** If a change alters the shape of an artifact the browser
 reads — a renamed or re-typed key, a new required key, a different id scheme —

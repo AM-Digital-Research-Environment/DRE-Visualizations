@@ -53,7 +53,7 @@ layout cache hashes algorithm version, ordered edges and masses. Cancellation is
 checked each layout iteration.
 
 Three renderer families coexist: ECharts, MapLibre and the canvas/d3-force
-renderer. Site\BlockRegistry declares every block once (slug, invokable, label,
+renderer. The Africa Re:Membered block alone also imports Three.js. Site\BlockRegistry declares every block once (slug, invokable, label,
 template, embed kind, asset plan); config/asset-plans.json declares what each plan
 loads, and DashboardAssets emits it, the shared prelude first. Dashboard payload keys
 select heavy libraries after usable data arrives. Controllers call disposeWithin
@@ -63,7 +63,8 @@ graph simulations/observers. Theme changes only rebuild live maps.
 Browser sources remain modular. npm run build concatenates the ordered builder
 list into the committed runtime bundle, then minifies it, the core and the
 stylesheets into the `.min` files Omeka serves, with source maps to the readable
-copies (which ship too). Playwright is a development dependency;
+copies (which ship too). It also bundles Three.js, published as two unminified
+modules, into `asset/vendor/three.module.min.js`. Playwright is a development dependency;
 no Node/Composer install is required on the Omeka host. Modules must not bundle
 Omeka's Laminas or PSR packages.
 

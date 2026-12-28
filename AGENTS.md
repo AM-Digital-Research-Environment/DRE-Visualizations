@@ -51,9 +51,9 @@ commands are in `.github/workflows/ci.yml`. Omeka S:
   `dashboard-charts-*.js` sources), their `.min.js` and `.map`, the
   `asset/js/<controller>.min.js` (and `.map`) of every script an asset plan
   names as `js/<controller>.min.js`, the `.min.css` (and `.map`) of every
-  stylesheet in `asset/css/`, `config/dashboard-layouts.json` and
-  `config/client-strings.json` come from
-  `npm run build`. Edit the sources, rebuild, commit both; `npm run check`
+  stylesheet in `asset/css/`, `asset/vendor/three.module.min.js` (and
+  `.map`), `config/dashboard-layouts.json` and `config/client-strings.json`
+  come from `npm run build`. Edit the sources, rebuild, commit both; `npm run check`
   fails a stale output. A new controller goes into its plan as `.min.js`.
 - **The README tree is generated** from `git ls-files` (`npm run build:tree`,
   annotations in `scripts/build-tree.mjs`). Stage a new file before rebuilding
@@ -63,6 +63,11 @@ commands are in `.github/workflows/ci.yml`. Omeka S:
   regenerated with `UPDATE_GOLDEN=1` and reviewed as a diff. On Windows PHP,
   `communities/entity-graph.json` (ForceAtlas2 floats) differs from the
   Linux-made golden even on a clean `main`; judge it in Docker or CI.
+- **Two browser fixtures are written by PHP.** `tests/browser/async-surface.json`
+  and `tests/browser/africa-remembered.html` are what the templates render.
+  After changing those templates, or the ILAM map in `config/fulltext-maps/`,
+  run `UPDATE_FIXTURES=1 php tests/AsyncSurfaceTest.php` or
+  `… tests/AfricaRememberedTest.php` and review the diff.
 - **Artifact shape is versioned.** Renaming, retyping or adding a required key
   the browser reads means bumping `SnapshotPublisher::SCHEMA_VERSION` and
   telling administrators to regenerate (CHANGELOG).
@@ -95,7 +100,8 @@ commands are in `.github/workflows/ci.yml`. Omeka S:
   must equal the `--brand-*` tokens (`tests/js/palette.test.mjs`).
 - **Vendored libraries** under `asset/vendor/` are recorded in
   `asset/vendor/versions.json` and `THIRD_PARTY_NOTICES`
-  (`npm run check:vendor`).
+  (`npm run check:vendor`), except the Three.js bundle the build makes from
+  two of them (`VENDOR_BUNDLES`): rebuild it after an update.
 - **Interface strings** go through `ns.t()` / `$this->translate()` in British
   English ("visualisation"); `npm run i18n:check` fails on common American
   spellings. Identifiers, file names and the name "DRE Visualizations" stay.

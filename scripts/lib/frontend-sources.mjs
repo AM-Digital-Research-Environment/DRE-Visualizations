@@ -108,11 +108,20 @@ export function controllerSources(manifest = assetPlans()) {
 }
 
 /**
- * What Omeka serves: the two bundles, the controllers and the stylesheets,
- * minified by the build with a source map beside each that points back at the
- * readable file.
+ * The vendored ES modules the build bundles with what they import and minifies,
+ * as the readable entry points the npm package ships. Three.js publishes no
+ * minified build, and its entry imports a second file by a relative path: the
+ * browser would ask for that one without Omeka's `?v=`, and keep an old copy
+ * after an upgrade.
  */
-export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, ...stylesheetSources(), ...controllerSources()];
+export const VENDOR_BUNDLES = ['vendor/three.module.js'];
+
+/**
+ * What Omeka serves: the two bundles, the controllers, the stylesheets and the
+ * bundled vendored modules, minified by the build with a source map beside each
+ * that points back at the readable file.
+ */
+export const MINIFIED = [CORE_BUNDLE, CHART_BUNDLE, ...stylesheetSources(), ...controllerSources(), ...VENDOR_BUNDLES];
 
 /** Every generated JavaScript file. Scanners read the sources instead. */
 export const GENERATED_JS = [CORE_BUNDLE, CHART_BUNDLE, minifiedPath(CORE_BUNDLE), minifiedPath(CHART_BUNDLE)];

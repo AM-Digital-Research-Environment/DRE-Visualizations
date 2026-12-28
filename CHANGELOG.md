@@ -13,8 +13,17 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **Three.js is served minified.** A page with the Africa Re:Membered block downloads it as one file of about 195 KB compressed, where it took two of 433 KB together. `npm run build` makes that file, `asset/vendor/three.module.min.js`, since Three.js publishes no minified build.
+- **The Africa Re:Membered block is covered by the browser tests and the Lighthouse budgets**, on the page its own PHP renders: both 3D views, what replaces them without WebGL or without Three.js, search, routes, the bow, the listening desk, the two paths and their accessibility.
+
 ### Fixed
 
+- **A page with the Africa Re:Membered block no longer jumps while it loads.** The block came up under its loading message and moved up once the word counts had arrived, and what followed it was pushed off the screen: a layout shift of 0.47 on a phone with a footer below the block, now 0. A screenful is kept for the block, which takes that place as soon as it can be used.
+- **An article with no year reads “Undated” in the bow’s Title matches**, not “null”.
+- **The block’s path links, source links and notes are at least 24 pixels high**, the minimum WCAG 2.2 sets for a target. They were 17 to 21.
+- The still picture of the bow (62 KB) is downloaded only where it replaces the 3D model.
 - The Africa Re:Membered block’s styles are now in a stylesheet of their own, `asset/css/remembered.css`, which only a page with the block loads. In 2.70.0 they were part of the shared stylesheet, so every item page and dashboard downloaded about 2 KB of compressed CSS it did not use. An asset plan names such a stylesheet in `styles`.
 
 ## [2.70.0] - 2026-12-28
