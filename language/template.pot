@@ -23,7 +23,11 @@ msgstr ""
 msgid ": "
 msgstr ""
 
-#: src/Precompute/Aggregators/HierarchyChartsTrait.php:148
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:36
+msgid "(no subject)"
+msgstr ""
+
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:149
 msgid "(unassigned)"
 msgstr ""
 
@@ -1956,7 +1960,7 @@ msgstr ""
 msgid "Other institution"
 msgstr ""
 
-#: src/Precompute/Aggregators/HierarchyChartsTrait.php:66
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:67
 msgid "Other subjects"
 msgstr ""
 

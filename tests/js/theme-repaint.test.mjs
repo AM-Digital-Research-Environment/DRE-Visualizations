@@ -85,11 +85,16 @@ test('the item location map repaints its legend dots with the markers', async ()
   const { ns, document, run } = sandbox({ maplibregl: { Marker } });
   run('item-location-map.js');
   const tracked = [];
+  const named = [];
   Object.assign(ns, {
-    createMap: () => ({ addControl() {}, on() {} }),
+    createMap: () => ({ addControl() {}, on(event, cb) { if (event === 'load') cb(); } }),
     navControl: () => ({}),
     getBasemapStyle: () => ({}),
     getMapAttributionOptions: () => ({}),
+    mapPopup: () => ({ setHTML() { return this; } }),
+    itemUrl: (base, id) => `${base}/item/${id}`,
+    fitToPoints() {},
+    nameMarker: (marker, label) => { named.push(label); return marker; },
     trackMap: (map, rebuild) => tracked.push(rebuild),
     attachPanelFullscreen() {},
     loadingIndicator: () => document.createElement('div'),
@@ -103,6 +108,7 @@ test('the item location map repaints its legend dots with the markers', async ()
   await flush();
   const dots = () => host.querySelectorAll('.rv-legend-dot').map((dot) => dot.style.background);
   assert.deepEqual(dots(), ['#accent-light', '#l2']);
+  assert.deepEqual(named, ['Kumasi', 'Bayreuth'], 'each origin and current-location marker is named for screen readers');
 
   switchToDark(ns);
   tracked.at(-1)();

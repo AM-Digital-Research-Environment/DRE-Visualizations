@@ -103,11 +103,14 @@ final class Registry
         return null;
     }
 
-    /** `slug => title`, for a block's editor dropdown. */
+    /** `slug => title`, for a block's editor dropdown (excludes link-out cards with no gallery). */
     public static function selectOptions(): array
     {
         $opts = [];
         foreach (self::all() as $entry) {
+            if ($entry['externalUrl'] !== null) {
+                continue;
+            }
             $opts[$entry['slug']] = $entry['title'];
         }
         return $opts;

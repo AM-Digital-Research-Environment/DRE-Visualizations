@@ -33,6 +33,7 @@ trait HierarchyChartsTrait
     {
         $value = [];    // [type][language][subject] => shared-out size
         $members = [];  // "type", "type\0language", "type\0language\0subject" => item set
+        $noSubject = '(no subject)'; // @translate
         foreach (array_unique($itemIds) as $iid) {
             $of = [Terms::TYPE => [], Terms::LANGUAGE => [], Terms::SUBJECT => []];
             foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
@@ -46,7 +47,7 @@ trait HierarchyChartsTrait
             if (!$types || !$langs) {
                 continue;
             }
-            $subjects = $subjects ?: ['(no subject)'];
+            $subjects = $subjects ?: [$noSubject];
             $share = 1 / (count($types) * count($langs) * count($subjects));
             foreach ($types as $t) {
                 $members[$t][$iid] = true;

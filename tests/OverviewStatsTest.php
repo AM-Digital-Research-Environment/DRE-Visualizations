@@ -32,4 +32,23 @@ $runner = new OverviewDashboardGenerator(
 $stats = (new ReflectionMethod($runner, 'buildOverviewStats'))->invoke($runner, 999, 12);
 check(array_column($stats, 'label') === ['podcastEpisodes', 'New metric'],
     "Podcasts take the overview's own label key; an unknown metric keeps DRE Search's label");
+
+// Fallback counts without DRE Search include Cluster Chronicles when its set is populated.
+$profile = AmiraProfile::fromFile(dirname(__DIR__) . '/config/amira-profile.json');
+$fallbackData = $data;
+$fallbackData['items'] = [1 => ['public' => true], 2 => ['public' => true], 3 => ['public' => true]];
+$fallbackData['scope']['itemCount'] = 3;
+$fallbackData['itemSets'] = [
+    $profile->itemSet('publications') => [1, 2],
+    $profile->itemSet('clusterChronicles') => [3],
+];
+$fallback = new OverviewDashboardGenerator(
+    CorpusSnapshot::fromArray($fallbackData),
+    $profile,
+    new GeneratorPaths(...array_fill(0, 8, sys_get_temp_dir() . '/dre-overview-test/generations/test/item-dashboards')),
+);
+$fallbackStats = (new ReflectionMethod($fallback, 'buildOverviewStats'))->invoke($fallback, 1, 0);
+$byKey = array_column($fallbackStats, 'value', 'key');
+check(($byKey['clusterChronicles'] ?? null) === 1,
+    'Fallback overview stats include clusterChronicles when the item set has records');
 finish('Canonical overview counts passed.');

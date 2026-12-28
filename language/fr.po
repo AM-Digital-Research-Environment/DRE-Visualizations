@@ -21,6 +21,10 @@ msgstr "— Aucune (galerie simple d’une collection) —"
 msgid ": "
 msgstr " : "
 
+#: src/Precompute/Aggregators/HierarchyChartsTrait.php:36
+msgid "(no subject)"
+msgstr "(sans sujet)"
+
 #: src/Precompute/Aggregators/HierarchyChartsTrait.php:132
 msgid "(unassigned)"
 msgstr "(non attribué)"

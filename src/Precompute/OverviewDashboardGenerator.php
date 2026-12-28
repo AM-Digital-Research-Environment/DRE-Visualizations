@@ -534,6 +534,7 @@ final class OverviewDashboardGenerator extends DashboardGenerator
             ['key' => 'languages', 'label' => 'languages', 'value' => $setCount($this->profile->itemSet('language'))],
             ['key' => 'subjectsTags', 'label' => 'subjectsTags', 'value' => $setCount($this->profile->itemSet('subject'))],
             ['key' => 'publications', 'label' => 'publications', 'value' => $setCount($this->profile->itemSet('publications'))],
+            ['key' => 'clusterChronicles', 'label' => 'clusterChronicles', 'value' => $setCount($this->profile->itemSet('clusterChronicles'))],
             ['key' => 'podcasts', 'label' => 'podcastEpisodes', 'value' => $setCount($this->profile->itemSet('podcasts'))],
             ['key' => 'youtube', 'label' => 'youtubeVideos', 'value' => $setCount($this->profile->itemSet('youtube'))],
         ]);

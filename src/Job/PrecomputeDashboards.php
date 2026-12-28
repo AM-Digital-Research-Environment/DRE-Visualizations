@@ -188,9 +188,13 @@ class PrecomputeDashboards extends AbstractJob
             $lastCheck = microtime(true);
             if ($this->shouldStop()) throw new GenerationCancelled('Generation stopped before publication.');
             // Read directly: Settings caches values within a long-running worker.
-            $currentSite = (int) $services->get('Omeka\\Connection')->executeQuery(
+            // Omeka stores setting values as JSON (AbstractSettings::set()).
+            $rawSite = $services->get('Omeka\\Connection')->executeQuery(
                 'SELECT value FROM setting WHERE id = ?', [Module::SETTING_SITE_ID]
             )->fetchOne();
+            $decodedSite = is_string($rawSite) ? json_decode($rawSite, true) : $rawSite;
+            $currentSite = is_int($decodedSite) || (is_string($decodedSite) && ctype_digit($decodedSite))
+                ? (int) $decodedSite : 0;
             $valid = $services->get('Omeka\\Connection')->executeQuery(
                 'SELECT 1 FROM site WHERE id = ? AND is_public = 1', [$siteId]
             )->fetchOne();

@@ -55,8 +55,9 @@
                         + ns.escapeHtml(roleLabel) + '</span>';
                     if (siteBase) popupHtml += '<br/><a class="rv-popup-meta" href="' + ns.escapeHtml(ns.itemUrl(siteBase, loc.itemId)) + '">'
                         + ns.escapeHtml(ns.t('viewLocation', 'View location')) + '</a>';
-                    new maplibregl.Marker({ color: color })
-                        .setLngLat([loc.lon, loc.lat])
+                    var marker = new maplibregl.Marker({ color: color });
+                    if (ns.nameMarker) ns.nameMarker(marker, loc.name || roleLabel);
+                    marker.setLngLat([loc.lon, loc.lat])
                         .addTo(map)
                         .setPopup(ns.mapPopup({ offset: 12 }).setHTML(popupHtml));
                 });

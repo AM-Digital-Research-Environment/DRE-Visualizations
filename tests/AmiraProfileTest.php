@@ -52,6 +52,10 @@ check(array_key_exists('itemSetId', $registry[4] ?? []) && $registry[4]['itemSet
     'featured registry normalizes resolved profile entries');
 check(($registry[0]['itemSetId'] ?? null) === $profile->itemSet('ilam') && $registry[0]['projectDreId'] === null,
     'a featured collection over an item set has no project');
+$selectOptions = Registry::selectOptions();
+check(isset($selectOptions['international-library-of-african-music-ilam'])
+    && !isset($selectOptions['decca']) && !isset($selectOptions['jambo']),
+    'selectOptions omits link-out collections that have no photo gallery');
 check($profile->project('museuAfroDigital') === 'UFB_AfroDigital',
     'projects are pinned by dre:id, not by Omeka id');
 

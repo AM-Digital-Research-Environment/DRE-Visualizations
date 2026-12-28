@@ -161,9 +161,9 @@
             var abstractRequestId = 0;
             var dashboardRequestId = 0;
 
-            // Fetch the selected project's dcterms:abstract from the public REST
-            // API and show it as a collapsible disclosure. Same-origin, optional,
-            // and independent of the precomputed dashboard fetch below.
+            // Load the selected project's abstract from its precomputed
+            // item-context snapshot and show it as a collapsible disclosure.
+            // Optional, and independent of the dashboard fetch below.
             function loadAbstract(id) {
                 if (abstractController) abstractController.abort();
                 abstractController = typeof AbortController !== 'undefined' ? new AbortController() : null;

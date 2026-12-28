@@ -15,6 +15,7 @@ workflow publishes it as the notes of the GitHub release
 
 ### Fixed
 
+- **Item-page location map markers are named for screen readers**, the sunburst `(no subject)` slice translates into French, the Photo Browsing block editor hides link-out audio collections that have no gallery, and the overview stat-card fallback includes Cluster Chronicles.
 - **The maintenance page lists and repairs item-page blocks on grouped translated sites too**, and the module configuration form now reflects the bundled Natural Earth basemap and Noto Sans glyphs.
 - **Co-author network edges repaint synchronously on theme switches and dark-mode printing.** `ForceGraph` now runs `onTheme` callbacks before its synchronous paint instead of scheduling a second frame, so dark-to-light printing captures the light edge palette too.
 - **Word-cloud inputs skip empty language buckets.** Languages whose words all fall below the minimum threshold are now omitted by both the Python builder and the PHP snapshot reader, preventing blank panels or zero-maximum sliders, and `tools/wordclouds/` now runs unit tests in CI.
