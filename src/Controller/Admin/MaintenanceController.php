@@ -36,8 +36,9 @@ use Omeka\Stdlib\Message;
  *
  *   placeBlockAction  POST  /admin/dre-visualizations/maintenance/place-block
  *     Adds the Visualisations block to the saved item-page configuration of
- *     every site the user may edit that lacks it (Site\ResourcePagePlacement),
- *     the same repair install and the 2.38.0 upgrade run.
+ *     the canonical site and any grouped public translations the user may edit
+ *     that lack it (Site\ResourcePagePlacement), the same repair install and
+ *     the 2.38.0 upgrade run.
  *
  *   rebuildEmbeddingsAction  POST  /admin/dre-visualizations/maintenance/rebuild-embeddings
  *     Starts the embeddings workflow on GitHub with the token saved in the
@@ -60,6 +61,7 @@ class MaintenanceController extends AbstractActionController
         return new ViewModel([
             'form' => $this->getForm(MaintenanceForm::class),
             'scopeSite' => $scopeSite,
+            'servedSites' => $this->canonicalSite->servedPublicSites(),
             'publication' => self::publicationStatus($store),
             'embeddings' => self::embeddingStatus($store, $scopeSite === null ? 0 : (int) $scopeSite['id']),
             'hasToken' => $this->workflow->hasToken(),
@@ -174,30 +176,39 @@ class MaintenanceController extends AbstractActionController
     public function placeBlockAction(): Response
     {
         if ($this->validPost()) {
-            $scopeSite = $this->canonicalSite->publicSite();
-            if ($scopeSite === null) {
+            $servedSites = $this->canonicalSite->servedPublicSites();
+            if (!$servedSites) {
                 $this->messenger()->addError(
                     'Configure a canonical public site in the DRE Visualizations module settings before placing the block.' // @translate
                 );
                 return $this->backToIndex();
             }
-            $siteId = (int) $scopeSite['id'];
-            $site = $this->api()->read('sites', $siteId)->getContent();
-            if (!$site->userIsAllowed('update')) {
-                $this->messenger()->addError('You do not have permission to edit the canonical site.'); // @translate
+            $editableIds = [];
+            $titlesById = [];
+            foreach ($servedSites as $served) {
+                $site = $this->api()->read('sites', $served['id'])->getContent();
+                if ($site->userIsAllowed('update')) {
+                    $editableIds[] = $served['id'];
+                    $titlesById[$served['id']] = (string) $site->title();
+                }
+            }
+            if (!$editableIds) {
+                $this->messenger()->addError('You do not have permission to edit any site that serves visualisations.'); // @translate
                 return $this->backToIndex();
             }
-            $changed = ResourcePagePlacement::repair($this->connection, [$siteId]);
+            $changed = ResourcePagePlacement::repair($this->connection, $editableIds);
             if ($changed) {
+                $names = array_map(static fn (int $id): string => $titlesById[$id], $changed);
                 $this->messenger()->addSuccess(new Message(
                     'Added the Visualisations block to the item pages of %s.', // @translate
-                    (string) $site->title(),
+                    implode(', ', $names),
                 ));
             } else {
-                $this->messenger()->addSuccess(new Message(
-                    '%s already shows the Visualisations block on item pages.', // @translate
-                    (string) $site->title(),
-                ));
+                $names = array_values($titlesById);
+                $template = count($names) === 1
+                    ? '%s already shows the Visualisations block on item pages.' // @translate
+                    : 'The Visualisations block is already on the item pages of %s.'; // @translate
+                $this->messenger()->addSuccess(new Message($template, implode(', ', $names)));
             }
         }
         return $this->backToIndex();

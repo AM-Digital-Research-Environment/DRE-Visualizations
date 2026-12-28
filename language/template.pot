@@ -115,7 +115,7 @@ msgstr ""
 msgid "%1$s, downloaded %2$s. Records were made private since, so the semantic map shows this build without them until the next one."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:198
+#: src/Controller/Admin/MaintenanceController.php:209
 msgid "%s already shows the Visualisations block on item pages."
 msgstr ""
 
@@ -185,11 +185,11 @@ msgstr ""
 msgid "Add a word…"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:153
+#: view/dre-visualizations/admin/maintenance/index.phtml:165
 msgid "Add the Visualisations block to item pages"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:193
+#: src/Controller/Admin/MaintenanceController.php:203
 msgid "Added the Visualisations block to the item pages of %s."
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr ""
 msgid "An article counts for a country when its full text names it at least {min} times, by its present name, a colonial name (Gold Coast, Nyasaland, Belgian Congo…), its adjective, or a few regions and cities such as Buganda or Zanzibar. The journal’s own addresses are left out, and a bare “Congo” counts for the Democratic Republic of the Congo. Africa and the African Americas only. Found by matching names, so expect a few mistakes; the texts themselves stay private."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:59
+#: view/dre-visualizations/admin/maintenance/index.phtml:60
 msgid "An edit made something private, so the visualisations are hidden. They are regenerated automatically once edits have been quiet for a minute."
 msgstr ""
 
@@ -395,12 +395,12 @@ msgstr ""
 msgid "Browse the collection"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:123
+#: view/dre-visualizations/admin/maintenance/index.phtml:124
 #: view/dre-visualizations/config-form.phtml:91
 msgid "Build semantic embeddings → Run workflow"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:91
+#: view/dre-visualizations/admin/maintenance/index.phtml:92
 msgid "Built on GitHub for the current data (%s)."
 msgstr ""
 
@@ -606,11 +606,11 @@ msgstr ""
 msgid "Comparison ready."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:180
+#: src/Controller/Admin/MaintenanceController.php:182
 msgid "Configure a canonical public site in the DRE Visualizations module settings before placing the block."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:138
+#: src/Controller/Admin/MaintenanceController.php:140
 msgid "Configure a canonical public site in the DRE Visualizations module settings before regenerating data."
 msgstr ""
 
@@ -722,11 +722,11 @@ msgstr ""
 msgid "Dark basemap style URL"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:154
+#: src/Controller/Admin/MaintenanceController.php:156
 msgid "Dashboard regeneration queued — rebuilds every precomputed visualisation (entities, overviews, communities). Track progress: %1$sjob #%2$d%3$s"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:147
+#: src/Controller/Admin/MaintenanceController.php:149
 msgid "Dashboard regeneration queued. Reload this page in a few minutes to see when it is done."
 msgstr ""
 
@@ -763,7 +763,7 @@ msgstr ""
 msgid "Download data (CSV)"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:28
+#: view/dre-visualizations/admin/maintenance/index.phtml:29
 msgid "DRE Visualizations: maintenance"
 msgstr ""
 
@@ -816,7 +816,7 @@ msgstr ""
 msgid "Embed this"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:160
+#: view/dre-visualizations/admin/maintenance/index.phtml:172
 msgid "Embed visualisations"
 msgstr ""
 
@@ -1022,7 +1022,7 @@ msgstr ""
 msgid "German"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:86
+#: src/Controller/Admin/MaintenanceController.php:88
 msgid "GitHub is rebuilding the semantic embeddings. It takes about five minutes; the site then downloads the build and refreshes the semantic map by itself. %1$sFollow the build on GitHub%2$s."
 msgstr ""
 
@@ -1103,7 +1103,7 @@ msgstr ""
 msgid "Held in place. Alt-click to let it go"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:93
+#: view/dre-visualizations/admin/maintenance/index.phtml:94
 msgid "Hidden until a new build arrives: the last one (%s) was made before publication was withdrawn. GitHub checks every night and builds a new one."
 msgstr ""
 
@@ -1225,7 +1225,7 @@ msgstr ""
 msgid "Institutions with the most items"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:222
+#: src/Controller/Admin/MaintenanceController.php:233
 msgid "Invalid form submission. Please reload the page and try again."
 msgstr ""
 
@@ -1251,15 +1251,15 @@ msgstr ""
 msgid "item in total"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:134
+#: view/dre-visualizations/admin/maintenance/index.phtml:135
 msgid "Item pages are configured without the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:133
+#: view/dre-visualizations/admin/maintenance/index.phtml:134
 msgid "Item pages show the Visualisations."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:135
+#: view/dre-visualizations/admin/maintenance/index.phtml:136
 msgid "Item pages use the default blocks, which include the Visualisations."
 msgstr ""
 
@@ -1354,7 +1354,7 @@ msgstr ""
 msgid "Keep only the strongest links"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:92
+#: view/dre-visualizations/admin/maintenance/index.phtml:93
 msgid "Kept online from the last build (%s), without the records made private since. A new build replaces it."
 msgstr ""
 
@@ -1696,11 +1696,11 @@ msgstr ""
 msgid "No build downloaded yet."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:94
+#: view/dre-visualizations/admin/maintenance/index.phtml:95
 msgid "No build downloaded yet. GitHub checks every night and builds one; Regenerate now downloads the newest."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:47
+#: view/dre-visualizations/admin/maintenance/index.phtml:48
 msgid "No canonical public site is configured. Open this module’s configuration, select a public site, and save before regenerating data."
 msgstr ""
 
@@ -1779,7 +1779,7 @@ msgstr ""
 msgid "Nothing has been added recently."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:61
+#: view/dre-visualizations/admin/maintenance/index.phtml:62
 msgid "Nothing is published yet. Click Regenerate now to publish the visualisations."
 msgstr ""
 
@@ -1823,7 +1823,7 @@ msgstr ""
 msgid "On this site:"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:120
+#: view/dre-visualizations/admin/maintenance/index.phtml:121
 msgid "Only a global administrator can add one."
 msgstr ""
 
@@ -1831,11 +1831,11 @@ msgstr ""
 msgid "Only public items assigned to this public site enter generated JSON. Regeneration fails closed until a site is selected."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:43
+#: view/dre-visualizations/admin/maintenance/index.phtml:44
 msgid "Only public items assigned to this public site, including relationship targets and media, enter generated JSON."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:70
+#: view/dre-visualizations/admin/maintenance/index.phtml:71
 msgid "Only when you want the visualisations updated straight away. After an edit or import, the published data stays online and refreshes in the background once edits have been quiet for five minutes. Making an item, medium, item set or value private hides the visualisations until that refresh."
 msgstr ""
 
@@ -1847,7 +1847,7 @@ msgstr ""
 msgid "Open its page →"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:118
+#: view/dre-visualizations/admin/maintenance/index.phtml:119
 msgid "Open the configuration"
 msgstr ""
 
@@ -1900,11 +1900,11 @@ msgid "Optional heading shown above the gallery."
 msgstr ""
 
 #: src/Form/ConfigForm.php:51
-msgid "Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Required for Entity Network labels."
+msgid "Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Leave blank to use the bundled Noto Sans glyphs."
 msgstr ""
 
 #: src/Form/ConfigForm.php:43
-msgid "Optional HTTPS or same-origin MapLibre style JSON. Leave blank for the privacy-safe blank background."
+msgid "Optional HTTPS or same-origin MapLibre style JSON. Leave blank to use the bundled Natural Earth basemap."
 msgstr ""
 
 #: src/Form/ConfigForm.php:47
@@ -2245,7 +2245,7 @@ msgstr ""
 msgid "Publication"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:40
+#: view/dre-visualizations/admin/maintenance/index.phtml:41
 msgid "Publication scope:"
 msgstr ""
 
@@ -2258,7 +2258,7 @@ msgstr ""
 msgid "Publication venue"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:60
+#: view/dre-visualizations/admin/maintenance/index.phtml:61
 msgid "Publication was withdrawn. The visualisations stay hidden until you click Regenerate now."
 msgstr ""
 
@@ -2301,11 +2301,11 @@ msgstr ""
 msgid "Publications shared with {hub}"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:57
+#: view/dre-visualizations/admin/maintenance/index.phtml:58
 msgid "Published data is up to date (generated %s)."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:58
+#: view/dre-visualizations/admin/maintenance/index.phtml:59
 msgid "Published data was generated %1$s and stays online. Edits since %2$s are not in it yet; it refreshes automatically once edits have been quiet for five minutes."
 msgstr ""
 
@@ -2317,7 +2317,7 @@ msgstr ""
 msgid "Published in collaboration with Rhodes University"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:169
+#: src/Controller/Admin/MaintenanceController.php:171
 msgid "Published visualisations withdrawn. They stay hidden until you regenerate."
 msgstr ""
 
@@ -2335,15 +2335,15 @@ msgstr ""
 msgid "Q3"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:32
+#: view/dre-visualizations/admin/maintenance/index.phtml:33
 msgid "Rebuild all precomputed visualisation data directly from the Omeka database — no shell access or external tools required. Runs as a background job; track progress in the Jobs admin page."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:112
+#: view/dre-visualizations/admin/maintenance/index.phtml:113
 msgid "Rebuild the semantic embeddings"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:116
+#: view/dre-visualizations/admin/maintenance/index.phtml:117
 msgid "Rebuilding from here needs a GitHub token, saved in the module configuration."
 msgstr ""
 
@@ -2391,15 +2391,15 @@ msgstr ""
 msgid "references"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:37
+#: view/dre-visualizations/admin/maintenance/index.phtml:38
 msgid "Regenerate dashboard data"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:75
+#: view/dre-visualizations/admin/maintenance/index.phtml:76
 msgid "Regenerate now"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:51
+#: view/dre-visualizations/admin/maintenance/index.phtml:52
 msgid "Regenerates every precomputed artefact: per-entity dashboards (sections, projects, people, institutions, locations, subjects), category overviews, the collection overview, the Discursive Communities graph, and the per-country choropleth index."
 msgstr ""
 
@@ -2514,8 +2514,8 @@ msgstr ""
 msgid "Row"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:149
-msgid "Run this again after removing the block by mistake. It changes only the canonical site, leaves every other block where it is, and does nothing when the block is already present."
+#: view/dre-visualizations/admin/maintenance/index.phtml:161
+msgid "Run this again after removing the block by mistake. It updates only the canonical site and its grouped translations that you may edit, leaves every other block where it is, and does nothing when the block is already present."
 msgstr ""
 
 #: view/dre-visualizations/config-form.phtml:34
@@ -2637,7 +2637,7 @@ msgstr ""
 msgid "Semantic embeddings"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:84
+#: view/dre-visualizations/admin/maintenance/index.phtml:85
 msgid "Semantic map"
 msgstr ""
 
@@ -2804,8 +2804,8 @@ msgstr ""
 msgid "started by hand"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:65
-#: view/dre-visualizations/admin/maintenance/index.phtml:98
+#: view/dre-visualizations/admin/maintenance/index.phtml:66
+#: view/dre-visualizations/admin/maintenance/index.phtml:99
 msgid "Status:"
 msgstr ""
 
@@ -2967,7 +2967,7 @@ msgstr ""
 msgid "The book and working-paper series these publications belong to most often."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:162
+#: view/dre-visualizations/admin/maintenance/index.phtml:174
 msgid "The canonical site has a public embed gallery with copy-paste iframe snippets for every visualisation block — and, for dashboards, for each individual chart. Open it to preview a block and grab its code."
 msgstr ""
 
@@ -3056,7 +3056,7 @@ msgstr ""
 msgid "The languages these publications are written in."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:102
+#: view/dre-visualizations/admin/maintenance/index.phtml:103
 msgid "The last look at GitHub (%1$s) failed: %2$s"
 msgstr ""
 
@@ -3133,7 +3133,7 @@ msgstr ""
 msgid "The roles people are credited in: author, collector, photographer, and so on."
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:80
+#: src/Controller/Admin/MaintenanceController.php:82
 msgid "The semantic embeddings were not rebuilt: %s"
 msgstr ""
 
@@ -3141,7 +3141,7 @@ msgstr ""
 msgid "The semantic map and the similar items are built on GitHub, not on this server. GitHub looks every night at 01:23 UTC and rebuilds when the data changed. Edits made today reach the semantic map after that build, or after you rebuild now. When a record is made private, the map stays online without it, and with a saved token the site asks GitHub for a new build straight away. A build takes about five minutes; the site then downloads it and refreshes the map by itself."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:86
+#: view/dre-visualizations/admin/maintenance/index.phtml:87
 msgid "The semantic map and the similar items are built on GitHub, not on this server. GitHub looks every night at 01:23 UTC and rebuilds when the data changed. Rebuild now to bring in today’s edits sooner. A build takes about five minutes; the site then downloads it and refreshes the map by itself."
 msgstr ""
 
@@ -3175,8 +3175,12 @@ msgstr ""
 msgid "The visualisation could not be loaded."
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:142
-msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once the canonical site saves its Resource pages settings, only the blocks listed there appear; other sites do not serve visualisations."
+#: src/Controller/Admin/MaintenanceController.php:210
+msgid "The Visualisations block is already on the item pages of %s."
+msgstr ""
+
+#: view/dre-visualizations/admin/maintenance/index.phtml:143
+msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once a site saves its Resource pages settings, only the blocks listed there appear."
 msgstr ""
 
 #: src/Precompute/MediaDashboardGenerator.php:404
@@ -3450,7 +3454,7 @@ msgstr ""
 msgid "Visualisations"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:140
+#: view/dre-visualizations/admin/maintenance/index.phtml:141
 msgid "Visualisations on item pages"
 msgstr ""
 
@@ -3489,7 +3493,7 @@ msgstr ""
 msgid "What's New"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:69
+#: view/dre-visualizations/admin/maintenance/index.phtml:70
 msgid "When to run:"
 msgstr ""
 
@@ -3551,11 +3555,11 @@ msgstr ""
 msgid "with little description"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:77
+#: view/dre-visualizations/admin/maintenance/index.phtml:78
 msgid "Withdraw published data"
 msgstr ""
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:122
+#: view/dre-visualizations/admin/maintenance/index.phtml:123
 msgid "Without a token, start a build on GitHub:"
 msgstr ""
 
@@ -3618,8 +3622,8 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/Controller/Admin/MaintenanceController.php:187
-msgid "You do not have permission to edit the canonical site."
+#: src/Controller/Admin/MaintenanceController.php:196
+msgid "You do not have permission to edit any site that serves visualisations."
 msgstr ""
 
 #: src/Site/BlockRegistry.php:214

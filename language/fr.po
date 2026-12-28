@@ -1861,12 +1861,12 @@ msgid "Optional heading shown above the gallery."
 msgstr "Titre facultatif affiché au-dessus de la galerie."
 
 #: src/Form/ConfigForm.php:51
-msgid "Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Required for Entity Network labels."
-msgstr "Facultatif. Modèle de glyphes MapLibre en HTTPS ou de même origine, contenant « {fontstack} » et « {range} ». Obligatoire pour les étiquettes du réseau d’entités."
+msgid "Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Leave blank to use the bundled Noto Sans glyphs."
+msgstr "Facultatif. Modèle de glyphes MapLibre en HTTPS ou de même origine, contenant « {fontstack} » et « {range} ». Laissez vide pour utiliser les glyphes Noto Sans fournis."
 
 #: src/Form/ConfigForm.php:43
-msgid "Optional HTTPS or same-origin MapLibre style JSON. Leave blank for the privacy-safe blank background."
-msgstr "Facultatif. Style MapLibre JSON en HTTPS ou de même origine. Laissez vide pour un fond vierge respectueux de la vie privée."
+msgid "Optional HTTPS or same-origin MapLibre style JSON. Leave blank to use the bundled Natural Earth basemap."
+msgstr "Facultatif. Style MapLibre JSON en HTTPS ou de même origine. Laissez vide pour utiliser le fond de carte Natural Earth fourni."
 
 #: src/Form/ConfigForm.php:47
 msgid "Optional HTTPS or same-origin MapLibre style JSON. The light style is used as a fallback when blank."
@@ -2454,9 +2454,9 @@ msgstr "Relancer la disposition"
 msgid "Row"
 msgstr "Ligne"
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:145
-msgid "Run this again after removing the block by mistake. It changes only the canonical site, leaves every other block where it is, and does nothing when the block is already present."
-msgstr "Relancez cette action si le bloc a été retiré par erreur. Elle ne modifie que le site canonique, laisse tous les autres blocs en place et ne fait rien si le bloc est déjà présent."
+#: view/dre-visualizations/admin/maintenance/index.phtml:161
+msgid "Run this again after removing the block by mistake. It updates only the canonical site and its grouped translations that you may edit, leaves every other block where it is, and does nothing when the block is already present."
+msgstr "Relancez cette action si le bloc a été retiré par erreur. Elle ne modifie que le site canonique et ses traductions regroupées que vous pouvez modifier, laisse tous les autres blocs en place et ne fait rien si le bloc est déjà présent."
 
 #: view/dre-visualizations/config-form.phtml:34
 msgid "Running since %1$s (%2$s)."
@@ -3071,9 +3071,13 @@ msgstr "Les sujets qui apparaissent le plus souvent avec celui-ci."
 msgid "The visualisation could not be loaded."
 msgstr "La visualisation n’a pas pu être chargée."
 
-#: view/dre-visualizations/admin/maintenance/index.phtml:138
-msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once the canonical site saves its Resource pages settings, only the blocks listed there appear; other sites do not serve visualisations."
-msgstr "Le bloc Visualisations affiche un tableau de bord sur la page de chaque contenu qui en a un : projets de recherche, sections, personnes, institutions, lieux et sujets. Dès que les paramètres « Pages de ressource » du site canonique sont enregistrés, seuls les blocs qui y figurent apparaissent ; les autres sites n’affichent pas de visualisations."
+#: src/Controller/Admin/MaintenanceController.php:210
+msgid "The Visualisations block is already on the item pages of %s."
+msgstr "Le bloc Visualisations figure déjà sur les pages de contenu des sites : %s."
+
+#: view/dre-visualizations/admin/maintenance/index.phtml:143
+msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once a site saves its Resource pages settings, only the blocks listed there appear."
+msgstr "Le bloc Visualisations affiche un tableau de bord sur la page de chaque contenu qui en a un : projets de recherche, sections, personnes, institutions, lieux et sujets. Dès qu’un site enregistre ses paramètres « Pages de ressource », seuls les blocs qui y figurent apparaissent."
 
 #: src/Precompute/MediaDashboardGenerator.php:402
 msgid "The words that come up most often across the episode transcripts, which are generated automatically from the audio. Audio cues, speaker names and everyday English and French words are left out."
@@ -3502,9 +3506,9 @@ msgstr "Période couverte"
 msgid "Yes"
 msgstr "Oui"
 
-#: src/Controller/Admin/MaintenanceController.php:181
-msgid "You do not have permission to edit the canonical site."
-msgstr "Vous n’avez pas l’autorisation de modifier le site canonique."
+#: src/Controller/Admin/MaintenanceController.php:196
+msgid "You do not have permission to edit any site that serves visualisations."
+msgstr "Vous n’avez pas l’autorisation de modifier un site qui diffuse les visualisations."
 
 #: src/Site/BlockRegistry.php:214
 #: src/Site/BlockRegistry.php:219

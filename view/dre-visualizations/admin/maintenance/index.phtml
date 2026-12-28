@@ -11,6 +11,7 @@
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \DreVisualizations\Form\MaintenanceForm $form
  * @var array{id:int,title:string,slug:string}|null $scopeSite
+ * @var list<array{id:int,title:string,slug:string}> $servedSites
  * @var array{state:string,createdAt:?string,changedAt:int} $publication
  * @var array{tag:?string,matches:bool,carried:bool,installedAt:int,checkedAt:int,error:?string}|null $embeddings
  * @var bool $hasToken whether a GitHub token is saved, so the rebuild button can start a build
@@ -128,8 +129,8 @@ echo $this->pageTitle($translate('DRE Visualizations: maintenance'), 1);
 
 <?php if ($scopeSite): ?>
 <?php
-$placement = $placements[(int) $scopeSite['id']] ?? 'default';
-$placementText = match ($placement) {
+$sites = !empty($servedSites) ? $servedSites : [$scopeSite];
+$placementTextOf = static fn (int $siteId): string => match ($placements[$siteId] ?? 'default') {
     'present' => $translate('Item pages show the Visualisations.'),
     'missing' => $translate('Item pages are configured without the Visualisations.'),
     default => $translate('Item pages use the default blocks, which include the Visualisations.'),
@@ -139,14 +140,25 @@ $placementText = match ($placement) {
     <section style="border:1px solid #ddd;border-radius:6px;padding:1.5rem;background:#fff;">
         <h2 style="margin-top:0;"><?= $translate('Visualisations on item pages') ?></h2>
         <p>
-            <?= $translate('The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once the canonical site saves its Resource pages settings, only the blocks listed there appear; other sites do not serve visualisations.') ?>
+            <?= $translate('The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once a site saves its Resource pages settings, only the blocks listed there appear.') ?>
         </p>
+        <?php if (count($sites) === 1): ?>
+            <p>
+                <a href="<?= $this->escapeHtmlAttr($this->url('admin/site/slug/action', ['site-slug' => $sites[0]['slug'], 'action' => 'theme-resource-pages'])) ?>"><?= $this->escapeHtml($sites[0]['title']) ?></a>:
+                <?= $this->escapeHtml($placementTextOf((int) $sites[0]['id'])) ?>
+            </p>
+        <?php else: ?>
+            <ul>
+                <?php foreach ($sites as $served): ?>
+                    <li>
+                        <a href="<?= $this->escapeHtmlAttr($this->url('admin/site/slug/action', ['site-slug' => $served['slug'], 'action' => 'theme-resource-pages'])) ?>"><?= $this->escapeHtml($served['title']) ?></a>:
+                        <?= $this->escapeHtml($placementTextOf((int) $served['id'])) ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
         <p>
-            <a href="<?= $this->escapeHtmlAttr($this->url('admin/site/slug/action', ['site-slug' => $scopeSite['slug'], 'action' => 'theme-resource-pages'])) ?>"><?= $this->escapeHtml($scopeSite['title']) ?></a>:
-            <?= $this->escapeHtml($placementText) ?>
-        </p>
-        <p>
-            <?= $translate('Run this again after removing the block by mistake. It changes only the canonical site, leaves every other block where it is, and does nothing when the block is already present.') ?>
+            <?= $translate('Run this again after removing the block by mistake. It updates only the canonical site and its grouped translations that you may edit, leaves every other block where it is, and does nothing when the block is already present.') ?>
         </p>
         <?= $this->form()->openTag($form) ?>
             <?= $this->formCollection($form) ?>

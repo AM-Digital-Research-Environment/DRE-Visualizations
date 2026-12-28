@@ -34,24 +34,31 @@ $site = static fn (int $id): object => new class($db->fetchAssociative('SELECT *
     public function isPublic() { return (bool) $this->row['is_public']; }
 };
 $served = static fn (): array => array_values(array_filter([1, 2, 3, 4], static fn (int $id): bool => $canonical->serves($site($id))));
+$servedIds = static fn (): array => array_column($canonical->servedPublicSites(), 'id');
 
 checkSame([], $served(), 'without a canonical site, none is served');
+checkSame([], $servedIds(), 'servedPublicSites is empty without a canonical site');
 $settings->set(Module::SETTING_SITE_ID, 1);
 checkSame([1], $served(), 'without the Internationalisation module, the canonical site alone is served');
+checkSame([1], $servedIds(), 'servedPublicSites returns the canonical site alone without groups');
 check(!$canonical->serves(null), 'a page outside any site is not served');
 
 $group = ['collection', 'sammlung', 'draft'];
 $settings->set('internationalisation_site_groups', array_fill_keys($group, $group) + ['elsewhere' => ['elsewhere']]);
 checkSame([1, 2], $served(), 'a public site grouped with the canonical one is served, an ungrouped or private one is not');
+checkSame([1, 2], $servedIds(), 'servedPublicSites lists the canonical site followed by grouped public translations');
 $keyed = array_fill_keys($group, ['locale' => 'xx']);
 $settings->set('internationalisation_site_groups', array_fill_keys($group, $keyed));
 checkSame([1, 2], $served(), 'a group keyed by slug reads the same');
+checkSame([1, 2], $servedIds(), 'servedPublicSites reads slug-keyed groups the same');
 $settings->set('internationalisation_site_groups', ['sammlung' => ['sammlung', 'elsewhere'], 'elsewhere' => ['sammlung', 'elsewhere']]);
 checkSame([1], $served(), 'a group without the canonical site is not served');
+checkSame([1], $servedIds(), 'servedPublicSites skips groups without the canonical site');
 
 $settings->set('internationalisation_site_groups', array_fill_keys($group, $group));
 $db->executeStatement('UPDATE site SET is_public = 0 WHERE id = 1');
 checkSame([], $served(), 'a private canonical site takes its translations with it');
+checkSame([], $servedIds(), 'servedPublicSites is empty when the canonical site is private');
 
 // Omeka merges core's catalogue and every module's into one text domain, and
 // Laminas throws when their plural rules differ: every French page would fail.

@@ -40,7 +40,7 @@ final class ConfigForm extends Form
         ]);
         $this->text($values, Module::SETTING_BASEMAP_LIGHT,
             'Light basemap style URL', // @translate
-            'Optional HTTPS or same-origin MapLibre style JSON. Leave blank for the privacy-safe blank background.' // @translate
+            'Optional HTTPS or same-origin MapLibre style JSON. Leave blank to use the bundled Natural Earth basemap.' // @translate
         );
         $this->text($values, Module::SETTING_BASEMAP_DARK,
             'Dark basemap style URL', // @translate
@@ -48,7 +48,7 @@ final class ConfigForm extends Form
         );
         $this->text($values, Module::SETTING_MAP_GLYPHS,
             'Map glyph URL template', // @translate
-            'Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Required for Entity Network labels.' // @translate
+            'Optional HTTPS or same-origin MapLibre glyph template containing “{fontstack}” and “{range}”. Leave blank to use the bundled Noto Sans glyphs.' // @translate
         );
         $this->text($values, Module::SETTING_BASEMAP_ATTRIBUTION,
             'Basemap attribution', // @translate

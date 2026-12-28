@@ -160,6 +160,7 @@ Omeka shows a site's saved resource-page blocks only, ignoring every default,
 once the site has saved **Theme → Configure resource pages**. Installing the
 module and upgrading to 2.38.0 add the block to each such saved item page that
 lacks it (after the record's own blocks, before *Linked resources*), and the
-maintenance page lists each site's state with a button that repeats the repair
-for the sites you may edit. The repair only adds the block: it never removes or
-reorders a block, and skips a site where the block is in any item-page region.
+maintenance page lists the canonical site and its grouped public translations
+with a button that repeats the repair for those you may edit. The repair only
+adds the block: it never removes or reorders a block, and skips a site where the
+block is in any item-page region.

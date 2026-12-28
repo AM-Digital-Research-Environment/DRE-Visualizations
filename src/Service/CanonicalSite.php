@@ -45,6 +45,45 @@ final class CanonicalSite
         return $row ? ['id' => (int) $row['id'], 'title' => (string) $row['title'], 'slug' => (string) $row['slug']] : null;
     }
 
+    /**
+     * Every public site the published data is served on: the canonical site
+     * first, followed by any public site the Internationalisation module groups
+     * with it as a translation. Empty when the canonical site is unset or
+     * private.
+     *
+     * @return list<array{id:int,title:string,slug:string}>
+     */
+    public function servedPublicSites(): array
+    {
+        $canonical = $this->publicSite();
+        if ($canonical === null) return [];
+        $groups = $this->settings->get(self::GROUPS_SETTING, []);
+        $otherSlugs = [];
+        if (is_array($groups)) {
+            foreach (array_keys($groups) as $slug) {
+                $slug = (string) $slug;
+                if ($slug !== '' && $slug !== $canonical['slug']
+                    && in_array($canonical['slug'], self::groupOf($slug, $groups), true)) {
+                    $otherSlugs[] = $slug;
+                }
+            }
+        }
+        if (!$otherSlugs) return [$canonical];
+
+        $placeholders = implode(', ', array_fill(0, count($otherSlugs), '?'));
+        $rows = $this->connection->executeQuery(
+            "SELECT id, title, slug FROM site WHERE is_public = 1 AND slug IN ($placeholders) ORDER BY title ASC, id ASC",
+            $otherSlugs
+        )->fetchAllAssociative();
+        $sites = [$canonical];
+        foreach ($rows as $row) {
+            if ((int) $row['id'] !== $canonical['id']) {
+                $sites[] = ['id' => (int) $row['id'], 'title' => (string) $row['title'], 'slug' => (string) $row['slug']];
+            }
+        }
+        return $sites;
+    }
+
     public function isPublicSite(int $siteId): bool
     {
         return $siteId > 0 && (bool) $this->connection->executeQuery(
