@@ -34,6 +34,8 @@ body {
     padding-top: var(--rv-space-8);
 }
 .rv-ar :is(p,h2,h3,figure,ol) { margin: 0; color: inherit; }
+/* The theme gives labels an ink of its own, unreadable on the bow's dark ground. */
+.rv-ar .studio :is(label,legend) { color: inherit; }
 .rv-ar h2 { font: 500 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -.025em; }
 .rv-ar h3, .rv-ar summary, .rv-ar label { font: 600 var(--text-sm)/1.4 var(--font-body); }
 .rv-ar a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }

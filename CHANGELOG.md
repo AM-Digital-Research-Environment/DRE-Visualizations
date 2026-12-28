@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Fixed
+
+- **“Vibrating string” and “Calabash position”, under the bow, can be read in the light theme.** The theme's ink for labels made them dark on dark green.
+
 ## [2.70.1] - 2026-12-28
 
 ### Changed

@@ -204,6 +204,12 @@ test('the flight fills the window, and Escape puts it back', async ({ page }) =>
   await expect(expand).toBeFocused();
 });
 
+test('the labels under the bow are read on its dark ground, whatever ink the theme gives them', async ({ page }) => {
+  await open(page);
+  await page.addStyleTag({ content: 'label, legend { color: rgb(38, 29, 21); }' });
+  expect(await blockingViolations(page)).toEqual([]);
+});
+
 test('a question about the bow lists its articles and marks them on the atlas', async ({ page }) => {
   const { part } = await open(page);
   await page.getByRole('button', { name: 'Pitch', exact: true }).click();
