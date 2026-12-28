@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.69.1] - 2026-12-28
+
 **Regenerate after installing** to apply the updated top-authors and chord/institution-network data to the published snapshot; the existing snapshot continues serving until then.
 
 ### Fixed
@@ -1509,7 +1511,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.1...HEAD
+[2.69.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.0...v2.69.1
 [2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.2...v2.69.0
 [2.68.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.1...v2.68.2
 [2.68.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.68.0...v2.68.1
