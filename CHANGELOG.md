@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**Regenerate after installing** to apply the updated top-authors and chord/institution-network data to the published snapshot; the existing snapshot continues serving until then.
+
 ### Fixed
 
 - **Item-page location map markers are named for screen readers**, the sunburst `(no subject)` slice translates into French, the Photo Browsing block editor hides link-out audio collections that have no gallery, and the overview stat-card fallback includes Cluster Chronicles.
