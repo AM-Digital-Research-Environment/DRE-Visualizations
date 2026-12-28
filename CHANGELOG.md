@@ -15,6 +15,7 @@ workflow publishes it as the notes of the GitHub release
 
 ### Fixed
 
+- **Co-author network edges repaint synchronously on theme switches and dark-mode printing.** `ForceGraph` now runs `onTheme` callbacks before its synchronous paint instead of scheduling a second frame, so dark-to-light printing captures the light edge palette too.
 - **Word-cloud inputs skip empty language buckets.** Languages whose words all fall below the minimum threshold are now omitted by both the Python builder and the PHP snapshot reader, preventing blank panels or zero-maximum sliders, and `tools/wordclouds/` now runs unit tests in CI.
 - **Subject chords, yearly subject chords and the institution collaboration network draw no unlinked nodes.** Subjects and institutions with no surviving pair above the co-occurrence threshold are now dropped before ranking, and the institution collaboration network resolves each item's project consistently with the Sankey and treemap.
 - **Publications top authors counts people only.** Organisations linked on `bibo:authorList` (as ERef sometimes credits institutes) are now excluded from `topAuthors`, matching the co-author network and the Authors and editors card, and literal/linked author names merge case-insensitively.

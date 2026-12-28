@@ -3656,8 +3656,9 @@
             chrome.buildHint(t('communitiesHint', 'Click a person to focus their collaborators; the panel that opens links to their record. Toggle a group in the legend to isolate it. Drag to rearrange — a dragged node stays where you put it (Alt-click to release). Zoom with the + and − buttons, a double-click on the background, or Ctrl + scroll.'))
         ]);
         // The edges and the line key read `rel`, which holds the palette of
-        // the theme the graph was built in: take the new one's colours, then
-        // paint again (the renderer has already repainted with the old ones).
+        // the theme the graph was built in: ForceGraph runs onTheme hooks
+        // before its synchronous paint, so refreshing `rel` here paints the
+        // new colours on the same pass (including during beforeprint).
         graph.onTheme(function () {
             var fresh = relStyles();
             Object.keys(rel).forEach(function (k) { rel[k].color = fresh[k].color; });
@@ -3667,7 +3668,6 @@
                 });
             }
             legend.recolour();
-            graph.repaint();
         });
 
         /* -- helpers ------------------------------------------------------ */

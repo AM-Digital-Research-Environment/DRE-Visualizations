@@ -1074,10 +1074,13 @@
 
         // A light/dark toggle only needs a repaint with the freshly read tokens —
         // the layout must survive it, so this deliberately does not re-simulate.
+        // Run theme callbacks first so callers (e.g. edge-relation palettes)
+        // refresh their colours before the synchronous paint (beforeprint
+        // snapshots the canvas before any queued requestAnimationFrame runs).
         var untrack = ns.trackRenderer(container, function () {
+            onThemeCbs.forEach(function (cb) { cb(); });
             version++;
             gc.paint(scene());
-            onThemeCbs.forEach(function (cb) { cb(); });
         }, destroy);
 
         /* ---- Public surface ------------------------------------------- */

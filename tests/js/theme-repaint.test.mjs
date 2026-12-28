@@ -109,20 +109,57 @@ test('the item location map repaints its legend dots with the markers', async ()
   assert.deepEqual(dots(), ['#accent-dark', '#d2']);
 });
 
-test('the co-authorship network takes the new palette for its edges and their key', () => {
-  const { ns, document, run } = sandbox({ d3: { forceSimulation() {} } });
-  let spec = null;
-  let themed = null;
-  let repaints = 0;
-  ns.ForceGraph = {
-    create: (container, options) => {
-      spec = options;
-      return {
-        setGraph() {}, resize() {}, onSelect() {}, selected: () => null,
-        onTheme: (callback) => { themed = callback; },
-        repaint: () => { repaints++; },
-      };
-    },
+test('the co-authorship network updates its edge colours before ForceGraph paints synchronously', () => {
+  const paints = [];
+  const rafCalls = [];
+  const tracked = [];
+  const sim = {
+    randomSource() { return this; },
+    velocityDecay() { return this; },
+    alphaDecay() { return this; },
+    force() { return this; },
+    stop() { return this; },
+    on() { return this; },
+    tick() { return this; },
+    alpha() { return this; },
+    restart() { return this; },
+  };
+  const d3 = {
+    forceSimulation: () => sim,
+    forceLink: () => ({ id() { return this; }, distance() { return this; }, strength() { return this; } }),
+    forceManyBody: () => ({ strength() { return this; }, distanceMax() { return this; } }),
+    forceCollide: () => ({ radius() { return this; }, strength() { return this; }, iterations() { return this; } }),
+    forceX: () => ({ strength() { return this; } }),
+    forceY: () => ({ strength() { return this; } }),
+  };
+  const { ns, document, context, run } = sandbox({
+    d3,
+    requestAnimationFrame: (cb) => { rafCalls.push(cb); return rafCalls.length; },
+    cancelAnimationFrame() {},
+  });
+  context.window.addEventListener = () => {};
+  context.window.removeEventListener = () => {};
+  ns.trackRenderer = (el, redraw) => { tracked.push(redraw); return () => {}; };
+  ns.GraphCanvas = {
+    create: () => ({
+      resize() {},
+      fit() {},
+      width: () => 400,
+      height: () => 300,
+      isUserAdjusted: () => false,
+      paint(scene) {
+        paints.push([
+          scene.linkColorOf({ data: { relation: 'coauthor' } }),
+          scene.linkColorOf({ data: { relation: 'coeditor' } }),
+        ]);
+      },
+      reset() {},
+      zoomAt() {},
+      toWorld: () => ({ x: 0, y: 0 }),
+      hitNode: () => null,
+      hitLink: () => null,
+      exportPng: () => '',
+    }),
   };
   const lines = [];
   ns.graphChrome = {
@@ -141,21 +178,22 @@ test('the co-authorship network takes the new palette for its edges and their ke
     buildHint: () => document.createElement('p'),
     mountBelow() {},
   };
+  run('graph-force.js');
   run('dashboard-charts-communities.js');
   const container = document.body.appendChild(document.createElement('div'));
   ns.charts.buildCommunities(container, {
     nodes: [{ name: 'A', community: 0, rank: 1 }, { name: 'B', community: 0, rank: 1 }, { name: 'C', community: 0, rank: 1 }],
     links: [{ source: 'A', target: 'B', value: 1, relation: 'coauthor' }, { source: 'B', target: 'C', value: 1, relation: 'coeditor' }],
   });
-  const edge = (relation) => spec.linkColorOf({ data: { relation } });
-  assert.deepEqual([edge('coauthor'), edge('coeditor')], ['#l4', '#l9']);
   assert.deepEqual(lines.map((line) => line.style.background), ['#l4', '#l9']);
 
+  paints.length = 0;
+  rafCalls.length = 0;
   switchToDark(ns);
-  themed();
-  assert.deepEqual([edge('coauthor'), edge('coeditor')], ['#d4', '#d9']);
+  tracked.at(-1)();
   assert.deepEqual(lines.map((line) => line.style.background), ['#d4', '#d9']);
-  assert.equal(repaints, 1, 'the edges are painted again in the new colours');
+  assert.deepEqual(paints, [['#d4', '#d9']], 'the synchronous redraw paints the new edge colours on the first pass (needed for beforeprint)');
+  assert.equal(rafCalls.length, 0, 'no second requestAnimationFrame repaint is scheduled');
 });
 
 test('the sibling sparkline rebuilds on a theme switch and is named for a screen reader', async () => {
