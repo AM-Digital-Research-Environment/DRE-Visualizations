@@ -21,6 +21,7 @@ trait PublicationChartsTrait
 {
     // Provided by SupportTrait / Aggregators (or another trait); declared so
     // this trait states what it relies on and PHP checks the signatures.
+    abstract private function personTemplateId(): int;
     abstract private function sortByValueDesc(array $rows): array;
 
     /**
@@ -187,42 +188,54 @@ trait PublicationChartsTrait
     public function buildTopAuthors(array $itemIds, array $links, array $literals, array $items, ?int $topN = null): ?array
     {
         $counts = [];
+        $labels = [];
         $matched = [];
         $itemIdOf = [];
+        $personTemplate = $this->personTemplateId();
         foreach ($itemIds as $iid) {
             $seen = [];
             foreach ($links[$iid] ?? [] as [$term, $label, $vrid]) {
-                if ($term !== Terms::AUTHOR_LIST) {
+                // ERef credits institutes as authors too; only Person records belong here.
+                if ($term !== Terms::AUTHOR_LIST || ($items[$vrid]['template_id'] ?? null) !== $personTemplate) {
                     continue;
                 }
                 $title = trim((string) ($items[$vrid]['title'] ?? ''));
-                if ($title === '' || isset($seen[$title])) {
+                if ($title === '') {
                     continue;
                 }
-                $seen[$title] = true;
-                $counts[$title] = ($counts[$title] ?? 0) + 1;
-                $matched[$title] = true;
-                $itemIdOf[$title] = $vrid;
+                $key = mb_strtolower($title);
+                if (isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key] = true;
+                $counts[$key] = ($counts[$key] ?? 0) + 1;
+                $labels[$key] = $title;
+                $matched[$key] = true;
+                $itemIdOf[$key] = $vrid;
             }
             foreach ($literals[$iid][Terms::AUTHOR_LIST] ?? [] as $name) {
                 $name = trim((string) $name);
-                if ($name === '' || isset($seen[$name])) {
+                if ($name === '') {
                     continue;
                 }
-                $seen[$name] = true;
-                $counts[$name] = ($counts[$name] ?? 0) + 1;
-                $matched[$name] ??= false;
+                $key = mb_strtolower($name);
+                if (isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key] = true;
+                $counts[$key] = ($counts[$key] ?? 0) + 1;
+                $labels[$key] ??= $name;
+                $matched[$key] ??= false;
             }
         }
         if (!$counts) {
             return null;
         }
         $out = [];
-        foreach ($counts as $name => $c) {
-            $name = (string) $name;
-            $row = ['name' => $name, 'value' => $c, 'matched' => $matched[$name] ?? false];
-            if (!empty($matched[$name]) && isset($itemIdOf[$name])) {
-                $row['itemId'] = $itemIdOf[$name];
+        foreach ($counts as $key => $c) {
+            $row = ['name' => $labels[$key], 'value' => $c, 'matched' => $matched[$key] ?? false];
+            if (!empty($matched[$key]) && isset($itemIdOf[$key])) {
+                $row['itemId'] = $itemIdOf[$key];
             }
             $out[] = $row;
         }

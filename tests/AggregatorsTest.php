@@ -464,7 +464,7 @@ check(($chainCountries[0]['country'] ?? '') === 'Germany', 'buildPublicationCoun
 $rankItems = [];
 $rankLinks = [];
 for ($k = 0; $k < 130; $k++) {
-    $rankItems[3000 + $k] = ['title' => sprintf('Author %03d', $k)];
+    $rankItems[3000 + $k] = ['title' => sprintf('Author %03d', $k), 'template_id' => 4];
     $rankLinks[$k + 1] = [['bibo:authorList', 'list of authors', 3000 + $k]];
 }
 check(count($aggregators->buildTopAuthors(range(1, 130), $rankLinks, [], $rankItems) ?? []) === 130,
@@ -498,20 +498,24 @@ $sk = $aggregators->buildSankey([1, 2], $skLinks, $skItems);
 check(array_column($sk['nodes'] ?? [], 'name') === ['Jane', 'Project X', 'Article'] && ($sk['links'][0]['value'] ?? 0) === 1,
     'buildSankey: the journal of an article is not drawn as its project');
 
-// --- buildTopAuthors (literal + matched person union) ---
-$authItems = [100 => ['title' => 'Daley, Patricia', 'template_id' => 4]];
+// --- buildTopAuthors (literal + matched person union; organisations excluded, case-insensitive) ---
+$authItems = [
+    100 => ['title' => 'Daley, Patricia', 'template_id' => 4],
+    101 => ['title' => 'Institute of African Studies', 'template_id' => 2],
+];
 $authLinks = [
-    1 => [['bibo:authorList', 'Author', 100]],
-    2 => [['bibo:authorList', 'Author', 100]],
+    1 => [['bibo:authorList', 'Author', 100], ['bibo:authorList', 'Author', 101]],
+    2 => [['bibo:authorList', 'Author', 100], ['bibo:authorList', 'Author', 101]],
 ];
 $authLits = [
     1 => ['bibo:authorList' => ['Kimari, Wangui']],
-    2 => ['bibo:authorList' => ['Kimari, Wangui']],
+    2 => ['bibo:authorList' => ['kimari, wangui']],
+    3 => ['bibo:authorList' => ['daley, patricia']],
 ];
-check($aggregators->buildTopAuthors([1, 2], $authLinks, $authLits, $authItems) === [
-    ['name' => 'Daley, Patricia', 'value' => 2, 'matched' => true, 'itemId' => 100],
+check($aggregators->buildTopAuthors([3, 1, 2], $authLinks, $authLits, $authItems) === [
+    ['name' => 'Daley, Patricia', 'value' => 3, 'matched' => true, 'itemId' => 100],
     ['name' => 'Kimari, Wangui', 'value' => 2, 'matched' => false],
-], 'buildTopAuthors unions matched persons + literal names');
+], 'buildTopAuthors unions matched persons + literal names case-insensitively and excludes organisations');
 
 // --- buildCoAuthorNetwork (2-cluster split, literal authors unmatched) ---
 $coLits = [];
