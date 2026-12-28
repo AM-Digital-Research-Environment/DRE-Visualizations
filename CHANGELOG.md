@@ -15,6 +15,7 @@ workflow publishes it as the notes of the GitHub release
 
 ### Fixed
 
+- **Subject chords, yearly subject chords and the institution collaboration network draw no unlinked nodes.** Subjects and institutions with no surviving pair above the co-occurrence threshold are now dropped before ranking, and the institution collaboration network resolves each item's project consistently with the Sankey and treemap.
 - **Publications top authors counts people only.** Organisations linked on `bibo:authorList` (as ERef sometimes credits institutes) are now excluded from `topAuthors`, matching the co-author network and the Authors and editors card, and literal/linked author names merge case-insensitively.
 - **Semantic-input and embedding lookups paginate past 100 GitHub Releases.** Both the module's release downloader and the nightly embeddings workflow previously inspected only the first 100 releases, which would stop finding builds once module releases pushed them onto page 2.
 

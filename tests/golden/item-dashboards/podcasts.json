@@ -5,15 +5,7 @@
     ],
     "nodes": [
       {"itemId":705,"name":"Urbanization","value":4},
-      {"itemId":711,"name":"Collective memory","value":3},
-      {"itemId":712,"name":"Archives","value":3},
-      {"itemId":707,"name":"Popular music","value":2},
-      {"itemId":709,"name":"Education","value":2},
-      {"itemId":714,"name":"Gender","value":2},
-      {"itemId":700,"name":"Music","value":1},
-      {"itemId":701,"name":"Religion","value":1},
-      {"itemId":703,"name":"Christianity","value":1},
-      {"itemId":704,"name":"Migration","value":1}
+      {"itemId":711,"name":"Collective memory","value":3}
     ]
   },
   "choropleth": [

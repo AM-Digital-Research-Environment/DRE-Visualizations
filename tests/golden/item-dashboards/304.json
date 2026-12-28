@@ -31,21 +31,7 @@
       {"itemId":705,"name":"Urbanization","value":4},
       {"itemId":700,"name":"Music","value":3},
       {"itemId":712,"name":"Archives","value":3},
-      {"itemId":703,"name":"Christianity","value":2},
-      {"itemId":711,"name":"Collective memory","value":2},
-      {"itemId":713,"name":"Kinship","value":2},
-      {"itemId":725,"name":"radio","value":2},
-      {"itemId":702,"name":"Islam","value":1},
-      {"itemId":704,"name":"Migration","value":1},
-      {"itemId":709,"name":"Education","value":1},
-      {"itemId":714,"name":"Gender","value":1},
-      {"itemId":715,"name":"capoeira","value":1},
-      {"itemId":717,"name":"Afrobeat","value":1},
-      {"itemId":718,"name":"mobile phones","value":1},
-      {"itemId":722,"name":"urban farming","value":1},
-      {"itemId":724,"name":"restitution","value":1},
-      {"itemId":727,"name":"Candomblé","value":1},
-      {"itemId":728,"name":"griot","value":1}
+      {"itemId":703,"name":"Christianity","value":2}
     ]
   },
   "choropleth": [

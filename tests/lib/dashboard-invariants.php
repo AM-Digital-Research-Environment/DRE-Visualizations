@@ -43,8 +43,12 @@ function dashboardViolations(array $dashboard): array
         $walk($dashboard['sunburst'] ?? [], 'sunburst');
         foreach ($dashboard['treemap'] ?? [] as $node) $limit('treemap / ' . $node['name'], $node['value'] ?? 0);
     }
-    foreach (['collabNetwork', 'contributorNetwork', 'affiliationNetwork'] as $key) {
+    foreach (['collabNetwork', 'contributorNetwork', 'affiliationNetwork', 'chord'] as $key) {
         if (isset($dashboard[$key])) $wrong = [...$wrong, ...unlinkedNodes($key, $dashboard[$key])];
+    }
+    foreach ($dashboard['timeChord']['buckets'] ?? [] as $bucket) {
+        $year = (string) ($bucket['year'] ?? '?');
+        $wrong = [...$wrong, ...unlinkedNodes("timeChord ($year)", $bucket)];
     }
     return $wrong;
 }

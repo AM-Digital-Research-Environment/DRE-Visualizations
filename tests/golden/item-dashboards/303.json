@@ -23,25 +23,11 @@
     ],
     "nodes": [
       {"itemId":726,"name":"photography","value":4},
-      {"itemId":705,"name":"Urbanization","value":3},
       {"itemId":714,"name":"Gender","value":3},
       {"itemId":715,"name":"capoeira","value":3},
-      {"itemId":728,"name":"griot","value":3},
-      {"itemId":702,"name":"Islam","value":2},
-      {"itemId":703,"name":"Christianity","value":2},
-      {"itemId":704,"name":"Migration","value":2},
       {"itemId":706,"name":"Oral tradition","value":2},
       {"itemId":708,"name":"Language policy","value":2},
-      {"itemId":719,"name":"sound recording","value":2},
-      {"itemId":724,"name":"restitution","value":2},
-      {"itemId":700,"name":"Music","value":1},
-      {"itemId":701,"name":"Religion","value":1},
-      {"itemId":710,"name":"Colonialism","value":1},
-      {"itemId":711,"name":"Collective memory","value":1},
-      {"itemId":717,"name":"Afrobeat","value":1},
-      {"itemId":718,"name":"mobile phones","value":1},
-      {"itemId":720,"name":"pilgrimage","value":1},
-      {"itemId":721,"name":"healing","value":1}
+      {"itemId":719,"name":"sound recording","value":2}
     ]
   },
   "choropleth": [

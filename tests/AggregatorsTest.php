@@ -953,6 +953,56 @@ $tc = $aggregators->buildTimeChord([1, 2, 3, 4], $tcLinks, $tcItems, $tcYear);
 check($tc !== null && count($tc['buckets']) === 2 && $tc['years'] === ['2019', '2020'], 'buildTimeChord 2 year buckets');
 check($tc !== null && $tc['buckets'][0]['year'] === '2019' && count($tc['buckets'][0]['links']) >= 1, 'buildTimeChord bucket carries chord links');
 
+// --- buildChord and buildGlobalInstitutionCollaborationNetwork draw no unlinked nodes ---
+$chItems = [
+    10 => ['title' => 'Hub A'], 11 => ['title' => 'Hub B'],
+    12 => ['title' => 'Solo-paired Hub'], 13 => ['title' => 'Rare 1'], 14 => ['title' => 'Rare 2'], 15 => ['title' => 'Rare 3'],
+];
+// Subject 12 appears on 3 items with 3 distinct partners (every pair count = 1 < minCooccurrence 2),
+// while 10 and 11 co-occur twice (surviving link). 12 must not appear as an unlinked node or displace 10/11.
+$chLinks = [
+    1 => [['dcterms:subject', 'S', 12], ['dcterms:subject', 'S', 13]],
+    2 => [['dcterms:subject', 'S', 12], ['dcterms:subject', 'S', 14]],
+    3 => [['dcterms:subject', 'S', 12], ['dcterms:subject', 'S', 15]],
+    4 => [['dcterms:subject', 'S', 10], ['dcterms:subject', 'S', 11]],
+    5 => [['dcterms:subject', 'S', 10], ['dcterms:subject', 'S', 11]],
+];
+$ch = $aggregators->buildChord([1, 2, 3, 4, 5], $chLinks, $chItems, 'dcterms:subject', 2, 2);
+check($ch !== null && array_column($ch['nodes'], 'name') === ['Hub A', 'Hub B'] && count($ch['links']) === 1,
+    'buildChord drops subjects with no surviving pair and keeps connected hubs under maxNodes');
+
+$instItems = [
+    1 => ['title' => 'Item 1'], 2 => ['title' => 'Item 2'], 3 => ['title' => 'Item 3'], 4 => ['title' => 'Item 4'],
+    5 => ['title' => 'Item 5'], 6 => ['title' => 'Item 6'],
+    50 => ['title' => 'Solo Heavy Org', 'class_term' => 'foaf:Organization'],
+    51 => ['title' => 'Partner A', 'class_term' => 'foaf:Organization'],
+    52 => ['title' => 'Partner B', 'class_term' => 'foaf:Organization'],
+    53 => ['title' => 'Weak Partner', 'class_term' => 'foaf:Organization'],
+    60 => ['title' => 'Project First', 'template_id' => 5],
+    61 => ['title' => 'Project Second', 'template_id' => 5],
+    62 => ['title' => 'Funder First', 'class_term' => 'foaf:Organization'],
+    63 => ['title' => 'Funder Second', 'class_term' => 'foaf:Organization'],
+];
+$instLinks = [
+    1 => [['dcterms:provenance', 'P', 50]],
+    2 => [['dcterms:provenance', 'P', 50]],
+    3 => [['dcterms:provenance', 'P', 50]],
+    4 => [['dcterms:provenance', 'P', 51], ['dcterms:provenance', 'P', 52]],
+    5 => [['dcterms:provenance', 'P', 51], ['dcterms:provenance', 'P', 52]],
+    6 => [['dcterms:provenance', 'P', 51], ['dcterms:provenance', 'P', 53]],
+    60 => [['frapo:isFundedBy', 'F', 62]],
+    61 => [['frapo:isFundedBy', 'F', 63]],
+];
+$instNet = $aggregators->buildGlobalInstitutionCollaborationNetwork([1, 2, 3, 4, 5, 6], $instItems, $instLinks, 2, 2);
+check($instNet !== null && array_column($instNet['nodes'], 'name') === ['Partner A', 'Partner B'] && count($instNet['links']) === 1,
+    'buildGlobalInstitutionCollaborationNetwork drops solo and below-threshold institutions');
+// Item in two projects uses its first project (projectOf), matching sankey/treemap.
+$instLinks[7] = [['dcterms:isPartOf', 'P', 60], ['dcterms:isPartOf', 'P', 61], ['dcterms:provenance', 'P', 51]];
+$projInst = $aggregators->buildGlobalInstitutionCollaborationNetwork([7], $instItems, $instLinks, 1, 10);
+$projInstNames = array_column($projInst['nodes'] ?? [], 'name');
+check(in_array('Funder First', $projInstNames, true) && !in_array('Funder Second', $projInstNames, true),
+    'buildGlobalInstitutionCollaborationNetwork resolves an item\'s project with projectOf()');
+
 // --- buildWhatsNew (windows off max-created + top projects) ---
 $wnItems = [
     1 => ['title' => 'New1', 'created' => '2024-12-01', 'template_id' => 10],

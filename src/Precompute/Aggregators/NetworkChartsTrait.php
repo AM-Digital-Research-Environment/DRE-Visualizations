@@ -76,15 +76,35 @@ trait NetworkChartsTrait
             }
         }
 
-        $this->sortCounts($nodeCounts);
-        $topNodes = array_slice(array_keys($nodeCounts), 0, $maxNodes);
+        $adj = [];
+        foreach ($pairCounts as $key => $count) {
+            if ($count < $minCooccurrence) {
+                continue;
+            }
+            [$a, $b] = array_map('intval', explode(',', $key));
+            if ($a === $b) {
+                continue;
+            }
+            $adj[$a][$b] = $count;
+            $adj[$b][$a] = $count;
+        }
+        if (!$adj) {
+            return null;
+        }
+
+        $linkedCounts = array_intersect_key($nodeCounts, $adj);
+        $this->sortCounts($linkedCounts);
+        $topNodes = $this->connectedTopNodes($adj, array_keys($linkedCounts), $maxNodes);
         $topSet = array_flip($topNodes);
         $names = $this->uniqueNames(array_intersect_key($valueTitles, $topSet));
 
         $chordLinks = [];
         foreach ($pairCounts as $key => $count) {
+            if ($count < $minCooccurrence) {
+                continue;
+            }
             [$a, $b] = array_map('intval', explode(',', $key));
-            if ($count >= $minCooccurrence && isset($topSet[$a], $topSet[$b])) {
+            if ($a !== $b && isset($topSet[$a], $topSet[$b])) {
                 $chordLinks[] = ['source' => $names[$a], 'target' => $names[$b], 'value' => $count];
             }
         }
@@ -93,8 +113,8 @@ trait NetworkChartsTrait
         }
 
         $chordNodes = [];
-        foreach ($topNodes as $v) {
-            if (isset($names[$v])) {
+        foreach (array_keys($linkedCounts) as $v) {
+            if (isset($topSet[$v], $names[$v])) {
                 $chordNodes[] = ['name' => $names[$v], 'value' => $nodeCounts[$v], 'itemId' => $v];
             }
         }
@@ -439,12 +459,10 @@ trait NetworkChartsTrait
 
         foreach ($itemIds as $iid) {
             $institutions = [];
-            $projectId = null;
+            $projectId = $this->projectOf($iid, $links, $items);
             foreach ($links[$iid] ?? [] as [$term, , $vrid]) {
                 $isOrg = Terms::isOrganisation($items, $vrid);
-                if ($term === Terms::IS_PART_OF && ($items[$vrid]['template_id'] ?? null) === $this->projectTemplateId()) {
-                    $projectId = $vrid;
-                } elseif ($isOrg && ($term === Terms::IS_FUNDED_BY || $term === Terms::PROVENANCE || Roles::isCredit($term))) {
+                if ($isOrg && ($term === Terms::IS_FUNDED_BY || $term === Terms::PROVENANCE || Roles::isCredit($term))) {
                     $institutions[$vrid] = true;
                 } elseif ($this->isPersonContributionTerm($term) && ($items[$vrid]['template_id'] ?? null) === $this->personTemplateId()) {
                     foreach ($links[$vrid] ?? [] as [$pTerm, , $affId]) {
@@ -478,16 +496,29 @@ trait NetworkChartsTrait
                 }
             }
         }
-        if (!$pairCounts) {
+        $adj = [];
+        foreach ($pairCounts as $key => $count) {
+            if ($count < $minShared) {
+                continue;
+            }
+            [$a, $b] = array_map('intval', explode(',', $key));
+            $adj[$a][$b] = $count;
+            $adj[$b][$a] = $count;
+        }
+        if (!$adj) {
             return null;
         }
 
-        $this->sortCounts($nodeCounts);
-        $topInstitutions = array_flip(array_slice(array_keys($nodeCounts), 0, $maxNodes));
-        $names = $this->uniqueNames($this->titlesFor(array_keys($topInstitutions), $items, 'Institution'));
+        $linkedCounts = array_intersect_key($nodeCounts, $adj);
+        $this->sortCounts($linkedCounts);
+        $topList = $this->connectedTopNodes($adj, array_keys($linkedCounts), $maxNodes);
+        $topInstitutions = array_flip($topList);
+        $names = $this->uniqueNames($this->titlesFor($topList, $items, 'Institution'));
         $nodes = [];
-        foreach (array_keys($topInstitutions) as $iid) {
-            $nodes[] = ['name' => $names[$iid], 'value' => $nodeCounts[$iid], 'itemId' => $iid];
+        foreach (array_keys($linkedCounts) as $iid) {
+            if (isset($topInstitutions[$iid])) {
+                $nodes[] = ['name' => $names[$iid], 'value' => $nodeCounts[$iid], 'itemId' => $iid];
+            }
         }
 
         $netLinks = [];
