@@ -13,6 +13,8 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+## [2.70.2] - 2026-12-28
+
 ### Fixed
 
 - **The Flight view of the Africa Re:Membered atlas prints.** In Firefox the sheet showed only the chosen article and its neighbours: the other records, drawn with WebGL, were gone from their canvas by the time the browser copied the page for printing. In Chrome and Edge they were there, but on white paper, where most were too pale to read. The view keeps its dark ground now, whether or not the browser prints backgrounds, and stays on one sheet with its key.
@@ -1543,7 +1545,8 @@ Install DRESearch 1.21.0 and the DRE theme 2.30.2 alongside this module, then ru
 - Previous repository state. Earlier history remains available in Git tags and
   commit history.
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.70.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.70.2...HEAD
+[2.70.2]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.70.1...v2.70.2
 [2.70.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.70.0...v2.70.1
 [2.70.0]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.1...v2.70.0
 [2.69.1]: https://github.com/AM-Digital-Research-Environment/DRE-Visualizations/compare/v2.69.0...v2.69.1
