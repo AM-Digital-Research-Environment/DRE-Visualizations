@@ -14,9 +14,52 @@ import build_wordclouds  # noqa: E402
 
 class WordCloudHelpersTests(unittest.TestCase):
     def test_clean_strips_html_audio_cues_and_speaker_labels(self) -> None:
-        raw = "<p>Speaker 1: Hello [music] world! Speakers 2: [applause] archive.</p>"
+        raw = "<p>[00:00:04] Ute Fendler: Speaker 1: Hello [music] world! Speakers 2: [applause] archive.</p>"
         cleaned = " ".join(build_wordclouds.clean(raw).split())
         self.assertEqual(cleaned, "Hello world! archive.")
+
+    def test_split_item_by_language_handles_monolingual_unsupported_and_bilingual(self) -> None:
+        fake_detect = lambda t: "fr" if "ville" in t else ("en" if "archive" in t else "")
+        mono = build_wordclouds.split_item_by_language(
+            {"dcterms:language": [{"display_title": "German"}]},
+            "[00:00:04] Moderator: Die Geschichte der Stadt.",
+            detector=fake_detect,
+        )
+        self.assertEqual(list(mono.keys()), ["de"])
+        self.assertNotIn("Moderator", mono["de"])
+
+        unsupported = build_wordclouds.split_item_by_language(
+            {"dcterms:language": [{"display_title": "Swahili"}]},
+            "[00:00:08] Clarissa: Habari na archive.",
+            detector=fake_detect,
+        )
+        self.assertEqual(unsupported, {})
+
+        bilingual = build_wordclouds.split_item_by_language(
+            {"dcterms:language": [{"display_title": "English"}, {"display_title": "French"}]},
+            "[00:00:05] Host: The archive of the city.\n[00:01:00] Invité: La mémoire de la ville.",
+            detector=fake_detect,
+        )
+        self.assertEqual(set(bilingual.keys()), {"en", "fr"})
+        self.assertIn("archive", bilingual["en"])
+        self.assertNotIn("ville", bilingual["en"])
+        self.assertIn("ville", bilingual["fr"])
+        self.assertNotIn("archive", bilingual["fr"])
+
+    def test_route_item_field_honours_per_value_language_tags(self) -> None:
+        item = {
+            "dcterms:language": [{"display_title": "English"}],
+            "bibo:abstract": [
+                {"@value": "The archive of the city.", "@language": "en"},
+                {"@value": "Das Archiv der Stadt.", "@language": "de"},
+                {"@value": "El archivo de la ciudad.", "@language": "es"},
+            ],
+        }
+        routed = build_wordclouds.route_item_field(item, "bibo:abstract", detector=lambda _: "")
+        self.assertEqual(set(routed.keys()), {"en", "de"})
+        self.assertIn("archive", routed["en"])
+        self.assertNotIn("Archiv", routed["en"])
+        self.assertIn("Archiv", routed["de"])
 
     def test_without_references_cuts_only_in_second_half(self) -> None:
         early = "References\nAlpha beta.\n" + ("Main text about music and archives. " * 10)

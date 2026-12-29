@@ -230,11 +230,16 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $dashboard['languageTimeline'] = $v;
         }
         // Transcript word cloud — lemmatised frequencies from the wordclouds
-        // Action (data/wordclouds/youtube.php) when present, else the
-        // in-PHP tokeniser over the raw bibo:content captions. Mirrors the
-        // Podcasts headline chart.
+        // Action (data/wordclouds/youtube.php) when present, else an in-PHP
+        // per-language fallback over bibo:content grouped by the video's
+        // dcterms:language (or turn-level detection on multilingual videos),
+        // mirroring the Publications clouds.
+        $transcripts = $this->loadTextByItem($videos, Terms::CONTENT);
         $wc = $this->wordCloudInput('youtube')
-            ?? $this->aggregators->buildTranscriptWordCloud($this->loadTextValues($videos, Terms::CONTENT));
+            ?? $this->aggregators->buildMultilingualWordCloud(
+                $transcripts,
+                declaredLanguages: $this->declaredLanguagesByItem(array_keys($transcripts)),
+            );
         if ($wc) {
             $dashboard['transcriptWordcloud'] = $wc;
         }
@@ -314,10 +319,16 @@ final class MediaDashboardGenerator extends DashboardGenerator
             $dashboard['duration'] = $v;
         }
         // Prefer the lemmatised frequencies from the wordclouds Action
-        // (data/wordclouds/podcasts.php); fall back to the in-PHP tokeniser
-        // over the raw transcripts when that committed input is absent.
-        if ($v = ($this->wordCloudInput('podcasts') ?? $this->aggregators->buildTranscriptWordCloud($transcripts))) {
-            $dashboard['transcriptWordcloud'] = $v;
+        // (data/wordclouds/podcasts.php); fall back to the in-PHP per-language
+        // builder keyed by each episode's declared dcterms:language when that
+        // committed input is absent or stale.
+        $wc = $this->wordCloudInput('podcasts')
+            ?? $this->aggregators->buildMultilingualWordCloud(
+                $transcripts,
+                declaredLanguages: $this->declaredLanguagesByItem(array_keys($transcripts)),
+            );
+        if ($wc) {
+            $dashboard['transcriptWordcloud'] = $wc;
         }
 
         // The generic item aggregation already supplies the subject frequency
@@ -451,11 +462,16 @@ final class MediaDashboardGenerator extends DashboardGenerator
         return count(array_intersect_key($this->mediaItems, array_fill_keys($ids, true)));
     }
 
+    /**
+     * @param list<int> $ids
+     * @return array{0:list<int>,1:array<int,string>}
+     */
     protected function loadPodcastExtras(array $ids): array
     {
         $durations = [];
         $transcripts = [];
         foreach ($this->loadValueRows($ids, ['dcterms:extent', Terms::CONTENT]) as $r) {
+            $id = (int) $r[0];
             $term = (string) $r[1];
             $value = (string) $r[2];
             if ($term === 'dcterms:extent') {
@@ -464,10 +480,37 @@ final class MediaDashboardGenerator extends DashboardGenerator
                     $durations[] = $secs;
                 }
             } elseif ($term === Terms::CONTENT) {
-                $transcripts[] = $value;
+                $transcripts[$id] = isset($transcripts[$id]) ? $transcripts[$id] . "\n" . $value : $value;
             }
         }
         return [$durations, $transcripts];
+    }
+
+    /**
+     * Linked dcterms:language titles per item id, in stored order.
+     *
+     * @param list<int> $ids
+     * @return array<int,list<string>>
+     */
+    protected function declaredLanguagesByItem(array $ids): array
+    {
+        $out = [];
+        foreach ($ids as $id) {
+            $langs = [];
+            foreach ($this->links[$id] ?? [] as [$term, , $target]) {
+                if ($term !== Terms::LANGUAGE) {
+                    continue;
+                }
+                $title = trim((string) ($this->items[$target]['title'] ?? ''));
+                if ($title !== '') {
+                    $langs[] = $title;
+                }
+            }
+            if ($langs) {
+                $out[$id] = array_values(array_unique($langs));
+            }
+        }
+        return $out;
     }
 
     protected static function parseIso8601Duration(string $iso): int

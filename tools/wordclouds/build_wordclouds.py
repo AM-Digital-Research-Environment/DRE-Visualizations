@@ -114,11 +114,14 @@ MODELS = {
 SUPPORTED = list(MODELS)  # ['en', 'fr', 'de', 'pt']
 
 # dcterms:language label fragments -> code (checked before falling back to detect).
+# Spanish is mapped so Spanish-only or multilingual items are not misfiled into
+# Portuguese or French, though only SUPPORTED languages get their own cloud.
 LANG_LABELS = {
     "en": ("english", "anglais", "englisch"),
     "fr": ("french", "français", "francais", "französisch"),
     "de": ("german", "deutsch", "allemand"),
     "pt": ("portuguese", "português", "portugais", "portugiesisch"),
+    "es": ("spanish", "español", "espagnol", "spanisch"),
 }
 
 # Content words only — nouns, proper nouns, adjectives. Verbs are deliberately
@@ -179,14 +182,17 @@ REFERENCES_RE = re.compile(
     re.I | re.M,
 )
 
+TS_SPEAKER_RE = re.compile(r"\[\d{1,2}:\d{2}(?::\d{2})?\]\s*[^\r\n:]{1,80}:")
 CUE_RE = re.compile(r"\[[^\]]*\]")                          # [music], [applause]
 SPEAKER_RE = re.compile(r"\bspeakers?\s*\d+\s*:?", re.I)    # "Speaker 1:" / "Speaker 2"
 TAG_RE = re.compile(r"<[^>]+>")                             # strip HTML in abstracts
+TURN_SPLIT_RE = re.compile(r"(?=\[\d{1,2}:\d{2}(?::\d{2})?\])|\r?\n+")
 
 
 def clean(text: str) -> str:
-    """Strip HTML, bracketed audio cues and 'Speaker N' diarisation labels."""
+    """Strip HTML, timestamped speaker headers, bracketed cues and 'Speaker N' labels."""
     text = TAG_RE.sub(" ", text)
+    text = TS_SPEAKER_RE.sub(" ", text)
     text = CUE_RE.sub(" ", text)
     return SPEAKER_RE.sub(" ", text)
 
@@ -230,19 +236,49 @@ def fetch_items(item_set: int, scope: dict) -> list[dict]:
     return items
 
 
+def text_values_of(item: dict, field: str) -> list[tuple[str, str]]:
+    """Return [(value_text, value_lang_tag), ...] for non-empty literal values."""
+    out: list[tuple[str, str]] = []
+    for v in item.get(field) or []:
+        if isinstance(v, dict) and v.get("@value"):
+            out.append((str(v["@value"]), str(v.get("@language") or "")))
+    return out
+
+
 def text_of(item: dict, field: str) -> str:
-    vals = item.get(field) or []
-    return " ".join(v["@value"] for v in vals if isinstance(v, dict) and v.get("@value"))
+    return "\n".join(text for text, _ in text_values_of(item, field))
+
+
+def map_lang_label(label: str) -> str:
+    """Map one dcterms:language label or code to a known code, or ''."""
+    norm = label.strip().lower()
+    if not norm:
+        return ""
+    for code, frags in LANG_LABELS.items():
+        if norm == code or any(f in norm for f in frags):
+            return code
+    return ""
+
+
+def declared_langs(item: dict) -> tuple[list[str], list[str]]:
+    """Return (raw_labels, mapped_supported_codes) from an item's dcterms:language."""
+    raw: list[str] = []
+    supported: list[str] = []
+    for v in item.get("dcterms:language") or []:
+        label = (v.get("display_title") or v.get("@value") or "").strip()
+        if not label:
+            continue
+        raw.append(label)
+        code = map_lang_label(label)
+        if code in SUPPORTED and code not in supported:
+            supported.append(code)
+    return raw, supported
 
 
 def declared_lang(item: dict) -> str:
     """Map the item's dcterms:language to a supported code, or '' (first wins)."""
-    for v in item.get("dcterms:language") or []:
-        label = (v.get("display_title") or v.get("@value") or "").strip().lower()
-        for code, frags in LANG_LABELS.items():
-            if label == code or any(f in label for f in frags):
-                return code
-    return ""
+    _, supported = declared_langs(item)
+    return supported[0] if supported else ""
 
 
 def detect_lang(text: str) -> str:
@@ -255,6 +291,68 @@ def detect_lang(text: str) -> str:
     except LangDetectException:
         return ""
     return code if code in SUPPORTED else ""
+
+
+def split_item_by_language(item: dict, raw_text: str, detector=detect_lang) -> dict[str, str]:
+    """Route an item's text to supported language code(s) -> cleaned text.
+
+    Single declared language: use it directly (skipping declared unsupported
+    languages such as Swahili or Arabic rather than misclassifying them).
+    Multiple declared languages: split on timestamped turns or line breaks and
+    route each turn to its detected language among the declared supported ones.
+    No declared language: detect from the cleaned text.
+    """
+    raw_labels, supported = declared_langs(item)
+    if len(raw_labels) == 1:
+        if not supported:
+            return {}
+        cleaned = clean(raw_text)
+        return {supported[0]: cleaned} if cleaned.strip() else {}
+    if len(raw_labels) > 1:
+        if not supported:
+            return {}
+        allowed = set(supported)
+        by_lang: dict[str, list[str]] = {}
+        for chunk in TURN_SPLIT_RE.split(raw_text):
+            cleaned_chunk = clean(chunk)
+            if not cleaned_chunk.strip():
+                continue
+            code = detector(cleaned_chunk)
+            if code in allowed:
+                by_lang.setdefault(code, []).append(cleaned_chunk)
+        return {code: "\n".join(parts) for code, parts in by_lang.items()}
+    cleaned = clean(raw_text)
+    if not cleaned.strip():
+        return {}
+    code = detector(cleaned)
+    return {code: cleaned} if code in SUPPORTED else {}
+
+
+def route_item_field(item: dict, field: str, detector=detect_lang) -> dict[str, str]:
+    """Route an item's values in `field` to supported language code(s) -> cleaned text.
+
+    Values carrying an explicit `@language` tag (such as bilingual publication
+    abstracts) are bucketed by that tag; untagged values fall back to the item's
+    declared `dcterms:language` and turn-level detection.
+    """
+    values = text_values_of(item, field)
+    if not values:
+        return {}
+    by_lang: dict[str, list[str]] = {}
+    untagged: list[str] = []
+    for text, tag in values:
+        if tag.strip():
+            code = map_lang_label(tag)
+            if code in SUPPORTED:
+                cleaned = clean(text)
+                if cleaned.strip():
+                    by_lang.setdefault(code, []).append(cleaned)
+        else:
+            untagged.append(text)
+    if untagged:
+        for code, cleaned in split_item_by_language(item, "\n".join(untagged), detector=detector).items():
+            by_lang.setdefault(code, []).append(cleaned)
+    return {code: "\n".join(parts) for code, parts in by_lang.items()}
 
 
 def lemmatise(text: str, nlp, extra_stop: set[str] = frozenset()) -> list[str]:
@@ -328,26 +426,29 @@ def main() -> int:
         for it in items:
             if it.get("o:is_public") is not True:
                 continue
-            text = clean(text_of(it, field))
-            if not text.strip():
+            if not text_values_of(it, field):
                 skipped += 1
                 continue
-            code = declared_lang(it) or detect_lang(text)
-            if code not in SUPPORTED:
+            routed = route_item_field(it, field)
+            if not routed:
                 skipped += 1  # language we don't have a model for
                 continue
-            if per_document:
-                lemmas = Counter(lemmatise(without_references(text), models[code], DOCUMENT_STOP))
-                total = sum(lemmas.values())
-                if not total:
-                    skipped += 1
-                    continue
-                for lemma, n in lemmas.items():
-                    counts[code][lemma] += n / total
-                docs[code].update(lemmas.keys())
-            else:
-                counts[code].update(lemmatise(text, models[code]))
-            lang_items[code] += 1
+            counted_any = False
+            for code, text in routed.items():
+                if per_document:
+                    lemmas = Counter(lemmatise(without_references(text), models[code], DOCUMENT_STOP))
+                    total = sum(lemmas.values())
+                    if not total:
+                        continue
+                    for lemma, n in lemmas.items():
+                        counts[code][lemma] += n / total
+                    docs[code].update(lemmas.keys())
+                else:
+                    counts[code].update(lemmatise(text, models[code]))
+                lang_items[code] += 1
+                counted_any = True
+            if not counted_any:
+                skipped += 1
 
         present, by_lang = build_language_buckets(counts, docs, lang_items, per_document)
         output_path = OUT_DIR / f"{cid}.php"

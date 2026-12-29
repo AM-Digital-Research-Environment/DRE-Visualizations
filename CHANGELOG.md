@@ -13,6 +13,17 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**Regenerate after installing** to apply the updated per-language YouTube and Podcasts transcript word clouds to the published snapshot; the existing snapshot continues serving until then.
+
+### Changed
+
+- **The YouTube and Podcasts transcript word clouds split words by language in the in-PHP precompute too**, matching the Publications word clouds whenever the committed spaCy word-cloud inputs are absent or stale. Monolingual videos and episodes are grouped by their declared `dcterms:language` (leaving unsupported languages such as Swahili, Arabic and Spanish out of the English, French, German and Portuguese buckets), while multilingual transcripts are routed turn by turn to their declared languages.
+- **Transcript word clouds strip timestamped speaker headers** (`[00:00:04] Speaker Name:`) as well as `Speaker N:` labels and bracketed cues, and apply per-language spoken stop words in French, German and Portuguese, in both the PHP precompute and the offline word-cloud builder (`tools/wordclouds/build_wordclouds.py`). The offline builder also honours per-value `@language` tags on multilingual publication abstracts.
+
+### Fixed
+
+- **Language detection in the in-PHP word-cloud builder requires at least two distinct marker words**, preventing transcripts in other languages that share a single frequent token (such as Swahili “na”) from being misfiled into the Portuguese cloud.
+
 ## [2.70.2] - 2026-12-28
 
 ### Fixed

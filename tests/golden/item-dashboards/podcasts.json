@@ -197,20 +197,40 @@
   ],
   "timeline": {"2021":4,"2022":4,"2023":2},
   "totalItems": 10,
-  "transcriptWordcloud": [
-    {"name":"study","value":97},
-    {"name":"language","value":90},
-    {"name":"community","value":76},
-    {"name":"travail","value":48},
-    {"name":"research","value":47},
-    {"name":"heritage","value":44},
-    {"name":"langue","value":43},
-    {"name":"africa","value":42},
-    {"name":"knowledge","value":41},
-    {"name":"healing","value":40},
-    {"name":"projet","value":38},
-    {"name":"city","value":36},
-    {"name":"archive","value":34}
-  ],
+  "transcriptWordcloud": {
+    "byLang": {
+      "en": [
+        {"name":"study","value":76},
+        {"name":"language","value":67},
+        {"name":"community","value":60},
+        {"name":"travail","value":41},
+        {"name":"research","value":39},
+        {"name":"knowledge","value":38},
+        {"name":"langue","value":36},
+        {"name":"heritage","value":35},
+        {"name":"healing","value":34},
+        {"name":"africa","value":31},
+        {"name":"archive","value":30},
+        {"name":"city","value":30},
+        {"name":"projet","value":30}
+      ],
+      "fr": [
+        {"name":"language","value":23},
+        {"name":"study","value":21},
+        {"name":"community","value":16},
+        {"name":"africa","value":11},
+        {"name":"heritage","value":9},
+        {"name":"projet","value":8},
+        {"name":"research","value":8},
+        {"name":"langue","value":7},
+        {"name":"travail","value":7},
+        {"name":"city","value":6},
+        {"name":"healing","value":6},
+        {"name":"archive","value":4},
+        {"name":"knowledge","value":3}
+      ]
+    },
+    "languages": ["en","fr"]
+  },
   "types": []
 }

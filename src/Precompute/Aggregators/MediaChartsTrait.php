@@ -112,10 +112,43 @@ trait MediaChartsTrait
         return $out ?: null;
     }
 
+    /** Languages offered by the word-cloud toggle, in canonical tie-break order. */
+    private const SUPPORTED_LANGUAGES = ['en', 'fr', 'de', 'pt'];
+
     /**
-     * A text's word counts: lower-cased, bracketed audio cues and "Speaker N"
-     * labels dropped, tokenised on any non-letter, the curated form map
-     * applied, tokens under three characters and $stop words left out.
+     * `dcterms:language` label fragments mapped to ISO 639-1 codes, matching
+     * `tools/wordclouds/build_wordclouds.py::LANG_LABELS` plus Spanish (told
+     * apart so Spanish transcripts are not misfiled as Portuguese or French).
+     *
+     * @var array<string,list<string>>
+     */
+    private const LANGUAGE_LABELS = [
+        'en' => ['english', 'anglais', 'englisch'],
+        'fr' => ['french', 'français', 'francais', 'französisch'],
+        'de' => ['german', 'deutsch', 'allemand'],
+        'pt' => ['portuguese', 'português', 'portugais', 'portugiesisch'],
+        'es' => ['spanish', 'español', 'espagnol', 'spanisch'],
+    ];
+
+    /**
+     * Strip timestamped speaker diarisation headers (`[00:00:04] Ute Fendler:`),
+     * bracketed audio cues (`[music]`, `[applause]`), and `Speaker 1:` labels
+     * from a transcript before tokenising or detecting language.
+     */
+    private function stripTranscriptBoilerplate(string $text): string
+    {
+        // Named diarisation headers precede generic [...] stripping so the
+        // speaker name attached to a timestamp is removed together with it.
+        $t = (string) preg_replace('/\[\d{1,2}:\d{2}(?::\d{2})?\]\s*[^\r\n:]{1,80}:/u', ' ', $text);
+        $t = (string) preg_replace('/\[[^\]]*\]/u', ' ', $t);
+        return (string) preg_replace('/\bspeakers?\s*\d+\s*:?/iu', ' ', $t);
+    }
+
+    /**
+     * A text's word counts: lower-cased, timestamped speaker headers, bracketed
+     * audio cues and "Speaker N" labels dropped, tokenised on any non-letter,
+     * the curated form map applied, tokens under three characters and $stop
+     * words left out.
      *
      * @param array<string,bool> $stop
      * @return array<string,int>
@@ -123,13 +156,7 @@ trait MediaChartsTrait
     private function wordCounts(string $text, array $stop): array
     {
         $lemmas = $this->transcriptLemmaMap();
-        $t = mb_strtolower($text, 'UTF-8');
-        // Drop bracketed audio cues and the "Speaker 1 / Speaker 2:" diarisation
-        // labels (with or without the trailing colon). The bare word "speaker"
-        // is stop-worded and digits never tokenise, but this also keeps the
-        // label from being counted as a unit.
-        $t = (string) preg_replace('/\[[^\]]*\]/u', ' ', $t);
-        $t = (string) preg_replace('/\bspeakers?\s*\d+\s*:?/u', ' ', $t);
+        $t = mb_strtolower($this->stripTranscriptBoilerplate($text), 'UTF-8');
         // Tokenise on any non-letter (Unicode-aware, so accented French letters
         // survive). Apostrophes split too, shedding French elisions (l', d', qu').
         $counts = [];
@@ -226,14 +253,17 @@ trait MediaChartsTrait
     }
 
     /**
-     * The transcript word cloud split by language: each text is assigned the
-     * language whose function words it uses most ({@see detectTextLanguage()}),
-     * and each language gets its own cloud, so a few German abstracts no longer
-     * flood an English corpus with "und", "die" and "der". Returns the
+     * The transcript word cloud split by language: when `$declaredLanguages`
+     * supplies an item's `dcterms:language` labels (keyed identically to
+     * `$texts`), a single declared language routes the text directly (dropping
+     * unsupported languages such as Swahili or Arabic rather than misfiling
+     * them), while a multi-language transcript is split by speaker turn or line
+     * and each turn is classified into the declared supported languages. Texts
+     * without declared languages are assigned the language whose function words
+     * they use most ({@see detectTextLanguage()}). Returns the
      * `{languages, byLang}` shape the front-end renders with a language toggle,
-     * languages ordered by how many texts they hold. Texts in no supported
-     * language, or too short to tell, are left out; when no text can be told
-     * at all, it falls back to the single mixed cloud.
+     * languages ordered by how many texts they hold. When no text maps to a
+     * supported language at all, it falls back to the single mixed cloud.
      *
      * With $markAcademic, the words of scholarly prose ({@see academicWords()})
      * stay in each cloud flagged `generic`, for the viewer to show or hide, and
@@ -242,33 +272,76 @@ trait MediaChartsTrait
      * With $perDocument, $texts are whole documents (one per record) and each
      * language's cloud weighs them equally ({@see buildDocumentWordCloud()}).
      *
-     * @param list<string> $texts
+     * @param array<int|string,string> $texts
+     * @param array<int|string,list<string>> $declaredLanguages
      * @return array{languages:list<string>,byLang:array<string,list<array{name:string,value:int,generic?:true}>>}|list<array{name:string,value:int}>|null
      */
-    public function buildMultilingualWordCloud(array $texts, int $topN = 150, bool $markAcademic = false, bool $perDocument = false): ?array
-    {
+    public function buildMultilingualWordCloud(
+        array $texts,
+        int $topN = 150,
+        bool $markAcademic = false,
+        bool $perDocument = false,
+        array $declaredLanguages = [],
+    ): ?array {
+        $supported = array_flip(self::SUPPORTED_LANGUAGES);
         $buckets = [];
-        foreach ($texts as $text) {
-            if (!is_string($text)) {
+        foreach ($texts as $key => $text) {
+            if (!is_string($text) || trim($text) === '') {
+                continue;
+            }
+            $declared = array_values(array_filter(
+                $declaredLanguages[$key] ?? [],
+                static fn (mixed $v): bool => is_string($v) && trim($v) !== '',
+            ));
+            if (count($declared) === 1) {
+                $code = $this->mapLanguageLabel($declared[0]);
+                if ($code !== null && isset($supported[$code])) {
+                    $buckets[$code][] = $text;
+                }
+                continue;
+            }
+            if (count($declared) > 1) {
+                $declaredSupported = [];
+                foreach ($declared as $label) {
+                    $code = $this->mapLanguageLabel($label);
+                    if ($code !== null && isset($supported[$code])) {
+                        $declaredSupported[$code] = true;
+                    }
+                }
+                if (!$declaredSupported) {
+                    continue;
+                }
+                // Bilingual/multilingual transcripts switch between speakers;
+                // route each turn to its detected language so English sections
+                // do not pollute the French, German or Portuguese clouds.
+                $chunks = preg_split('/(?=\[\d{1,2}:\d{2}(?::\d{2})?\])|\R+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [$text];
+                $byChunkLang = [];
+                foreach ($chunks as $chunk) {
+                    $lang = $this->detectTextLanguage($this->stripTranscriptBoilerplate($chunk));
+                    if ($lang !== null && isset($declaredSupported[$lang])) {
+                        $byChunkLang[$lang][] = $chunk;
+                    }
+                }
+                foreach ($byChunkLang as $lang => $parts) {
+                    $buckets[$lang][] = implode("\n", $parts);
+                }
                 continue;
             }
             // A full text's language shows in its opening pages; reading a
             // whole book for it only costs time.
-            $lang = $this->detectTextLanguage($perDocument ? mb_substr($text, 0, 20000, 'UTF-8') : $text);
-            if ($lang !== null) {
+            $sample = $perDocument ? mb_substr($text, 0, 20000, 'UTF-8') : $text;
+            $lang = $this->detectTextLanguage($this->stripTranscriptBoilerplate($sample));
+            if ($lang !== null && isset($supported[$lang])) {
                 $buckets[$lang][] = $text;
             }
         }
-        // Spanish is told apart only so it is not misfiled as Portuguese or
-        // French; the toggle offers the four languages the corpora are in.
-        unset($buckets['es']);
         $cloudOf = $perDocument
             ? fn (array $bucket, int $n, ?string $lang = null): ?array => $this->buildDocumentWordCloud($bucket, $n, $lang)
             : fn (array $bucket, int $n, ?string $lang = null): ?array => $this->buildTranscriptWordCloud($bucket, $n, $lang);
         if (!$buckets) {
-            return $cloudOf($texts, $topN);
+            return $cloudOf(array_values($texts), $topN);
         }
-        $order = array_flip(['en', 'fr', 'de', 'pt']);
+        $order = array_flip(self::SUPPORTED_LANGUAGES);
         uksort($buckets, static fn ($a, $b) => (count($buckets[$b]) <=> count($buckets[$a])) ?: ($order[$a] <=> $order[$b]));
         $byLang = [];
         foreach ($buckets as $lang => $bucket) {
@@ -286,6 +359,26 @@ trait MediaChartsTrait
             $byLang[$lang] = $cloud;
         }
         return $byLang ? ['languages' => array_keys($byLang), 'byLang' => $byLang] : null;
+    }
+
+    /** Map a `dcterms:language` title or ISO code to a known language code, or null. */
+    private function mapLanguageLabel(string $label): ?string
+    {
+        $normalised = mb_strtolower(trim($label), 'UTF-8');
+        if ($normalised === '') {
+            return null;
+        }
+        foreach (self::LANGUAGE_LABELS as $code => $fragments) {
+            if ($normalised === $code) {
+                return $code;
+            }
+            foreach ($fragments as $fragment) {
+                if (str_contains($normalised, $fragment)) {
+                    return $code;
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -360,17 +453,24 @@ trait MediaChartsTrait
             }
         }
         $hits = [];
+        $distinct = [];
         foreach (preg_split('/[^\p{L}]+/u', mb_strtolower($text, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $token) {
             if (isset($markers[$token])) {
-                $hits[$markers[$token]] = ($hits[$markers[$token]] ?? 0) + 1;
+                $lang = $markers[$token];
+                $hits[$lang] = ($hits[$lang] ?? 0) + 1;
+                $distinct[$lang][$token] = true;
             }
         }
         arsort($hits);
         $counts = array_values($hits);
-        if (($counts[0] ?? 0) < 3 || ($counts[1] ?? 0) * 2 > $counts[0]) {
+        $winner = array_key_first($hits);
+        // Require at least two distinct marker words so a single frequent word
+        // in another language (e.g. Swahili "na" matching Portuguese "na")
+        // cannot misclassify a whole transcript.
+        if ($winner === null || ($counts[0] ?? 0) < 3 || count($distinct[$winner] ?? []) < 2 || ($counts[1] ?? 0) * 2 > $counts[0]) {
             return null;
         }
-        return (string) array_key_first($hits);
+        return (string) $winner;
     }
 
     /**
@@ -413,15 +513,42 @@ trait MediaChartsTrait
     }
 
     /**
-     * Function words of one language that are content words in another, so
-     * they are stopped only in that language's cloud: German "war" (was) and
-     * "man" (one), and "innen" from gendered plurals ("Forscher*innen").
+     * Per-language stop words applied only to that language's cloud: words that
+     * are content words in another language (German "war", "man", "mal";
+     * gendered-plural suffix "innen") plus spoken fillers and high-frequency
+     * conversational verbs surfaced by French, German and Portuguese
+     * transcripts.
      *
      * @return array<string,bool>
      */
     private function languageStopWords(?string $lang): array
     {
-        return $lang === 'de' ? array_fill_keys(['innen', 'man', 'war'], true) : [];
+        $words = [
+            'fr' => 'euh hein bah ben oui bon merci bonjour bonsoir vraiment suis dit puis pense faut '
+                . 'chose choses aujourd hui avais vrai justement dis disons vais allez aller allons '
+                . 'avons avez peux veut veux voulez savoir sais sait savez crois croit croyez vois '
+                . 'voit voyez truc ouais bref enfin façon petit petite petits petites grand grande '
+                . 'grands grandes maintenant toujours parle parler pardon vont jusqu effet moment',
+            'de' => 'innen man war ähm genau halt quasi sozusagen dann jetzt natürlich weil ganz '
+                . 'eigentlich schon mal vielleicht habe glaube sagen wirklich einfach viel mich '
+                . 'muss sehen machen geht weiß bisschen eben irgendwie erstmal erst nochmal immerhin '
+                . 'gut gute guten guter gesagt macht kommt kommen konnte könnte wollte wollen müssen '
+                . 'musste sollte sollen darf dürfen möchte möchten bin bist seid hast habt werde '
+                . 'wirst wären würde würden dich euch ihnen mir dir ihm mein meine meinem meinen '
+                . 'meiner dein deine unser unsere euer eure etwas nichts jemand niemand warum wieso '
+                . 'weshalb woher wohin dafür davon daran daraus darin darüber darunter davor '
+                . 'dazwischen trotzdem allerdings übrigens tatsächlich überhaupt gar bloß wohl sicher '
+                . 'sicherlich bestimmt wieder dank gerade heute heißt gesehen weiter gemacht gab',
+            'pt' => 'né tá aí pra gente coisa coisas cara hum então porque minha meu meus minhas '
+                . 'nossa nosso nossos nossas tua teu teus tuas você vocês nós mim isso isto aquilo '
+                . 'tudo nada sempre nunca agora antes muita muitos muitas pouco pouca poucos poucas '
+                . 'bom boa bons boas grande grandes faz fazer faço fez fazemos pode posso podem vai '
+                . 'vou vamos vão tenho tinha tinham temos estou estamos estava estavam sou fui fomos '
+                . 'seja sejam quero quer querem acho acha acham sei sabe sabem digo diz dizem falo '
+                . 'fala falam falar dizer ver vejo vê olha tipo claro obrigado obrigada sim nesse '
+                . 'nessa nesses nessas neste nesta portanto durante dois duas três ali',
+        ][$lang ?? ''] ?? '';
+        return $words === '' ? [] : array_fill_keys(explode(' ', $words), true);
     }
 
     /**

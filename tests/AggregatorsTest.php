@@ -843,6 +843,45 @@ check($aggregators->buildMultilingualWordCloud(['archive memory archive memory']
     ['name' => 'archive', 'value' => 2], ['name' => 'memory', 'value' => 2],
 ], 'abstract cloud falls back to one mixed cloud when no language can be told');
 
+// Timestamped speaker headers, Swahili single-marker guard, declared video
+// languages (monolingual + bilingual turn routing) and spoken FR/DE/PT fillers.
+$swahiliGuard = $aggregators->buildMultilingualWordCloud([
+    'The memory of the city is the subject of this archive, and of its memory.',
+    'Asalamu alaykum na watu na mji na bahari na watu na mji na bahari.',
+]);
+check(($swahiliGuard['languages'] ?? null) === ['en'] && !isset($swahiliGuard['byLang']['pt']),
+    'detectTextLanguage requires two distinct markers so Swahili "na" is not misfiled as Portuguese');
+
+$transcriptCloud = $aggregators->buildMultilingualWordCloud(
+    [
+        10 => '[00:00:04] Ute Fendler: The colonial archive and the memory of the archive.',
+        11 => '[00:00:05] Jean-Luc: Oui, vraiment, la mémoire de la ville et les récits de la ville.',
+        12 => "[00:00:05] Host: The archive of the city is the memory of the archive.\n[00:01:00] Invité: La ville et la mémoire dans les récits de la ville.",
+        13 => '[00:00:04] Moderator: Dann ist jetzt die Geschichte der Stadt und die Geschichte im Museum.',
+        14 => '[00:00:04] Sérgio Santimano: Então a música de Moçambique e a música da história.',
+        15 => '[00:00:08] Clarissa Vierke: Asalamu alaykum na watu na mji na bahari na mji.',
+    ],
+    declaredLanguages: [
+        10 => ['English'],
+        11 => ['French'],
+        12 => ['English', 'French'],
+        13 => ['German'],
+        14 => ['Portuguese'],
+        15 => ['Swahili'],
+    ],
+);
+$tWords = static fn (string $lang): array => array_column($transcriptCloud['byLang'][$lang] ?? [], 'value', 'name');
+check(($transcriptCloud['languages'] ?? null) === ['en', 'fr', 'de', 'pt'],
+    'declared-language transcript cloud splits videos by language and skips unsupported languages');
+check(($tWords('en')['archive'] ?? null) === 4 && !isset($tWords('en')['ute'], $tWords('en')['fendler'], $tWords('en')['ville']),
+    'transcript cloud strips timestamped speaker headers and keeps bilingual English turns in English');
+check(($tWords('fr')['ville'] ?? null) === 4 && !isset($tWords('fr')['oui'], $tWords('fr')['vraiment'], $tWords('fr')['archive']),
+    'transcript cloud routes bilingual French turns to French and stops spoken French fillers');
+check(($tWords('de')['geschichte'] ?? null) === 2 && !isset($tWords('de')['dann'], $tWords('de')['jetzt']),
+    'transcript cloud stops spoken German fillers');
+check(($tWords('pt')['música'] ?? null) === 2 && !isset($tWords('pt')['então'], $tWords('pt')['watu'], $tWords('pt')['sérgio']),
+    'transcript cloud keeps Swahili out of Portuguese, strips Portuguese speaker headers and stops spoken fillers');
+
 // Full texts: every document weighs the same, bibliographies and PDF
 // boilerplate are left out.
 $book = str_repeat('The colonial archive and the colonial city. ', 200);

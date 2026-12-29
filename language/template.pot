@@ -981,7 +981,7 @@ msgstr ""
 msgid "Each dot is a record. Records about similar topics appear close to each other, even when they are in different languages. Click a dot to open the record. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:287
+#: src/Precompute/MediaDashboardGenerator.php:292
 msgid "Each dot is a video. Videos about similar topics appear close to each other, even when they are in different languages. Colours show the playlist. Pale dots are videos with little or no description, so their position is less reliable. Click a dot to open the video. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
@@ -989,7 +989,7 @@ msgstr ""
 msgid "Each dot is an article, placed by the words of its full text rather than by its title or keywords. Articles that discuss similar things sit close together, whatever their decade. Only the distance between dots matters: the axes have no meaning, and the groups are found by the computer, not chosen by an editor."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:415
+#: src/Precompute/MediaDashboardGenerator.php:426
 msgid "Each dot is an episode. Episodes about similar topics appear close to each other, even when they are in different languages. Colours show the series. Pale dots are episodes with little or no summary, so their position is less reliable. Click a dot to open the episode. To zoom, use the buttons above the chart or hold Ctrl and scroll. Drag to move around."
 msgstr ""
 
@@ -1055,7 +1055,7 @@ msgid "Entity network ready."
 msgstr ""
 
 #: config/client-strings.json:chartLabel.duration
-#: src/Precompute/MediaDashboardGenerator.php:392
+#: src/Precompute/MediaDashboardGenerator.php:403
 msgid "Episode length"
 msgstr ""
 
@@ -1067,29 +1067,29 @@ msgstr ""
 msgid "Episodes"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:400
+#: src/Precompute/MediaDashboardGenerator.php:411
 msgid "Episodes by country"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.series
-#: src/Precompute/MediaDashboardGenerator.php:394
+#: src/Precompute/MediaDashboardGenerator.php:405
 msgid "Episodes by series"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:401
+#: src/Precompute/MediaDashboardGenerator.php:412
 msgid "Episodes by similarity"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:393
+#: src/Precompute/MediaDashboardGenerator.php:404
 msgid "Episodes by year"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:414
+#: src/Precompute/MediaDashboardGenerator.php:425
 msgid "Episodes counted by the country of the places they are associated with."
 msgstr ""
 
 #: config/client-strings.json:chartDescription.series
-#: src/Precompute/MediaDashboardGenerator.php:408
+#: src/Precompute/MediaDashboardGenerator.php:419
 msgid "Episodes counted by the series they belong to."
 msgstr ""
 
@@ -1486,7 +1486,7 @@ msgstr ""
 msgid "How long each project in this research section ran."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:406
+#: src/Precompute/MediaDashboardGenerator.php:417
 msgid "How long the episodes run, grouped into length bands."
 msgstr ""
 
@@ -1502,7 +1502,7 @@ msgstr ""
 msgid "How often words occur in the articles of each year, per 10,000 words. Compare up to six: type a word and press Enter, or add one of the frequent words."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:283
+#: src/Precompute/MediaDashboardGenerator.php:288
 msgid "How the mix of languages in the uploads shifts over time."
 msgstr ""
 
@@ -1510,7 +1510,7 @@ msgstr ""
 msgid "How the most common subjects rise and fall over the years."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:412
+#: src/Precompute/MediaDashboardGenerator.php:423
 msgid "How the most frequent subjects change from one year of episodes to the next."
 msgstr ""
 
@@ -2262,7 +2262,7 @@ msgstr ""
 msgid "No section"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:347
+#: src/Precompute/MediaDashboardGenerator.php:358
 #: src/Precompute/OverviewDashboardGenerator.php:403
 msgid "No series"
 msgstr ""
@@ -2296,7 +2296,7 @@ msgstr ""
 msgid "Not in a group"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:250
+#: src/Precompute/MediaDashboardGenerator.php:255
 msgid "Not in a playlist"
 msgstr ""
 
@@ -2604,7 +2604,7 @@ msgstr ""
 msgid "People are linked to the research projects they contributed items to."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:286
+#: src/Precompute/MediaDashboardGenerator.php:291
 msgid "People are linked when they appear in the same video, and colour marks groups who appear together often. The picture fills out as more speaker credits are added."
 msgstr ""
 
@@ -2612,7 +2612,7 @@ msgstr ""
 msgid "People are linked when they appear on the same research item. Colour marks groups who work together often."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:409
+#: src/Precompute/MediaDashboardGenerator.php:420
 msgid "People are linked when they feature on the same episode, and colour marks groups who appear together often. A recurring host or guest sits at the centre of many links."
 msgstr ""
 
@@ -2710,7 +2710,7 @@ msgstr ""
 msgid "Places of origin and current locations"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:399
+#: src/Precompute/MediaDashboardGenerator.php:410
 msgid "Places the episodes are about"
 msgstr ""
 
@@ -2736,7 +2736,7 @@ msgstr ""
 msgid "Podcast episodes"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:407
+#: src/Precompute/MediaDashboardGenerator.php:418
 msgid "Podcast episodes published each year."
 msgstr ""
 
@@ -3537,11 +3537,11 @@ msgid "Spatial exploration (map of places)"
 msgstr ""
 
 #: config/client-strings.json:stat.speakers
-#: src/Precompute/MediaDashboardGenerator.php:277
+#: src/Precompute/MediaDashboardGenerator.php:282
 msgid "Speakers"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:391
+#: src/Precompute/MediaDashboardGenerator.php:402
 msgid "Speakers and hosts"
 msgstr ""
 
@@ -3649,7 +3649,7 @@ msgstr ""
 #: config/client-strings.json:compareChartSubjects
 #: config/client-strings.json:compareTypeSubjects
 #: config/client-strings.json:radarAxis.subjects
-#: src/Precompute/MediaDashboardGenerator.php:396
+#: src/Precompute/MediaDashboardGenerator.php:407
 msgid "Subjects"
 msgstr ""
 
@@ -3671,7 +3671,7 @@ msgid "Subjects of this group"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.subjectTrends
-#: src/Precompute/MediaDashboardGenerator.php:398
+#: src/Precompute/MediaDashboardGenerator.php:409
 msgid "Subjects over time"
 msgstr ""
 
@@ -3680,7 +3680,7 @@ msgid "Subjects that appear alongside"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.chord
-#: src/Precompute/MediaDashboardGenerator.php:397
+#: src/Precompute/MediaDashboardGenerator.php:408
 msgid "Subjects that appear together"
 msgstr ""
 
@@ -3688,7 +3688,7 @@ msgstr ""
 msgid "Subjects that appear together, year by year"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:411
+#: src/Precompute/MediaDashboardGenerator.php:422
 msgid "Subjects that are often assigned to the same episode."
 msgstr ""
 
@@ -3870,7 +3870,7 @@ msgstr ""
 msgid "The languages recorded across the research items."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:282
+#: src/Precompute/MediaDashboardGenerator.php:287
 msgid "The languages spoken across the channel's videos."
 msgstr ""
 
@@ -3934,11 +3934,11 @@ msgstr ""
 msgid "The people and organisations credited most often across the collection."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:284
+#: src/Precompute/MediaDashboardGenerator.php:289
 msgid "The people credited as speakers in the videos."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:405
+#: src/Precompute/MediaDashboardGenerator.php:416
 msgid "The people credited as speakers, hosts or moderators across the episodes."
 msgstr ""
 
@@ -3958,7 +3958,7 @@ msgstr ""
 msgid "The photograph catches Mestre Nô’s hand in mid-gesture. What could a still image tell us about a change of pitch? In a written account from Munengole, Kubik describes how Chapinga shortened the vibrating string with his finger and thumb. Try changing the length in the diagram."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:413
+#: src/Precompute/MediaDashboardGenerator.php:424
 msgid "The places the episodes are associated with."
 msgstr ""
 
@@ -4015,7 +4015,7 @@ msgstr ""
 msgid "The subjects and tags used most often. Controlled subject headings and free-text tags are counted together."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:410
+#: src/Precompute/MediaDashboardGenerator.php:421
 msgid "The subjects assigned to the podcast episodes by the editors."
 msgstr ""
 
@@ -4045,7 +4045,7 @@ msgstr ""
 msgid "The Visualisations block shows a dashboard on the page of every item that has one: research projects, sections, people, institutions, places and subjects. Once a site saves its Resource pages settings, only the blocks listed there appear."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:404
+#: src/Precompute/MediaDashboardGenerator.php:415
 msgid "The words that come up most often across the episode transcripts, which are generated automatically from the audio. Audio cues, speaker names and everyday English and French words are left out."
 msgstr ""
 
@@ -4069,7 +4069,7 @@ msgstr ""
 msgid "The words that come up most often in the full texts of the {open} publications whose text is openly available here, out of {total}. Each publication weighs the same, so a long book counts no more than a short article; a larger word is one these texts give more of their length to. Bibliographies, page furniture such as DOIs and licences, and everyday words are left out. Hover over a word to see how many texts use it. Open-access publications are over-represented."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:285
+#: src/Precompute/MediaDashboardGenerator.php:290
 msgid "The words that come up most often in the video captions. Everyday words and filler such as \"um\" are left out."
 msgstr ""
 
@@ -4322,11 +4322,11 @@ msgstr ""
 msgid "Videos by playlist"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:278
+#: src/Precompute/MediaDashboardGenerator.php:283
 msgid "Videos by similarity"
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:276
+#: src/Precompute/MediaDashboardGenerator.php:281
 msgid "Videos by year"
 msgstr ""
 
@@ -4334,7 +4334,7 @@ msgstr ""
 msgid "Videos counted by the playlist they belong to."
 msgstr ""
 
-#: src/Precompute/MediaDashboardGenerator.php:281
+#: src/Precompute/MediaDashboardGenerator.php:286
 msgid "Videos uploaded each year."
 msgstr ""
 
@@ -4497,7 +4497,7 @@ msgid "Which sounds come forward?"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.speakerNetwork
-#: src/Precompute/MediaDashboardGenerator.php:395
+#: src/Precompute/MediaDashboardGenerator.php:406
 msgid "Who appears together"
 msgstr ""
 
@@ -4576,7 +4576,7 @@ msgid "Words in the full texts"
 msgstr ""
 
 #: config/client-strings.json:chartLabel.transcriptWordcloud
-#: src/Precompute/MediaDashboardGenerator.php:390
+#: src/Precompute/MediaDashboardGenerator.php:401
 msgid "Words in the transcripts"
 msgstr ""
 
