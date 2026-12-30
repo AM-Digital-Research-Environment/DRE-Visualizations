@@ -21,7 +21,7 @@ in a work directory **outside the repository**. Never commit or publish it.
 
 ```bash
 # 1. Harvest (standard library only)
-OMEKA_KEY_IDENTITY=... OMEKA_KEY_CREDENTIAL=... python harvest_fulltext.py --work-dir <private dir>
+AMIRA_OMEKA_KEY_IDENTITY=... AMIRA_OMEKA_KEY_CREDENTIAL=... python harvest_fulltext.py --work-dir <private dir>
 
 # 2. Passages and vectors (requirements-model.txt, plus onnxruntime for --engine onnx)
 python fulltext_map.py embed --work-dir <private dir>                       # reference encoder first

@@ -13,6 +13,10 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+### Changed
+
+- **The offline full-text harvest reads its key from `AMIRA_OMEKA_KEY_IDENTITY` and `AMIRA_OMEKA_KEY_CREDENTIAL`**, not the bare `OMEKA_KEY_*` names, which can hold the key of another Omeka site on the same machine.
+
 ## [2.71.0] - 2026-12-29
 
 **Regenerate after installing** to apply the updated per-language YouTube and Podcasts transcript word clouds to the published snapshot; the existing snapshot continues serving until then.

@@ -6,7 +6,7 @@ This is the input of the full-text semantic map prototype
 so the harvest needs an Omeka API key and its output must never be committed
 or published. Standard library only, so it runs without the model stack.
 
-    OMEKA_KEY_IDENTITY=... OMEKA_KEY_CREDENTIAL=... \
+    AMIRA_OMEKA_KEY_IDENTITY=... AMIRA_OMEKA_KEY_CREDENTIAL=... \
         python harvest_fulltext.py --work-dir <private dir> [--item-set 27724]
 
 Writes `<work-dir>/items.jsonl` (one record per item, text included) and
@@ -89,10 +89,10 @@ def main() -> int:
     parser.add_argument("--item-set", type=int, default=ILAM_ITEM_SET)
     args = parser.parse_args()
 
-    identity = os.environ.get("OMEKA_KEY_IDENTITY", "")
-    credential = os.environ.get("OMEKA_KEY_CREDENTIAL", "")
+    identity = os.environ.get("AMIRA_OMEKA_KEY_IDENTITY", "")
+    credential = os.environ.get("AMIRA_OMEKA_KEY_CREDENTIAL", "")
     if not identity or not credential:
-        print("Set OMEKA_KEY_IDENTITY and OMEKA_KEY_CREDENTIAL: bibo:content is private.", file=sys.stderr)
+        print("Set AMIRA_OMEKA_KEY_IDENTITY and AMIRA_OMEKA_KEY_CREDENTIAL: bibo:content is private.", file=sys.stderr)
         return 2
 
     args.work_dir.mkdir(parents=True, exist_ok=True)

@@ -124,7 +124,7 @@ class HarvestTests(unittest.TestCase):
         harvest_fulltext.fetch = lambda url: next(pages)
         sys.argv = ["harvest_fulltext.py", "--work-dir", str(work)]
         try:
-            with unittest.mock.patch.dict("os.environ", {"OMEKA_KEY_IDENTITY": "i", "OMEKA_KEY_CREDENTIAL": "c"}):
+            with unittest.mock.patch.dict("os.environ", {"AMIRA_OMEKA_KEY_IDENTITY": "i", "AMIRA_OMEKA_KEY_CREDENTIAL": "c"}):
                 self.assertEqual(harvest_fulltext.main(), 1)
         finally:
             harvest_fulltext.fetch, sys.argv = original
