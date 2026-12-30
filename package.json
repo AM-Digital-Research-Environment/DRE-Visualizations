@@ -45,9 +45,9 @@
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-plugin-no-unsanitized": "4.1.5",
-    "globals": "17.15.0",
-    "lighthouse": "13.9.0",
-    "stylelint": "18.2.0"
+    "globals": "17.15.1",
+    "lighthouse": "13.9.1",
+    "stylelint": "18.3.0"
   },
   "overrides": {
     "glob": "14.0.7",
