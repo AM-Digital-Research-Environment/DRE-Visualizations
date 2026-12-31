@@ -3138,9 +3138,9 @@ button.compare-type-btn:disabled:hover {
     font-style: italic;
 }
 
-/* Chart pair rows — always 2 columns for side-by-side comparison. Forced
-   against the theme cascade since 1.11.0 (5968530e); phones keep two
-   columns too. */
+/* Chart pair rows — 2 columns for side-by-side comparison, one on phones
+   (below), where half the width leaves a chart no room for its labels. Forced
+   against the theme cascade since 1.11.0 (5968530e). */
 .compare-chart-row {
     /* stylelint-disable declaration-no-important -- see above. */
     display: grid !important;
@@ -3295,11 +3295,33 @@ button.compare-type-btn:disabled:hover {
 
     .compare-selectors {
         flex-direction: column;
+        /* In a column flex-end is the right-hand edge, not the foot. */
+        align-items: stretch;
     }
 
     .compare-vs {
+        align-self: center;
         text-align: center;
         padding: 0;
+    }
+
+    /* The two counts side by side, what they share across both. */
+    .compare-stats {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .compare-stat-card {
+        min-width: 0;
+    }
+
+    .compare-stat-accent {
+        grid-column: 1 / -1;
+    }
+
+    .compare-chart-row {
+        /* stylelint-disable-next-line declaration-no-important -- it answers the forced pair above. */
+        grid-template-columns: minmax(0, 1fr) !important;
     }
 }
 
@@ -4066,13 +4088,15 @@ body.photo-lightbox-open {
     width: 100%;
     height: 100%;
     gap: 2px;
+    /* minmax(0, 1fr): a bare 1fr is as tall as its picture, and the second row
+       then lay below the card's edge. */
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
 }
-.collection-card-mosaic[data-count="1"] { grid-template: 1fr / 1fr; }
-.collection-card-mosaic[data-count="2"] { grid-template: 1fr / 1fr 1fr; }
-.collection-card-mosaic[data-count="3"] { grid-template: 1fr 1fr / 1fr 1fr; }
+.collection-card-mosaic[data-count="1"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.collection-card-mosaic[data-count="2"] { grid-template-rows: minmax(0, 1fr); }
 .collection-card-mosaic[data-count="3"] img:first-child { grid-row: 1 / span 2; }
-.collection-card-mosaic[data-count="4"] { grid-template: 1fr 1fr / 1fr 1fr; }
 .collection-card-mosaic img {
+    min-height: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
