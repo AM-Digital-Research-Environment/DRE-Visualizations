@@ -21,10 +21,13 @@
         if (!data || !data.length) return;
         var chart = initChart(el);
         // Each top-level group gets an id so a click can re-root the map on
-        // it, the way a breadcrumb step does.
+        // it, the way a breadcrumb step does, and its boxes a tint of the
+        // group's colour, so that their labels can be read on all of them:
+        // white on the palette's own orange or light blue was near 2 to 1.
         var groups = data.map(function (node, i) {
             var copy = { id: 'rv-treemap-' + i };
             Object.keys(node).forEach(function (key) { copy[key] = node[key]; });
+            if (ns.treemapTint) copy.itemStyle = { color: ns.treemapTint(i) };
             return copy;
         });
         var idByName = {};
@@ -69,6 +72,7 @@
                 label: {
                     show: true,
                     fontSize: THEME.fontSize,
+                    color: THEME.heading,
                     formatter: function (p) { return truncateLabel(p.name, 20) + '\n' + formatNumber(p.value); }
                 },
                 upperLabel: {
@@ -89,7 +93,7 @@
                 },
                 // levels[0] is ECharts' invisible root; the data's first level
                 // (projects, content sources) is levels[1] and carries the
-                // headers, its children the lighter shades.
+                // headers.
                 levels: [
                     {
                         itemStyle: { borderWidth: 0, gapWidth: 4 },
@@ -100,8 +104,7 @@
                         upperLabel: { show: true }
                     },
                     {
-                        itemStyle: { borderWidth: 1, gapWidth: 1 },
-                        colorSaturation: [0.35, 0.6]
+                        itemStyle: { borderWidth: 1, gapWidth: 1 }
                     }
                 ]
             }]

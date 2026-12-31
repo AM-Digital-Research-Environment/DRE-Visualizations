@@ -13,7 +13,7 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
-**Regenerate after installing** to correct the figures below and to apply the smaller dashboard file; the existing snapshot continues serving until then.
+**Regenerate after installing** to correct the figures below; the existing snapshot continues serving until then.
 
 ### Changed
 
@@ -29,6 +29,7 @@ workflow publishes it as the notes of the GitHub release
 - **One finger scrolls the page past a network** on a phone or tablet, as on the maps; two zoom it, and in fullscreen one finger moves it again.
 - **Compare fits on a phone.** Its fields use the full width, its figures no longer push the page wider than the screen, and each chart has a row of its own.
 - **The Collections cards show all their pictures.** The lower two of four lay below the card's edge.
+- **The labels of a treemap and the words of a cloud can be read.** A group's boxes are a tint of its colour with dark labels, where white stood on orange and light blue; a cloud uses the six colours that hold as text in both modes, and a word keeps its colour when the cloud is redrawn.
 
 ## [2.71.0] - 2026-12-29
 

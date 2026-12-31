@@ -867,6 +867,15 @@
             + Math.round(pa[2] + (pb[2] - pa[2]) * t) + ')';
     };
 
+    /** A treemap group's boxes: its palette colour, two fifths of the way from the panel's surface. */
+    ns.treemapTint = function (i) {
+        return ns.mix(ns.THEME.surface, ns.COLORS[i % ns.COLORS.length], 0.4);
+    };
+
+    // The palette stops that can be read as words on the panel in both modes,
+    // at 4.5 to 1 (tests/js/palette.test.mjs).
+    ns.TEXT_STOPS = [4, 6, 7, 9, 10, 11];
+
     /** A browser-parseable colour (incl. a resolved token) at `alpha` opacity; → 'rgba()'. */
     ns.withAlpha = function (color, alpha) {
         return 'rgba(' + _parseRGB(ns.toRGB(color)).join(',') + ',' + alpha + ')';

@@ -116,11 +116,14 @@
                     layoutAnimation: count <= 100 && !ns.prefersReducedMotion() && !ns._still,
                     left: 'center', top: 'center', width: '100%', height: '100%',
                     textStyle: {
-                        fontFamily: ns.THEME.fontFamily,
-                        color: function () { return COLORS[Math.floor(Math.random() * COLORS.length)]; }
+                        fontFamily: ns.THEME.fontFamily
                     },
                     emphasis: { textStyle: { fontWeight: 'bold', shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.3)' } },
-                    data: slice.map(function (e) { return { name: e.name, value: e.value, itemId: e.itemId, docs: e.docs }; })
+                    data: slice.map(function (e, i) {
+                        // By rank, so a word keeps its colour when the cloud is redrawn.
+                        var color = COLORS[ns.TEXT_STOPS[i % ns.TEXT_STOPS.length]];
+                        return { name: e.name, value: e.value, itemId: e.itemId, docs: e.docs, textStyle: { color: color } };
+                    })
                 }]
             };
         }
@@ -133,8 +136,8 @@
         }
 
         render(defaultCount());
-        // A light/dark switch re-renders in place (the colour callback reads the
-        // live palette) instead of the dashboard's dispose-and-rebuild, which
+        // A light/dark switch re-renders in place (its words take the live
+        // palette) instead of the dashboard's dispose-and-rebuild, which
         // would duplicate the language and word-count controls below.
         chart._rvRebuild = function () {
             render(sliderInput ? parseInt(sliderInput.value, 10) : defaultCount());
