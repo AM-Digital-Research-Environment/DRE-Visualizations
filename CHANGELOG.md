@@ -26,6 +26,7 @@ workflow publishes it as the notes of the GitHub release
 - **Interface strings go out only where they differ from the English** the scripts already hold: an English record page is about a third smaller, compressed, and a French one a little.
 - **The semantic map opens on its records,** not on a few far ones around a small crowd. Two fingers, or the buttons, still show everything.
 - **A gallery of several hundred photographs no longer freezes the page** while its cards are arranged: 1.6 seconds on a phone for a project of 403, now 0.14.
+- **One finger scrolls the page past a network** on a phone or tablet, as on the maps; two zoom it, and in fullscreen one finger moves it again.
 
 ## [2.71.0] - 2026-12-29
 

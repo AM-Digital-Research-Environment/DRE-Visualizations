@@ -931,9 +931,9 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
     overflow: hidden;
 }
 
-/* touch-action: none — the graph owns its gestures (one finger drags a node or
-   pans, two fingers pinch), matching the module's MapLibre surfaces. The page is
-   still scrollable everywhere outside the canvas. */
+/* touch-action: pan-y — as on the module's maps, one finger scrolls the page past
+   the graph and two pinch it; a sideways drag still pans. In fullscreen there is
+   no page to scroll, and the graph owns every gesture. */
 /* position: absolute is load-bearing, not cosmetic. resize() measures the stage and
    writes the result back as an inline px height on this canvas; if the canvas were
    in flow, that height would feed the stage's own content height and the two would
@@ -946,8 +946,12 @@ details.rv-collapsible[open] > .rv-collapsible__head .rv-collapsible__chevron {
     display: block;
     width: 100%;
     height: 100%;
-    touch-action: none;
+    touch-action: pan-y;
     cursor: grab;
+}
+
+.rv-fullscreen .rv-graph-canvas {
+    touch-action: none;
 }
 
 /* A large graph lays out in a worker; the skeleton covers the stage until its
