@@ -13,9 +13,16 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**Regenerate after installing** to correct the figures below and to apply the smaller dashboard file; the existing snapshot continues serving until then.
+
 ### Changed
 
 - **The offline full-text harvest reads its key from `AMIRA_OMEKA_KEY_IDENTITY` and `AMIRA_OMEKA_KEY_CREDENTIAL`**, not the bare `OMEKA_KEY_*` names, which can hold the key of another Omeka site on the same machine.
+
+### Fixed
+
+- **“Zoom to country” counts each item once.** An item that comes from a country and is kept there, or names two of its places, counted twice: South Africa read 2,075 where the country map reads 1,043.
+- **A project without items says 0** in the chart of projects by start year and its data table, not 1.
 
 ## [2.71.0] - 2026-12-29
 

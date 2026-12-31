@@ -123,8 +123,8 @@ check($sp['locations'][0][0] === 50 && $sp['locations'][0][4] === 2 && $sp['loca
     'buildSpatialPlaces: densest first, row = [id,name,lat,lng,origin=2,current=1,countryIdx]');
 check($sp['locations'][1][0] === 80 && $sp['locations'][1][4] === 1 && $sp['locations'][1][5] === 0,
     'buildSpatialPlaces: place 80 origin=1, current=0');
-check($sp['countries'][0][0] === 'Germany' && $sp['countries'][0][1] === 3,
-    'buildSpatialPlaces: country count sums origin+current (Germany=3), ordered desc');
+check($sp['countries'][0][0] === 'Germany' && $sp['countries'][0][1] === 2,
+    'buildSpatialPlaces: a country counts its items, one that is both from there and kept there once (Germany=2), ordered desc');
 check($sp['countries'][$sp['locations'][0][6]][0] === 'Germany',
     'buildSpatialPlaces: location carries its country index at row[6]');
 check($sp['countries'][$sp['locations'][1][6]][2] === [3.39, 6.45, 3.39, 6.45],
@@ -1349,5 +1349,21 @@ $zanzibar = $aggregators->buildCountryIndex([300 => ['lat' => -6.16, 'lon' => 39
     [300 => ['title' => 'Zanzibar', 'class_term' => 'dcterms:Location'], 301 => ['title' => 'Tanzania', 'class_term' => 'dcterms:Location']],
     $aggregators->loadCountryNames(dirname(__DIR__) . '/asset/data/geo/countries.geojson'));
 checkSame([300 => 'United Republic of Tanzania'], $zanzibar, 'an island outside every outline belongs to the country above it');
+
+// --- buildSpatialPlaces(): a country counts its items, not their mentions ---
+// 10 comes from one of its places and is kept in the other, 11 comes from both.
+$places = $aggregators->buildSpatialPlaces(
+    [1 => ['name' => 'Cape Town', 'lat' => -33.9, 'lon' => 18.4], 2 => ['name' => 'Durban', 'lat' => -29.9, 'lon' => 31.0]],
+    [
+        1 => [\DreVisualizations\Precompute\Terms::SPATIAL => [10, 11, 12]],
+        2 => [\DreVisualizations\Precompute\Terms::SPATIAL => [11], \DreVisualizations\Precompute\Terms::PROVENANCE => [10]],
+    ],
+    [1 => 'South Africa', 2 => 'South Africa']
+);
+checkSame([['South Africa', 3]], array_map(static fn ($row) => array_slice($row, 0, 2), $places['countries']), 'an item is counted once for its country');
+
+// --- buildBeeswarm(): a project without items says so ---
+$beeswarm = $aggregators->buildBeeswarm('Knowledges', [1, 2], [1 => ['title' => 'A'], 2 => ['title' => 'B']], [1 => [10, 11]], [1 => ['2020'], 2 => ['2021']]);
+checkSame([2, 0], array_column($beeswarm, 'size'), 'the number of items of each project, none included');
 
 finish('ALL PHP AGGREGATOR TESTS PASS');

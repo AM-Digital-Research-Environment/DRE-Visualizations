@@ -47,6 +47,9 @@ trait SpatialTrait
     {
         // One pass over geocoded locations: distinct-item origin/current counts + country.
         $rows = [];
+        // country => [item id => true]: an item from a country, kept in it, or
+        // linked to two of its places, is one item of that country.
+        $countryItems = [];
         foreach ($geo as $locId => $g) {
             $rev = $reverseLinks[$locId] ?? [];
             $originItems = [];
@@ -65,6 +68,9 @@ trait SpatialTrait
             $currentCount = count($currentItems);
             if ($originCount === 0 && $currentCount === 0) {
                 continue; // only plot referenced locations
+            }
+            if (isset($countryIndex[$locId])) {
+                $countryItems[$countryIndex[$locId]] = ($countryItems[$countryIndex[$locId]] ?? []) + $originItems + $currentItems;
             }
             $rows[] = [
                 'id' => (int) $locId,
@@ -85,7 +91,7 @@ trait SpatialTrait
         usort($rows, fn ($a, $b) => (($b['origin'] + $b['current']) <=> ($a['origin'] + $a['current']))
             ?: strnatcasecmp((string) $a['name'], (string) $b['name']));
 
-        // Per-country aggregate: total references + bounding box of member points.
+        // Per-country aggregate: distinct items + bounding box of member points.
         $agg = [];
         foreach ($rows as $r) {
             $c = $r['country'];
@@ -93,9 +99,8 @@ trait SpatialTrait
                 continue;
             }
             if (!isset($agg[$c])) {
-                $agg[$c] = ['count' => 0, 'w' => 180.0, 's' => 90.0, 'e' => -180.0, 'n' => -90.0];
+                $agg[$c] = ['count' => count($countryItems[$c] ?? []), 'w' => 180.0, 's' => 90.0, 'e' => -180.0, 'n' => -90.0];
             }
-            $agg[$c]['count'] += $r['origin'] + $r['current'];
             if ($r['lng'] < $agg[$c]['w']) { $agg[$c]['w'] = $r['lng']; }
             if ($r['lng'] > $agg[$c]['e']) { $agg[$c]['e'] = $r['lng']; }
             if ($r['lat'] < $agg[$c]['s']) { $agg[$c]['s'] = $r['lat']; }
