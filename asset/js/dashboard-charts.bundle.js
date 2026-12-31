@@ -4039,8 +4039,11 @@
     }
 
     /**
-     * The range to open one axis on: the middle 98% of the values and a margin,
-     * or null (show everything) when leaving the rest out would hardly help.
+     * The range to open one axis on: the middle 90% of the values and a margin,
+     * or null (show everything) when leaving the rest out would hardly help. Of
+     * the 5,086 points of the live map half lie in 1.4% of its area, and the
+     * middle 98% still spans over nine tenths of it: cut to 90% on both axes
+     * the view is a quarter of the area and holds five points in six.
      *
      * @param {number[]} values
      * @returns {number[]|null} [from, to]
@@ -4050,8 +4053,8 @@
         if (sorted.length < 2) return null;
         var min = sorted[0];
         var max = sorted[sorted.length - 1];
-        var low = quantile(sorted, 0.01);
-        var high = quantile(sorted, 0.99);
+        var low = quantile(sorted, 0.05);
+        var high = quantile(sorted, 0.95);
         var margin = (high - low) * 0.06;
         var from = Math.max(min, low - margin);
         var to = Math.min(max, high + margin);

@@ -211,6 +211,11 @@ test('a map with a few far outliers opens on the others; any other on everything
   const [from, to] = ns.pointMap.openingRange([...spread, 80]);
   assert.ok(from <= 0.2 && to > 9.9 && to < 12, `${from} – ${to}`);
 
+  // The live semantic map: no far outliers, but most points in a small core.
+  const crowded = Array.from({ length: 401 }, (_, i) => 10 * ((i - 200) / 200) ** 5);
+  const [left, right] = ns.pointMap.openingRange(crowded);
+  assert.ok(left > -7 && right < 7, `${left} – ${right}`);
+
   const points = [...spread, 80].map((x) => ({ x, y: x === 80 ? 5 : x }));
   const fresh = { getOption: () => null };
   const [x, y] = ns.pointMap.dataZoom(points, fresh);
