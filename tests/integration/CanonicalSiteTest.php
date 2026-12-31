@@ -86,6 +86,7 @@ check(Module::chartTitle($dictionary, 'topJournals', 'Top journals') === 'Revues
     'a single-chart embed is titled in the page language');
 $dictionary->on = false;
 check(Module::snapshotTranslations($dictionary) === [], 'an English page is sent no snapshot translations');
+check(Module::clientTranslations($dictionary) === [], 'nor interface strings, whose English the scripts hold');
 check(Module::chartTitle($dictionary, 'topJournals', 'Top journals') === 'Top journals',
     'an English embed keeps the title it had');
 

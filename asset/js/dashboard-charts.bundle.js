@@ -758,11 +758,14 @@
                     layoutAnimation: count <= 100 && !ns.prefersReducedMotion() && !ns._still,
                     left: 'center', top: 'center', width: '100%', height: '100%',
                     textStyle: {
-                        fontFamily: ns.THEME.fontFamily,
-                        color: function () { return COLORS[Math.floor(Math.random() * COLORS.length)]; }
+                        fontFamily: ns.THEME.fontFamily
                     },
                     emphasis: { textStyle: { fontWeight: 'bold', shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.3)' } },
-                    data: slice.map(function (e) { return { name: e.name, value: e.value, itemId: e.itemId, docs: e.docs }; })
+                    data: slice.map(function (e, i) {
+                        // By rank, so a word keeps its colour when the cloud is redrawn.
+                        var color = COLORS[ns.TEXT_STOPS[i % ns.TEXT_STOPS.length]];
+                        return { name: e.name, value: e.value, itemId: e.itemId, docs: e.docs, textStyle: { color: color } };
+                    })
                 }]
             };
         }
@@ -775,8 +778,8 @@
         }
 
         render(defaultCount());
-        // A light/dark switch re-renders in place (the colour callback reads the
-        // live palette) instead of the dashboard's dispose-and-rebuild, which
+        // A light/dark switch re-renders in place (its words take the live
+        // palette) instead of the dashboard's dispose-and-rebuild, which
         // would duplicate the language and word-count controls below.
         chart._rvRebuild = function () {
             render(sliderInput ? parseInt(sliderInput.value, 10) : defaultCount());
@@ -3026,10 +3029,13 @@
         if (!data || !data.length) return;
         var chart = initChart(el);
         // Each top-level group gets an id so a click can re-root the map on
-        // it, the way a breadcrumb step does.
+        // it, the way a breadcrumb step does, and its boxes a tint of the
+        // group's colour, so that their labels can be read on all of them:
+        // white on the palette's own orange or light blue was near 2 to 1.
         var groups = data.map(function (node, i) {
             var copy = { id: 'rv-treemap-' + i };
             Object.keys(node).forEach(function (key) { copy[key] = node[key]; });
+            if (ns.treemapTint) copy.itemStyle = { color: ns.treemapTint(i) };
             return copy;
         });
         var idByName = {};
@@ -3074,6 +3080,7 @@
                 label: {
                     show: true,
                     fontSize: THEME.fontSize,
+                    color: THEME.heading,
                     formatter: function (p) { return truncateLabel(p.name, 20) + '\n' + formatNumber(p.value); }
                 },
                 upperLabel: {
@@ -3094,7 +3101,7 @@
                 },
                 // levels[0] is ECharts' invisible root; the data's first level
                 // (projects, content sources) is levels[1] and carries the
-                // headers, its children the lighter shades.
+                // headers.
                 levels: [
                     {
                         itemStyle: { borderWidth: 0, gapWidth: 4 },
@@ -3105,8 +3112,7 @@
                         upperLabel: { show: true }
                     },
                     {
-                        itemStyle: { borderWidth: 1, gapWidth: 1 },
-                        colorSaturation: [0.35, 0.6]
+                        itemStyle: { borderWidth: 1, gapWidth: 1 }
                     }
                 ]
             }]
@@ -4039,8 +4045,11 @@
     }
 
     /**
-     * The range to open one axis on: the middle 98% of the values and a margin,
-     * or null (show everything) when leaving the rest out would hardly help.
+     * The range to open one axis on: the middle 90% of the values and a margin,
+     * or null (show everything) when leaving the rest out would hardly help. Of
+     * the 5,086 points of the live map half lie in 1.4% of its area, and the
+     * middle 98% still spans over nine tenths of it: cut to 90% on both axes
+     * the view is a quarter of the area and holds five points in six.
      *
      * @param {number[]} values
      * @returns {number[]|null} [from, to]
@@ -4050,8 +4059,8 @@
         if (sorted.length < 2) return null;
         var min = sorted[0];
         var max = sorted[sorted.length - 1];
-        var low = quantile(sorted, 0.01);
-        var high = quantile(sorted, 0.99);
+        var low = quantile(sorted, 0.05);
+        var high = quantile(sorted, 0.95);
         var margin = (high - low) * 0.06;
         var from = Math.max(min, low - margin);
         var to = Math.min(max, high + margin);

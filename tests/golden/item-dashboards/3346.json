@@ -7,7 +7,7 @@
     {"category":"Arts & Aesthetics","itemId":304,"label":"Afro-Brazilian Memory Work","size":19,"value":2022},
     {"category":"Knowledges","itemId":301,"label":"Mobile Knowledges in East Africa","size":19,"value":2020},
     {"category":"Moralities","itemId":302,"label":"Faith and Public Morality","size":5,"value":2019},
-    {"category":"Moralities","itemId":308,"label":"Archive Futures Workshop","size":1,"value":2025},
+    {"category":"Moralities","itemId":308,"label":"Archive Futures Workshop","size":0,"value":2025},
     {"category":"Other","itemId":306,"label":"Digital Return of Sound Archives","size":19,"value":2020}
   ],
   "boxplot": [

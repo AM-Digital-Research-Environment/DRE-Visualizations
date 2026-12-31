@@ -183,7 +183,7 @@ trait TemporalChartsTrait
                         'category' => $sectionTitle,
                         'value' => (int) $m[1],
                         'label' => $ptitle,
-                        'size' => max($itemCount, 1),
+                        'size' => $itemCount,
                         'itemId' => $pid,
                     ];
                 }

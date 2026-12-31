@@ -1,7 +1,7 @@
 {
   "beeswarm": [
     {"category":"Moralities","itemId":302,"label":"Faith and Public Morality","size":5,"value":2019},
-    {"category":"Moralities","itemId":308,"label":"Archive Futures Workshop","size":1,"value":2025}
+    {"category":"Moralities","itemId":308,"label":"Archive Futures Workshop","size":0,"value":2025}
   ],
   "choropleth": [
     {"count":1,"country":"Benin"},

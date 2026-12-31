@@ -13,9 +13,24 @@ workflow publishes it as the notes of the GitHub release
 
 ## [Unreleased]
 
+**Regenerate after installing** to correct the figures below; the existing snapshot continues serving until then.
+
 ### Changed
 
 - **The offline full-text harvest reads its key from `AMIRA_OMEKA_KEY_IDENTITY` and `AMIRA_OMEKA_KEY_CREDENTIAL`**, not the bare `OMEKA_KEY_*` names, which can hold the key of another Omeka site on the same machine.
+
+### Fixed
+
+- **“Zoom to country” counts each item once.** An item that comes from a country and is kept there, or names two of its places, counted twice: South Africa read 2,075 where the country map reads 1,043.
+- **A project without items says 0** in the chart of projects by start year and its data table, not 1.
+- **Interface strings go out only where they differ from the English** the scripts already hold: an English record page is about a third smaller, compressed, and a French one a little.
+- **The semantic map opens on its records,** not on a few far ones around a small crowd. Two fingers, or the buttons, still show everything.
+- **A gallery of several hundred photographs no longer freezes the page** while its cards are arranged: 1.6 seconds on a phone for a project of 403, now 0.14.
+- **One finger scrolls the page past a network** on a phone or tablet, as on the maps; two zoom it, and in fullscreen one finger moves it again.
+- **Compare fits on a phone.** Its fields use the full width, its figures no longer push the page wider than the screen, and each chart has a row of its own.
+- **The Collections cards show all their pictures.** The lower two of four lay below the card's edge.
+- **The labels of a treemap and the words of a cloud can be read.** A group's boxes are a tint of its colour with dark labels, where white stood on orange and light blue; a cloud uses the six colours that hold as text in both modes, and a word keeps its colour when the cloud is redrawn.
+- **Tab stays inside a fullscreen chart or graph.** It walked on into the page hidden behind it.
 
 ## [2.71.0] - 2026-12-29
 

@@ -271,11 +271,11 @@
             view.style.setProperty('--rv-masonry-columns', String(n));
             cards.forEach(function (card, i) { card.style.setProperty('--rv-masonry-column', String(i % n + 1)); });
         }
-        function span(card) {
+        function cardHeight(card) {
             // The parts, not the card: it is stretched over the rows it spans.
             var height = 2;   // its border
             for (var i = 0; i < card.children.length; i++) height += card.children[i].offsetHeight;
-            if (height > 2) card.style.setProperty('--rv-masonry-span', String(masonrySpan(height)));
+            return height;
         }
         layout();
 
@@ -283,7 +283,14 @@
         // parts change height with it, and when an image settles to its ratio.
         new ResizeObserver(layout).observe(stage || view);
         var sizes = new ResizeObserver(function (entries) {
-            entries.forEach(function (entry) { span(entry.target.parentNode); });
+            // Every height first, then every span: a span written between two
+            // reads has the browser lay the page out again for each card, 1.5
+            // seconds of it for a project of 403 photographs on a phone.
+            var resized = Array.from(new Set(entries.map(function (entry) { return entry.target.parentNode; })));
+            var heights = resized.map(cardHeight);
+            resized.forEach(function (card, i) {
+                if (heights[i] > 2) card.style.setProperty('--rv-masonry-span', String(masonrySpan(heights[i])));
+            });
         });
         cards.forEach(function (card) {
             Array.prototype.forEach.call(card.children, function (part) { sizes.observe(part); });

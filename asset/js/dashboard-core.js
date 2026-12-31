@@ -867,6 +867,15 @@
             + Math.round(pa[2] + (pb[2] - pa[2]) * t) + ')';
     };
 
+    /** A treemap group's boxes: its palette colour, two fifths of the way from the panel's surface. */
+    ns.treemapTint = function (i) {
+        return ns.mix(ns.THEME.surface, ns.COLORS[i % ns.COLORS.length], 0.4);
+    };
+
+    // The palette stops that can be read as words on the panel in both modes,
+    // at 4.5 to 1 (tests/js/palette.test.mjs).
+    ns.TEXT_STOPS = [4, 6, 7, 9, 10, 11];
+
     /** A browser-parseable colour (incl. a resolved token) at `alpha` opacity; → 'rgba()'. */
     ns.withAlpha = function (color, alpha) {
         return 'rgba(' + _parseRGB(ns.toRGB(color)).join(',') + ',' + alpha + ')';
@@ -3718,6 +3727,32 @@
     }
 
     /**
+     * Take everything behind a fullscreen surface out of reach, as a modal
+     * dialog does: Tab used to walk on into the page beneath it. Returns the way
+     * back, which also runs by itself if the surface is removed while it is up,
+     * so the page can never stay locked. What is inert already stays so, and a
+     * live region is left alone: the surface's own news is announced there.
+     */
+    function holdBackground(target) {
+        var held = [];
+        for (var node = target; node !== document.body && node.parentElement; node = node.parentElement) {
+            Array.prototype.forEach.call(node.parentElement.children, function (sibling) {
+                if (sibling === node || sibling.inert || sibling.matches('[aria-live], [role="status"]')) return;
+                sibling.inert = true;
+                held.push(sibling);
+            });
+        }
+        var watch = new MutationObserver(function () { if (!target.isConnected) release(); });
+        function release() {
+            watch.disconnect();
+            held.forEach(function (el) { el.inert = false; });
+            held = [];
+        }
+        watch.observe(document.body, { childList: true, subtree: true });
+        return release;
+    }
+
+    /**
      * A fullscreen toggle for `target`.
      *
      * @param {HTMLElement} target  the element that expands (a chart panel or a block)
@@ -3734,6 +3769,7 @@
         if (opts.className) btn.className = opts.className;
         btn.classList.add('rv-fullscreen-btn');
         var spacer = null;
+        var release = null;
 
         function sync(on) {
             var label = on ? ns.t('exitFullscreen', 'Exit fullscreen') : ns.t('fullscreen', 'Fullscreen');
@@ -3748,6 +3784,12 @@
             if (on === target.classList.contains('rv-fullscreen')) return;
             if (on) spacer = holdPlace(target);
             target.classList.toggle('rv-fullscreen', on);
+            if (on) {
+                release = holdBackground(target);
+            } else if (release) {
+                release();
+                release = null;
+            }
             if (!on && spacer) {
                 if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
                 spacer = null;

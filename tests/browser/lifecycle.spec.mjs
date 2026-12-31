@@ -1014,11 +1014,30 @@ test.describe('interaction contract', () => {
     // The page keeps the panel's place while it is lifted out.
     await expect(page.locator('.rv-fullscreen-placeholder')).toHaveCount(1);
     expect(await gestures()).toBe(false);
+    // Tab stays in the panel: what lies behind it is out of reach…
+    for (let tabs = 0; tabs < 12; tabs++) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => document.activeElement === document.body
+        || !!document.activeElement.closest('.rv-fullscreen'))).toBe(true);
+    }
     await page.keyboard.press('Escape');
     await expect(button).toHaveAttribute('aria-pressed', 'false');
+    // … and only while the panel is up.
+    await expect(page.locator('[inert]')).toHaveCount(0);
     await expect(page.locator('.chart-panel.rv-fullscreen')).toHaveCount(0);
     await expect(page.locator('.rv-fullscreen-placeholder')).toHaveCount(0);
     expect(await gestures()).toBe(true);
+  });
+
+  test('a fullscreen panel removed from the page gives the page back', async ({ page }) => {
+    await stubData(page, fullData);
+    await openSurface(page, 'dashboard');
+    const panel = page.locator('.chart-panel', { has: page.locator('.rv-chart-toolbar .rv-fullscreen-btn') }).first();
+    await panel.locator('.rv-fullscreen-btn').click();
+    await expect(page.locator('[inert]').first()).toBeAttached();
+    await expect(page.locator('body > [aria-live][inert]')).toHaveCount(0);
+    await page.locator('.chart-panel.rv-fullscreen').evaluate((el) => el.remove());
+    await expect(page.locator('[inert]')).toHaveCount(0);
   });
 
   test('chart toolbar controls keep their slots whatever order they arrive in', async ({ page }) => {
