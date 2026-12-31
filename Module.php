@@ -202,12 +202,18 @@ class Module extends AbstractModule
      * JavaScript and rebuild; there is deliberately no server-side override
      * list, because one silently undid the 2.27.0 copy edit for every key it
      * named.
+     *
+     * Only what reads differently in the page's language: the scripts hold the
+     * English themselves, and on an English page the full list was 38% of a
+     * record's compressed HTML.
      */
     public static function clientTranslations($view): array
     {
         $strings = [];
         foreach (self::clientStrings()['strings'] ?? [] as $key => $english) {
-            if (is_string($key) && is_string($english)) $strings[$key] = $view->translate($english);
+            if (!is_string($key) || !is_string($english)) continue;
+            $translated = $view->translate($english);
+            if ($translated !== $english) $strings[$key] = $translated;
         }
         return $strings;
     }

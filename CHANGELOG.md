@@ -23,6 +23,7 @@ workflow publishes it as the notes of the GitHub release
 
 - **“Zoom to country” counts each item once.** An item that comes from a country and is kept there, or names two of its places, counted twice: South Africa read 2,075 where the country map reads 1,043.
 - **A project without items says 0** in the chart of projects by start year and its data table, not 1.
+- **Interface strings go out only where they differ from the English** the scripts already hold: an English record page is about a third smaller, compressed, and a French one a little.
 
 ## [2.71.0] - 2026-12-29
 
