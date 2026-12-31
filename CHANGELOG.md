@@ -30,6 +30,7 @@ workflow publishes it as the notes of the GitHub release
 - **Compare fits on a phone.** Its fields use the full width, its figures no longer push the page wider than the screen, and each chart has a row of its own.
 - **The Collections cards show all their pictures.** The lower two of four lay below the card's edge.
 - **The labels of a treemap and the words of a cloud can be read.** A group's boxes are a tint of its colour with dark labels, where white stood on orange and light blue; a cloud uses the six colours that hold as text in both modes, and a word keeps its colour when the cloud is redrawn.
+- **Tab stays inside a fullscreen chart or graph.** It walked on into the page hidden behind it.
 
 ## [2.71.0] - 2026-12-29
 
